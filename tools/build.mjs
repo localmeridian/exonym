@@ -260,7 +260,7 @@ writeFileSync(ROOT + 'data/report.json', JSON.stringify({ version: DATE, places:
 // For tools that look closer (the audit, the tests): the whole choice, unpacked
 if (process.argv.includes('--dump')) {
   const file = createWriteStream(ROOT + 'raw/chosen.ndjson');
-  for (let i = 0; i < P.length; i += 4000) file.write(P.slice(i, i + 4000).map((p) => JSON.stringify({ id: +p.id, name: p.name, cc: p.cc, a1: p.a1, lat: p.lat, lon: p.lon, pop: p.pop, type: p.type, q: p.q, links: p.links, local: p.local, shown: p.shown, names: Object.fromEntries([...p.names].map(([t, c]) => [t, [c.name, c.src, c.others, c.rival, c.sure ? 1 : 0]])) }) + '\n').join(''));
+  for (let i = 0; i < P.length; i += 4000) file.write(P.slice(i, i + 4000).map((p) => JSON.stringify({ id: +p.id, name: p.name, cc: p.cc, a1: p.a1, lat: p.lat, lon: p.lon, pop: p.pop, type: p.type, q: p.q, odd: p.odd, links: p.links, local: p.local, shown: p.shown, names: Object.fromEntries([...p.names].map(([t, c]) => [t, [c.name, c.src, c.others, c.rival, c.sure ? 1 : 0]])) }) + '\n').join(''));
   file.end(); await finished(file);
 }
 log('done');

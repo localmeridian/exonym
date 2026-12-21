@@ -18,3 +18,14 @@ export function article(url) {
   if (!m || m[1] === 'simple') return null;
   try { return [CODES[m[1]] ?? m[1], decodeURIComponent(m[2]).replaceAll('_', ' ')]; } catch { return null; }
 }
+
+/** GeoNames' link to an article → the same address as Wikidata writes it, in each way it might be, or [] if it isn't one. */
+export function addresses(link) {
+  const m = /^https?:\/\/([a-z-]+)\.(?:m\.)?wikipedia\.org\/wiki\/([^?#]+)$/.exec(link);
+  if (!m) return [];
+  let title; try { title = decodeURIComponent(m[2]).replaceAll(' ', '_').replace(/["<>\\^`{|}]/g, ''); } catch { return []; }
+  const a = `https://${m[1]}.wikipedia.org/wiki/` + encodeURIComponent(title[0].toUpperCase() + title.slice(1)).replace(/%(2F|3A|3B|40|24|2C)/g, decodeURIComponent).replaceAll("'", '%27');
+  return [...new Set([a, a.replace(/[(),!*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())])];
+}
+/** One spelling of an address, to compare by. */
+export const sameAddress = (a) => { try { return decodeURIComponent(a.replace(/^<|>$/g, '')); } catch { return a; } };

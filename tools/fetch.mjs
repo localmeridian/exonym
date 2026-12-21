@@ -10,18 +10,21 @@
 // readings, official languages, how many wikis have an article (a measure of how well known a place is),
 // and those articles' titles.
 import { createHash } from 'node:crypto';
-import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { createReadStream, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { nearby, readRows } from './nearby.mjs';
-import { worthTitles } from './titles.mjs';
+import { addresses, sameAddress, worthTitles } from './titles.mjs';
+import { fold } from '../lib/text.js';
 
 const RAW = new URL('../raw/', import.meta.url).pathname;
 const FRESH = process.argv.includes('--fresh');
 const UA = { 'User-Agent': 'exonym-build/1 (static multilingual gazetteer)' };
+// a fresh snapshot leaves none of the old answers behind
+if (FRESH && existsSync(RAW + 'wikidata')) for (const f of readdirSync(RAW + 'wikidata')) if (/^(linked|titles|articles)-/.test(f)) rmSync(RAW + 'wikidata/' + f);
 const have = (f) => !FRESH && existsSync(RAW + f) && statSync(RAW + f).size > 0;
 const say = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 for (const d of ['geonames', 'wikidata']) mkdirSync(RAW + d, { recursive: true });
@@ -104,10 +107,11 @@ await pool(2, [
 const table = (f) => gunzipSync(readFileSync(RAW + 'wikidata/' + f + '.tsv.gz')).toString().split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
 const known = new Map(); // geonames id → items well known enough to trust
 for (const [g, i, n] of table('sitelinks')) if (+n >= 10) (known.get(g.slice(1, -1)) ?? known.set(g.slice(1, -1), new Set()).get(g.slice(1, -1))).add(i.slice(1, -1).split('/').pop());
-const wanted = new Set([...ids, ...areas]), more = new Set();
+const wanted = new Set([...ids, ...areas]), more = new Set(), articles = new Map(); // geonames id → its article's address
 const alt = spawn('unzip', ['-p', RAW + 'geonames/alternateNamesV2.zip', 'alternateNamesV2.txt'], { stdio: ['ignore', 'pipe', 'inherit'] });
 for await (const line of createInterface({ input: alt.stdout })) {
   const f = line.split('\t', 4);
+  if (f[2] === 'link' && wanted.has(f[1])) for (const u of addresses(f[3])) (articles.get(f[1]) ?? articles.set(f[1], []).get(f[1])).push(u);
   if (f[2] === 'wkdt' && wanted.has(f[1]) && /^Q\d+$/.test(f[3]) && !known.get(f[1])?.has(f[3])) more.add(f[3]);
 }
 say(`${more.size} items named only by GeoNames`);
@@ -122,48 +126,66 @@ for (let k = 0; k * M < items.length; k++) {
   extra.push(`linked-facts-${k}`);
 }
 
-// Places with no item on either side: one of the same name a few kilometres away, if there is one
-await wikidata('settlements', `SELECT DISTINCT ?i ?n ?c ?l WHERE { { ?i wdt:P31/wdt:P279* wd:Q486972 } UNION { ?i wdt:P31/wdt:P279* wd:Q56061 } ?i wikibase:sitelinks ?n . FILTER(?n > 1) ?i wdt:P625 ?c . ?i rdfs:label ?l . FILTER(LANG(?l) = "en") }`)();
-{
-  const has = new Set(batches.flatMap((_, k) => table(`labels-${String(k).padStart(2, '0')}`).map((r) => r[0].slice(1, -1))));
-  const wellKnown = (f) => known.has(f[0]) || +f[14] < 15000;
-  const lost = readFileSync(RAW + 'geonames/cities500.txt', 'utf8').split('\n').map((l) => l.split('\t')).filter((f) => f[0] && !(has.has(f[0]) && wellKnown(f))).map((f) => ({ id: f[0], name: f[1], ascii: f[2], lat: +f[4], lon: +f[5] }));
-  const found = [...new Set(nearby(lost, readRows(table('settlements'))).values())].sort();
-  say(`${lost.length} places without an item, or with a doubtful one; ${found.length} items near them with the same name`);
-  for (let k = 0; k * M < found.length; k++) {
-    const v = `VALUES ?i { ${found.slice(k * M, (k + 1) * M).map((q) => 'wd:' + q).join(' ')} }`;
-    await wikidata(`linked-labels-near-${k}`, `SELECT ?i ?l WHERE { ${v} ?i rdfs:label ?l }`)();
-    await wikidata(`linked-facts-near-${k}`, `SELECT ?i ?n ?l WHERE { ${v} ?i wikibase:sitelinks ?n . OPTIONAL { ?i wdt:P1705 ?l } }`)();
-    extra.push(`linked-labels-near-${k}`, `linked-facts-near-${k}`);
+// From here on the questions depend on the answers so far, so each file is named after what was asked, and
+// nothing is asked twice.
+const ON_DISK = readdirSync(RAW + 'wikidata').map((f) => f.replace('.tsv.gz', ''));
+if (!FRESH) for (const f of ON_DISK.filter((f) => /^linked-labels-[a-z]/.test(f))) if (ON_DISK.includes(f.replace('labels', 'facts'))) extra.push(f, f.replace('labels', 'facts'));
+const idOf = (s) => s.slice(s.lastIndexOf('/') + 1, -1), name = (list) => createHash('sha256').update(list.join()).digest('hex').slice(0, 8);
+const chunks = (list, n = M) => Array.from({ length: Math.ceil(list.length / n) }, (_, k) => list.slice(k * n, (k + 1) * n));
+/** Fetch the names and counts of items we don't have yet. */
+const held = new Set();
+async function details(wanted) {
+  const got = new Set(extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table).map((r) => idOf(r[0])));
+  for (const some of chunks([...new Set(wanted)].filter((q) => !got.has(q) && !held.has(q)).sort())) {
+    const v = `VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} }`, key = name(some);
+    await wikidata(`linked-labels-x${key}`, `SELECT ?i ?l WHERE { ${v} ?i rdfs:label ?l }`)();
+    await wikidata(`linked-facts-x${key}`, `SELECT ?i ?n ?l WHERE { ${v} ?i wikibase:sitelinks ?n . OPTIONAL { ?i wdt:P1705 ?l } }`)();
+    extra.push(`linked-labels-x${key}`, `linked-facts-x${key}`);
   }
-  extra.push('settlements');
 }
 
-// Items our own corrections name
-const chosen = Object.values(JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8')).item).filter((q) => /^Q\d+$/.test(q)).sort();
-if (chosen.length) {
-  const v = `VALUES ?i { ${chosen.map((q) => 'wd:' + q).join(' ')} }`, key = createHash('sha256').update(chosen.join()).digest('hex').slice(0, 6);
-  extra.push(`linked-labels-ours-${key}`, `linked-facts-ours-${key}`);
-  await pool(1, [
-    wikidata(`linked-labels-ours-${key}`, `SELECT ?i ?l WHERE { ${v} ?i rdfs:label ?l }`),
-    wikidata(`linked-facts-ours-${key}`, `SELECT ?i ?n ?l WHERE { ${v} ?i wikibase:sitelinks ?n . OPTIONAL { ?i wdt:P1705 ?l } }`),
-  ]);
+// Places with no item on either side, or an item never called that: one of the same name a few kilometres away, or
+// the item of the article GeoNames links to
+await wikidata('settlements', `SELECT DISTINCT ?i ?n ?c ?l WHERE { { ?i wdt:P31/wdt:P279* wd:Q486972 } UNION { ?i wdt:P31/wdt:P279* wd:Q56061 } ?i wikibase:sitelinks ?n . FILTER(?n > 1) ?i wdt:P625 ?c . ?i rdfs:label ?l . FILTER(LANG(?l) = "en") }`)();
+extra.push('settlements');
+{
+  const has = new Map(); // geonames id → what its items are called, in every language
+  batches.forEach((_, k) => { for (const [g, i, l] of table(`labels-${String(k).padStart(2, '0')}`)) { const id = g.slice(1, -1); held.add(idOf(i)); (has.get(id) ?? has.set(id, new Set()).get(id)).add(fold(l.replace(/^"|"(@[\w-]+)?$/g, '').replace(/\s*[(,].*$/, ''))); } });
+  const wellKnown = (f) => known.has(f[0]) || +f[14] < 15000, called = (f) => +f[14] < 15000 || [f[1], f[2]].some((n) => has.get(f[0]).has(fold(n)));
+  const towns = readFileSync(RAW + 'geonames/cities500.txt', 'utf8').split('\n').map((l) => l.split('\t')).filter((f) => f[0]);
+  const lost = towns.filter((f) => !(has.has(f[0]) && wellKnown(f) && called(f))).map((f) => ({ id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '', lat: +f[4], lon: +f[5] }));
+  const found = nearby(lost, readRows(table('settlements'))), left = lost.filter((p) => !found.get(p.id)?.[1]);
+  say(`${lost.length} places without an item, or with a doubtful one; near them, ${found.size} items of the same name, ${[...found.values()].filter((f) => !f[1]).length} of them nearly the same`);
+
+  const ask = [...new Set([...left.map((p) => p.id), ...towns.filter((f) => +f[14] >= 5000).map((f) => f[0])].flatMap((id) => articles.get(id) ?? []))].sort();
+  say(`${ask.length} addresses of articles GeoNames links to`);
+  const items = new Set([...found.values()].map((f) => f[0]));
+  for (const some of chunks(ask)) {
+    const f = `articles-${name(some)}`;
+    await wikidata(f, `SELECT ?i ?a WHERE { VALUES ?a { ${some.map((a) => `<${a}>`).join(' ')} } ?a schema:about ?i }`)();
+    extra.push(f); for (const [i] of table(f)) items.add(idOf(i));
+  }
+  // and the items our own corrections name
+  for (const q of Object.values(JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8')).item)) if (/^Q\d+$/.test(q)) items.add(q);
+  await details(items);
 }
 
 // The titles of the places' articles, which are in their addresses
 {
   const pops = new Map(readFileSync(RAW + 'geonames/cities500.txt', 'utf8').split('\n').filter(Boolean).map((l) => l.split('\t')).map((f) => [f[0], +f[14]]));
   const want = worthTitles(pops, table('sitelinks'), extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table));
-  say(`${want.length} items to ask for their articles' titles`);
-  for (let k = 0; k * M < want.length; k++) {
-    await wikidata(`titles-${k}`, `SELECT ?i ?a WHERE { VALUES ?i { ${want.slice(k * M, (k + 1) * M).map((q) => 'wd:' + q).join(' ')} } ?a schema:about ?i }`)();
-    extra.push(`titles-${k}`);
+  const got = new Set(FRESH ? [] : ON_DISK.filter((f) => /^titles-/.test(f)).flatMap((f) => { extra.push(f); return table(f).map((r) => idOf(r[0])); }));
+  const need = want.filter((q) => !got.has(q));
+  say(`${need.length} items to ask for their articles' titles`);
+  for (const some of chunks(need)) {
+    await wikidata(`titles-${name(some)}`, `SELECT ?i ?a WHERE { VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} } ?a schema:about ?i }`)();
+    extra.push(`titles-${name(some)}`);
   }
 }
 
 // ── What this snapshot is
 const files = ['geonames/cities500.zip', 'geonames/admin1CodesASCII.txt', 'geonames/countryInfo.txt', 'geonames/alternateNamesV2.zip',
-  ...['labels-areas', 'native', 'kana', 'official-language', 'sitelinks', ...extra, ...batches.map((_, k) => `labels-${String(k).padStart(2, '0')}`)].map((f) => `wikidata/${f}.tsv.gz`)];
+  ...['labels-areas', 'native', 'kana', 'official-language', 'sitelinks', ...new Set(extra), ...batches.map((_, k) => `labels-${String(k).padStart(2, '0')}`)].map((f) => `wikidata/${f}.tsv.gz`)];
 const snapshot = {};
 await Promise.all(files.map(async (f) => {
   const h = createHash('sha256');

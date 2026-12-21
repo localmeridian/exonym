@@ -2,7 +2,7 @@
 // The audit: find the names most likely to be wrong or missing, where the most people would see them, and
 // keep a record of what was looked into so that no round starts from nothing. AUDIT.md says how to run one.
 //
-//   node tools/audit.mjs next [--n=40] [--kind=differ,alone,twin,wordy,missing,local] [--lang=ja,ko] [--cc=IN]
+//   node tools/audit.mjs next [--n=40] [--kind=item,differ,alone,twin,wordy,missing,local] [--lang=ja,ko] [--cc=IN]
 //   node tools/audit.mjs record answers.ndjson [--by="who or what looked"]
 //   node tools/audit.mjs status
 //
@@ -30,6 +30,7 @@ const LONELY = ['hi', 'ar', 'ru', 'ja', 'zh-Hans', 'ko', 'th', 'fa', 'bn', 'ur',
 // A name that is the title of its article in that language is taken as settled.
 // Each kind of doubt: what it means, and how much it is worth looking into.
 const KINDS = {
+  item: ['joined to a Wikidata item that never uses its name, or a big place joined to none: every name may be wrong', 1],
   differ: ['Wikidata and GeoNames give names that do not sound alike', 1],
   twin: ['two different places nearby have the same name in this language, but not at home', 1.2],
   wordy: ['has more words than the name at home or in English; perhaps a description', 0.7],
@@ -39,7 +40,7 @@ const KINDS = {
 };
 
 async function doubts({ kinds, langs, cc }) {
-  const seen = new Set(ledger.map((e) => [e.id, e.lang, e.kind === 'missing' || e.kind === 'local' ? '' : e.was].join('|')));
+  const seen = new Set(ledger.map((e) => [e.id, e.lang ?? null, e.kind === 'missing' || e.kind === 'local' ? '' : e.was].join('|')));
   const out = [], near = new Map(), places = [];
   const flag = (kind, p, lang, was, extra = {}) => {
     if (!kinds.has(kind) || (langs && !langs.has(lang)) || (cc && !cc.has(p.cc)) || seen.has([p.id, lang, was ?? ''].join('|'))) return;
@@ -47,6 +48,7 @@ async function doubts({ kinds, langs, cc }) {
   };
   for await (const line of createInterface({ input: createReadStream(ROOT + 'raw/chosen.ndjson') })) {
     const p = JSON.parse(line), en = p.names.en?.[0] ?? p.shown.at(-1), home = p.local[0]?.[0] ?? p.name;
+    if (p.odd || (!p.q && p.pop >= 100000)) flag('item', p, null, p.q ?? null, { ...(p.odd ? { rival: p.odd } : {}), weight: 8 });
     if (kinds.has('local') && !p.local.length) flag('local', p, null, undefined, { weight: 6 });
     if (kinds.has('missing') && p.pop >= 50000) for (const t of LONELY) if (!p.names[t] && !p.local.some(([, l]) => l === t)) flag('missing', p, t);
     for (const [t, [name, src, , rival, sure]] of Object.entries(p.names)) {
@@ -90,14 +92,14 @@ if (command === 'next') {
   const bad = [], good = [];
   for (const a of answers) {
     const script = a.lang && scriptsFor(a.lang)[0], fits = !a.name || scriptOf(a.name) === script || (script === 'Jpan' && scriptOf(a.name) === 'Hani');
-    const why = !a.id ? 'no id' : !tags.has(a.lang) ? `unknown language ${a.lang}` : !['keep', 'change', 'remove', 'unsure'].includes(a.verdict) ? 'verdict must be keep, change, remove or unsure'
+    const why = !a.id ? 'no id' : a.kind === 'item' ? (!['keep', 'change', 'unsure'].includes(a.verdict) ? 'verdict must be keep, change or unsure' : a.verdict === 'change' && !/^Q\d+$/.test(a.item) ? 'a change needs an item, like Q1234' : a.verdict !== 'unsure' && !a.evidence ? 'no evidence' : null) : !tags.has(a.lang) ? `unknown language ${a.lang}` : !['keep', 'change', 'remove', 'unsure'].includes(a.verdict) ? 'verdict must be keep, change, remove or unsure'
       : a.verdict === 'change' && !a.name ? 'a change needs a name' : !fits ? `${a.name} is not in the script of ${a.lang}` : a.verdict !== 'unsure' && !a.evidence ? 'no evidence' : a.name && a.name !== a.name.normalize('NFC').trim() ? 'name not in NFC, or has spaces round it' : null;
     if (why) bad.push(`${a.id} ${a.lang}: ${why}`); else good.push(a);
   }
   if (bad.length) { console.error(`Nothing recorded. ${bad.length} answers need fixing:\n  ` + bad.join('\n  ')); process.exit(1); }
   for (const a of good) {
-    appendFileSync(LEDGER, JSON.stringify({ id: a.id, place: a.place, lang: a.lang, kind: a.kind, was: a.was ?? '', verdict: a.verdict, ...(a.name ? { name: a.name } : {}), ...(a.evidence ? { evidence: a.evidence } : {}), date, ...(by ? { by } : {}) }) + '\n');
-    if (a.verdict === 'change' || a.verdict === 'remove') { const f = (fixes.names[a.id] ??= {}); f[a.lang] = a.verdict === 'remove' ? null : a.name; f.why = [...new Set([...(f.why ? [f.why] : []), `Audit ${date}.`])].join(' '); }
+    appendFileSync(LEDGER, JSON.stringify({ id: a.id, place: a.place, lang: a.lang, kind: a.kind, was: a.was ?? '', verdict: a.verdict, ...(a.name ? { name: a.name } : {}), ...(a.item ? { item: a.item } : {}), ...(a.evidence ? { evidence: a.evidence } : {}), date, ...(by ? { by } : {}) }) + '\n');
+    if (a.kind === 'item') { if (a.verdict === 'change') fixes.item[a.id] = a.item; } else if (a.verdict === 'change' || a.verdict === 'remove') { const f = (fixes.names[a.id] ??= {}); f[a.lang] = a.verdict === 'remove' ? null : a.name; f.why = [...new Set([...(f.why ? [f.why] : []), `Audit ${date}.`])].join(' '); }
   }
   const names = Object.fromEntries(Object.entries(fixes.names).sort((a, b) => a[0] - b[0]).map(([id, { why, ...n }]) => [id, { ...Object.fromEntries(Object.entries(n).sort()), why }]));
   writeFileSync(FIXES, JSON.stringify({ ...fixes, names }, null, 2) + '\n');

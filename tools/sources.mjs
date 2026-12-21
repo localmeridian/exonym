@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { gunzipSync } from 'node:zlib';
 import { fold } from '../lib/text.js';
-import { article } from './titles.mjs';
+import { addresses, article, sameAddress } from './titles.mjs';
 import { nearby, readRows } from './nearby.mjs';
 
 const RAW = new URL('../raw/', import.meta.url).pathname;
@@ -27,14 +27,14 @@ const literal = (s) => { const i = s.lastIndexOf('"@'); return i < 0 ? [bare(s),
 
 export async function load(languages, corrections, log = () => {}) {
   const codes = new Set(languages.flatMap((l) => l.from)), gnCodes = new Set(languages.flatMap((l) => l.gn));
-  codes.add('mul'); for (const c of ['wkdt', 'abbr', '']) gnCodes.add(c);
+  codes.add('mul'); for (const c of ['wkdt', 'link', 'abbr', '']) gnCodes.add(c);
 
   const countries = new Map(), regions = new Map(), places = new Map(), all = new Map();
   for (const f of rows('countryInfo.txt')) if (!['CS', 'AN'].includes(f[0])) countries.set(f[0], { id: f[16], cc: f[0], iso: f[2], name: f[4], langs: (f[15] || '').split(',').filter(Boolean), area: true, pop: +f[7] });
   for (const f of rows('admin1CodesASCII.txt')) regions.set(f[0], { id: f[3], code: f[0], cc: f[0].slice(0, 2), name: f[1], ascii: f[2], area: true });
   for (const f of rows('cities500.txt')) {
     if (NOT_TOWNS.has(f[7]) || corrections.drop[f[0]] || /duplicate|https?:/i.test(f[1])) continue; // GeoNames' editors leave notes in names
-    places.set(f[0], { id: f[0], name: f[1], ascii: f[2], lat: +f[4], lon: +f[5], type: f[7], cc: f[8], a1: f[10], pop: +f[14] || 0, tz: f[17], fix: corrections.names[f[0]] });
+    places.set(f[0], { id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '',  lat: +f[4], lon: +f[5], type: f[7], cc: f[8], a1: f[10], pop: +f[14] || 0, tz: f[17], fix: corrections.names[f[0]] });
   }
   for (const m of [countries, regions, places]) for (const p of m.values()) if (p.id) all.set(p.id, p);
   log(`${places.size} places, ${regions.size} regions, ${countries.size} countries`);
@@ -49,6 +49,7 @@ export async function load(languages, corrections, log = () => {}) {
     const f = line.slice(b + 1).split('\t');
     if (!gnCodes.has(f[0])) continue;
     if (f[0] === 'wkdt') { said.set(id, f[1]); continue; }
+    if (f[0] === 'link') { const [a] = addresses(f[1]); if (a) (p.pages ??= []).push(sameAddress(a)); continue; }
     if (f[0] === 'abbr') { if (p.pop >= 100000 && f[4] !== '1' && f[5] !== '1' && f[1].length > 1) (p.short ??= []).push(f[1]); continue; }
     if (f[4] === '1' || f[5] === '1') { (p.old ??= []).push([f[0], f[1]]); continue; }
     (p.alts ??= []).push([f[0], f[1], f[2] === '1', f[3] === '1']);
@@ -74,6 +75,8 @@ export async function load(languages, corrections, log = () => {}) {
   for (const [g, l] of tsv('native')) if (l && all.has(bare(g))) push(native, bare(g), literal(l));
   const titles = new Map(); // item → language code → the title of its article
   for (const f of files.filter((f) => /^titles-/.test(f))) for (const [i, a] of tsv(f)) { const t = a && article(a); if (!t) continue; let m = titles.get(qid(i)); if (!m) titles.set(qid(i), (m = {})); m[t[0]] = t[1]; }
+  const about = new Map(); // an article's address → the item it is about
+  for (const f of files.filter((f) => /^articles-/.test(f))) for (const [i, a] of tsv(f)) if (a) about.set(sameAddress(a), qid(i));
   const kana = new Map(), official = new Map();
   for (const [g, l] of tsv('kana')) if (l && all.has(bare(g))) push(kana, bare(g), bare(l.replace(/"@[a-z-]+$/, '"')));
   for (const [g, c] of tsv('official-language')) if (c && all.has(bare(g))) push(official, bare(g), bare(c));
@@ -84,29 +87,44 @@ export async function load(languages, corrections, log = () => {}) {
   let linked = 0, refused = 0, repaired = 0;
   // where neither side links to the other, or a sizeable town leads to something hardly anyone writes about: an item of the same name close by
   const obscure = (id, pop) => { const o = [...(offered.get(id) ?? []), said.get(id)].filter((q) => items.has(q)), n = Math.max(-1, ...o.map((q) => links.get(q) ?? 0)); return n < 0 || (pop >= 15000 && n < 10); };
-  const close = files.includes('settlements') ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop)), readRows([...tsv('settlements')])) : new Map();
+  // or it leads to something never called that, in any language: Santos to its whole metropolitan area
+  const namesOf = (p) => new Set([p.name, p.ascii, ...(p.alts ?? []).map((a) => a[1])].filter(Boolean).map(fold));
+  const agrees = (q, called) => Object.values(items.get(q) ?? {}).some((s) => called.has(fold(s.replace(/\s*[(,].*$/, ''))));
+  const strange = (p) => { if (p.pop < 15000) return false; const called = namesOf(p); return ![...(offered.get(p.id) ?? []), said.get(p.id)].some((q) => agrees(q, called)); };
+  const close = files.includes('settlements') ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop) || strange(p)), readRows([...tsv('settlements')])) : new Map();
+  const take = (p, q, own) => {
+    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.official = official.get(p.id);
+    p.native = own ? native.get(p.id) ?? nativeItem.get(q) : nativeItem.get(q);
+    if (own) p.kana = kana.get(p.id);
+  };
   for (const [id, p] of all) {
     const use = corrections.item?.[id]; // an item named in our corrections
-    if (use && items.has(use)) { p.q = use; p.links = links.get(use) ?? 0; p.labels = items.get(use); p.titles = titles.get(use); p.official = official.get(id); linked++; continue; }
+    if (use && items.has(use)) { take(p, use, false); linked++; continue; }
     const own = offered.get(id) ?? new Set(), cand = new Set(own);
     if (said.has(id) && items.has(said.get(id))) cand.add(said.get(id));
-    if (items.has(close.get(id))) cand.add(close.get(id));
+    if (close.get(id)?.[1] && items.has(close.get(id)[0])) cand.add(close.get(id)[0]);
+    const pages = new Set((p.pages ?? []).map((a) => about.get(a)).filter((q) => items.has(q))); // what GeoNames' links to Wikipedia are about
+    for (const q of pages) cand.add(q);
     if (!cand.size) continue;
-    const called = new Set([p.name, p.ascii, ...(p.alts ?? []).map((a) => a[1])].filter(Boolean).map(fold));
+    const called = namesOf(p);
     let best = null, score = -1;
     for (const q of cand) {
-      const L = items.get(q), n = links.get(q) ?? 0;
-      if (!L) continue;
-      const agrees = Object.values(L).some((s) => called.has(fold(s.replace(/\s*[(,].*$/, ''))));
-      const s = (agrees ? 1000 : n >= 10 ? 0 : -1000) + n + (said.get(id) === q ? 0.5 : 0);
+      const n = links.get(q) ?? 0;
+      if (!items.has(q)) continue;
+      const s = (agrees(q, called) ? 1000 : n >= 10 || pages.has(q) ? 0 : -1000) + n + (pages.has(q) ? 500 : 0) + (said.get(id) === q ? 0.5 : 0);
       if (s > score) { score = s; best = q; }
     }
     if (!best) { refused++; continue; }
     linked++; if (!own.has(best)) repaired++;
-    p.q = best; p.links = links.get(best) ?? 0; p.labels = items.get(best); p.titles = titles.get(best);
-    p.native = own.has(best) ? native.get(id) ?? nativeItem.get(best) : nativeItem.get(best);
-    if (own.has(best)) p.kana = kana.get(id);
-    p.official = official.get(id);
+    take(p, best, own.has(best));
+    if (p.pop >= 15000 && !agrees(best, called) && !pages.has(best)) p.odd = p.labels.en ?? Object.values(p.labels)[0]; // for the audit to look at
+  }
+  // whoever is left: an item close by with nearly the same name, unless another town has it already
+  {
+    const taken = new Set([...places.values()].filter((p) => p.q && !p.odd).map((p) => p.q)), left = [...places.values()].filter((p) => (!p.q || p.odd) && !corrections.item?.[p.id]).sort((a, b) => b.pop - a.pop);
+    let n = 0;
+    for (const p of left) { const [q, exact] = close.get(p.id) ?? []; if (!q || exact || !items.has(q) || taken.has(q)) continue; if (!p.q) linked++; take(p, q, false); delete p.odd; taken.add(q); n++; }
+    log(`${n} more by nearly the same name`);
   }
   // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?
   for (const p of places.values()) {

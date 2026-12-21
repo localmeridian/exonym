@@ -15,6 +15,7 @@ A name that is also the title of the place's Wikipedia article in that language 
 
 | kind | the doubt |
 |---|---|
+| `item` | the Wikidata item we took the names from is never called what the place is called, or a big place has none: every one of its names may be wrong |
 | `differ` | Wikidata and GeoNames give names that don't sound alike, and there is no article to settle it |
 | `twin` | two places near each other have the same name in this language, but not at home: one of them is probably wrong |
 | `wordy` | more words than the name has at home or in English: perhaps "district of …" |
@@ -34,6 +35,8 @@ For each line, find out what the place is called in that language, and write an 
 - `change`: it is wrong or missing, and `name` is right.
 - `remove`: it is wrong, and no name in that language could be found. Readers will see the local name.
 - `unsure`: could not be settled. It won't be asked again until the name changes.
+
+For `item`, `was` is the Wikidata item and there is no `lang`. Look at the item: if it is something else (a district, a university, the metropolitan area), answer `change` with the right one, `"item":"Q10389"`. Then `npm run fetch` gets that item's names before you rebuild. These are worth doing first.
 
 Then record, rebuild, test, and look at what changed:
 
