@@ -91,7 +91,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 400; line-height: 1; align-self: s
   .near #side::before, .near:not(.chosen) #side::before { height: auto; bottom: 0; inset-inline: 0; border-radius: 0; opacity: 1; } .near #ask { opacity: 1; } .near #tools { background: none; box-shadow: none; clip-path: none; }
   #side::before, .near:not(.chosen) #side::before { inset-inline: 0; top: calc(56px + min(100vw - 28px, 54vh) + 4px); background: var(--page); mask: linear-gradient(transparent, #000 28px); }
   [dir=rtl] #side::before { background: var(--page); }
-  h1 { font-size: 22px; }
+  h1 { font-size: 22px; transition: color .4s; } .near:not(:has(#q:focus)) h1 { color: var(--ink); }
   #find { margin-top: calc(min(100vw - 28px, 54vh) + 40px); }
   #ask { margin: 18px 0 0; font-size: 23px; }
   #card { margin-top: 16px; animation-duration: .5s; } .own b { font-size: 40px; } #elsewhere { margin-top: 20px; }
