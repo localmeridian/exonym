@@ -1,0 +1,132 @@
+// Choosing one name per language from what the sources offer.
+import { Converter } from 'opencc-js';
+import { apart } from './families.mjs';
+import { fold, scriptOf, scriptsFor } from '../lib/text.js';
+
+const simplify = Converter({ from: 't', to: 'cn' }), traditional = Converter({ from: 'cn', to: 't' });
+const HANT = new Set(['zh-hant', 'zh-tw', 'zh-hk', 'zh-mo', 'yue']);
+
+// "City of", "Municipality of": words that say what a place is, not what it is called.
+// [pattern, replacement]; a name that is nothing but such words in the genitive is dropped instead (null).
+const TYPE_WORDS = {
+  es: [[/^(Municipio|Ayuntamiento|Localidad|Freguesia|Subdistrito) de /i, ''], [/ (Subdistricto|CDP)$/, '']], ca: [[/^Municipi d(e |')/i, '']], pt: [[/^(Município|Concelho|Freguesia|Comuna|Distrito) (de|do|da) /i, '']], gl: [[/^(Concello|Municipio) (de|do|da) /i, '']],
+  fr: [[/^(Commune|Municipalité|Ville|Canton|Sous-district|Xian|District|Bourg|Freguesia|Bannière) (de |d'|d’|du )/i, '']], it: [[/^(Comune|Municipalità|Distretto|Contea|Contado|Città) (di |d')/i, '']], ro: [[/^(Comuna|Municipiul|Orașul) /i, '']],
+  de: [[/^(Gemeinde|Stadt|Stadtgemeinde|Marktgemeinde|Municipio|Freguesia de) /, ''], [/ (AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/, '']], nl: [[/^Gemeente /i, '']], en: [[/^(City|Municipality|Town|Commune|Township|District|County|Borough) of /, ''], [/ (Municipality|municipality|District|Township|Subdistrict|County)$/, '']],
+  sv: [[/ (kommun|landskommun|stad)$/, null]], nb: [[/ kommune$/, null]], da: [[/ Kommune$/i, null]], fi: [[/ (kunta|kaupunki)$/, null]], et: [[/ (vald|linn|maakond)$/, null], [/ Shi$/, '']],
+  lv: [[/ (novads|pagasts|pašvaldība)$/, null]], lt: [[/ (savivaldybė|seniūnija|rajonas)$/, null]], pl: [[/^(Gmina|Powiat) /i, null]], cs: [[/^(Obec|Okres) /i, null]], sk: [[/^(Obec|Okres) /i, null]],
+  hr: [[/^(Općina|Grad) /, null]], bs: [[/^(Općina|Grad) /, null]], sl: [[/^(Občina|Mestna občina) /, null]], sr: [[/^(Општина|Град) /, null]], mk: [[/^(Општина|Град) /, null]], bg: [[/^Община /, null]],
+  uk: [[/ (район|міськрада|громада|сільрада)$/, null]], ru: [[/ (район|сельсовет|муниципалитет)$/, null]], be: [[/ (раён|сельсавет)$/, null]],
+  vi: [[/^(Thành phố|Thị xã|Thị trấn|Huyện|Xã) /i, '']], id: [[/^(Kota|Kotamadya|Munisipalitas|Distrik) /, ''], [/^Kabupaten /, null]], ms: [[/^Bandar Raya /, ''], [/^(Daerah|Majlis|Kabupaten) /, null]], tl: [[/^Lungsod ng /i, '']],
+  tr: [[/ (Belediyesi|ilçesi)$/i, null]], th: [[/^ประเทศ/, ''], [/^(เทศบาลนคร|เทศบาลเมือง|เทศบาลตำบล|อำเภอ|ตำบล)/, '']], hi: [[/ (जिला|ज़िला|जिल्हा|नगर निगम|काउंटी|नगरपालिका)$/, ''], [/ गाँव$/, '']],
+  he: [[/^עיריית /, '']], fa: [[/^(شهرستان|بخش|دهستان|شهرداری) /, null], [/^(شهر|شهرک) /, '']], ar: [[/^(بلدية|محافظة|قضاء|ناحية|مركز|مقاطعة|ولاية) /, null], [/^(قرية|ريف|بلدة|حي|بلد) /, '']], el: [[/^Δήμος /, null]], ka: [[/ს (მუნიციპალიტეტი|რაიონი)$/, null]],
+  sw: [[/^(Tarafa|Wilaya|Mkoa|Mji) (ya|wa|la) /i, '']], cy: [[/^(Ardal|Bwrdeistref|Sir|Bwrdeisdref) /, '']], jv: [[/^Kutha /, '']], mg: [[/^Kota /, '']], tg: [[/^(Вилояти|Шаҳри|Ноҳияи) /, '']], sq: [[/^(Komuna|Bashkia) /, '']], ur: [[/ (کاؤنٹی|ضلع|میونسپلٹی|تحصیل)$/, '']],
+  ko: [[/ (시|군|구)$/, '']], mn: [[/ (сум|аймаг|дүүрэг)$/, '']], ug: [[/ (يېزىسى|بازىرى|ناھىيىسى|ناھىيەسى)$/, '']], eu: [[/ (barrutia|konderria|udalerria)$/i, '']], hu: [[/ (járás|község|megye)$/, '']], uz: [[/ tumani$/, '']], ba: [[/ ауылы$/, '']], ta: [[/ (நகராட்சி|மாவட்டம்)$/, '']], bn: [[/ (পৌরসভা|জেলা|উপজেলা)$/, '']], ne: [[/ (नगरपालिका|जिल्ला|गाउँपालिका)$/, '']], gu: [[/ (મ્યુનિસિપાલિટી|જિલ્લો)$/, '']], te: [[/ (మున్సిపాలిటీ|మండలం|జిల్లా)$/, '']], mr: [[/ (म्युन्सिपाल्टी|जिल्हा)$/, '']], kn: [[/ (ಪುರಸಭೆ|ಜಿಲ್ಲೆ)$/, '']], hy: [[/ (շրջան|համայնք)$/, null]], kk: [[/ (Тауншип|ауданы)$/, '']], ky: [[/ (Тауншип|району)$/, '']], fo: [[/ kommuna$/, null]], qu: [[/ kitilli$/, '']], nn: [[/ kommune$/, null], [/ i \p{Lu}[\p{L} ]+$/u, '']], oc: [[/^Comuna de /, '']], eo: [[/ (AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/, '']],
+};
+
+// Another language's word for a town, copied along with its name: "Obec Petrovice" is only Czech
+const COPIED = /^(Obec|Město|Městys|Občina|Gmina|Município|Freguesia|Kecamatan) ((de|do|da|di|del) )?(?=\p{Lu})|(?<=\p{L}) (Township|Municipality|CDP)$/u;
+// Greek articles tell villages apart by their prefecture: Πάχη Αττικής
+const PREFECTURE = / (Αττικής|Θεσσαλονίκης|Μαγνησίας|Πρέβεζας|Κοζάνης|Εύβοιας|Βοιωτίας|Θεσπρωτίας|Κέρκυρας|Χαλκιδικής|Σερρών|Πέλλας|Ημαθίας|Πιερίας|Κιλκίς|Δράμας|Καβάλας|Ξάνθης|Ροδόπης|Έβρου|Φλώρινας|Καστοριάς|Γρεβενών|Ιωαννίνων|Άρτας|Λάρισας|Τρικάλων|Καρδίτσας|Φθιώτιδας|Φωκίδας|Ευρυτανίας|Αιτωλοακαρνανίας|Αχαΐας|Ηλείας|Κορινθίας|Αργολίδας|Αρκαδίας|Λακωνίας|Μεσσηνίας|Ηρακλείου|Χανίων|Ρεθύμνης|Ρεθύμνου|Λασιθίου|Λέσβου|Χίου|Σάμου|Κυκλάδων|Δωδεκανήσου|Ζακύνθου|Κεφαλληνίας|Λευκάδας|Αιτωλίας|Ρόδου|Κρήτης)$/u;
+
+// Languages whose sources write "Lhasa city" for Lhasa
+const CITY = { ar: /^مدينة (.+)$/u, ta: /^(.+) நகரம்$/u, si: /^(.+) නගරය$/u, kn: /^(.+) ನಗರ$/u, ur: /^(.+) شہر$/u, mr: /^(.+) शहर$/u, qu: /^(.+) llaqta$/u, nn: /^Byen (.+)$/u, ga: /^Cathair (.+)$/u, cy: /^Dinas (.+)$/u, sw: /^Jiji la (.+)$/u, ha: /^Birnin (?!Kebbi|Kudu|Gwari|Magaji|Konni|Gaour)(.+)$/u, ky: /^(.+) шаары$/u, kk: /^(.+) қаласы$/u, ba: /^(.+) ҡалаһы$/u, tt: /^(.+) шәһәре$/u, uz: /^(.+) (?:shahri|shahar)$/u, az: /^(.+) şəhəri$/u, ug: /^(.+) شەھىرى$/u, mn: /^(.+) хот$/u, tk: /^(.+) şäheri$/u, lt: /^(.+) miestas$/u, lv: /^(.+) pilsēta$/u }; // not Slovene mesto: Novo mesto is a name
+
+const SCRIPT = {};
+const fits = (name, tag) => {
+  const want = (SCRIPT[tag] ??= scriptsFor(tag)[0]), s = scriptOf(name);
+  return s === want || (want === 'Jpan' && s === 'Hani');
+};
+
+const SYLLABLES = Object.fromEntries('a あ i い u う e え o お ka か ki き ku く ke け ko こ ga が gi ぎ gu ぐ ge げ go ご sa さ shi し su す se せ so そ za ざ ji じ zu ず ze ぜ zo ぞ ta た chi ち tsu つ te て to と da だ de で do ど na な ni に nu ぬ ne ね no の ha は hi ひ fu ふ he へ ho ほ ba ば bi び bu ぶ be べ bo ぼ pa ぱ pi ぴ pu ぷ pe ぺ po ぽ ma ま mi み mu む me め mo も ya や yu ゆ yo よ ra ら ri り ru る re れ ro ろ wa わ n ん m ん kya きゃ kyu きゅ kyo きょ gya ぎゃ gyu ぎゅ gyo ぎょ sha しゃ shu しゅ sho しょ ja じゃ ju じゅ jo じょ cha ちゃ chu ちゅ cho ちょ nya にゃ nyu にゅ nyo にょ hya ひゃ hyu ひゅ hyo ひょ bya びゃ byu びゅ byo びょ pya ぴゃ pyu ぴゅ pyo ぴょ mya みゃ myu みゅ myo みょ rya りゃ ryu りゅ ryo りょ'.split(' ').reduce((a, x, i, all) => (i % 2 ? a : [...a, [x, all[i + 1]]]), []));
+/** A Japanese place's reading, from its Hepburn spelling: Karuizawa → かるいざわ. Null if it isn't one. */
+export function kanaOf(latin) {
+  let s = latin.toLowerCase().normalize('NFC').replace(/ō/g, 'ou').replace(/ū/g, 'uu').replace(/[-' ]/g, ''), out = '';
+  while (s) {
+    const d = /^(k|s|t|p|c)(?=\1|tch|ch)/.exec(s);
+    if (d && (s[0] === s[1] || s.startsWith('tch'))) { out += 'っ'; s = s.slice(1); continue; }
+    const n = [3, 2, 1].find((n) => SYLLABLES[s.slice(0, n)]);
+    if (!n) return null;
+    out += SYLLABLES[s.slice(0, n)]; s = s.slice(n);
+  }
+  return out;
+}
+
+/** "Biel/Bienne" is two names; "Мехико/Тлалпан" is a guidebook's city and suburb. Take the one this place goes by, or none. */
+function oneOf(s, tag, place) {
+  const called = (place.called ??= new Set([place.name, place.ascii, ...(place.alts ?? []).map((a) => a[1])].filter(Boolean).map(fold)));
+  const halves = s.split('/').map((x) => x.trim()).filter(Boolean), far = (x) => apart(x, tag, place.name, 'en');
+  const best = halves.find((x) => called.has(fold(x))) ?? halves.sort((a, b) => far(a) - far(b))[0];
+  return best && (called.has(fold(best)) || far(best) < 0.5) ? best : '';
+}
+
+/** A label as a name: without "(Spain)" or ", Illinois", in the right script and Chinese in the right characters; or null. */
+export function clean(raw, tag, code, place) {
+  let s = raw.normalize('NFC').replace(/\s*[(（[].*?[)）\]]/gu, '').replace(/\s*[(（[].*$/u, '').replace(/(\p{L}\p{M}*)\s*[,،、;፥].*$/u, '$1').replace(/^[\s,،]+/u, '').replace(/\s+/g, ' ').trim();
+  if (s.includes('/')) s = oneOf(s, tag, place);
+  if (!s || s.length > 70 || /^Q\d+$/.test(s)) return null;
+  if (tag === 'zh-Hans') s = simplify(s);
+  // "zh" may hold either kind of characters: if simplifying changes it, it was already traditional
+  else if ((tag === 'zh-Hant' || tag === 'yue') && !HANT.has(code?.toLowerCase()) && simplify(s) === s) s = traditional(s);
+  for (const [re, to] of TYPE_WORDS[tag] ?? []) if (re.test(s)) { if (to === null) return null; s = s.replace(re, to); s = s[0].toUpperCase() + s.slice(1); break; }
+  if (!place.area) {
+    if (tag === 'km') s = s.replace(/^(ទី)?ក្រុង(?!ទេព)\s*(?=.{3})/u, '').replace(/\s+រដ្ឋ.*$/u, ''); // Krung Thep is a name
+    if (tag === 'my') s = s.replace(/(?<=.{3})\s*မြို့$/u, '');
+    if (tag === 'lo' && place.cc !== 'LA') s = s.replace(/^ເມືອງ(?=.{3})/u, ''); // in Laos, muang begins many names
+    if (tag === 'bo' || tag === 'dz') s = s.replace(/^གྲོང་ཁྱེར[་།]?\s*(?=.{3})/u, '').replace(/(?<=.{2})(?<!འི་)(?<!འི)[་།]*\s*གྲོང་(ཁྱེར|རྡལ)[་།]*$/u, '').replace(/[་།\s]+$/u, '');
+    if (/^(zh|yue)/.test(tag) && place.cc === 'CN') s = s.replace(/^(.{2,})街道$/u, '$1');
+    if (tag !== 'cs' && COPIED.test(s)) s = s.replace(COPIED, '');
+    if (tag === 'el' && place.cc === 'GR' && PREFECTURE.test(s) && s.split(' ').length > place.name.split(/[ -]/).length) s = s.replace(PREFECTURE, '');
+    if (/prefe[ck]t|префект|توابع|استان/iu.test(s)) return null; // a label for the region around it
+    // 札幌市 → 札幌 and 上海市 → 上海, but 四日市 and 余市 are whole names
+    if (/^(ja|zh|yue)/.test(tag)) s = s.replace(/^(.{2,}?)(特別|特别|广域|廣域)市$/u, '$1');
+    if (/^(ja|zh|yue)/.test(tag) && /^.{2,}市$/u.test(s) && !/[一二三四五六七八九十廿]日市$/u.test(s)) s = s.slice(0, -1);
+    if (tag === 'ko' && place.cityWord) s = s.replace(/^(.{2,}?)(특별자치시|특별시|광역시|시)$/u, '$1');
+    // "city" is kept where it tells a city from its country (Kuwait City, Mexico City), or is part of the name (Carson City)
+    const m = CITY[tag]?.exec(s), own = m && place.landLabels?.[code ?? tag];
+    if (m && !/ City$/.test(place.labels?.en ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
+  }
+  if (tag === 'ro' || tag === 'mo') s = s.replace(/ş/g, 'ș').replace(/ţ/g, 'ț').replace(/Ş/g, 'Ș').replace(/Ţ/g, 'Ț');
+  s = s.replace(/\s+[.,;:]+$/u, '');
+  if (/\d/.test(s) && !/\d/.test(place.name)) return null;
+  return fits(s, tag) ? s : null;
+}
+
+const ABBREVIATION = /^[\p{Lu}. ]{1,5}$/u, KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・ ]+$/u;
+
+/**
+ * The name of a place in one language, with where it came from: { name, src, others, rival, sure } or null.
+ * Order: our corrections; the Wikidata label, when the place is well known or GeoNames agrees; GeoNames'
+ * preferred name; the Wikidata label anyway; GeoNames' other names. Historic and colloquial names never.
+ */
+export function choose(place, lang) {
+  const { tag, from, gn } = lang;
+  const fixed = place.fix?.[tag];
+  let wd = null, wdRaw = null;
+  if (place.labels) for (const c of from) { const r = place.labels[c]; if (r && (wd = clean(r, tag, c, place))) { wdRaw = r; break; } }
+  // the title of its article; not where that says more than the label does ("municipality of", "and suburbs")
+  let title = null;
+  if (place.titles && !place.code) for (const c of from) { const r = place.titles[c]; if (r && (title = clean(r, tag, c, place))) break; }
+  if (title && wd && title.split(/[\s-]+/).length > wd.split(/[\s-]+/).length) title = null;
+  let alts = [];
+  if (place.alts) for (const c of gn) for (const a of place.alts) if (a[0] === c) { const n = clean(a[1], tag, c, place); if (n && (!ABBREVIATION.test(n) || scriptOf(n) !== 'Latn')) alts.push([n, a[2], a[3]]); }
+  let kana = [];
+  if (tag === 'ja' && place.cc === 'JP') { // GeoNames files readings (さっぽろ) among the names
+    kana = alts.filter((a) => KANA.test(a[0])).map((a) => a[0]);
+    const rest = alts.filter((a) => !KANA.test(a[0]));
+    if (rest.length || (wd && !KANA.test(wd))) alts = rest; else kana = [];
+  }
+  const same = wd && alts.some((a) => fold(a[0]) === fold(wd)), preferred = alts.find((a) => a[1])?.[0];
+  let name, src;
+  if (fixed === null) return null; // looked into, and no name was found
+  if (fixed) [name, src] = [fixed, 'exonym'];
+  else if (tag === 'en' && place.code) [name, src] = [place.name, 'geonames']; // regions: Crimea and Tibet, not their official titles
+  else if (title) [name, src] = wd && fold(wd) === fold(title) ? [wd, 'wikidata'] : [title, 'title'];
+  else if (wd && (place.links >= 10 || same || !preferred)) [name, src] = [wd, 'wikidata'];
+  else if (preferred) [name, src] = [preferred, 'geonames'];
+  else { const a = alts.find((x) => !x[2]) ?? alts[0]; if (a) [name, src] = [a[0], 'geonames']; }
+  if (!name) return null;
+  const others = [...new Set([wdRaw, wd, ...alts.map((a) => a[0]), ...kana])].filter((n) => n && n !== name);
+  // what the other source would have said, for the audit
+  const rival = src === 'exonym' || title ? undefined : src === 'wikidata' ? preferred ?? alts[0]?.[0] : wd ?? undefined;
+  return { name, src, others, rival: rival === name ? undefined : rival, sure: !!title };
+}

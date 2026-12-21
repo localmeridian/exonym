@@ -1,0 +1,30 @@
+// Finding places however they are typed. Each line: what is typed, on whose page, and the place that must come first.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { open } from '../lib/exonym.js';
+import { DATA, disk } from './disk.mjs';
+
+const CASES = {
+  'accents left out': `lodz en 3093133|gdansk de 3099434|sao paulo en 3448439|reykjavik en 3413829|malmo en 2692969|zurich en 2657896|bogota en 3688689|asuncion en 3439389|merida es 3523349|iasi en 675810|plzen en 3068160|nis en 787657|chisinau en 618426|da nang en 1583992|hai phong en 1581298|tromso en 3133895|hofn en 2630299|ouesso en 2255564|yaounde en 2220957|lome en 2365267|malaga en 2514256|thessaloniki en 734077|cluj napoca en 681290|kutahya en 305268|igdir en 311665|diyarbakir en 316541`,
+  'accents put in, right or wrong': `łódź en 3093133|LÓDŹ en 3093133|münchen en 2867714|MÜNCHEN en 2867714|zürich ja 2657896|Zûrich en 2657896|krakòw en 3094802|İSTANBUL en 745044|İzmir en 311046|Đà Nẵng en 1583992|Đa Nang en 1583992|são paulo en 3448439|Sâo Paulo en 3448439`,
+  'letters written out': `muenchen en 2867714|koeln en 2886242|duesseldorf en 2934246|aarhus en 2624652|århus en 2624652|goeteborg en 2711537|osnabrueck en 2856883|malmoe en 2692969|strassburg de 2973783|straßburg de 2973783|giessen en 2920512|gießen en 2920512|tromsoe en 3133895`,
+  'punctuation and joined words': `xian en 1790630|xi'an en 1790630|xi’an en 1790630|st louis en 4407066|st. louis en 4407066|saint louis en 4407066|saopaulo en 3448439|newyork en 5128581|losangeles en 5368361|danang en 1583992|ho chi minh en 1566083|port-au-prince en 3718426|port au prince en 3718426|washington dc en 4140963|washington d.c. en 4140963|aix en provence en 3038354|aix-en-provence en 3038354|santiago de compostela en 3109642|saint etienne en 2980291|st etienne en 2980291|rostov on don en 501175`,
+  'a name from another language': `londres en 2643743|nueva york en 5128581|parigi en 2988507|monaco di baviera it 2867714|varsovie fr 756135|warschau de 756135|den haag en 2747373|la haye fr 2747373|geneve en 2660646|genf de 2660646|ginevra it 2660646|kopenhagen de 2618425|kobenhavn en 2618425|wien en 2761369|vindobona la 2761369|praha en 3067696|firenze en 3176959|bombay en 1275339|calcutta en 1275004|saigon en 1566083|peking de 1816670|kiev en 703448|kyiv en 703448`,
+  'other scripts, on an English page': `東京 en 1850147|とうきょう en 1850147|トウキョウ en 1850147|ロンドン en 2643743|ろんどん en 2643743|札幌市 en 2128295|札幌 en 2128295|北京 en 1816670|倫敦 en 2643743|伦敦 en 2643743|上海 en 1796236|서울 en 1835848|서우 en 1835848|부산 en 1838524|Москва en 524901|москва en 524901|санкт-петербург en 498817|Київ en 703448|Αθήνα en 264371|ΑΘΗΝΑ en 264371|αθηνα en 264371|القاهرة en 360630|القاهره en 360630|قاهرة en 360630|تهران en 112931|דמשק en 170654|ירושלים en 281184|กรุงเทพ en 1609350|दिल्ली en 1273294|मुंबई en 1275339|ঢাকা en 1185241|சென்னை en 1264527|თბილისი en 611717|Երևան en 616052|አዲስ አበባ en 344979`,
+  'on pages in other languages': `ろんどん ja 2643743|tokyo ja 1850147|こぺんはーげん ja 2618425|コペンハゲン ja 2618425|かるいざわ ja 1860026|ลอนดอน th 2643743|london th 2643743|лондон ru 2643743|لندن ar 2643743|لندن fa 2643743|런던 ko 2643743|नई दिल्ली hi 1261481|Λονδίνο el 2643743`,
+  'names no longer used': `saigon en 1566083|constantinople en 745044|leningrad en 498817|konigsberg en 554234|danzig en 3099434|stalingrad en 472757|batavia ru 1642911|bombay ja 1275339`,
+  'narrowed by region or country': `paris, texas en 4717560|springfield, il en 4250542|springfield, missouri en 4409896|birmingham, alabama en 4049979|london, ontario en 6058560|london, canada en 6058560|san jose, costa rica en 3621849|valencia, venezuela en 3625549|cordoba, argentina en 3860259|cordoba, spain en 2519240|vancouver, washington en 5814616`,
+  'half typed': `lond en 2643743|pari en 2988507|new y en 5128581|los an en 5368361|san fr en 5391959|rio de en 3451190|копенг ru 2618425|とうき ja 1850147|ny en 5128581`,
+  'a slip of the finger': `reykjavk en 3413829|cincinatti en 4508722|barcleona en 3128760|copenhagn en 2618425|edinburhg en 2650225`,
+};
+
+const langs = new Map(), page = (l) => langs.get(l) ?? langs.set(l, open({ base: DATA, lang: l, fetch: disk().get })).get(l);
+for (const [what, cases] of Object.entries(CASES)) for (const c of cases.split('|')) {
+  const [, typed, lang, id] = /^(.*) (\S+) (\d+)$/.exec(c);
+  test(`${what}: ${typed} (${lang})`, { concurrency: true }, async () => {
+    const found = await (await page(lang)).search(typed);
+    assert.equal(String(found[0]?.id), id, `found ${found.slice(0, 4).map((p) => `${p.full} (${p.id})`).join('; ') || 'nothing'}`);
+  });
+}
+test('a short beginning brings well-known places', async () => { assert.ok((await (await page('en')).search('san')).slice(0, 6).some((p) => p.id === 5391959)); });
+test('nothing is made up', async () => { assert.deepEqual(await (await page('en')).search('qqqzzz'), []); assert.deepEqual(await (await page('en')).search('  ,'), []); });

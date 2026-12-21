@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+// The atlas's map: coastlines and nothing else, from Natural Earth (public domain) by way of world-atlas.
+// Borders are left out on purpose. The country shapes are read only to find where to write each name.
+//
+//   node tools/atlas-map.mjs   →  atlas/map/land-{110,50,10}.json, atlas/map/lands.json
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+const ROOT = new URL('../', import.meta.url).pathname, OUT = ROOT + 'atlas/map/';
+const topo = (f) => JSON.parse(readFileSync(`${ROOT}node_modules/world-atlas/${f}.json`));
+mkdirSync(OUT, { recursive: true });
+
+function decoder(t) {
+  const { scale: [sx, sy], translate: [tx, ty] } = t.transform;
+  const arcs = t.arcs.map((a) => { let x = 0, y = 0; return a.map(([dx, dy]) => [(x += dx) * sx + tx, (y += dy) * sy + ty]); });
+  const ring = (ids) => ids.flatMap((i, k) => { const a = i < 0 ? [...arcs[~i]].reverse() : arcs[i]; return k ? a.slice(1) : a; });
+  const polygons = (g) => (g.type === 'GeometryCollection' ? g.geometries.flatMap(polygons) : g.type === 'Polygon' ? [g.arcs.map(ring)] : g.type === 'MultiPolygon' ? g.arcs.map((p) => p.map(ring)) : []);
+  return polygons;
+}
+/** Planar area, in square degrees shrunk with latitude; its sign is the ring's direction. */
+const area = (r) => { let a = 0; for (let i = 1; i < r.length; i++) a += (r[i][0] - r[i - 1][0]) * (Math.sin(r[i][1] * Math.PI / 180) + Math.sin(r[i - 1][1] * Math.PI / 180)) * 28.65; return a; };
+
+// Rings as [lon, lat] steps in units of 1/unit degree; points closer than a step or two are dropped, and
+// long straight edges (the map's seam at 180°, Antarctica's foot) are filled in so they bend with the globe.
+function pack(file, unit, minArea) {
+  const t = topo(file), rings = [];
+  for (const poly of decoder(t)(t.objects.land)) for (const r of poly) {
+    if (Math.abs(area(r)) < minArea) continue;
+    const q = [], push = (x, y) => { const n = q.length; if (!n || Math.abs(q[n - 2] - x) + Math.abs(q[n - 1] - y) > 1) q.push(x, y); };
+    let turn = 0; // a coast that crosses 180° carries on past it, rather than going back round the world
+    r.map(([lon, lat], i) => { if (i) { const d = lon - r[i - 1][0]; if (d > 180) turn -= 360; else if (d < -180) turn += 360; } return [lon + turn, lat]; }).forEach(([lon, lat], i, r) => {
+      if (i) { const [a, b] = r[i - 1], n = Math.ceil(Math.max(Math.abs(lon - a), Math.abs(lat - b)) / 3); for (let k = 1; k < n; k++) push(Math.round((a + (lon - a) * k / n) * unit), Math.round((b + (lat - b) * k / n) * unit)); }
+      push(Math.round(lon * unit), Math.round(lat * unit));
+    });
+    if (q.length < 8) continue;
+    rings.push(q.map((v, i) => (i < 2 ? v : v - q[i - 2])));
+  }
+  rings.sort((a, b) => b.length - a.length);
+  const s = JSON.stringify({ unit, rings });
+  const out = `land-${file.match(/\d+/)[0]}.json`;
+  writeFileSync(OUT + out, s);
+  console.log(out, rings.length, 'rings', rings.reduce((n, r) => n + r.length / 2, 0), 'points', Math.round(gzipSync(s).length / 1024), 'KB gz');
+}
+pack('land-110m', 20, 0);
+pack('land-50m', 50, 0.004);
+pack('land-10m', 200, 0);
+
+// Where to write a country's name: the roomiest spot inside its largest piece
+const t = topo('countries-50m'), polygons = decoder(t), spots = {};
+const inside = (x, y, rings) => { let c = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if (yi > y !== yj > y && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+const room = (x, y, rings) => { const k = Math.cos(y * Math.PI / 180); let d = Infinity; for (const r of rings) for (let i = 1; i < r.length; i++) { const ax = (r[i - 1][0] - x) * k, ay = r[i - 1][1] - y, bx = (r[i][0] - x) * k, by = r[i][1] - y, dx = bx - ax, dy = by - ay, u = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1))); d = Math.min(d, Math.hypot(ax + u * dx, (ay + u * dy) * 1.6)); } return d; };
+for (const g of t.objects.countries.geometries) {
+  const ps = polygons(g).sort((a, b) => Math.abs(area(b[0])) - Math.abs(area(a[0])));
+  if (!ps.length || !g.id) continue;
+  const rings = ps[0], xs = rings[0].map((p) => p[0]), ys = rings[0].map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  let best = null, most = -1;
+  for (let i = 1; i < 24; i++) for (let j = 1; j < 24; j++) { const x = x0 + (x1 - x0) * i / 24, y = y0 + (y1 - y0) * j / 24; if (!inside(x, y, rings)) continue; const d = room(x, y, rings); if (d > most) { most = d; best = [x, y]; } }
+  best ??= [(x0 + x1) / 2, (y0 + y1) / 2];
+  spots[g.id] = [+best[1].toFixed(2), +best[0].toFixed(2), +Math.sqrt(ps.reduce((n, p) => n + Math.abs(area(p[0])), 0)).toFixed(1)];
+}
+writeFileSync(OUT + 'lands.json', JSON.stringify(spots));
+console.log('lands.json', Object.keys(spots).length, 'spots;', ['276', '356', '156', '158', '275', '840', '578', '152'].map((k) => k + ':' + spots[k]).join('  '));
+
+// Where each language lives (tools/languages.mjs), for the atlas alone
+const { LANGUAGES } = await import('./languages.mjs');
+// What each language is called, in each language the atlas speaks: browsers leave out the smaller ones
+const { WORDS } = await import('../atlas/words.js');
+const called = (ui) => { const d = new Intl.DisplayNames([ui], { type: 'language', fallback: 'none' }), en = new Intl.DisplayNames(['en'], { type: 'language' }); return LANGUAGES.map((l) => d.of(l.tag) ?? en.of(l.tag)); };
+const OWN = { co: 'corsu', crh: 'qırımtatarca', la: 'Latina', ab: 'аԥсшәа', dv: 'ދިވެހިބަސް', nv: 'Diné bizaad', nah: 'nāhuatl', ht: 'kreyòl ayisyen', ay: 'aymar aru', gn: 'avañe’ẽ', sm: 'gagana Sāmoa' };
+const own = LANGUAGES.map((l) => (Intl.DisplayNames.supportedLocalesOf(l.tag).length ? new Intl.DisplayNames([l.tag], { type: 'language', fallback: 'none' }).of(l.tag) : null) ?? OWN[l.tag] ?? null);
+console.log('no name of their own yet:', LANGUAGES.filter((l, i) => !own[i]).map((l) => l.tag).join(' '));
+writeFileSync(OUT + 'spoken.json', JSON.stringify({ tags: LANGUAGES.map((l) => l.tag), own, ...Object.fromEntries(Object.keys(WORDS).map((ui) => [ui, called(ui)])) }));
+writeFileSync(OUT + 'languages.json', JSON.stringify(Object.fromEntries(LANGUAGES.map((l) => [l.tag, l.at]))));

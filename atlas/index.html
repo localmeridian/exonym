@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exonym</title>
+<meta name="description" content="What do people call the place where they live? And what does everyone else call it? An atlas of the world's place names, in the words of the people who use them.">
+<link rel="canonical" href="https://localmeridian.net/exonym/">
+<meta property="og:title" content="Exonym">
+<meta property="og:description" content="What do people call the place where they live? And what does everyone else call it?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://localmeridian.net/exonym/">
+<meta property="og:image" content="https://localmeridian.net/exonym/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="atlas.css">
+<link rel="preload" href="fonts/gentium-plus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="lib/exonym.js">
+<link rel="modulepreload" href="lib/text.js">
+</head>
+<body>
+<canvas id="globe" tabindex="0" role="application" aria-describedby="ask"></canvas>
+
+<header>
+  <h1>Exonym</h1>
+  <p id="ask"></p>
+</header>
+
+<form id="find" role="search" autocomplete="off">
+  <input id="q" type="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" autocorrect="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+  <ul id="hits" role="listbox"></ul>
+</form>
+
+<div id="tools">
+  <div id="whose" role="group"><button type="button" data-whose="local" aria-pressed="true"></button><button type="button" data-whose="reader" aria-pressed="false"></button></div>
+  <button type="button" id="here"></button>
+  <label id="reading"><span></span><select id="lang"></select></label>
+</div>
+
+<main id="card" hidden aria-live="polite">
+  <button type="button" id="back"></button>
+  <section id="there"></section>
+  <section id="elsewhere"></section>
+  <footer id="about"></footer>
+</main>
+
+<div id="tip" hidden></div>
+<noscript>Exonym draws the world from its names, and needs JavaScript to do it.</noscript>
+<script type="module" src="atlas.js"></script>
+</body>
+</html>

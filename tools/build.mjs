@@ -1,0 +1,266 @@
+#!/usr/bin/env node
+// Build the data: raw/ + data/corrections.json → out/. See docs/FORMAT.md for the files it writes.
+//
+//   node --max-old-space-size=8192 tools/build.mjs [--date=2026-12-21] [--dump] [--no-all]
+import { createHash } from 'node:crypto';
+import { createWriteStream, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { finished } from 'node:stream/promises';
+import { gzipSync } from 'node:zlib';
+import { fallback, fold, keysOf as spell, scriptOf, scriptsFor } from '../lib/text.js';
+import { choose, kanaOf } from './choose.mjs';
+import { roman } from './families.mjs';
+import { LANGUAGES } from './languages.mjs';
+import { languagesOf, tidy } from './local.mjs';
+import { pool } from './pool.mjs';
+import { load, snapshot } from './sources.mjs';
+
+const ROOT = new URL('../', import.meta.url).pathname, OUT = ROOT + 'out/';
+const t0 = Date.now(), log = (m) => console.log(`${((Date.now() - t0) / 1000).toFixed(1).padStart(5)} s  ${m}`);
+const DATE = process.argv.find((a) => a.startsWith('--date='))?.slice(7) ?? new Date().toISOString().slice(0, 10);
+const fixes = JSON.parse(readFileSync(ROOT + 'data/corrections.json', 'utf8'));
+const { countries, regions, places } = await load(LANGUAGES, fixes, log);
+const byTag = new Map(LANGUAGES.map((l) => [l.tag, l]));
+const spelt = new Map(), keysOf = (s) => { let k = spelt.get(s); if (!k) spelt.set(s, (k = spell(s))); return k; }; // many languages share a spelling
+// Which build this is: what it was made from, and what made it. Every file carries it, so that a page left open
+// while the data is replaced notices, rather than reading new names with old row numbers.
+const BUILD = createHash('sha256').update(JSON.stringify(snapshot())).update(JSON.stringify(fixes)).update(readFileSync(ROOT + 'lib/text.js')).update(readdirSync(ROOT + 'tools').sort().map((f) => readFileSync(ROOT + 'tools/' + f, 'utf8')).join('')).digest('hex').slice(0, 8);
+const isLatin = (l) => scriptsFor(l)[0] === 'Latn';
+const ascii = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[ʻʼ‘’`ʿʾ]/g, "'").replace(/ı/g, 'i').normalize('NFC');
+
+// ── 1. Every name of everything
+const LAND_NAMES = new Map(); // countries by the platform's own names (CLDR), as the big map services do
+for (const { tag } of LANGUAGES) if (Intl.DisplayNames.supportedLocalesOf(tag).length && new Intl.Locale(tag).language === new Intl.DisplayNames(tag, { type: 'region' }).resolvedOptions().locale.split('-')[0]) LAND_NAMES.set(tag, ['long', 'short'].map((style) => new Intl.DisplayNames(tag, { type: 'region', style, fallback: 'none' })));
+const PLAIN = new Set(['HK', 'MO', 'PS', 'MM']); // as in lib/exonym.js: where the long name is a title
+
+function nameEverything(p) {
+  p.names = new Map();
+  for (const l of LANGUAGES) {
+    const land = p.iso && LAND_NAMES.get(l.tag)?.[PLAIN.has(p.cc) ? 1 : 0].of(p.cc);
+    if (land) { p.names.set(l.tag, { name: land, src: 'cldr', others: [] }); continue; }
+    const c = choose(p, l);
+    if (c) p.names.set(l.tag, c);
+  }
+}
+
+/** p.local: what people there call it, main name first, as [name, language]; p.shown: those, then a Latin form. */
+function nameLocally(p) {
+  const land = countries.get(p.cc), region = p.iso ? null : regions.get(p.iso || p.code ? p.code : `${p.cc}.${p.a1}`);
+  const { main, all, known } = languagesOf(p.cc, p.a1 ?? p.code?.slice(3), land?.langs ?? [], [...new Set([...(region?.official ?? []), ...(p.official ?? [])])]);
+  const native = new Map();
+  for (const [name, code] of p.native ?? []) { const t = tidy(code); if (known.has(t) && !native.has(t) && name.length < 60) native.set(t, name.replace(/\s*\(.*\)$/, '').replace(/་$/, '')); }
+  const say = (t) => p.names.get(t)?.name ?? (byTag.has(t) && scriptOf(native.get(t) ?? '') !== scriptsFor(t)[0] ? undefined : native.get(t));
+  const local = [];
+  const add = (name, tag) => { if (name && !local.some(([n]) => n === name || (scriptOf(n) === scriptOf(name) && fold(n) === fold(name)))) local.push([name, tag]); };
+  let latin;
+  if (isLatin(main)) {
+    // GeoNames' own name is the local spelling, except for famous cities, which it gives in English
+    const gn = p.cc === 'RO' || p.cc === 'MD' ? p.name.replace(/[şŞţŢ]/g, (c) => ({ ş: 'ș', Ş: 'Ș', ţ: 'ț', Ţ: 'Ț' }[c])) : p.name;
+    const own = say(main), others = all.filter((t) => t !== main && isLatin(t)).map(say);
+    const longer = own && fold(own).startsWith(fold(gn) + ' '); // Höfn, not Höfn í Hornafirði
+    const known = own && !longer && fold(own) !== fold(gn) && ((p.links ?? 0) >= 20 || native.has(main) || fold(gn) === fold(p.names.get('en')?.name ?? '')) && !others.some((o) => o && fold(o) === fold(gn));
+    // the same name, and one of them has lost its accents: México, not Mexico
+    const fuller = own && fold(own) === fold(gn) && ascii(own) !== own && ascii(gn) === gn;
+    add(p.fix?.[main] ? own : known || fuller || (own && p.iso) ? own : gn, main);
+    latin = local[0][0];
+  } else {
+    add(say(main), main);
+    const en = p.names.get('en')?.name;
+    latin = en && (p.area || (p.links ?? 0) >= 4 || fold(en) === fold(p.ascii)) ? en : ascii(p.ascii || p.name);
+  }
+  for (const t of all) if (t !== main) add(say(t), t);
+  for (const [t, n] of native) if (byTag.has(t) && !all.includes(t)) add(p.names.get(t)?.name ?? n, t);
+  p.local = local.slice(0, 4);
+  p.shown = p.local.map(([n]) => n.replace(/[|\n]/g, ' '));
+  if (!isLatin(main) || !p.shown.length) { if (!p.shown.includes(latin)) p.shown.push(latin); }
+  // in a place of several names the readable Latin one comes last, and must be there
+  else if (scriptOf(p.shown[p.shown.length - 1]) !== 'Latn') p.shown.push(latin);
+}
+
+/** What a reader of this language should see that they would not see anyway; or null. */
+function overlay(p, tag) {
+  const c = p.names.get(tag);
+  if (!c) return null;
+  const else_ = fallback(p.shown, tag);
+  if (c.name === else_) return null;
+  // the same letters without their accents ("Lodz") are a loss, not a translation, unless the language is known to write it so
+  if (c.src !== 'exonym' && fold(c.name) === fold(else_) && scriptOf(c.name) === 'Latn' && !p.area && !((c.src === 'wikidata' || c.src === 'title') && p.links >= 60)) return null;
+  return c.name;
+}
+
+const everything = [...countries.values(), ...regions.values(), ...places.values()];
+for (const p of everything) nameEverything(p);
+log('names chosen');
+for (const p of everything) nameLocally(p);
+log('local names chosen');
+
+// ── 2. One line through all the places
+// The same town entered twice: keep the bigger
+{
+  const grid = new Map(); let gone = 0;
+  for (const p of [...places.values()].sort((a, b) => b.pop - a.pop || a.id - b.id)) {
+    const k = fold(p.name) + p.cc, near = grid.get(k) ?? [];
+    if (near.some((o) => Math.abs(o.lat - p.lat) < 0.03 && Math.abs(o.lon - p.lon) * Math.cos(p.lat * Math.PI / 180) < 0.03)) { places.delete(p.id); gone++; } else { near.push(p); grid.set(k, near); }
+  }
+  log(`${gone} doubles dropped`);
+}
+/** Distance along a Hilbert curve over the map: neighbours on it are neighbours on the ground. */
+function hilbert(lat, lon) {
+  let x = Math.min(65535, Math.floor((lon + 180) / 360 * 65536)), y = Math.min(65535, Math.floor((lat + 90) / 180 * 65536)), d = 0;
+  for (let s = 32768; s; s >>= 1) {
+    const rx = x & s ? 1 : 0, ry = y & s ? 1 : 0;
+    d += s * s * ((3 * rx) ^ ry);
+    if (!ry) { if (rx) { x = 65535 - x; y = 65535 - y; } [x, y] = [y, x]; }
+  }
+  return d;
+}
+const P = [...places.values()].map((p) => { p.h = hilbert(p.lat, p.lon); return p; }).sort((a, b) => a.h - b.h || a.id - b.id);
+P.forEach((p, i) => { p.row = i; });
+const inCore = (p) => p.pop >= 100000 || p.type === 'PPLC' || p.type === 'PPLA';
+const core = P.filter(inCore);
+
+// Regions and time zones, numbered
+const noCountry = new Set(fixes.noCountry.regions), noLand = fixes.noCountry.places;
+const R = [], regionOf = new Map(), zones = [...new Set(P.map((p) => p.tz))].sort();
+const usedRegions = new Set();
+for (const p of P) {
+  let code = `${p.cc}.${p.a1}`;
+  if (fixes.noCountry.types[p.type] && p.cc === 'PS') code = 'PS.WE*';
+  if (fixes.sameRegion[code]) code = fixes.sameRegion[code] + '*';
+  else if (noLand[p.id]) code = p.cc + '*';
+  else if (noCountry.has(code)) code += '*';
+  else if (!regions.has(code)) code = p.cc;
+  p.regionCode = code; usedRegions.add(code);
+}
+for (const code of [...usedRegions].sort()) { regionOf.set(code, R.length); const plain = code.replace('*', ''); R.push({ code, cc: plain.slice(0, 2), hide: code.endsWith('*'), r: regions.get(plain) }); }
+
+// ── 3. Writing, each layer cut along its order into pieces of even weight
+rmSync(OUT, { recursive: true, force: true });
+const sizes = {}, workers = pool(), writing = [], made = new Set();
+function write(path, data) {
+  const s = JSON.stringify({ v: BUILD, ...data }), dir = (OUT + path).replace(/[^/]*$/, '');
+  if (!made.has(dir)) { mkdirSync(dir, { recursive: true }); made.add(dir); }
+  const layer = path.replace(/^lang\/[^/]*\//, 'lang/*/').replace(/-?\d+\.json$/, '#').replace(/^data\//, '');
+  const g = (sizes[layer] ??= { files: 0, gz: 0, max: 0 });
+  writing.push(workers.run('write', { path: OUT + path, text: s }).then((z) => { g.files++; g.gz += z; g.max = Math.max(g.max, z); }));
+}
+/** Cut a list into runs of about `target` bytes, as weighed by `weigh`. */
+function cut(list, target, weigh) {
+  const total = list.reduce((n, x) => n + weigh(x), 0), n = Math.max(1, Math.round(total / target)), each = total / n, runs = [];
+  let run = [], w = 0, done = 0;
+  for (const x of list) { run.push(x); w += weigh(x); if (w >= each * (done + 1) && done < n - 1) { runs.push(run); run = []; done++; } }
+  if (run.length) runs.push(run);
+  return runs;
+}
+const bytes = (s) => Buffer.byteLength(s);
+const deltas = (a) => a.map((v, i) => (i ? v - a[i - 1] : v));
+const milli = (v) => Math.round(v * 1000);
+const round3 = (n) => { const m = 10 ** Math.max(0, Math.floor(Math.log10(n || 1)) - 2); return Math.round(n / m) * m; };
+const columns = (list) => ({
+  id: list.map((p) => +p.id), la: deltas(list.map((p) => milli(p.lat))), lo: deltas(list.map((p) => milli(p.lon))),
+  p: list.map((p) => round3(p.pop)), r: list.map((p) => regionOf.get(p.regionCode)), z: list.map((p) => zones.indexOf(p.tz)),
+  n: list.map((p) => p.shown.join('|')).join('\n'),
+});
+const manifest = { format: 1, version: DATE, build: BUILD, places: P.length, credit: 'GeoNames (CC BY 4.0), Wikidata (CC0)' };
+
+const tiles = cut(P, 34000, (p) => 34 + bytes(p.shown.join('|')));
+manifest.tiles = { row: deltas(tiles.map((t) => t[0].row)), box: tiles.flatMap((t) => [Math.floor(Math.min(...t.map((p) => p.lat)) * 10), Math.floor(Math.min(...t.map((p) => p.lon)) * 10), Math.ceil(Math.max(...t.map((p) => p.lat)) * 10), Math.ceil(Math.max(...t.map((p) => p.lon)) * 10)]) };
+tiles.forEach((t, i) => write(`tiles/${i}.json`, columns(t)));
+
+const byId = [...P].sort((a, b) => a.id - b.id), idRuns = cut(byId, 40000, () => 9);
+manifest.ids = deltas(idRuns.map((r) => +r[0].id));
+idRuns.forEach((r, i) => write(`ids/${i}.json`, { i: deltas(r.map((p) => +p.id)), r: r.map((p) => p.row) }));
+
+// Search: every key a place is found by, in order. Its heft (0–99) ranks matches before their tiles load: how many
+// people live there, and how many wikis write about it, so that San Francisco comes before bigger, less looked-for places.
+const heft = (p) => Math.min(99, Math.round(Math.log10(Math.max(1, p.pop)) * 7 + Math.log10(1 + (p.links ?? 0)) * 17) + (p.type === 'PPLC' ? 6 : 0));
+// One index holds every language, so a name is found whatever language the page is in. Names used there, and
+// English ones, are marked 0; other languages' 1; names no longer used (Saigon, Leningrad) 2, which are only ever
+// for finding, never shown. A higher mark ranks a little lower.
+const entries = [];
+for (const p of P) {
+  p.heft = heft(p);
+  const keys = new Set([...p.shown, ...p.local.map((l) => l[0]), p.name, p.ascii, p.names.get('en')?.name, ...(p.short ?? [])].filter(Boolean).flatMap(keysOf).filter(Boolean)), home = keys.size;
+  for (const c of p.names.values()) for (const n of [c.name, ...c.others]) if (n) for (const k of keysOf(n)) if (k) keys.add(k);
+  if (p.names.has('ja')) for (const n of p.kana ?? (p.cc === 'JP' ? [kanaOf(p.name)] : [])) if (n) keys.add(fold(n));
+  if (p.heft >= 45) { // for places many people look for: names GeoNames has in no particular language (Krung Thep), and words run together
+    for (const a of p.alts ?? []) if (a[0] === '') for (const k of keysOf(a[1])) if (k.length > 3) keys.add(k);
+    for (const n of new Set([p.name, p.ascii, p.names.get('en')?.name])) if (n) for (const k of keysOf(n)) if (/^[a-z ]+$/.test(k)) keys.add(k.replaceAll(' ', ''));
+  }
+  const now = keys.size;
+  for (const [code, n] of p.old ?? []) if (code !== '') for (const k of keysOf(n)) if (k.length > 2) keys.add(k);
+  let i = 0; for (const k of keys) entries.push([k, p, i < home ? 0 : i < now ? 1 : 2]), i++;
+}
+entries.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : b[1].heft - a[1].heft || a[1].row - b[1].row));
+{
+  const runs = cut(entries, 36000, (e) => bytes(e[0]) + 14);
+  runs.forEach((r, i) => write(`find/${i}.json`, { k: r.map((e) => e[0]).join('\n'), r: r.map((e) => e[1].row), h: r.map((e) => e[1].heft), g: r.map((e) => regionOf.get(e[1].regionCode)), o: r.map((e) => e[2]).join('') }));
+  // the shortest beginning that tells a piece from the one before it is enough to find it by
+  manifest.find = runs.map((r, i) => { const a = i ? runs[i - 1].at(-1)[0] : '', b = r[0][0]; let n = 0; while (n < b.length && a[n] === b[n]) n++; return a === b ? b : b.slice(0, n + 1); });
+}
+log(`${entries.length} search keys`);
+
+// The postal letters of a state or province, for "rome, ga": GeoNames codes American states by them, and the others by number
+const LETTERS = { CA: { '01': 'AB', '02': 'BC', '03': 'MB', '04': 'NB', '05': 'NL', '07': 'NS', '08': 'ON', '09': 'PE', 10: 'QC', 11: 'SK', 12: 'YT', 13: 'NT', 14: 'NU' }, AU: { '01': 'ACT', '02': 'NSW', '03': 'NT', '04': 'QLD', '05': 'SA', '06': 'TAS', '07': 'VIC', '08': 'WA' } };
+const letters = (code) => { const [cc, a1] = code.split('.'); return cc === 'US' ? (/^[A-Z]{2}$/.test(a1) ? a1 : undefined) : LETTERS[cc]?.[a1]; };
+const regionNames = R.map(({ r }) => (r ? r.shown.join('|') : ''));
+write('core.json', { row: deltas(core.map((p) => p.row)), ...columns(core), k: core.map((p) => (p.type === 'PPLC' ? 2 : p.type === 'PPLA' ? 1 : 0)).join(''), h: core.map((p) => String(p.heft).padStart(2, '0')).join('') });
+write('regions.json', { zones, regions: { c: R.map((r) => (r.hide ? r.cc.toLowerCase() : r.cc)).join(''), n: regionNames.join('\n'), s: Object.fromEntries(R.map(({ code }, i) => [i, letters(code.replace('*', ''))]).filter(([, s]) => s)) } });
+
+manifest.langs = {};
+for (const l of LANGUAGES) {
+  const { tag } = l, dir = `lang/${tag}/`;
+  const big = [], small = [];
+  for (const p of P) {
+    const name = overlay(p, tag);
+    if (name) (inCore(p) ? big : small).push([p, name.replace(/\n/g, ' ')]);
+  }
+  const list = (a) => ({ r: deltas(a.map(([p]) => p.row)), n: a.map(([, n]) => n).join('\n') });
+  const runs = small.length ? cut(small, 30000, ([, n]) => bytes(n) + 5) : [];
+  runs.forEach((r, i) => write(`${dir}names-${i}.json`, list(r)));
+  const areas = R.map(({ r }, i) => [i, r && overlay(r, tag)]).filter((x) => x[1]);
+  write(`${dir}core.json`, { ...list(big), regions: { i: deltas(areas.map((a) => a[0])), n: areas.map((a) => a[1]).join('\n') }, names: deltas(runs.map((r) => r[0][0].row)) });
+  manifest.langs[tag] = P.reduce((n, p) => n + p.names.has(tag), 0);
+}
+log('languages written');
+
+if (!process.argv.includes('--no-all')) {
+// ── 4. Everything a place is called, in families of the same name, for those who want to look
+const LANDS = [...countries.values()];
+const everyName = (p) => {
+  const by = new Map();
+  for (const [tag, c] of p.names) { const e = by.get(c.name); if (e) e.langs.push(tag); else by.set(c.name, { name: c.name, langs: [tag] }); }
+  if (p.kana && p.names.has('ja')) by.get(p.names.get('ja').name).say = roman(p.kana[0]);
+  for (const [n, t] of p.local) if (!by.has(n)) by.set(n, { name: n, langs: [t] });
+  return { names: [...by.values()], land: !!p.iso };
+};
+const sorted = (list) => Promise.all(Array.from({ length: Math.ceil(list.length / 1500) }, (_, i) => workers.run('families', { list: list.slice(i * 1500, i * 1500 + 1500).map(everyName) }))).then((parts) => parts.flat());
+const lands = LANDS.filter((c) => c.cc !== 'AQ'), landsOf = sorted(lands), allOf = await sorted(P);
+log('names sorted into families');
+const allRuns = cut(P, 120000, (p) => bytes(allOf[p.row]) + 1);
+manifest.all = deltas(allRuns.map((r) => r[0].row));
+allRuns.forEach((r, i) => write(`all/${i}.json`, { local: r.map((p) => p.local.map((l) => l[1]).join(' ')).join('\n'), names: r.map((p) => JSON.parse(allOf[p.row])) }));
+const landNames = await landsOf;
+write('all/lands.json', { lands: lands.map((c, i) => ({ id: +c.id, cc: c.cc, iso: c.iso, pop: c.pop, local: c.local, names: JSON.parse(landNames[i]) })) });
+}
+
+await Promise.all(writing); await workers.end();
+manifest.sources = Object.fromEntries(Object.entries(snapshot()).filter(([f]) => f.startsWith('geonames')).map(([f, s]) => [f.slice(9), s.taken]));
+writeFileSync(OUT + 'manifest.json', JSON.stringify(manifest));
+sizes['manifest'] = { files: 1, gz: gzipSync(JSON.stringify(manifest)).length, max: gzipSync(JSON.stringify(manifest)).length };
+
+// ── 5. A report, to see what a rebuild changed
+const kb = (n) => Math.round(n / 1024);
+let files = 0, gz = 0;
+for (const [k, s] of Object.entries(sizes)) { files += s.files; gz += s.gz; console.log(`${k.padEnd(22)} ${String(s.files).padStart(5)} files ${String(kb(s.gz)).padStart(6)} KB gz   largest ${kb(s.max)} KB`); }
+console.log(`${files} files, ${(gz / 1e6).toFixed(1)} MB gzipped; ${P.length} places, ${core.length} in the core`);
+const noLocal = P.filter((p) => { const l = countries.get(p.cc); return !p.local.length; });
+console.log(`${noLocal.length} places have no local-script name yet`);
+writeFileSync(ROOT + 'data/report.json', JSON.stringify({ version: DATE, places: P.length, core: core.length, noLocalName: noLocal.length, noLocalByCountry: Object.fromEntries(Object.entries(Object.groupBy(noLocal, (p) => p.cc)).map(([k, v]) => [k, v.length]).sort((a, b) => b[1] - a[1])), names: manifest.langs }, null, 1) + '\n');
+
+// For tools that look closer (the audit, the tests): the whole choice, unpacked
+if (process.argv.includes('--dump')) {
+  const file = createWriteStream(ROOT + 'raw/chosen.ndjson');
+  for (let i = 0; i < P.length; i += 4000) file.write(P.slice(i, i + 4000).map((p) => JSON.stringify({ id: +p.id, name: p.name, cc: p.cc, a1: p.a1, lat: p.lat, lon: p.lon, pop: p.pop, type: p.type, q: p.q, links: p.links, local: p.local, shown: p.shown, names: Object.fromEntries([...p.names].map(([t, c]) => [t, [c.name, c.src, c.others, c.rival, c.sure ? 1 : 0]])) }) + '\n').join(''));
+  file.end(); await finished(file);
+}
+log('done');

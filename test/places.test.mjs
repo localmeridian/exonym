@@ -1,0 +1,48 @@
+// Naming a point, and what a reader is shown.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { fallback, open } from '../lib/exonym.js';
+import { DATA, disk } from './disk.mjs';
+
+const x = await open({ base: DATA, lang: 'en', fetch: disk().get });
+const at = async (lat, lon, lang) => { const r = await x.at(lat, lon, { lang }); return r && [r.place.label, r.near]; };
+
+test('points', async (t) => {
+  for (const [lat, lon, lang, want, near = false] of [
+    [48.8566, 2.3522, 'en', 'Paris, France'], [48.8566, 2.3522, 'ja', 'フランス・パリ'], [48.8566, 2.3522, 'zh-CN', '法国 巴黎'], [48.8566, 2.3522, 'ar', 'باريس، فرنسا'], [48.8566, 2.3522, 'th', 'ปารีส, ฝรั่งเศส'],
+    [40.7831, -73.9712, 'en', 'Manhattan, New York'], [35.68, 139.76, 'en', 'Tokyo, Japan'], [35.68, 139.76, 'ja', '日本・東京'], [64.2539, -15.2082, 'en', 'Höfn, Iceland'], [64.4, -15.6, 'en', 'Höfn, Iceland', true],
+    [50.85, 4.35, 'nl', 'Brussel, België'], [50.85, 4.35, 'fr', 'Bruxelles, Belgique'], [-18.1416, 178.4419, 'en', 'Suva, Fiji'],
+  ]) await t.test(`${lat}, ${lon} (${lang})`, async () => assert.deepEqual(await at(lat, lon, lang), [want, near]));
+});
+test('nowhere is null', async () => { assert.equal(await x.at(-40, -140), null); assert.equal(await x.at(90, 0), null); assert.equal(await x.at(-90, 0), null); });
+test('either side of 180°', async () => { const a = await x.around(-16.8, 179.99, 150), b = await x.around(-16.8, -179.99, 150); assert.ok(a.length > 1); assert.ok(Math.abs(a.length - b.length) <= 1); });
+test('nearest first, and within reach', async () => { const r = await x.around(51.5, 0, 20); assert.ok(r.length > 20); r.forEach((f, i) => { assert.ok(f.km <= 20); assert.ok(!i || r[i - 1].km <= f.km); }); });
+test('by id, in another language, and by nobody', async () => { const p = await x.byId(2643743); assert.equal(p.name, 'London'); assert.equal((await p.in('fr')).name, 'Londres'); assert.equal((await p.in('ja')).full, 'イギリス・イングランド・ロンドン'); assert.equal(p.tz, 'Europe/London'); assert.equal((await x.byId(1850147)).full, 'Tokyo, Japan'); assert.equal(await x.byId(1), null); assert.equal(await x.byId(99999999), null); assert.equal(await x.byId('nonsense'), null); });
+test('a language nobody has: local names they can read, or Latin letters', async () => { const p = await x.byId(1850147, { lang: 'tlh' }); assert.equal(p.name, 'Tokyo'); assert.equal(p.nameLang, null); });
+
+test('everything a place is called', async () => {
+  const p = await x.byId(2618425), all = await x.allNames(p), names = all.families.flat().map((e) => e[0]);
+  assert.equal(all.local[0][0], 'København'); for (const n of ['Copenhagen', 'Kodaň', 'コペンハーゲン', 'Kaupmannahöfn']) assert.ok(names.includes(n), n);
+  const lands = await x.lands(), de = lands.find((c) => c.cc === 'DE'); assert.ok(lands.length > 240); assert.equal(de.local[0][0], 'Deutschland'); assert.ok(de.families.length > 5);
+});
+
+test('disputed places: a region, and no country', async () => {
+  for (const [id, name] of [[693805, 'Simferopol'], [281184, 'Jerusalem'], [1255634, 'Srinagar']]) { const p = await x.byId(id); assert.equal(p.name, name); assert.equal(p.country, ''); assert.ok(!/Russia|Ukraine|India|Pakistan|Israel|Palestin/.test(p.full), p.full); }
+  assert.equal((await x.byId(1668341)).label, 'Taipei, Taiwan'); assert.equal((await x.byId(1819729)).label, 'Hong Kong');
+});
+
+test('a name shown is what the rule says: the reader’s, else a local one they read, else Latin', async () => {
+  for (const lang of ['ru', 'hi', 'ko', 'vi', 'el', 'fa']) { const l = await x._lang(lang); for (const p of (await x.cities({ lang })).filter((_, i) => i % 7 === 0)) assert.equal(p.name, l.names.get(p._d.row) ?? fallback(p.names, lang)); }
+});
+test('no name is empty, padded or broken', async () => {
+  for (const lang of x.languages) for (const p of (await x.cities({ lang })).filter((_, i) => i % 3 === 0)) { const n = p.name; assert.ok(n && n === n.trim() && n === n.normalize('NFC') && !/[\n|\uFFFD]|^Q\d+$|\s,|[(（]/u.test(n), `${p.id} ${lang}: ${JSON.stringify(n)}`); }
+});
+
+test('a point that came with a name takes the place of that name', async () => {
+  const called = async (lat, lon, called, lang) => { const r = await x.at(lat, lon, { called, lang }); return [r.place.name, r.near, r.called]; };
+  assert.deepEqual(await called(48.3, 11.7, 'Munich', 'ja'), ['ミュンヘン', false, true]); // 25 km out, by Freising
+  assert.deepEqual(await called(40.7, -73.95, 'New York, New York', 'es'), ['Nueva York', false, true]);
+  assert.deepEqual(await called(-23.6, -46.6, 'Sao Paulo', 'en'), ['São Paulo', false, true]);
+  assert.deepEqual(await called(38.7, -90.3, 'Saint Louis', 'en'), ['St. Louis', false, true]);
+  assert.deepEqual(await called(64.4, -15.6, 'Nowhere', 'en'), ['Höfn', true, false]); // no such place: as if no name were given
+});

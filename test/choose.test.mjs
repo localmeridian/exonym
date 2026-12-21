@@ -1,0 +1,26 @@
+// Cleaning a source's label down to the name: what goes, and what only looks as if it should.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { choose, clean } from '../tools/choose.mjs';
+
+const say = (tag, label, name = 'X', cc = 'XX', more = {}) => clean(label, tag, tag, { name, cc, labels: { en: name }, ...more });
+
+test('words for what a place is are taken off', () => {
+  for (const [tag, label, want, name, cc] of [
+    ['es', 'Municipio de Tequila', 'Tequila'], ['fr', 'Sous-district de Longhua', 'Longhua'], ['en', 'Springfield, Illinois', 'Springfield'], ['de', 'Freiburg im Breisgau', 'Freiburg im Breisgau'],
+    ['km', 'ទីក្រុងឡុង', 'ឡុង'], ['my', 'ရန်ကုန်မြို့', 'ရန်ကုန်'], ['lo', 'ເມືອງເອັບຊຳ', 'ເອັບຊຳ'], ['bo', 'ཕག་རི་གྲོང་རྡལ།', 'ཕག་རི'], ['zh-Hans', '梅里斯街道', '梅里斯', 'Meilisi', 'CN'], ['ja', '札幌市', '札幌', 'Sapporo', 'JP'],
+  ]) assert.equal(say(tag, label, name, cc), want, label);
+});
+test('words that are the name are left on', () => {
+  for (const [tag, label, name, cc] of [
+    ['en', 'Carson City', 'Carson City', 'US'], ['en', 'Johnson City', 'Johnson City', 'US'], ['ja', '四日市', 'Yokkaichi', 'JP'], ['ja', '廿日市', 'Hatsukaichi', 'JP'],
+    ['km', 'ក្រុងទេព', 'Bangkok', 'TH'], ['lo', 'ເມືອງໄຊ', 'Muang Xay', 'LA'], ['bo', 'ཚྭ་མཚོའི་གྲོང་ཁྱེར', 'Salt Lake City', 'US'], ['sl', 'Novo mesto', 'Novo Mesto', 'SI'],
+  ]) assert.equal(say(tag, label, name, cc), label);
+});
+test('where the sources disagree, the title of the article settles it', () => {
+  const lang = { tag: 'hi', from: ['hi'], gn: ['hi'] }, place = { name: 'Kananga', cc: 'CD', links: 40, labels: { hi: 'म्वेने-डितू' }, alts: [['hi', 'कनांगा', false, false]] };
+  assert.equal(choose(place, lang).name, 'म्वेने-डितू'); // as well known as this, the label is believed
+  const told = choose({ ...place, titles: { hi: 'कनंगा' } }, lang);
+  assert.equal(told.name, 'कनंगा'); assert.ok(told.sure); assert.ok(told.others.includes('म्वेने-डितू')); // still found by the other
+  assert.equal(choose({ ...place, titles: { hi: 'कनंगा' }, fix: { hi: 'कनांगा' } }, lang).name, 'कनांगा'); // our own corrections come first
+});

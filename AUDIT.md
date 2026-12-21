@@ -1,0 +1,68 @@
+# Running an audit
+
+An audit makes the names more correct, a batch at a time. It can be done by a person, or by an AI told: *"Run an audit round, following AUDIT.md."* Each round starts where the last one stopped.
+
+## A round
+
+```sh
+npm run fetch                                       # if raw/ is empty; add -- --fresh for newer sources
+npm run build                                       # also writes raw/chosen.ndjson, which the audit reads
+npm run audit -- status                             # what has been looked into, and what is open
+npm run --silent audit -- next --n=60 > raw/batch.ndjson
+```
+
+A name that is also the title of the place's Wikipedia article in that language counts as settled, and is never asked about. Each line of the batch is one doubt about the rest: a place, a language, the name we have (`was`), and why it is in doubt (`kind`).
+
+| kind | the doubt |
+|---|---|
+| `differ` | Wikidata and GeoNames give names that don't sound alike, and there is no article to settle it |
+| `twin` | two places near each other have the same name in this language, but not at home: one of them is probably wrong |
+| `wordy` | more words than the name has at home or in English: perhaps "district of …" |
+| `alone` | sounds like none of the names this place has elsewhere: an old name, a mistake, or a true exonym |
+| `local` | no name in the script people write there |
+| `missing` | a sizeable place with no name for readers of another script |
+
+`--kind=twin,differ`, `--lang=ja,ko` and `--cc=IN` narrow the batch to what you know, or can look up well.
+
+For each line, find out what the place is called in that language, and write an answer with the same `id`, `lang`, `kind` and `was`, one JSON object to a line:
+
+```json
+{"id":214481,"place":"Kananga","lang":"hi","kind":"differ","was":"म्वेने-डितू","verdict":"change","name":"कनांगा","evidence":"The label is Mwene-Ditu's, another city; GeoNames and hi.wikipedia have कनांगा"}
+```
+
+- `keep`: the name is right.
+- `change`: it is wrong or missing, and `name` is right.
+- `remove`: it is wrong, and no name in that language could be found. Readers will see the local name.
+- `unsure`: could not be settled. It won't be asked again until the name changes.
+
+Then record, rebuild, test, and look at what changed:
+
+```sh
+npm run audit -- record raw/answers.ndjson --by="who looked"
+npm run build && npm test
+git diff data/
+```
+
+Answers go into `data/audit/ledger.ndjson`, and changes into `data/corrections.json`, which every build obeys. Commit both.
+
+## What counts as evidence
+
+Say what you relied on, so that the next person can check it. In order of weight:
+
+1. Usage by the place itself or a public body: a city's own website, road signs, a national mapping agency or names authority.
+2. The title of the article in that language's Wikipedia, or an encyclopedia or atlas in that language.
+3. Newspapers and broadcasters that write in that language.
+
+One of the first kind is enough, or two independent ones of the others. For a mistake that is plain on its face (another city's name, "district of" left in front), say what it is.
+
+**Do not make names up.** Spelling a name out in another script by rule gives something that looks right and that nobody writes. If no one can be shown to use it, the answer is `unsure`, or `remove` if what we have is wrong. An AI's memory of a name is a lead, not evidence.
+
+**Names, not claims.** Where a place's name is itself disputed, record what speakers of that language usually write today. An audit doesn't change which places are shown without a country; open an issue for that.
+
+## When a mistake is not one of a kind
+
+If the same fault turns up three times, fix the rule rather than the names: type words and clean-up are in [`tools/choose.mjs`](tools/choose.mjs), languages by country and region in [`tools/local.mjs`](tools/local.mjs), and the matching of GeoNames to Wikidata in [`tools/sources.mjs`](tools/sources.mjs). The first round's gain came mostly from this: one rule about "sous-district de" corrected 6,000 names.
+
+If a place is joined to the wrong Wikidata item, all its names will be off. Name the right one under `item` in `data/corrections.json`, run `npm run fetch` and rebuild.
+
+And fix it at the source when you can: Wikidata and GeoNames both take corrections from anyone, and the next snapshot then no longer needs ours.

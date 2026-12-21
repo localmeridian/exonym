@@ -1,0 +1,99 @@
+/* Gentium: a typeface drawn so that all the world's Latin, Greek and Cyrillic spellings could sit together.
+   Every other script uses the best face the reader's own system has for it. */
+@font-face { font-family: Gentium; src: url(fonts/gentium-plus-latin-400-normal.woff2); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: Gentium; src: url(fonts/gentium-plus-latin-ext-400-normal.woff2); font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Gentium; src: url(fonts/gentium-plus-vietnamese-400-normal.woff2); font-display: swap; unicode-range: U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9; }
+@font-face { font-family: Gentium; src: url(fonts/gentium-plus-greek-400-normal.woff2); font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: Gentium; src: url(fonts/gentium-plus-greek-ext-400-normal.woff2); font-display: swap; unicode-range: U+1F00-1FFF; }
+@font-face { font-family: Gentium; src: url(fonts/gentium-plus-cyrillic-400-normal.woff2); font-display: swap; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1; }
+@font-face { font-family: Gentium; src: url(fonts/gentium-plus-cyrillic-ext-400-normal.woff2); font-display: swap; unicode-range: U+0460-048F, U+0492-04AF, U+04B2-052F, U+1C80-1C8A, U+2DE0-2DFF, U+A640-A69F; }
+
+:root {
+  color-scheme: light dark;
+  --page: #e7ecea; --sea: #cfdfdc; --land: #f6f7f2; --coast: #8fa9a5; --ink: #14211f; --quiet: #566764; --line: #14211f24; --card: #f6f7f2;
+  --f0: #b5362c; --f1: #2f4b9b; --f2: #0b7465; --f3: #94620a; --f4: #7a3f92; --f5: #7c4f2b; --rest: #566764;
+  --name: Gentium, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif", "Noto Naskh Arabic", "Geeza Pro", serif;
+  --edge: max(20px, env(safe-area-inset-left));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a1113; --sea: #101d21; --land: #1f2f33; --coast: #4b6a6e; --ink: #e8eeea; --quiet: #94a7a4; --line: #e8eeea26; --card: #121d20;
+    --f0: #f0887a; --f1: #93aef2; --f2: #62c8b2; --f3: #dfae52; --f4: #cb98e0; --f5: #cda27a; --rest: #94a7a4;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--page); color: var(--ink); font: 17px/1.4 var(--name); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--f1); outline-offset: 3px; border-radius: 2px; }
+#globe { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+#globe.pressed { cursor: grabbing; } #globe.over { cursor: pointer; }
+#globe:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--f1); }
+
+header { position: fixed; top: 22px; inset-inline-start: var(--edge); width: min(21em, 60vw); pointer-events: none; }
+h1 { margin: 0; font-size: 30px; font-weight: 400; line-height: 1; }
+#ask { margin: 10px 0 0; color: var(--quiet); text-wrap: balance; transition: opacity .4s; }
+.chosen #ask { opacity: 0; }
+.chosen #whose { display: none; } /* a chosen place shows every name at once */
+
+#find { position: fixed; top: 20px; inset-inline-end: var(--edge); width: min(320px, 44vw); z-index: 3; }
+#q { width: 100%; height: 44px; padding: 0 2px; background: none; border: 0; border-bottom: 1px solid var(--quiet); border-radius: 0; font-size: 18px; outline: none; appearance: none; }
+#q:focus { border-bottom: 2px solid var(--ink); }
+#q::placeholder { color: var(--quiet); opacity: 1; }
+#q::-webkit-search-cancel-button { display: none; }
+#hits { list-style: none; margin: 6px 0 0; padding: 0; background: var(--card); max-height: 60vh; overflow: auto; }
+#hits:empty { display: none; }
+#hits li { padding: 9px 14px; cursor: pointer; display: grid; line-height: 1.25; }
+#hits li small { color: var(--quiet); font-size: 14px; }
+#hits li[aria-selected=true] { background: var(--sea); }
+#hits li.none { color: var(--quiet); cursor: default; }
+
+#tools { position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); inset-inline: var(--edge); display: flex; gap: 8px 26px; align-items: center; flex-wrap: wrap; pointer-events: none; font-size: 16px; z-index: 1; }
+#tools > * { pointer-events: auto; }
+#whose { display: flex; gap: 18px; }
+#tools button { min-height: 40px; color: var(--quiet); border-bottom: 1px solid transparent; }
+#tools button:hover, #tools button[aria-pressed=true] { color: var(--ink); }
+#tools button[aria-pressed=true] { border-bottom-color: var(--ink); }
+#reading { margin-inline-start: auto; color: var(--quiet); display: flex; align-items: center; gap: 8px; }
+#lang { background: none; border: 0; border-bottom: 1px solid var(--quiet); height: 32px; max-width: 11em; color: var(--ink); cursor: pointer; }
+#lang option { background: var(--card); color: var(--ink); }
+
+#card { position: fixed; top: 84px; bottom: 74px; inset-inline-start: 0; width: min(400px, 34vw); padding: 0 18px 20px var(--edge); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; animation: rise .7s .25s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+#back { color: var(--quiet); min-height: 40px; } #back:hover { color: var(--ink); }
+#card h2 { font-size: 16px; font-weight: 400; color: var(--quiet); margin: 14px 0 4px; }
+.own { margin: 0 0 10px; line-height: 1.08; }
+.own b { display: block; font-weight: 400; font-size: clamp(34px, 4.2vw, 60px); overflow-wrap: anywhere; text-wrap: balance; }
+.own:nth-of-type(n+2) b { font-size: clamp(26px, 2.8vw, 40px); }
+:lang(bo), :lang(dz) { font-family: Kailasa, Kokonor, "Noto Serif Tibetan", "Microsoft Himalaya", serif; }
+.own small { font-size: 16px; color: var(--quiet); }
+.count { display: flex; gap: 22px; margin: 16px 0 8px; }
+.count div { display: flex; flex-direction: column-reverse; }
+.count dt { font-size: 14px; color: var(--quiet); } .count dd { margin: 0; font-size: 28px; line-height: 1.1; font-variant-numeric: lining-nums; }
+dl { margin: 0; }
+.family { display: block; width: 100%; text-align: start; padding: 9px 0; border-top: 1px solid var(--line); color: var(--c); cursor: pointer; }
+.family .lead { font-size: 22px; line-height: 1.2; }
+.family .lead + .also { display: block; font-size: 16px; opacity: .92; line-height: 1.45; }
+.family ul { list-style: none; margin: 8px 0 4px; padding: 0; display: none; color: var(--ink); }
+.family.open ul { display: grid; gap: 4px; }
+.family.open .also { display: none; }
+.family li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px; align-items: baseline; }
+.family li small { color: var(--quiet); font-size: 14px; line-height: 1.3; }
+#about { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--quiet); }
+#about a { color: inherit; }
+
+#tip { position: fixed; z-index: 4; pointer-events: none; background: var(--ink); color: var(--page); font-size: 15px; padding: 3px 9px; transform: translate(-50%, -150%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  header { top: 14px; width: auto; inset-inline-end: var(--edge); } h1 { font-size: 24px; } #ask { margin-top: 62px; }
+  #find { top: 44px; inset-inline-start: var(--edge); width: auto; }
+  #reading span { display: none; }
+  #tools { gap: 0 16px; font-size: 15px; } #whose { gap: 14px; }
+  #card { top: 58vh; bottom: 0; width: 100%; padding-inline: var(--edge); padding-bottom: 40px; background: var(--card); z-index: 2; }
+  .own { margin-bottom: 4px; } .own b { font-size: 36px; } .own:nth-of-type(n+2) b { font-size: 26px; }
+  .chosen #tools { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #card { animation: none; } #ask { transition: none; } }
+#tools button:disabled, #here:disabled { opacity: .45; cursor: default; }

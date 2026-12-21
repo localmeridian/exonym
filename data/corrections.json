@@ -1,0 +1,45 @@
+{
+  "about": "Hand-kept changes laid over GeoNames and Wikidata, by GeoNames id. Each says why. Keep it short: fix the source when you can.",
+  "names": {
+    "1850147": {
+      "ja": "東京",
+      "zh-Hans": "东京",
+      "zh-Hant": "東京",
+      "ko": "도쿄",
+      "yue": "東京",
+      "why": "The sources name the metropolis (東京都); the city is 東京."
+    }
+  },
+  "item": {
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead.",
+    "1819729": "Q8646",
+    "703883": "Q7835"
+  },
+  "drop": {
+    "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso."
+  },
+  "noCountry": {
+    "about": "Places whose country is disputed. Labels give the region alone, as the big map services do for readers elsewhere. This takes no side and is not a list of claims; a site can override it.",
+    "regions": [
+      "UA.11",
+      "UA.20",
+      "IN.12",
+      "IN.41",
+      "PK.06",
+      "PK.07",
+      "GE.02",
+      "IL.WE"
+    ],
+    "places": {
+      "281184": "Jerusalem"
+    },
+    "types": {
+      "STLMT": "PS.WE"
+    },
+    "why": "Crimea and Sevastopol; Jammu and Kashmir, Ladakh, Azad Kashmir, Gilgit-Baltistan; Abkhazia; the West Bank where GeoNames files it elsewhere; Jerusalem; settlements in the West Bank."
+  },
+  "sameRegion": {
+    "IL.WE": "PS.WE",
+    "UA.20": "UA.11"
+  }
+}

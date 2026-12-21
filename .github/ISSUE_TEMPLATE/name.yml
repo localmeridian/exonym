@@ -1,0 +1,29 @@
+name: A name is wrong or missing
+description: Tell us what people call a place
+labels: [name]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Which place?
+      description: Its address in the atlas is best (localmeridian.net/exonym/#2643743), or its name and country.
+    validations: { required: true }
+  - type: input
+    id: language
+    attributes:
+      label: In which language?
+    validations: { required: true }
+  - type: input
+    id: name
+    attributes:
+      label: What is it called?
+      description: As people who write that language would write it.
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Where can we see it used?
+      description: The town's own website, a sign, a map, a newspaper, an encyclopedia. "I live there" is worth saying too.
+  - type: markdown
+    attributes:
+      value: This list is about names, and says nothing about whose a place is. If you can also correct the name in [Wikidata](https://www.wikidata.org/) or [GeoNames](https://www.geonames.org/), everyone who uses them gains by it.

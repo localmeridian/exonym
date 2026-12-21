@@ -1,0 +1,120 @@
+// Reading raw/ into memory: places, regions and countries, each with everything the sources call it.
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { createInterface } from 'node:readline';
+import { gunzipSync } from 'node:zlib';
+import { fold } from '../lib/text.js';
+import { article } from './titles.mjs';
+import { nearby, readRows } from './nearby.mjs';
+
+const RAW = new URL('../raw/', import.meta.url).pathname;
+const rows = (f) => readFileSync(RAW + 'geonames/' + f, 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
+// neighbourhoods, and places that are gone or empty
+const NOT_TOWNS = new Set(['PPLX', 'PPLH', 'PPLQ', 'PPLW', 'PPLCH']);
+
+function* tsv(file) {
+  const text = gunzipSync(readFileSync(RAW + 'wikidata/' + file + '.tsv.gz')).toString('utf8');
+  let i = text.indexOf('\n') + 1;
+  while (i > 0 && i < text.length) {
+    let j = text.indexOf('\n', i); if (j < 0) j = text.length;
+    yield text.slice(i, j).split('\t');
+    i = j + 1;
+  }
+}
+const bare = (s) => s.slice(1, -1);
+const qid = (s) => s.slice(s.lastIndexOf('/') + 1, -1);
+const literal = (s) => { const i = s.lastIndexOf('"@'); return i < 0 ? [bare(s), ''] : [s.slice(1, i).replace(/\\"/g, '"'), s.slice(i + 2).toLowerCase()]; };
+
+export async function load(languages, corrections, log = () => {}) {
+  const codes = new Set(languages.flatMap((l) => l.from)), gnCodes = new Set(languages.flatMap((l) => l.gn));
+  codes.add('mul'); for (const c of ['wkdt', 'abbr', '']) gnCodes.add(c);
+
+  const countries = new Map(), regions = new Map(), places = new Map(), all = new Map();
+  for (const f of rows('countryInfo.txt')) if (!['CS', 'AN'].includes(f[0])) countries.set(f[0], { id: f[16], cc: f[0], iso: f[2], name: f[4], langs: (f[15] || '').split(',').filter(Boolean), area: true, pop: +f[7] });
+  for (const f of rows('admin1CodesASCII.txt')) regions.set(f[0], { id: f[3], code: f[0], cc: f[0].slice(0, 2), name: f[1], ascii: f[2], area: true });
+  for (const f of rows('cities500.txt')) {
+    if (NOT_TOWNS.has(f[7]) || corrections.drop[f[0]] || /duplicate|https?:/i.test(f[1])) continue; // GeoNames' editors leave notes in names
+    places.set(f[0], { id: f[0], name: f[1], ascii: f[2], lat: +f[4], lon: +f[5], type: f[7], cc: f[8], a1: f[10], pop: +f[14] || 0, tz: f[17], fix: corrections.names[f[0]] });
+  }
+  for (const m of [countries, regions, places]) for (const p of m.values()) if (p.id) all.set(p.id, p);
+  log(`${places.size} places, ${regions.size} regions, ${countries.size} countries`);
+
+  // GeoNames alternate names: id, place, language, name, preferred, short, colloquial, historic
+  const said = new Map();
+  const unzip = spawn('unzip', ['-p', RAW + 'geonames/alternateNamesV2.zip', 'alternateNamesV2.txt'], { stdio: ['ignore', 'pipe', 'inherit'] });
+  for await (const line of createInterface({ input: unzip.stdout })) {
+    const a = line.indexOf('\t') + 1, b = line.indexOf('\t', a), id = line.slice(a, b);
+    const p = all.get(id);
+    if (!p) continue;
+    const f = line.slice(b + 1).split('\t');
+    if (!gnCodes.has(f[0])) continue;
+    if (f[0] === 'wkdt') { said.set(id, f[1]); continue; }
+    if (f[0] === 'abbr') { if (p.pop >= 100000 && f[4] !== '1' && f[5] !== '1' && f[1].length > 1) (p.short ??= []).push(f[1]); continue; }
+    if (f[4] === '1' || f[5] === '1') { (p.old ??= []).push([f[0], f[1]]); continue; }
+    (p.alts ??= []).push([f[0], f[1], f[2] === '1', f[3] === '1']);
+  }
+  log('GeoNames names read');
+
+  // Wikidata items: labels, and how many wikis write about them
+  const links = new Map(), items = new Map(), offered = new Map();
+  for (const [, i, n] of tsv('sitelinks')) links.set(qid(i), +n);
+  const label = (q, l) => { const [text, code] = literal(l); if (!codes.has(code)) return; let m = items.get(q); if (!m) items.set(q, (m = {})); m[code] = text; };
+  const files = readdirSync(RAW + 'wikidata').map((f) => f.replace('.tsv.gz', ''));
+  for (const f of files.filter((f) => /^labels-/.test(f))) for (const [g, i, l] of tsv(f)) {
+    if (!l) continue;
+    const id = bare(g), q = qid(i);
+    if (!all.has(id)) continue;
+    let o = offered.get(id); if (!o) offered.set(id, (o = new Set())); o.add(q);
+    label(q, l);
+  }
+  const native = new Map(), nativeItem = new Map();
+  const push = (m, k, v) => { const a = m.get(k); if (a) a.push(v); else m.set(k, [v]); };
+  for (const f of files.filter((f) => /^linked-labels-/.test(f))) for (const [i, l] of tsv(f)) if (l) label(qid(i), l);
+  for (const f of files.filter((f) => /^linked-facts-/.test(f))) for (const [i, n, l] of tsv(f)) { links.set(qid(i), parseInt(n.replace(/\D/g, ''), 10) || 0); if (l) push(nativeItem, qid(i), literal(l)); }
+  for (const [g, l] of tsv('native')) if (l && all.has(bare(g))) push(native, bare(g), literal(l));
+  const titles = new Map(); // item → language code → the title of its article
+  for (const f of files.filter((f) => /^titles-/.test(f))) for (const [i, a] of tsv(f)) { const t = a && article(a); if (!t) continue; let m = titles.get(qid(i)); if (!m) titles.set(qid(i), (m = {})); m[t[0]] = t[1]; }
+  const kana = new Map(), official = new Map();
+  for (const [g, l] of tsv('kana')) if (l && all.has(bare(g))) push(kana, bare(g), bare(l.replace(/"@[a-z-]+$/, '"')));
+  for (const [g, c] of tsv('official-language')) if (c && all.has(bare(g))) push(official, bare(g), bare(c));
+  log(`${items.size} Wikidata items read`);
+
+  // One item per place. Either side can point at the wrong thing (Geneva's id led to an office in Geneva),
+  // so an item must be called what GeoNames calls the place, or at least be widely written about.
+  let linked = 0, refused = 0, repaired = 0;
+  // where neither side links to the other, or a sizeable town leads to something hardly anyone writes about: an item of the same name close by
+  const obscure = (id, pop) => { const o = [...(offered.get(id) ?? []), said.get(id)].filter((q) => items.has(q)), n = Math.max(-1, ...o.map((q) => links.get(q) ?? 0)); return n < 0 || (pop >= 15000 && n < 10); };
+  const close = files.includes('settlements') ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop)), readRows([...tsv('settlements')])) : new Map();
+  for (const [id, p] of all) {
+    const use = corrections.item?.[id]; // an item named in our corrections
+    if (use && items.has(use)) { p.q = use; p.links = links.get(use) ?? 0; p.labels = items.get(use); p.titles = titles.get(use); p.official = official.get(id); linked++; continue; }
+    const own = offered.get(id) ?? new Set(), cand = new Set(own);
+    if (said.has(id) && items.has(said.get(id))) cand.add(said.get(id));
+    if (items.has(close.get(id))) cand.add(close.get(id));
+    if (!cand.size) continue;
+    const called = new Set([p.name, p.ascii, ...(p.alts ?? []).map((a) => a[1])].filter(Boolean).map(fold));
+    let best = null, score = -1;
+    for (const q of cand) {
+      const L = items.get(q), n = links.get(q) ?? 0;
+      if (!L) continue;
+      const agrees = Object.values(L).some((s) => called.has(fold(s.replace(/\s*[(,].*$/, ''))));
+      const s = (agrees ? 1000 : n >= 10 ? 0 : -1000) + n + (said.get(id) === q ? 0.5 : 0);
+      if (s > score) { score = s; best = q; }
+    }
+    if (!best) { refused++; continue; }
+    linked++; if (!own.has(best)) repaired++;
+    p.q = best; p.links = links.get(best) ?? 0; p.labels = items.get(best); p.titles = titles.get(best);
+    p.native = own.has(best) ? native.get(id) ?? nativeItem.get(best) : nativeItem.get(best);
+    if (own.has(best)) p.kana = kana.get(id);
+    p.official = official.get(id);
+  }
+  // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?
+  for (const p of places.values()) {
+    const L = p.labels;
+    p.cityWord = p.cc === 'KR' || /市$/.test(L?.ja ?? '') || /市$/.test(L?.zh ?? '');
+    p.landLabels = countries.get(p.cc)?.labels;
+  }
+  log(`${linked} linked to Wikidata; ${repaired} through GeoNames' own link or by name and nearness; ${refused} links refused`);
+  return { countries, regions, places };
+}
+export const snapshot = () => (existsSync(RAW + 'SNAPSHOT.json') ? JSON.parse(readFileSync(RAW + 'SNAPSHOT.json')) : {});
