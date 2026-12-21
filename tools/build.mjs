@@ -60,7 +60,11 @@ function nameLocally(p) {
     const known = own && !longer && fold(own) !== fold(gn) && ((p.links ?? 0) >= 20 || native.has(main) || fold(gn) === fold(p.names.get('en')?.name ?? '')) && !others.some((o) => o && fold(o) === fold(gn));
     // the same name, and one of them has lost its accents: México, not Mexico
     const fuller = own && fold(own) === fold(gn) && ascii(own) !== own && ascii(gn) === gn;
-    add(p.fix?.[main] ? own : known || fuller || (own && p.iso) ? own : gn, main);
+    if (p.fix?.[main] || known || fuller || (own && p.iso)) add(own, main);
+    else { // GeoNames' name may be another local language's: Cape Town is English, Kaapstad Afrikaans
+      const whose = own && fold(own) !== fold(gn) ? all.find((t) => t !== main && isLatin(t) && say(t) && fold(say(t)) === fold(gn)) : null;
+      add(gn, whose ?? main); if (whose) add(own, main);
+    }
     latin = local[0][0];
   } else {
     add(say(main), main);
@@ -231,6 +235,7 @@ const everyName = (p) => {
   for (const [tag, c] of p.names) { const e = by.get(c.name); if (e) e.langs.push(tag); else by.set(c.name, { name: c.name, langs: [tag] }); }
   if (p.kana && p.names.has('ja')) by.get(p.names.get('ja').name).say = roman(p.kana[0]);
   for (const [n, t] of p.local) if (!by.has(n)) by.set(n, { name: n, langs: [t] });
+  if (p.cc === 'JP' && scriptOf(p.shown.at(-1)) === 'Latn') for (const [n] of p.local) if (scriptOf(n) === 'Hani') by.get(n).say = roman(p.shown.at(-1)); // 東京 is said Tokyo, whatever the reading of 東京都
   return { names: [...by.values()], land: !!p.iso };
 };
 const sorted = (list) => Promise.all(Array.from({ length: Math.ceil(list.length / 1500) }, (_, i) => workers.run('families', { list: list.slice(i * 1500, i * 1500 + 1500).map(everyName) }))).then((parts) => parts.flat());
@@ -238,6 +243,7 @@ const lands = LANDS.filter((c) => c.cc !== 'AQ'), landsOf = sorted(lands), allOf
 log('names sorted into families');
 const allRuns = cut(P, 120000, (p) => bytes(allOf[p.row]) + 1);
 manifest.all = deltas(allRuns.map((r) => r[0].row));
+manifest.names = P.reduce((n, p) => n + p.names.size, 0); manifest.tongues = new Set(P.flatMap((p) => [...p.names.keys()])).size;
 allRuns.forEach((r, i) => write(`all/${i}.json`, { local: r.map((p) => p.local.map((l) => l[1]).join(' ')).join('\n'), names: r.map((p) => JSON.parse(allOf[p.row])) }));
 const landNames = await landsOf;
 write('all/lands.json', { lands: lands.map((c, i) => ({ id: +c.id, cc: c.cc, iso: c.iso, pop: c.pop, local: c.local, names: JSON.parse(landNames[i]) })) });

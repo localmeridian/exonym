@@ -67,9 +67,18 @@ console.log('lands.json', Object.keys(spots).length, 'spots;', ['276', '356', '1
 const { LANGUAGES } = await import('./languages.mjs');
 // What each language is called, in each language the atlas speaks: browsers leave out the smaller ones
 const { WORDS } = await import('../atlas/words.js');
-const called = (ui) => { const d = new Intl.DisplayNames([ui], { type: 'language', fallback: 'none' }), en = new Intl.DisplayNames(['en'], { type: 'language' }); return LANGUAGES.map((l) => d.of(l.tag) ?? en.of(l.tag)); };
+const CALLED = { nah: 'Nahuatl' }; // where even English has only the tag
+const called = (ui) => { const d = new Intl.DisplayNames([ui], { type: 'language', fallback: 'none' }), en = new Intl.DisplayNames(['en'], { type: 'language' }); return LANGUAGES.map((l) => d.of(l.tag) ?? CALLED[l.tag] ?? en.of(l.tag)); };
 const OWN = { co: 'corsu', crh: 'qırımtatarca', la: 'Latina', ab: 'аԥсшәа', dv: 'ދިވެހިބަސް', nv: 'Diné bizaad', nah: 'nāhuatl', ht: 'kreyòl ayisyen', ay: 'aymar aru', gn: 'avañe’ẽ', sm: 'gagana Sāmoa' };
 const own = LANGUAGES.map((l) => (Intl.DisplayNames.supportedLocalesOf(l.tag).length ? new Intl.DisplayNames([l.tag], { type: 'language', fallback: 'none' }).of(l.tag) : null) ?? OWN[l.tag] ?? null);
 console.log('no name of their own yet:', LANGUAGES.filter((l, i) => !own[i]).map((l) => l.tag).join(' '));
 writeFileSync(OUT + 'spoken.json', JSON.stringify({ tags: LANGUAGES.map((l) => l.tag), own, ...Object.fromEntries(Object.keys(WORDS).map((ui) => [ui, called(ui)])) }));
 writeFileSync(OUT + 'languages.json', JSON.stringify(Object.fromEntries(LANGUAGES.map((l) => [l.tag, l.at]))));
+
+// How each Chinese character in the names is read, so that the atlas can sound a name out
+const { default: anyAscii } = await import('any-ascii');
+const { readdirSync, readFileSync: read } = await import('node:fs');
+const all = new URL('../out/all/', import.meta.url), chars = {};
+for (const f of readdirSync(all)) for (const place of (JSON.parse(read(new URL(f, all))).names ?? [])) for (const family of place) for (const [name, tags] of family) if (/zh/.test(tags)) for (const c of name) if (/\p{Script=Han}/u.test(c)) chars[c] ??= anyAscii(c).toLowerCase();
+writeFileSync(OUT + 'han.json', JSON.stringify(chars));
+console.log('han.json', Object.keys(chars).length, 'characters');

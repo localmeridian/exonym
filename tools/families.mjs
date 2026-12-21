@@ -4,6 +4,7 @@
 import anyAscii from 'any-ascii';
 import { Converter } from 'opencc-js';
 import { fold, scriptOf } from '../lib/text.js';
+import { say } from '../lib/say.js';
 
 const simplify = Converter({ from: 't', to: 'cn' });
 
@@ -24,7 +25,7 @@ export function saying(name, lang, land = false) {
   // Thai and Lao write some vowels before the consonant they follow
   s = s.replace(/([เแโใไເແໂໃໄ])(.)/gu, '$2$1');
   const abjad = /^(Arab|Hebr)$/.test(scriptOf(s));
-  s = roman(s);
+  s = roman((lang === 'el' ? null : say(s, lang)) ?? s);
   if (abjad) s = s.replace(/(?<=.)w/g, 'o').replace(/(?<=.)y/g, 'i').replace(/v(?=q|k|s|$)/g, 'o'); // و and ي are vowels as often as consonants
   // for lands, the word for land says nothing about the name: Deutsch-land, Német-ország, Yunani-stan
   return land ? s.replace(/^(gwlad|terra) /, '').replace(/^(.{3,}?)(eteli|orszag|istan|stan|land|lant|landia|maa|guo|gug)$/, '$1') : s;
@@ -76,7 +77,10 @@ export function families(names, { land = false, limit = 0.42 } = {}) {
   // the same characters are the same name, however each language reads them; so are equal sounds
   const seen = new Map();
   for (const x of N) {
-    const g = (x.han && seen.get(x.han)) ?? seen.get(x.s);
+    const g = (x.han && seen.get(x.han)) ?? seen.get(x.s), too = x.n.say ? seen.get(x.s) : null;
+    if (too && too !== g) { // 東京 is 东京 by its characters and Tokyo by its sound, and so makes them one
+      g.push(...too); groups = groups.filter((h) => h !== too); for (const [k, h] of seen) if (h === too) seen.set(k, g);
+    }
     if (g) g.push(x); else groups.push([x]);
     const home = g ?? groups[groups.length - 1];
     if (x.han) seen.set(x.han, home);

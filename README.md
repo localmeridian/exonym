@@ -6,7 +6,7 @@ Exonym is a list of 226,000 of the world's towns and cities, in 133 languages, t
 
 [![København in the atlas: every language's name for it, written where that language is spoken](docs/atlas.jpg)](https://localmeridian.github.io/exonym/)
 
-The picture is the **atlas**, a globe where every place is written the way its own people write it. Choose one, and each land answers with its own word for that place.
+The picture is the **atlas**, a globe where every place is written the way its own people write it. Choose one, and what everyone else calls it grows out of it, a word at a time: the most spoken languages, the most different names, or the languages you pick.
 
 ## Use it
 
@@ -33,6 +33,8 @@ place.local;                            // 'Höfn': what it is called there
 ```
 
 `lang` takes any language tag, or a list of them; left out, it is the page's language and then the browser's. For suggestions as someone types, give `search` an `onEarly` for the big places at once, and a `signal` to abort it at the next letter. If you replace the data while someone has the page open, their next request fails with `err.code === 'stale'`: reload the page. The rest is described at the top of each function in [`lib/exonym.js`](lib/exonym.js).
+
+For a reader facing a script they can't read, `say(name, language)` in [`lib/say.js`](lib/say.js) gives roughly how it sounds: ミュンヘン is *Myunhen*. It says nothing where it would have to guess, as in Arabic and Hebrew, which mostly leave their vowels out.
 
 There is nothing to install and nothing to build, and it runs in any browser from 2021 on. If you want to keep to a version, [`tools/get-data.mjs`](tools/get-data.mjs) shows how to fetch a release and check its hash.
 

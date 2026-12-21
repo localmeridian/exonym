@@ -13,6 +13,7 @@ Every file but the manifest has `v`, the build it belongs to. If it isn't the ma
 | | |
 |---|---|
 | `format`, `version`, `build` | 1, the date of the data, and the build |
+| `names`, `tongues` | how many names those have between them, and in how many languages, in `all/` |
 | `places`, `credit`, `sources` | how many places; whom to credit; when each source was downloaded |
 | `tiles.row` Δ | the first row of each tile |
 | `tiles.box` | each tile's bounds, in tenths of a degree: south, west, north, east, four numbers a tile |

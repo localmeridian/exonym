@@ -13,7 +13,7 @@ const dir = ROOT + 'raw/release/', { version, build } = JSON.parse(readFileSync(
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir + 'exonym/lib', { recursive: true });
 cpSync(ROOT + 'out', dir + 'exonym/data', { recursive: true });
-for (const f of ['exonym.js', 'text.js']) cpSync(ROOT + 'lib/' + f, dir + 'exonym/lib/' + f);
+for (const f of ['exonym.js', 'text.js', 'say.js']) cpSync(ROOT + 'lib/' + f, dir + 'exonym/lib/' + f);
 for (const f of ['LICENSE', 'LICENSE-DATA.md']) cpSync(ROOT + f, dir + 'exonym/' + f);
 cpSync(ROOT + 'raw/SNAPSHOT.json', dir + 'exonym/SNAPSHOT.json');
 const file = `exonym-${tag}.tar.gz`;

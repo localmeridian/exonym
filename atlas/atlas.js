@@ -1,5 +1,6 @@
 import { open, distance, fold, keysOf, matchLang, scriptOf, scriptsFor } from './lib/exonym.js';
 import { Globe, STEEPEST, between, painter, vec } from './globe.js';
+import { say } from './lib/say.js';
 import { WORDS } from './words.js';
 
 const $ = (id) => document.getElementById(id), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -27,21 +28,27 @@ const face = (tag) => `${tag === 'bo' || tag === 'dz' ? '' : 'Gentium,'}${FACE[t
 let ink = {};
 function readInk() {
   const s = getComputedStyle(document.documentElement), v = (n) => s.getPropertyValue('--' + n).trim(), rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  ink = { ink: v('ink'), land: v('landname'), line: v('line'), glaze: v('glaze'), wash: v('wash'), page: v('page'), hot: v('g0'), fam: [0, 1, 2, 3, 4].map((i) => v('g' + i)) };
+  ink = { ink: v('ink'), land: v('landname'), pale: v('pale'), line: v('line'), glaze: v('glaze'), wash: v('wash'), page: v('page'), red: v('red'), text: v('text'), soft: v('soft'), redlit: v('redlit') };
   ink.gl = Object.fromEntries(['page', 'glaze', 'wash', 'pool', 'line'].map((k) => [k, rgb(v(k))]));
 }
-const hue = (c) => (c < 0 ? ink.ink : ink.fam[Math.min(c, 4)]);
 
 // ── The camera
 const g = new Globe();
 let W = 0, H = 0, dpr = 1, dirty = true, tween = null, spin = !calm.matches, zoom = 1;
-let chosen = null; // { p, own, ownTag, local, families, colours, entries, at }
-const narrow = () => W <= 760;
+let chosen = null; // { p, at, v, own, local, families, rows, page, … }
+const narrow = () => W <= 900;
+/** The part of the window left to the ball. */
+function room() {
+  if (narrow()) return { l: 0, r: W, t: 60, b: H - $('panel').offsetHeight };
+  const side = Math.min(440, W * 0.36) + 24, rtl = document.dir === 'rtl';
+  return { l: rtl ? 0 : side, r: rtl ? W - side : W, t: 0, b: H };
+}
+let place0 = null;
 /** Where the ball sits and how big it is. It is the same whether or not a place is chosen: nothing jumps. */
 function seat() {
-  if (narrow()) return { x: W / 2, y: 56 + Math.min(W / 2 - 14, H * 0.27), fit: Math.min(W / 2 - 14, H * 0.27) };
-  const side = Math.min(440, W * 0.36);
-  return { x: document.dir === 'rtl' ? (W - side) / 2 : side + (W - side) / 2, y: H / 2, fit: Math.min((W - side) / 2 - 28, H / 2 - 30) };
+  if (place0) return place0;
+  const m = room(), gap = narrow() ? 12 : 28;
+  return (place0 = { x: (m.l + m.r) / 2, y: (m.t + m.b) / 2, fit: Math.max(90, Math.min((m.r - m.l) / 2, (m.b - m.t) / 2) - gap) });
 }
 const reach = () => Math.hypot(Math.max(g.x, W - g.x), Math.max(g.y, H - g.y)) / g.R; // how far the screen shows, in radii
 function fly(to, ms) {
@@ -53,11 +60,11 @@ function fly(to, ms) {
 function resize() {
   dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
   for (const c of [canvas, $('ball')]) { c.width = W * dpr; c.height = H * dpr; }
-  const s = seat(); g.x = s.x; g.y = s.y; g.R = s.fit * zoom; g.aim(); tween = null; plans.clear(); dirty = true;
+  place0 = null; const s = seat(); g.x = s.x; g.y = s.y; g.R = s.fit * zoom; g.aim(); tween = null; plans.clear(); if (chosen) spread(true); dirty = true;
 }
 
 // ── What is written on the ball
-let coasts = [], spots = {}, homes = {}, lands = [], cities = [], towns = [], townsAt = null, edition = 0;
+let coasts = [], spots = {}, homes = {}, han = null, lands = [], cities = [], towns = [], townsAt = null, edition = 0;
 const plans = new Map(); // which names are written, for each nearness
 const localsOf = (names) => (names.length > 1 && scriptOf(names[0]) !== 'Latn' ? names.slice(0, -1) : names);
 const landName = (c, tag) => { for (const f of c.families) for (const [n, t] of f) if (t.includes(tag)) return n; return null; };
@@ -74,7 +81,7 @@ function widthOf(text, size, font) { const k = size + font + text; let v = width
  */
 function plan(names, R, air) {
   const out = [], deg = 1 / (R * RAD);
-  const clear = (n, lat, lon, hw, top, foot) => {
+  const clear = (lat, lon, hw, top, foot) => {
     const cos = Math.cos(lat * RAD);
     for (const o of out) {
       const y = (o.lat - lat) / deg; // how far north of it the other lies, in pixels
@@ -86,21 +93,15 @@ function plan(names, R, air) {
   };
   for (const n of names) {
     const hw = n.w / 2, top = n.size * (n.dot ? 1.4 : 0.55), foot = n.dot ? 5 : n.size * 0.55;
-    // a language has no one spot where it lives, so its word may move a little to find room
-    for (const [a, b] of n.entry ? NUDGES : NUDGES.slice(0, 1)) {
-      const lat = n.lat + b * n.size * deg, lon = n.lon + a * n.size * deg / Math.max(0.3, Math.cos(n.lat * RAD));
-      if (Math.abs(lat) > 82 || !clear(n, lat, lon, hw, top, foot)) continue;
-      out.push(Object.assign(n, { hw, top, foot }, a || b ? { lat, lon, v: vec(lat, lon) } : null)); break;
-    }
+    if (clear(n.lat, n.lon, hw, top, foot)) out.push(Object.assign(n, { hw, top, foot }));
   }
   return out;
 }
-const NUDGES = [[0, 0], [0, -0.9], [0, 0.9], [1.4, 0], [-1.4, 0], [1.4, -0.9], [-1.4, -0.9], [1.4, 0.9], [-1.4, 0.9], [0, -1.8], [0, 1.8], [2.8, 0], [-2.8, 0], [2.4, -1.6], [-2.4, -1.6], [2.4, 1.6], [-2.4, 1.6]];
 const STEP = Math.log(1.18);
-function planned(kind) {
-  const level = Math.round(Math.log(g.R) / STEP), key = `${kind} ${level} ${edition}`;
+function planned() {
+  const level = Math.round(Math.log(g.R) / STEP), key = level + ' ' + edition;
   let p = plans.get(key);
-  if (!p) { if (plans.size > 60) plans.clear(); const R = Math.exp(level * STEP); plans.set(key, (p = kind === 'names' ? worldNames(R) : answers(R))); }
+  if (!p) { if (plans.size > 60) plans.clear(); plans.set(key, (p = worldNames(Math.exp(level * STEP)))); }
   return p;
 }
 function worldNames(R) {
@@ -123,20 +124,9 @@ function worldNames(R) {
   }
   return plan(out, R, small ? [14, 10] : [34 - 18 * near, 22 - 12 * near]);
 }
-function answers(R) {
-  const small = narrow(), near = step(1, 4, R / seat().fit), [lat, lon] = chosen.at;
-  // the place itself is a dot: its own name is written large beside the ball
-  const own = { key: 'own', text: '', v: vec(lat, lon), lat, lon, size: 14, w: 14, font: 'serif', colour: ink.hot, tone: 1, main: true };
-  // from far off, only the most spoken languages and the names that differ: the rest come as you come closer
-  const rest = chosen.entries.filter((e) => near > 0.15 || (e.text !== chosen.own && (e.tier === 0 || e.colour >= 0 || e.rank < 0))).map((e) => { const s = (small ? [17, 15, 14] : [21, 18, 16])[e.tier]; return { key: e.key, text: e.text, v: e.v, lat: e.lat, lon: e.lon, size: s, w: widthOf(e.text, s, e.font), font: e.font, entry: e, colour: hue(e.colour), tone: e.text === chosen.own ? 0.6 : 1 }; });
-  return plan([own, ...rest], R, small ? [12, 8] : [24 - 12 * near, 15 - 8 * near]);
-}
-
 // ── Drawing
 const shown = new Map(); // key → a name on the ball, coming or going
 let marks = [], last = 0, focus = null, hover = null;
-let wave = { from: [0, 0, 1], start: -1e9, on: false }; // the ring that runs out from a place as it is chosen, or let go
-const LAPSE = 3000;
 const smooth = (t) => t * t * t * (t * (6 * t - 15) + 10);
 
 function frame(now) {
@@ -156,10 +146,9 @@ function frame(now) {
   if (!dirty) return;
   dirty = false; g.aim();
 
-  const gone = clamp((now - wave.start) / LAPSE, 0, 1), front = calm.matches ? 4 : Math.PI * 1.04 * (1 - (1 - gone) ** 1.7), rings = calm.matches || gone >= 1 ? 0 : 1 - gone ** 2;
-  let moving = gone < 1 && !calm.matches;
+  let moving = false;
   const close = paint?.ready ? step(1900, 3000, g.R * Math.min(dpr, 1.5)) : 1, view = Math.min(1, reach()), far = view < 1 ? Math.asin(view) : Math.PI / 2;
-  if (paint?.ready && close < 1) paint.draw(g, dpr, ink.gl, { from: wave.from, wave: front, waves: rings });
+  if (paint?.ready && close < 1) paint.draw(g, dpr, ink.gl, { from: [0, 0, 1], wave: 4, waves: 0 });
   $('ball').style.visibility = paint?.ready && close < 1 ? '' : 'hidden';
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -174,12 +163,11 @@ function frame(now) {
   }
   if (px > 90 && !coasts[2]) need(2);
 
-  // A ring passes over the world, and each name it reaches turns into the other
   for (const l of shown.values()) l.live = false;
-  const wakeOne = (n) => { const l = shown.get(n.key); if (l) Object.assign(l, n, { live: true }); else shown.set(n.key, Object.assign({ alpha: 0 }, n, { live: true })); };
-  const wake = (list, inside) => { for (const n of list) { const d = between(n.v, wave.from); if (inside ? d <= front : d > front) wakeOne(n); } };
-  if (chosen) { wake(planned('answers'), true); if (front < Math.PI) wake(planned('names'), false); } else { if (wave.on) wake(planned('names'), true); else for (const n of planned('names')) wakeOne(n); if (wave.on && front < Math.PI && wave.plan) wake(wave.plan, false); }
+  for (const n of planned()) { const l = shown.get(n.key); if (l) Object.assign(l, n, { live: true }); else shown.set(n.key, Object.assign({ alpha: 0, dim: 1 }, n, { live: true })); }
+  const mid = chosen && whereabouts();
 
+  if (veil(now)) moving = true;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; marks = [];
   const out = [0, 0], m = g.m, ease = calm.matches ? 1 : 1 - 0.84 ** (dt / 16);
   for (const [key, l] of shown) {
@@ -191,15 +179,18 @@ function frame(now) {
     const c = Math.cos(l.lon * RAD), s = Math.sin(l.lon * RAD), q = Math.sin(l.lat * RAD), k = Math.cos(l.lat * RAD);
     // the ground's own east and north, as we see them: the words lie on the ball
     const ex = -m[0] * s + m[1] * c, ey = m[3] * s - m[4] * c, sx = m[0] * q * c + m[1] * q * s, sy = -(m[3] * q * c + m[4] * q * s) + m[5] * k;
-    const lift = l.dot ? -l.size * 0.82 : 0, faded = l.entry && focus !== null && l.entry.fam !== focus ? 0.14 : 1, hot = hover === key && !l.main;
+    const lift = l.dot ? -l.size * 0.82 : 0, hot = hover === key;
     ctx.setTransform(dpr * ex, dpr * ey, dpr * sx, dpr * sy, dpr * X, dpr * Y);
-    ctx.globalAlpha = l.alpha * l.tone * faded * step(0.24, 0.6, z); ctx.fillStyle = hot && !l.entry ? ink.hot : l.colour; ctx.font = `${l.size}px ${l.font}`;
-    if (l.text) ctx.fillText(l.text, 0, lift);
+    // the map steps back for a chosen place, and leaves its middle to the answers
+    const dim = !mid ? 1 : key === chosen.key || (Math.abs(X - mid.X) < chosen.fan.w + l.w / 2 && Math.abs(Y - mid.Y) < chosen.fan.h) ? 0 : 0.55;
+    l.dim += (dim - l.dim) * ease; if (Math.abs(dim - l.dim) > 0.015) moving = true; else l.dim = dim;
+    ctx.globalAlpha = l.alpha * l.tone * l.dim * step(0.24, 0.6, z); ctx.fillStyle = hot ? ink.red : l.colour; ctx.font = `${l.size}px ${l.font}`;
+    ctx.fillText(l.text, 0, lift);
     if (l.dot) { ctx.beginPath(); ctx.arc(0, 0, 1.9, 0, 7); ctx.fill(); }
-    if (l.main) { ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, 7); ctx.fill(); ctx.strokeStyle = l.colour; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, 9, 0, 7); ctx.stroke(); }
-    if (l.live && z > 0.2) marks.push({ key, l, X, Y, ex, ey, sx, sy, lift });
+    if (l.live && z > 0.2 && l.dim > 0.3) marks.push({ key, l, X, Y, ex, ey, sx, sy, lift });
   }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
+  if (fans(now)) moving = true;
   document.body.classList.toggle('near', g.R > seat().fit * 1.12);
   if (moving) dirty = true;
 }
@@ -210,7 +201,7 @@ function need(i) { return (asked[i] ??= json(`map/land-${[110, 50, 10][i]}.json`
 let settle;
 function moved() {
   clearTimeout(settle);
-  if (chosen || g.R * RAD < 45) return;
+  if (g.R * RAD < 45) return;
   settle = setTimeout(async () => {
     const km = Math.min(700, Math.hypot(W, H) / 2 / g.R * 6371 * 1.15), at = [g.lat, ((g.lon % 360) + 540) % 360 - 180];
     if (townsAt && townsAt.km >= km && townsAt.km < km * 4 && distance(...townsAt.at, ...at) < townsAt.km - km * 0.8) return;
@@ -221,67 +212,195 @@ function moved() {
 }
 
 // ── Choosing a place, and letting it go
-const ORDER = 'en zh-Hans hi es ar fr bn pt ru ur id de ja sw te tr ta vi ko it th gu fa pl my uk ha yo ro nl am ne si km az zu hu el cs sv he fi da ka hy mn'.split(' ');
-async function choose(p, { push = true } = {}) {
-  spin = false; glide = null;
+// Which languages come first: how many people speak it, and how many of those would not as soon read English.
+// So Japanese stands above its numbers, and Dutch and Swedish below theirs.
+const ORDER = 'es zh-Hans pt ja ar ru hi fr ko id de tr bn vi fa it ur th uk pl en ta te mr gu pa kn ml sw am ha yo ig zu my km lo si ne ka hy el he uz kk az tg ky tk ug bo mn ps sd ku ckb ro hu cs sk bg sr hr be lt lv et ms jv tl zh-Hant yue ca eu gl sl mk sq bs so om ti rw ln wo xh af mg ht qu ay gn kab as or dv dz ga cy gd br is mt fo se fi da nb sv nl nn'.split(' ');
+const RANK = new Map(ORDER.map((t, i) => [t, i]));
+const rank = (t) => (t === chosen?.reader ? -1 : RANK.get(t) ?? 200);
+const byRank = (a, b) => rank(a) - rank(b) || (a < b ? -1 : 1);
+const listOf = (tags) => new Intl.ListFormat(x.lang, { type: 'unit' }).format(tags.map(langName));
+const saved = (() => { try { return JSON.parse(localStorage.getItem('exonym.view')) ?? {}; } catch { return {}; } })();
+const view = { mode: saved.mode ?? 'spoken', mine: saved.mine ?? [], picking: false };
+const keep = () => { try { localStorage.setItem('exonym.view', JSON.stringify({ mode: view.mode, mine: view.mine })); } catch { /* private window */ } };
+
+async function choose(p, { push = true, centre = false } = {}) {
+  spin = false; glide = null; tween = null;
   const isLand = !!p.iso, all = isLand ? { local: p.local, families: p.families } : await x.allNames(p);
   const at = isLand ? spots[p.iso] ?? [p.lat ?? 0, p.lon ?? 0] : [p.lat, p.lon];
-  const local = all.local.length ? all.local : [[p.names?.[0] ?? p.name, null]], mine = new Set(local.map((l) => l[1]));
-  // the family of the name used there is written in ink, like the name itself; only different names get a colour
-  const home = all.families.findIndex((f) => f.some(([n]) => n === local[0][0]));
-  const colours = all.families.map((_, i) => (i === home ? -1 : i - (home >= 0 && i > home ? 1 : 0)));
-  const entries = [], reader = matchLang(x.lang, x.languages);
-  all.families.forEach((f, fam) => { for (const [text, langs] of f) for (const tag of langs) (homes[tag] ?? []).forEach((h, i) => {
-    if (i === 0 && mine.has(tag)) return; // that one is written at the place itself
-    const rank = ORDER.indexOf(tag);
-    entries.push({ key: `n${p.id}${tag}${i}`, text, tags: [tag], fam, colour: colours[fam], v: vec(...h), lat: h[0], lon: h[1], font: face(tag), tier: i ? 1 : rank < 0 ? 2 : rank < 14 ? 0 : 1, rank: (rank < 0 ? 60 : rank) + i * 25 - (colours[fam] >= 0 ? 16 : 0) + (text === local[0][0] ? 70 : 0) - (tag === reader && !i ? 99 : 0) });
-  }); });
-  entries.sort((a, b) => a.rank - b.rank || (a.key < b.key ? -1 : 1));
-  // neighbours who write it alike share one word on the map
-  for (let i = 0; i < entries.length; i++) for (let j = entries.length - 1; j > i; j--) { const a = entries[i], b = entries[j]; if (a.text === b.text && between(a.v, b.v) < 0.45) { if (!a.tags.includes(b.tags[0])) a.tags.push(b.tags[0]); entries.splice(j, 1); } }
-  const before = chosen ? chosen.before : zoom;
-  chosen = { p, at: [at[0], at[1]], own: local[0][0], ownTag: local[0][1], local, families: all.families, colours, entries, before };
-  focus = null; hover = null; tip(); edition++;
-  document.body.classList.add('chosen'); card();
-  fly({ lat: at[0], lon: at[1], zoom: clamp(zoom, 1, 1.5) });
-  wave = { from: vec(...at), start: tween.start + tween.ms * 0.55, on: true }; // it sets out as the place comes round
+  const local = all.local.length ? all.local : [[p.names?.[0] ?? p.name, null]], own = [...new Set(local.map((l) => l[0]))];
+  const home = all.families.findIndex((f) => f.some(([n]) => own.includes(n)));
+  // every spelling once, with the languages that use it
+  const texts = all.families.flatMap((f, fam) => f.map(([text, tags]) => ({ text, tags: [...tags], fam, other: home >= 0 && fam !== home, mine: own.includes(text) })));
+  chosen = { p, key: (isLand ? 'c' : 'p') + p.id, at: [at[0], at[1]], v: vec(...at), own, local, texts, page: 0, reader: matchLang(x.lang, x.languages), chinese: /^(CN|TW|HK|MO)$/.test(p.cc), fan: { w: 0, h: 0 } };
+  view.picking = false; focus = null; hover = null; tip(); document.body.classList.add('chosen'); $('home').hidden = true; $('card').hidden = false;
+  arrange(); card(); aim(centre); spread();
   if (push) history.pushState(null, '', '#' + p.id);
-  document.title = `${chosen.own} · Exonym`;
+  document.title = `${own[0]} · Exonym`;
 }
 function release({ push = true } = {}) {
   if (!chosen) return;
-  wave = { from: vec(...chosen.at), start: performance.now(), on: true, plan: planned('answers') };
-  const back = chosen.before; chosen = null; focus = null; hover = null; tip(); edition++;
-  document.body.classList.remove('chosen'); $('card').hidden = true;
-  if (back > zoom * 1.3) fly({ zoom: back }); // to where you were, if you had come close
+  fade(); chosen = null; focus = null; hover = null; tip();
+  document.body.classList.remove('chosen', 'tall'); $('card').hidden = true; $('home').hidden = false;
   if (push) history.pushState(null, '', location.pathname + location.search);
   document.title = 'Exonym'; dirty = true;
 }
-
-const weight = (tags) => Math.max(...tags.map((t) => { const i = ORDER.indexOf(t); return i < 0 ? 0 : 100 - i; })) + tags.length / 100;
-const listOf = (tags) => new Intl.ListFormat(x.lang, { type: 'unit' }).format(tags.map(langName));
-function card() {
-  const { local, families } = chosen, n = new Intl.NumberFormat(x.lang), reader = matchLang(x.lang, x.languages);
-  $('there').replaceChildren(el('h2', { textContent: w.there }), ...local.map(([name, tag]) => el('p', { className: 'own' }, el('b', { textContent: name, lang: tag ?? '', dir: 'auto' }), el('small', { textContent: tag ? langName(tag) : '' }))));
-  // a family is headed by the name used there, or the reader's own, or its most spoken
-  const first = (e) => (e[0] === chosen.own ? 2 : e[1].includes(reader) ? 1 : 0), word = ([name, t]) => el('span', { textContent: name, lang: t[0], dir: 'auto' });
-  const rows = families.map((f, i) => {
-    const forms = [...f].sort((a, b) => first(b) - first(a) || weight(b[1]) - weight(a[1])), b = el('button', { type: 'button', className: 'family' });
-    b.style.setProperty('--c', chosen.colours[i] < 0 ? 'var(--text)' : `var(--f${Math.min(chosen.colours[i], 4)})`); b.dataset.fam = i; b.ariaExpanded = 'false';
-    const lead = word(forms[0]), also = el('span', { className: 'also' }); lead.className = 'lead';
-    forms.slice(1, 7).forEach((e, k) => also.append(k ? '   ' : '', word(e))); if (forms.length > 7) also.append(`   +${n.format(forms.length - 7)}`);
-    b.append(lead, ...(forms.length > 1 ? [also] : []), el('ul', {}, ...forms.map((e) => el('li', {}, word(e), el('small', { textContent: listOf(e[1]) })))));
-    b.onclick = () => { const o = !b.classList.contains('open'); for (const e of document.querySelectorAll('.family.open')) { e.classList.remove('open'); e.ariaExpanded = 'false'; } b.classList.toggle('open', o); b.ariaExpanded = String(o); focus = o ? i : null; dirty = true; };
-    b.onpointerenter = (e) => { if (e.pointerType === 'mouse' && !document.querySelector('.family.open')) { focus = i; dirty = true; } };
-    b.onpointerleave = (e) => { if (e.pointerType === 'mouse' && !document.querySelector('.family.open')) { focus = null; dirty = true; } };
-    return b;
-  });
-  const few = 6, more = el('button', { type: 'button', className: 'more', textContent: `+${n.format(rows.length - few)}` });
-  more.onclick = () => more.replaceWith(...rows.slice(few));
-  $('elsewhere').replaceChildren(...(rows.length ? [el('h2', { textContent: w.elsewhere }), ...rows.slice(0, few), ...(rows.length > few ? [more] : [])] : []));
-  $('about').textContent = w.about;
-  $('card').hidden = false; $('card').scrollTop = 0;
+/** Which names to show, in what order, by the view the reader chose. */
+function arrange() {
+  const c = chosen; for (const t of c.texts) t.tags.sort(byRank);
+  const others = c.texts.filter((t) => !t.mine).sort((a, b) => byRank(a.tags[0], b.tags[0]));
+  if (view.mode === 'mine' && view.mine.length) {
+    const want = new Set(view.mine); // here a language is shown even if it says the name as it is said there
+    c.rows = c.texts.map((t) => ({ ...t, tags: t.tags.filter((g) => want.has(g)) })).filter((t) => t.tags.length).sort((a, b) => byRank(a.tags[0], b.tags[0]));
+  } else if (view.mode === 'different') { // each name that sounds unlike the one used there, once
+    const seen = new Map(); for (const t of others) if (t.other) { const s = seen.get(t.fam); if (s) s.tags.push(...t.tags); else seen.set(t.fam, { ...t, tags: [...t.tags] }); }
+    c.rows = [...seen.values()];
+  } else c.rows = others;
+  c.varied = others.some((t) => t.other);
+  c.page = 0;
 }
+/** The map slides, and only as far as the answers need. It never comes closer or goes further away. */
+function aim(centre) {
+  const m = room(), out = [0, 0], z = g.put(chosen.v, out), cx = (m.l + m.r) / 2, cy = (m.t + m.b) / 2, { rows, rowH } = size(), unseen = centre || z < 0.25;
+  const spare = (span, need) => Math.max(0, span / 2 - need), tall = rows * rowH / 2 + 16;
+  // room to spare on the screen, and on the ball itself while all of it is in view
+  const dx = Math.min(spare(m.r - m.l, 330), Math.max(0, g.R - 340)), dy = Math.min(spare(m.b - m.t, tall), Math.max(0, g.R * 0.8 - tall));
+  const X = unseen ? cx : clamp(out[0], cx - dx, cx + dx), Y = unseen ? cy : clamp(out[1], cy - dy, cy + dy);
+  if (Math.hypot(X - out[0], Y - out[1]) < 2 && !unseen) return;
+  const to = Object.assign(new Globe(), { x: g.x, y: g.y, R: g.R, lat: clamp(chosen.at[0], -STEEPEST, STEEPEST), lon: chosen.at[1] }); to.aim();
+  for (let i = 0; i < 3; i++) { to.bring(chosen.at, X, Y); to.aim(); }
+  fly({ lat: to.lat, lon: to.lon });
+}
+
+// ── The answers: each word at the end of a line from the place, on the side its language is spoken
+let blooms = []; // the lines on show, and those on their way out
+const size = () => { const m = room(), small = m.r - m.l < 520, rowH = small ? 52 : 56; return { small, rowH, rows: clamp(Math.floor((m.b - m.t - 24) / rowH), 3, small ? 5 : 6) }; };
+const fade = () => { const now = performance.now(); blooms = blooms.filter((b) => !b.gone); for (const b of blooms) b.gone = now; };
+const whereabouts = () => { const o = [0, 0], z = chosen ? g.put(chosen.v, o) : 0; return z > 0.05 ? { X: o[0], Y: o[1], z } : null; };
+function bearing([a, b], [c, d]) { const l = (d - b) * RAD; return (Math.atan2(Math.sin(l) * Math.cos(c * RAD), Math.cos(a * RAD) * Math.sin(c * RAD) - Math.sin(a * RAD) * Math.cos(c * RAD) * Math.cos(l)) / RAD + 360) % 360; }
+function fit(text, font, px, least, wide) { while (px > least && widthOf(text, px, font) > wide) px--; return { px, w: Math.min(wide, widthOf(text, px, font)) }; }
+
+function spread(still = false) {
+  const c = chosen, { small, rowH, rows } = size(), m = room(), plain = face(null), many = rows * 2;
+  c.pages = Math.max(1, Math.ceil(c.rows.length / many)); c.page = clamp(c.page, 0, c.pages - 1); c.per = many;
+  const list = c.rows.slice(c.page * many, (c.page + 1) * many), R = Math.ceil(list.length / 2), L = list.length - R;
+  // clockwise from the north: down the right side, up the left. Turn the ring to whichever start suits the compass best
+  const seats = [...Array.from({ length: R }, (_, i) => ({ side: 1, i, n: R, b: 180 * (i + 0.5) / R })), ...Array.from({ length: L }, (_, i) => ({ side: -1, i: L - 1 - i, n: L, b: 180 + 180 * (i + 0.5) / L }))];
+  const round = list.map((r, order) => ({ r, order, b: homes[r.tags[0]]?.length ? bearing(c.at, homes[r.tags[0]][0]) : 0 })).sort((a, b) => a.b - b.b);
+  let best = 0, least = Infinity;
+  for (let k = 0; k < list.length; k++) { const off = round.reduce((s, e, i) => { const d = Math.abs(e.b - seats[(i + k) % list.length].b); return s + Math.min(d, 360 - d) ** 2; }, 0); if (off < least) { least = off; best = k; } }
+
+  const font = face(c.local[0][1]), name = c.own.slice(0, 2).join(' · '), half = (m.r - m.l) / 2, title = fit(name, font, small ? 21 : 26, 13, half * (small ? 0.75 : 0.8));
+  const middle = title.w / 2 + 14, high = rows * rowH / 2, far = Math.min(half - 10, 330);
+  const words = round.map((e, i) => {
+    const s = seats[(i + best) % list.length], y = (s.i - (s.n - 1) / 2) * rowH, bow = Math.sqrt(Math.max(0, 1 - (y / (high + 14)) ** 2));
+    const x = 34 + (Math.max(middle + 22, small ? 0 : middle + 40) - 34) * bow, wide = far - x, f = face(e.r.tags[0]), w = fit(e.r.text, f, small ? 19 : 23, 12, wide);
+    const heard = latin() ? say(e.r.text, e.r.tags[0], c.chinese ? null : han) : null, more = e.r.tags.length;
+    const notes = [2, 1].flatMap((n) => { const l = e.r.tags.slice(0, n).map(langName).join(', ') + (more > n ? ` +${more - n}` : ''); return heard ? [`${l} ≈ ${heard}`, l] : [l]; }).filter((v, i, a) => a.indexOf(v) === i);
+    if (heard) notes.sort((a, b) => b.includes('≈') - a.includes('≈'));
+    const noteWide = Math.min(half - 8, far + 30) - x, note = notes.find((n) => widthOf(n, 13, plain) <= noteWide) ?? notes.at(-1);
+    return { ...e.r, order: e.order, heard, side: s.side, x: s.side * x, y: y - 6, px: w.px, tw: w.w, font: f, note, w: Math.max(w.w, Math.min(noteWide, widthOf(note, 13, plain))) };
+  });
+  c.fan = { w: far + 10, h: Math.max(60, high + 6) };
+  if (still) blooms = blooms.filter((b) => b.gone); else fade();
+  blooms.push({ words, name, font, title, middle, v: c.v, w: c.fan.w, h: c.fan.h, born: performance.now() - (still || calm.matches ? 1e5 : tween ? -tween.ms * 0.6 : -80), gone: 0 });
+  dirty = true; pager();
+}
+const latin = () => scriptOf(langName(chosen.reader)) === 'Latn' || scriptsFor(x.lang)[0] === 'Latn';
+const PACE = 240, GROW = 620; // one word after another
+const nowOf = (b, now) => (b.gone ? 1 - clamp((now - b.gone) / 220, 0, 1) : 1);
+
+/** The map pales behind the answers. */
+function veil(now) {
+  let moving = false; blooms = blooms.filter((b) => !b.gone || now - b.gone < 220);
+  const o = [0, 0]; let most = 0, on = null;
+  for (const b of blooms) { const a = nowOf(b, now) * step(0, 500, now - b.born) * step(0.05, 0.3, g.put(b.v, o)); if (b.gone || now - b.born < 500) moving = true; if (a > most) { most = a; on = { b, X: o[0], Y: o[1] }; } }
+  if (!on) return moving;
+  const r = Math.hypot(on.b.w, on.b.h) * 1.1, wash = ctx.createRadialGradient(on.X, on.Y, 0, on.X, on.Y, r), hex = (a) => ink.glaze + Math.round(a * most * 255).toString(16).padStart(2, '0');
+  wash.addColorStop(0, hex(0.9)); wash.addColorStop(0.6, hex(0.8)); wash.addColorStop(1, hex(0.25));
+  ctx.save(); ctx.beginPath(); ctx.arc(g.x, g.y, g.R, 0, 7); ctx.clip(); ctx.fillStyle = wash; ctx.fillRect(0, 0, W, H); ctx.restore();
+  return moving;
+}
+function fans(now) {
+  let moving = false; const o = [0, 0];
+  for (const b of blooms) {
+    const age = now - b.born, a = nowOf(b, now) * step(0.05, 0.3, g.put(b.v, o)); if (age < PACE * b.words.length + GROW || b.gone) moving = true;
+    if (a <= 0 || age < 0) continue;
+    ctx.save(); ctx.translate(o[0], o[1]);
+    // on the ball in ink; past its edge, over the dark room, in light
+    const ball = () => { ctx.beginPath(); ctx.arc(g.x - o[0], g.y - o[1], g.R, 0, 7); };
+    ctx.save(); ball(); ctx.clip(); lines(b, age, a, ink.ink, ink.red, ink.pale, ink.line); ctx.restore();
+    if (reach() > 1) { ctx.save(); ball(); ctx.rect(-o[0], -o[1], W, H); ctx.clip('evenodd'); lines(b, age, a, ink.text, ink.redlit, ink.soft, ink.soft); ctx.restore(); }
+    // the place's own name, on a label as an old map would have it
+    const { w, px } = b.title, h = px * 1.55, t = step(0, 260, age);
+    ctx.globalAlpha = a * t; ctx.beginPath(); ctx.roundRect(-b.middle, -h / 2, b.middle * 2, h, 4); ctx.fillStyle = ink.ink; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = `${px}px ${b.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(b.name, 0, px * 0.04, w + 2);
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1; ctx.textAlign = 'center'; return moving;
+}
+function lines(b, age, a, main, other, note, rule) {
+  for (const w of b.words) {
+    const t = clamp((age - 200 - w.order * PACE) / GROW, 0, 1); if (t <= 0) continue;
+    const s = 1 - (1 - t) ** 3, on = a * (focus && focus.text && focus.text !== w.text ? 0.2 : 1), X = w.x - w.side * 9, Y = w.y + 1, colour = w.other ? other : main;
+    // out of the place toward its height, then level into the word
+    const P = (u) => { const v = 1 - u, k1 = 3 * v * v * u, k2 = 3 * v * u * u, k3 = u ** 3; return [k1 * X * 0.12 + k2 * X * 0.55 + k3 * X, k1 * Y * 0.75 + k2 * Y + k3 * Y]; };
+    ctx.beginPath(); ctx.moveTo(0, 0); for (let i = 1; i <= 26; i++) ctx.lineTo(...P((i / 26) * s));
+    ctx.globalAlpha = on * 0.85; ctx.strokeStyle = w.other ? other : rule; ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(...P(s), 2.2, 0, 7); ctx.fillStyle = w.other ? other : rule; ctx.fill();
+    ctx.globalAlpha = on * step(0.45, 1, t); ctx.textAlign = w.side > 0 ? 'left' : 'right'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = colour; ctx.font = `${w.px}px ${w.font}`; ctx.fillText(w.text, w.x, w.y, w.tw + 2);
+    ctx.fillStyle = note; ctx.font = `13px ${face(null)}`; ctx.fillText(w.note, w.x, w.y + w.px * 0.45 + 12, w.w + 2);
+  }
+}
+/** The word under this point, 'own' for the place's label, or null. */
+function wordAt(PX, PY) {
+  const c = whereabouts(), b = blooms.find((b) => !b.gone); if (!c || !b || !chosen) return null;
+  const X = PX - c.X, Y = PY - c.Y;
+  if (Math.abs(X) < b.middle + 4 && Math.abs(Y) < b.title.px) return 'own';
+  return b.words.find((w) => (X - w.x) * w.side > -12 && (X - w.x) * w.side < w.w + 8 && Y > w.y - 17 && Y < w.y + 33) ?? null;
+}
+
+// ── The panel
+const figure = (n, [one, several]) => el('div', {}, el('dd', { textContent: new Intl.NumberFormat(x.lang).format(n) }), el('dt', { textContent: n === 1 ? one : several }));
+const big = (n) => new Intl.NumberFormat(x.lang, n >= 1e6 ? { notation: 'compact', maximumFractionDigits: 1 } : {}).format(n);
+const TRIES = [[3369157, 'Cape Town'], [2761369, 'Wien'], [264371, 'Αθήνα'], [170654, 'دمشق'], [1850147, '東京'], [2640729, 'Oxford']]; // much-named places to begin with
+function home() {
+  $('world').replaceChildren(...(x.totals.names ? [[x.totals.places, w.places], [x.totals.names, w.names], [x.totals.languages, w.languages]].map(([n, t]) => el('div', {}, el('dd', { textContent: big(n) }), el('dt', { textContent: t }))) : []));
+  $('tries').replaceChildren(...TRIES.map(([id, name]) => { const b = el('button', { type: 'button', textContent: name, dir: 'auto' }); b.onclick = async () => { const p = await x.byId(id); if (p) choose(p, { centre: true }); }; return b; }));
+}
+function card() {
+  const c = chosen, tongues = new Set(c.texts.flatMap((t) => t.tags));
+  $('there').replaceChildren(...c.own.map((n) => el('p', { className: 'own' }, el('b', { textContent: n, dir: 'auto', lang: c.local.find((l) => l[0] === n)[1] ?? '' }), el('small', { textContent: listOf(c.local.filter((l) => l[0] === n && l[1]).map((l) => l[1])) }))));
+  $('counts').replaceChildren(figure(c.own.length, w.endonym), figure(c.texts.filter((t) => !t.mine).length, w.exonym), figure(tongues.size, [w.languages, w.languages]));
+  $('about').textContent = w.about; $('different').disabled = !c.varied; picker(); pager();
+}
+function pager() {
+  const c = chosen; if (!c?.per) return; const n = new Intl.NumberFormat(x.lang), from = c.page * c.per;
+  const mode = view.picking || (view.mode === 'mine' && view.mine.length) ? 'pick' : view.mode === 'different' && c.varied ? 'different' : 'spoken';
+  for (const id of ['spoken', 'different', 'pick']) $(id).setAttribute('aria-pressed', String(id === mode));
+  $('range').textContent = c.rows.length > c.per ? `${n.format(from + 1)}–${n.format(Math.min(c.rows.length, from + c.per))} / ${n.format(c.rows.length)}` : n.format(c.rows.length);
+  $('prev').hidden = $('next').hidden = c.pages < 2; $('prev').disabled = c.page === 0; $('next').disabled = c.page === c.pages - 1;
+  $('languages').hidden = !view.picking;
+  $('names').replaceChildren(...c.rows.slice(from, from + c.per).map((r) => {
+    const word = blooms.at(-1)?.words.find((v) => v.text === r.text), li = el('li', { className: r.other ? 'other' : '' }, el('b', { textContent: r.text, lang: r.tags[0], dir: 'auto' }), el('small', { textContent: (word?.heard ? `≈ ${word.heard} · ` : '') + listOf(r.tags.slice(0, 12)) + (r.tags.length > 12 ? ` +${n.format(r.tags.length - 12)}` : '') }));
+    li.onpointerenter = () => { focus = word ?? null; dirty = true; }; li.onpointerleave = () => { focus = null; dirty = true; };
+    return li;
+  }));
+}
+function picker() {
+  $('languages').replaceChildren(...[...x.languages].sort(byRank).map((t) => {
+    const b = el('button', { type: 'button', textContent: langName(t) }); b.setAttribute('aria-pressed', String(view.mine.includes(t)));
+    b.onclick = () => { const on = !view.mine.includes(t); view.mine = on ? [...view.mine, t] : view.mine.filter((v) => v !== t); view.mode = view.mine.length ? 'mine' : 'spoken'; b.setAttribute('aria-pressed', String(on)); keep(); arrange(); spread(); };
+    return b;
+  }));
+}
+const show = (mode) => () => { view.mode = mode; view.picking = false; keep(); arrange(); spread(); };
+$('spoken').onclick = show('spoken'); $('different').onclick = show('different');
+$('pick').onclick = () => { view.picking = !view.picking; if (view.mine.length && view.mode !== 'mine') { view.mode = 'mine'; keep(); arrange(); spread(); } else pager(); if (view.picking) tall(true); };
+const turn = (d) => () => { chosen.page += d; focus = null; tip(); spread(); };
+$('prev').onclick = turn(-1); $('next').onclick = turn(1);
+function tall(on) { document.body.classList.toggle('tall', on); $('tall').setAttribute('aria-expanded', String(on)); }
+$('tall').onclick = () => tall(!document.body.classList.contains('tall'));
 
 // ── Hands on the globe
 const held = new Map(); let glide = null, trail = [], start = null, pinch = 0, grip = null;
@@ -297,7 +416,7 @@ function markAt(PX, PY, slack = 3) { // which name is under this point, lying as
   return best;
 }
 function zoomBy(f, X = g.x, Y = g.y) {
-  const s = seat(), next = clamp(zoom * f, 0.85, chosen ? 9 : 2600 / (s.fit * RAD));
+  const s = seat(), next = clamp(zoom * f, 0.85, 2600 / (s.fit * RAD));
   if (next === zoom) return;
   tween = null; const under = g.under(X, Y); zoom = next; g.R = s.fit * zoom;
   if (under) g.bring(under, X, Y); // what is under the fingers stays under them
@@ -317,7 +436,7 @@ canvas.addEventListener('pointermove', (e) => {
     if (pinch) zoomBy(d / pinch, X, Y); pinch = d; return;
   }
   if (start && Math.hypot(q[0] - start[0], q[1] - start[1]) < 5) return;
-  if (start) { start = null; if (hover) { hover = null; } tip(); }
+  if (start) { start = null; hover = null; focus = null; tip(); }
   held.set(e.pointerId, q);
   const lat = g.lat, lon = g.lon;
   if (grip) g.bring(grip, ...q); // the spot you took hold of stays under your finger
@@ -334,41 +453,36 @@ const lift = (e) => {
   if (e.type === 'pointerup' && tapped) tap(e); else moved();
 };
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
-canvas.addEventListener('wheel', (e) => { e.preventDefault(); spin = false; glide = null; zoomBy(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016) * (e.deltaMode ? 18 : 1)), e.clientX, e.clientY); }, { passive: false });
-canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; tip(); dirty = true; } });
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); spin = false; glide = null; focus = null; tip(); zoomBy(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016) * (e.deltaMode ? 18 : 1)), e.clientX, e.clientY); }, { passive: false });
+canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; focus = null; tip(); dirty = true; } });
 
-/** With a place chosen, a touch on one of its names says who calls it that; a touch anywhere else lets it go. */
+/** With a place chosen, a touch on one of its words says who uses it, a touch on another place turns to that, and a touch anywhere else lets go. */
 async function tap(e) {
-  const m = markAt(...point(e), e.pointerType === 'mouse' ? 3 : 10);
-  if (chosen) {
-    if (m?.l.main) return;
-    if (!m?.l.entry) return release();
-    focus = m.l.entry.fam; tip(m); dirty = true;
-    if (!narrow()) document.querySelector(`.family[data-fam="${focus}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    return;
-  }
+  const [X, Y] = point(e), slack = e.pointerType === 'mouse' ? 3 : 10, word = wordAt(X, Y);
+  if (word) { if (word !== 'own') { focus = focus === word ? null : word; tip(focus); dirty = true; } return; }
+  const m = markAt(X, Y, slack);
   if (m) return choose(m.l.land ?? m.l.place);
-  const at = g.under(...point(e));
+  if (chosen) return release();
+  const at = g.under(X, Y);
   if (!at || g.R * RAD < 25) return; // from far off, only a name will do
   const near = await x.at(...at, { nearKm: Math.min(150, 30 / g.R * 6371) }); // closer by, the place nearest the finger
   if (near && !chosen) choose(near.place);
 }
 function look(e) {
-  const m = markAt(...point(e)), key = m?.key ?? null;
-  canvas.classList.toggle('over', !!m);
+  const word = wordAt(...point(e)), m = word ? null : markAt(...point(e)), key = word ? word.text ?? word : m?.key ?? null;
+  canvas.classList.toggle('over', !!m || !!word?.text);
   if (key === hover) return;
-  hover = key; dirty = true;
-  if (chosen && !document.querySelector('.family.open')) focus = m?.l.entry?.fam ?? null;
-  tip(m);
+  hover = key; focus = word?.text ? word : null; dirty = true;
+  tip(focus ?? m);
 }
-/** Under a name: what the reader calls it, or who says it. */
+/** Under a name on the map, what the reader calls it; under a word, everyone who uses it. */
 function tip(m) {
-  const t = $('tip'), l = m?.l; let text = '';
-  if (l?.entry) text = listOf(l.entry.tags.slice(0, 5)) + (l.entry.tags.length > 5 ? ' +' + (l.entry.tags.length - 5) : ''); else if (l?.land) text = l.land.mine; else if (l?.place) text = l.place.name;
-  if (l && !l.entry && fold(text) === fold(l.text)) text = '';
-  t.hidden = !text; if (!text) return;
+  const t = $('tip'), l = m?.l; let text = '', X, Y;
+  if (m?.tags) { if (m.tags.length > 1) text = listOf(m.tags.slice(0, 9)) + (m.tags.length > 9 ? ' +' + (m.tags.length - 9) : ''); const c = whereabouts(); if (c) { X = c.X + (m.x + (m.side * m.w) / 2); Y = c.Y + m.y + 24; } }
+  else if (l) { text = l.land ? l.land.mine : l.place.name; if (fold(text) === fold(l.text)) text = ''; X = m.X; Y = m.Y + (l.dot ? 10 : l.size * 0.75); }
+  t.hidden = !text || X === undefined; if (t.hidden) return;
   t.textContent = text; const half = t.offsetWidth / 2 + 8;
-  t.style.left = clamp(m.X, half, W - half) + 'px'; t.style.top = Math.min(H - 40, m.Y + (l.dot ? 10 : l.size * 0.75)) + 'px';
+  t.style.left = clamp(X, half, W - half) + 'px'; t.style.top = Math.min(H - 40, Y) + 'px';
 }
 canvas.addEventListener('keydown', (e) => {
   const d = 90 / g.R / RAD, k = { ArrowLeft: [0, -d], ArrowRight: [0, d], ArrowUp: [d, 0], ArrowDown: [-d, 0] }[e.key];
@@ -424,11 +538,11 @@ async function speak(tag) {
   spoken ??= await json('map/spoken.json');
   langName = (t) => (tag === mine ? null : names.of(t)) ?? spoken[mine][spoken.tags.indexOf(t)] ?? t;
   document.documentElement.lang = mine; document.dir = ['Arab', 'Hebr', 'Thaa'].includes(scriptsFor(mine)[0]) ? 'rtl' : 'ltr';
-  $('ask').textContent = w.ask; q.placeholder = w.find; q.setAttribute('aria-label', w.find); canvas.setAttribute('aria-label', 'Exonym');
+  $('ask').textContent = w.ask; $('spoken').textContent = w.spoken; $('different').textContent = w.different; $('pick').textContent = w.pick; q.placeholder = w.find; q.setAttribute('aria-label', w.find); canvas.setAttribute('aria-label', 'Exonym');
   $('here').textContent = w.here; $('lang').setAttribute('aria-label', w.reading); $('back').setAttribute('aria-label', w.back); $('back').title = w.back;
   cities = (await x.cities()).sort((a, b) => b.pop * (b.rank === 2 ? 3 : 1) - a.pop * (a.rank === 2 ? 3 : 1)); towns = []; townsAt = null; edition++;
   if (lands.length) plainLands();
-  if (chosen) card();
+  home(); if (chosen) { widths.clear(); arrange(); card(); }
   resize(); moved();
 }
 function languageList() {
@@ -452,9 +566,9 @@ readInk(); resize();
 g.lon = -new Date().getTimezoneOffset() / 4; g.lat = 24;
 const shaped = need(1).then((land) => { if (land && paint) { const across = seat().fit * dpr * 2 * Math.PI; paint.shape(land, across > 2600 ? 4096 : 2048); } dirty = true; document.body.classList.add('ready'); });
 $('ball').addEventListener('webglcontextlost', (e) => { e.preventDefault(); paint = null; dirty = true; });
-const ready = Promise.all([json('map/lands.json').then((d) => { spots = d; }), json('map/languages.json').then((d) => { homes = d; }), x.lands(), speak(params.get('lang') ?? remembered ?? navigator.languages[0] ?? 'en')]);
+const ready = Promise.all([json('map/lands.json').then((d) => { spots = d; }), json('map/languages.json').then((d) => { homes = d; }), json('map/han.json').then((d) => { han = d; }), x.lands(), speak(params.get('lang') ?? remembered ?? navigator.languages[0] ?? 'en')]);
 await shaped; requestAnimationFrame(frame);
-const known = (await ready)[2]; // not drawn until each has its spot
+const known = (await ready).find(Array.isArray); // not drawn until each has its spot
 for (const c of known) {
   const s = spots[c.iso], own = c.local.map((l) => l[0]); c.own1 = own[0] ?? c.families[0]?.[0][0]; c.own2 = own[1] && fold(own[1]) !== fold(own[0]) ? own.slice(0, 2).join(' · ') : null; c.own = c.own2 ?? c.own1;
   if (s) { [c.lat, c.lon, c.size] = s; c.v = vec(c.lat, c.lon); }

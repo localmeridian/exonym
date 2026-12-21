@@ -20,3 +20,27 @@ export const WORDS = {
   'zh-Hans': W('人们怎么称呼自己住的地方？别人又怎么称呼它？', '用任何语言查找地名', '当地人的叫法', '你的叫法', '我的位置', '显示语言', '当地人怎么叫', '别处的人怎么叫', '返回地球仪', '语言', '名称', '写法', '还没有叫这个名字的地方', '名称按读音而非来源归类。地图只画海岸线，不画边界，也不表示任何地方属于谁。地名来自 GeoNames（CC BY 4.0）和 Wikidata，海岸线来自 Natural Earth。'),
   'zh-Hant': W('人們怎麼稱呼自己住的地方？別人又怎麼稱呼它？', '用任何語言尋找地名', '當地人的叫法', '你的叫法', '我的位置', '顯示語言', '當地人怎麼叫', '別處的人怎麼叫', '返回地球儀', '語言', '名稱', '寫法', '還沒有叫這個名字的地方', '名稱依讀音而非來源歸類。地圖只畫海岸線，不畫邊界，也不表示任何地方屬於誰。地名來自 GeoNames（CC BY 4.0）與 Wikidata，海岸線來自 Natural Earth。'),
 };
+
+// How the names of a place are shown, and counted: [one, several]
+const V = (spoken, different, pick, endo, endos, exo, exos, places) => ({ spoken, different, pick, endonym: [endo, endos], exonym: [exo, exos], places });
+const MORE = {
+  en: V('Most spoken', 'Most different', 'Choose languages', 'Endonym', 'Endonyms', 'Exonym', 'Exonyms', 'Places'),
+  es: V('Más hablados', 'Más distintos', 'Elegir idiomas', 'Endónimo', 'Endónimos', 'Exónimo', 'Exónimos', 'Lugares'),
+  fr: V('Les plus parlées', 'Les plus différents', 'Choisir les langues', 'Endonyme', 'Endonymes', 'Exonyme', 'Exonymes', 'Lieux'),
+  de: V('Meistgesprochen', 'Am verschiedensten', 'Sprachen wählen', 'Endonym', 'Endonyme', 'Exonym', 'Exonyme', 'Orte'),
+  pt: V('Mais faladas', 'Mais diferentes', 'Escolher línguas', 'Endônimo', 'Endônimos', 'Exônimo', 'Exônimos', 'Lugares'),
+  it: V('Più parlate', 'Più diversi', 'Scegli le lingue', 'Endonimo', 'Endonimi', 'Esonimo', 'Esonimi', 'Luoghi'),
+  nl: V('Meest gesproken', 'Meest afwijkend', 'Talen kiezen', 'Endoniem', 'Endoniemen', 'Exoniem', 'Exoniemen', 'Plaatsen'),
+  pl: V('Najpopularniejsze', 'Najbardziej odmienne', 'Wybierz języki', 'Endonim', 'Endonimy', 'Egzonim', 'Egzonimy', 'Miejsca'),
+  ru: V('Самые распространённые', 'Самые непохожие', 'Выбрать языки', 'Эндоним', 'Эндонимы', 'Экзоним', 'Экзонимы', 'Места'),
+  ar: V('الأكثر تحدثًا', 'الأكثر اختلافًا', 'اختر اللغات', 'اسم محلي', 'أسماء محلية', 'اسم أجنبي', 'أسماء أجنبية', 'أماكن'),
+  hi: V('सबसे ज़्यादा बोली जाने वाली', 'सबसे अलग', 'भाषाएँ चुनें', 'स्थानीय नाम', 'स्थानीय नाम', 'बाहरी नाम', 'बाहरी नाम', 'जगहें'),
+  id: V('Paling banyak dituturkan', 'Paling berbeda', 'Pilih bahasa', 'Endonim', 'Endonim', 'Eksonim', 'Eksonim', 'Tempat'),
+  tr: V('En çok konuşulanlar', 'En farklılar', 'Dil seç', 'Endonim', 'Endonim', 'Egzonim', 'Egzonim', 'Yer'),
+  th: V('คนพูดมากที่สุด', 'ต่างที่สุด', 'เลือกภาษา', 'ชื่อท้องถิ่น', 'ชื่อท้องถิ่น', 'ชื่อที่คนอื่นเรียก', 'ชื่อที่คนอื่นเรียก', 'สถานที่'),
+  ja: V('話者の多い順', '違いの大きい順', '言語を選ぶ', '内名', '内名', '外名', '外名', '場所'),
+  ko: V('많이 쓰는 언어', '가장 다른 이름', '언어 선택', '현지 이름', '현지 이름', '외부 이름', '외부 이름', '장소'),
+  'zh-Hans': V('使用最多', '差别最大', '选择语言', '内名', '内名', '外名', '外名', '地点'),
+  'zh-Hant': V('使用最多', '差別最大', '選擇語言', '內名', '內名', '外名', '外名', '地點'),
+};
+for (const k in WORDS) Object.assign(WORDS[k], MORE[k]);

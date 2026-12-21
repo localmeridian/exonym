@@ -16,6 +16,7 @@ const MAIN = {
   CH: 'de', ...by('CH', { fr: 'VD NE JU GE FR VS', it: 'TI' }),
   CA: 'en', 'CA.10': 'fr',
   ES: 'es', ...by('ES', { ca: '56 07', gl: '58' }),
+  ZA: 'en', ...by('ZA', { zu: '02 06 07', xh: '05', af: '11 08' }), // by the home language of most in each province
   LU: 'lb', NO: 'nb', SJ: 'nb', ME: 'sr-Latn', XK: 'sq', KM: 'fr', TD: 'fr', DJ: 'fr', PH: 'tl', TL: 'pt', PW: 'en', VA: 'it', BI: 'fr', RW: 'rw', MG: 'mg', AW: 'nl',
 };
 function by(cc, langs) {
@@ -25,6 +26,7 @@ function by(cc, langs) {
 // Further languages at home in a whole country or region, beyond what Wikidata records place by place.
 const ALSO = {
   NZ: ['mi'], IE: ['ga'], 'GB.WLS': ['cy'], 'GB.SCT': ['gd'], 'GB.NIR': ['ga'], 'FR.53': ['br'], 'FR.94': ['co'], 'FI.19': ['se'], 'US.HI': ['haw'],
+  ZA: ['en', 'af'], 'ZA.11': ['en', 'xh'], 'ZA.02': ['en'],
   LU: ['fr', 'de'], IL: ['ar'], CY: ['tr'], BY: ['ru'], KZ: ['ru'], KG: ['ru'], AF: ['fa', 'ps'], LK: ['si', 'ta'], RS: [], 'ES.56': ['es'], 'ES.07': ['es'], 'ES.58': ['es'],
   'ES.59': ['eu'], 'ES.32': ['eu'], 'ES.60': ['ca'], 'BE.BRU': ['nl'], 'CH.FR': ['de'], 'CH.VS': ['de'], 'CH.GR': ['rm'], 'CN.14': ['zh-Hans'], 'CN.13': ['zh-Hans'],
   'IN.12': ['hi'], 'UA.11': ['ru', 'crh'], 'GE.02': ['ab'], MA: [], GL: ['da'], FO: ['da'], PY: ['gn'],
