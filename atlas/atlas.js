@@ -136,7 +136,7 @@ function answers(R) {
 const shown = new Map(); // key → a name on the ball, coming or going
 let marks = [], last = 0, focus = null, hover = null;
 let wave = { from: [0, 0, 1], start: -1e9, on: false }; // the ring that runs out from a place as it is chosen, or let go
-const LAPSE = 2300;
+const LAPSE = 3000;
 const smooth = (t) => t * t * t * (t * (6 * t - 15) + 10);
 
 function frame(now) {
@@ -242,9 +242,9 @@ async function choose(p, { push = true } = {}) {
   const before = chosen ? chosen.before : zoom;
   chosen = { p, at: [at[0], at[1]], own: local[0][0], ownTag: local[0][1], local, families: all.families, colours, entries, before };
   focus = null; hover = null; tip(); edition++;
-  wave = { from: vec(...at), start: performance.now() + (calm.matches ? 0 : 250), on: true };
   document.body.classList.add('chosen'); card();
   fly({ lat: at[0], lon: at[1], zoom: clamp(zoom, 1, 1.5) });
+  wave = { from: vec(...at), start: tween.start + tween.ms * 0.55, on: true }; // it sets out as the place comes round
   if (push) history.pushState(null, '', '#' + p.id);
   document.title = `${chosen.own} · Exonym`;
 }
