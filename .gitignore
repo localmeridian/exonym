@@ -2,6 +2,5 @@ raw/
 node_modules/
 dist/
 out/
-.wrangler/
 .DS_Store
 .claude/

@@ -16,7 +16,7 @@ Exonym puts all the places on **one line** that stays close to itself on the gro
 
 ## Choosing names
 
-- GeoNames says which places exist. Each has at most one Wikidata item, which must be called what GeoNames calls the place, or be widely written about. Links can be wrong on either side (Geneva's led to an office in Geneva), so both sides' links are tried, and then an item of the same name close by.
+- GeoNames says which places exist. Each has at most one Wikidata item, since one wrong item spoils every name it gives. The candidates are the items that say they are that place, the item GeoNames names, the item of the Wikipedia article GeoNames links to, and, where these are missing, obscure or never called what the place is called, an item of the same name close by (`tools/nearby.mjs`). An item that uses the place's name comes before one that doesn't, then one with an article link, then the one most wikis write about. Links can be wrong on either side: Geneva's led to an office in Geneva, Bandung's to a university. Checked against 111,000 places whose item is known, the nearest of the same name differs in 4% within 2 km, almost always the municipality for its village; the audit asks about what still looks wrong.
 - For each language: our corrections, then the title of the place's Wikipedia article in that language, which people who write in it have read and argued over. Where there is no article, the Wikidata label if the place is well known or GeoNames agrees, then GeoNames' preferred name, and then what is left. Names marked historic or colloquial are kept for search, and never shown.
 - Labels are cleaned of what belongs to an encyclopedia: "(Spain)", ", Illinois", "Municipality of", 市. "City" stays where it tells a city from its country, or is part of its name.
 - Which languages are local to a place comes from GeoNames, from Wikidata's official languages of the region, and from a table of our own in `tools/local.mjs`.
@@ -27,17 +27,19 @@ We follow what the large map services do. Countries are called what Unicode CLDR
 
 ## The atlas
 
-Every word on the globe is a name from the data, and the interface is in 18 languages. When a place is chosen, the globe opens from a sphere into a map of the whole world centred on that place: an azimuthal projection with r = sin(kc)/k, where k goes from 1 (a globe) to ½ (Lambert's equal-area map). Each language's name is written where that language is spoken. A language is given one spot, or a few for one spoken on several continents; it is a place to write a word, and not a claim about where its speakers live or belong.
+It is a globe, and stays one: an orthographic view of a rigid ball, north up. The spot you take hold of stays under your finger. Every word on it is a name from the data, lying on the ground it names, and the interface is in 18 languages. Which names are written depends only on how close you are, never on how the ball is turned, so nothing flickers or changes places as it moves; from far off there are few, and more come as you come closer.
+
+When a place is chosen, a ring runs out from it across the world, and each land's name gives way to that land's word for the place. From far off only the most spoken languages and the names that really differ are written. A touch anywhere else lets the place go. Each language's name is written where that language is spoken. A language is given one spot, or a few for one spoken on several continents, and its word may move a little to find room; it is a place to write a word, and not a claim about where its speakers live or belong.
 
 Ink is the name used there. A colour is a different name. Names are grouped by how they sound (consonants by where the mouth makes them, vowels counting for little), so Wien and Vienna are one, and Bécs another. That is a rule of thumb, and the atlas says so.
 
-It has no libraries: a canvas, about 600 lines, and coastlines of 11, 87 or 533 KB, by how close you look.
+It has no libraries. The ball is painted by a small WebGL shader: white glaze, a blue wash that pools at the coasts, and the lines engravers drew along a shore, which come from each point's distance to the nearest coast, worked out once on the graphics chip. The words are a canvas laid over it, and without WebGL the canvas draws the land too. Coastlines are 11, 87 or 533 KB, by how close you look.
 
 ## A release
 
 1. `npm run fetch -- --fresh`, `npm run build`, an audit round if there is time for one, `npm test`.
 2. `node tools/release.mjs v0.2.0` packs the library and data, and names the file and its hash in `data/VERSION`.
 3. Commit, tag, and publish the archive with the release: `gh release create v0.2.0 raw/release/exonym-v0.2.0.tar.gz`.
-4. Push. Cloudflare runs `build.sh`, which downloads the release, checks its hash, and puts the atlas at localmeridian.net/exonym.
+4. Push. GitHub Pages (`.github/workflows/pages.yml`) runs `build.sh`, which downloads the release, checks its hash, and puts the atlas at localmeridian.github.io/exonym.
 
 Neither source keeps its old versions, so each archive carries `SNAPSHOT.json`, with the date and hash of every file it was built from.

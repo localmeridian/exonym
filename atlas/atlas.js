@@ -1,11 +1,13 @@
 import { open, distance, fold, keysOf, matchLang, scriptOf, scriptsFor } from './lib/exonym.js';
-import { Globe, vec } from './globe.js';
+import { Globe, STEEPEST, between, painter, vec } from './globe.js';
 import { WORDS } from './words.js';
 
 const $ = (id) => document.getElementById(id), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const RAD = Math.PI / 180, calm = matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = $('globe'), ctx = canvas.getContext('2d');
+let paint = null; try { paint = painter($('ball')); } catch (e) { console.warn(e); }
 const json = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), step = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 // The data was replaced while this page was open: start again with the new
 addEventListener('unhandledrejection', (e) => { if (e.reason?.code === 'stale') location.reload(); });
@@ -15,212 +17,194 @@ const params = new URLSearchParams(location.search);
 const remembered = (() => { try { return localStorage.getItem('exonym.lang'); } catch { return null; } })();
 const wants = [params.get('lang'), remembered, ...navigator.languages].filter(Boolean);
 const x = await open({ base: 'data/', lang: wants });
-let w, spoken, langName, whose = 'local';
+let w, spoken, langName;
 
 const FACE = { ja: '"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP"', 'zh-Hans': '"Songti SC","Noto Serif CJK SC",SimSun', 'zh-Hant': '"Songti TC","Noto Serif CJK TC",PMingLiU', ko: 'AppleMyungjo,"Nanum Myeongjo","Noto Serif CJK KR",Batang' };
 FACE.yue = FACE['zh-Hant']; FACE.bo = FACE.dz = 'Kailasa,Kokonor,"Noto Serif Tibetan","Microsoft Himalaya"';
 const face = (tag) => `${tag === 'bo' || tag === 'dz' ? '' : 'Gentium,'}${FACE[tag] ? FACE[tag] + ',' : ''}"Hiragino Mincho ProN","Songti SC","Noto Serif","Noto Naskh Arabic","Geeza Pro",serif`;
 
-// ── The look, from the stylesheet, so light and dark come for free
+// ── The look, from the stylesheet
 let ink = {};
-function readInk() { const s = getComputedStyle(document.documentElement), v = (n) => s.getPropertyValue('--' + n).trim(); ink = { page: v('page'), sea: v('sea'), land: v('land'), coast: v('coast'), ink: v('ink'), quiet: v('quiet'), line: v('line'), fam: [0, 1, 2, 3, 4, 5].map((i) => v('f' + i)), rest: v('rest') }; }
-const hue = (c) => (c < 0 ? ink.ink : ink.fam[c] ?? ink.rest);
-const hueVar = (c) => (c < 0 ? 'var(--ink)' : `var(--${c < 6 ? 'f' + c : 'rest'})`);
+function readInk() {
+  const s = getComputedStyle(document.documentElement), v = (n) => s.getPropertyValue('--' + n).trim(), rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  ink = { ink: v('ink'), land: v('landname'), line: v('line'), glaze: v('glaze'), wash: v('wash'), page: v('page'), hot: v('g0'), fam: [0, 1, 2, 3, 4].map((i) => v('g' + i)) };
+  ink.gl = Object.fromEntries(['page', 'glaze', 'wash', 'pool', 'line'].map((k) => [k, rgb(v(k))]));
+}
+const hue = (c) => (c < 0 ? ink.ink : ink.fam[Math.min(c, 4)]);
 
 // ── The camera
 const g = new Globe();
 let W = 0, H = 0, dpr = 1, dirty = true, tween = null, spin = !calm.matches, zoom = 1;
-const cam = { lat: 18, lon: 10, k: 1, lens: 1, R: 300, x: 0, y: 0 };
-let chosen = null; // { place | land, local, entries, families, at: [lat, lon] }
-
+let chosen = null; // { p, own, ownTag, local, families, colours, entries, at }
 const narrow = () => W <= 760;
-/** Where the globe sits and how big it is: closed, or open with a card beside (or below) it. */
-function seat(isOpen) {
-  if (narrow()) return isOpen ? { x: W / 2, y: 100 + (H * 0.58 - 100) / 2, fit: Math.min(W / 2 - 8, (H * 0.58 - 100) / 2 - 4) } : { x: W / 2, y: H * 0.56, fit: Math.min(W * 0.47, H * 0.34) };
-  if (isOpen) { const card = Math.min(400, W * 0.34), rtl = document.dir === 'rtl'; return { x: rtl ? (W - card) / 2 : card + (W - card) / 2, y: H / 2 + 14, fit: Math.min((W - card) / 2 - 30, H / 2 - 56) }; }
-  return { x: W / 2, y: H * 0.51, fit: Math.min(W * 0.44, H * 0.43) };
+/** Where the ball sits and how big it is. It is the same whether or not a place is chosen: nothing jumps. */
+function seat() {
+  if (narrow()) return { x: W / 2, y: 56 + Math.min(W / 2 - 14, H * 0.27), fit: Math.min(W / 2 - 14, H * 0.27) };
+  const side = Math.min(440, W * 0.36);
+  return { x: document.dir === 'rtl' ? (W - side) / 2 : side + (W - side) / 2, y: H / 2, fit: Math.min((W - side) / 2 - 28, H / 2 - 30) };
 }
-function home() { const s = seat(!!chosen); return chosen ? { k: 0.5, lens: 0.8, R: s.fit / 2 * zoom, x: s.x, y: s.y } : { k: 1, lens: 1, R: s.fit * zoom, x: s.x, y: s.y }; }
-function apply(c, to = g) { to.lat = c.lat; to.lon = c.lon; to.k = c.k; to.lens = c.lens; to.R = c.R; to.x = c.x; to.y = c.y; to.aim(); }
-const smooth = (t) => t * t * t * (t * (6 * t - 15) + 10);
-function fly(to, ms = 1500) {
-  to = { ...cam, ...to };
-  to.lon = cam.lon + ((((to.lon - cam.lon) % 360) + 540) % 360) - 180;
-  if (calm.matches) ms = 0;
-  tween = { from: { ...cam }, to, start: performance.now(), ms };
-  dirty = true;
+const reach = () => Math.hypot(Math.max(g.x, W - g.x), Math.max(g.y, H - g.y)) / g.R; // how far the screen shows, in radii
+function fly(to, ms) {
+  const lon = g.lon + ((((to.lon ?? g.lon) - g.lon) % 360) + 540) % 360 - 180, lat = clamp(to.lat ?? g.lat, -STEEPEST, STEEPEST), R = seat().fit * (to.zoom ?? zoom);
+  const far = between(vec(g.lat, g.lon), vec(lat, lon));
+  tween = { from: { lat: g.lat, lon: g.lon, R: g.R }, to: { lat, lon, R }, start: performance.now(), ms: calm.matches ? 0 : ms ?? 700 + far * 520 };
+  zoom = to.zoom ?? zoom; dirty = true;
 }
 function resize() {
   dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
-  canvas.width = W * dpr; canvas.height = H * dpr;
-  Object.assign(cam, home()); if (tween) tween = null;
-  dirty = true;
+  for (const c of [canvas, $('ball')]) { c.width = W * dpr; c.height = H * dpr; }
+  const s = seat(); g.x = s.x; g.y = s.y; g.R = s.fit * zoom; g.aim(); tween = null; plans.clear(); dirty = true;
 }
 
-// ── What is on the globe
-let coasts = [], spots = {}, homes = {}, lands = [], cities = [], towns = [], townsAt = null;
+// ── What is written on the ball
+let coasts = [], spots = {}, homes = {}, lands = [], cities = [], towns = [], townsAt = null, edition = 0;
+const plans = new Map(); // which names are written, for each nearness
 const localsOf = (names) => (names.length > 1 && scriptOf(names[0]) !== 'Latn' ? names.slice(0, -1) : names);
 const landName = (c, tag) => { for (const f of c.families) for (const [n, t] of f) if (t.includes(tag)) return n; return null; };
 const plainLands = () => { // a land's name for this reader, as their browser has it
   const d = new Intl.DisplayNames([x.lang, 'en'], { type: 'region' });
   for (const c of lands) c.mine = landName(c, matchLang(x.lang, x.languages) ?? 'en') ?? d.of(c.cc);
 };
-
 const widths = new Map();
 function widthOf(text, size, font) { const k = size + font + text; let v = widths.get(k); if (v === undefined) { ctx.font = `${size}px ${font}`; if (widths.size > 20000) widths.clear(); widths.set(k, (v = ctx.measureText(text).width)); } return v; }
 
-class Boxes { // what is already written, to keep words off one another
-  constructor() { this.cells = new Map(); }
-  *near(a, b, c, d) { for (let i = a >> 6; i <= c >> 6; i++) for (let j = b >> 6; j <= d >> 6; j++) { const l = this.cells.get(i * 4096 + j); if (l) yield* l; } }
-  free(a, b, c, d) { for (const r of this.near(a, b, c, d)) if (a < r[2] && c > r[0] && b < r[3] && d > r[1]) return false; return true; }
-  add(a, b, c, d) { const r = [a, b, c, d]; for (let i = a >> 6; i <= c >> 6; i++) for (let j = b >> 6; j <= d >> 6; j++) { const k = i * 4096 + j; (this.cells.get(k) ?? this.cells.set(k, []).get(k)).push(r); } }
-}
-
-const shown = new Map(); // key → label on screen, fading in or out
-let marks = [];          // what can be clicked: { x, y, w, h, label }
-function want(key, text, at, size, o = {}) {
-  let l = shown.get(key);
-  if (!l || l.text !== text) shown.set(key, (l = { alpha: 0, x: o.fromX ?? at[0], y: o.fromY ?? at[1] }));
-  Object.assign(l, { text, tx: at[0], ty: at[1], size, live: true, ...o });
-  return l;
-}
-
-function exploreLabels() {
-  const px = g.R * RAD, boxes = new Boxes(), out = [0, 0], reader = whose === 'reader', face0 = face(reader ? x.lang : null);
-  const place = (key, text, v, size, o) => {
-    const c = g.put(v, out), was = shown.get(key)?.side ?? -1;
-    if (c > 1.32 && g.k > 0.9) return false;
-    const wd = widthOf(text, size, o.font) + (o.space ?? 0) * text.length, h = size * 1.15;
-    if (out[0] + wd / 2 < 0 || out[0] - wd / 2 > W || out[1] < -20 || out[1] > H + 20) return false;
-    const a = out[0] - wd / 2 - 5;
-    for (const side of o.dot ? [was, -was] : [0]) { // a town's word stands over its dot, or under it, and stays where it was if it can
-      const dy = side * size * 0.75, b = out[1] + dy - h / 2 - (side > 0 ? size * 0.3 : 0), d = b + h + (o.dot ? size * 0.3 : 0);
-      if (!boxes.free(a, b, a + wd + 10, d)) continue;
-      boxes.add(a, b, a + wd + 10, d);
-      want(key, text, [out[0], out[1] + dy], size, { ...o, side, w: wd, dim: c > 1.05 ? Math.max(0, 1 - (c - 1.05) / 0.27) : 1, dotX: out[0], dotY: out[1] });
-      return true;
+/**
+ * Which of these names to write at this nearness, the most important first, each with clear space about it. It is
+ * decided on the ground, not on the screen, so turning the ball changes nothing: names come and go only as you come closer.
+ */
+function plan(names, R, air) {
+  const out = [], deg = 1 / (R * RAD);
+  const clear = (n, lat, lon, hw, top, foot) => {
+    const cos = Math.cos(lat * RAD);
+    for (const o of out) {
+      const y = (o.lat - lat) / deg; // how far north of it the other lies, in pixels
+      if (y + o.top + air[1] < -foot || y - o.foot - air[1] > top) continue;
+      let d = Math.abs(lon - o.lon) % 360; if (d > 180) d = 360 - d;
+      if (d / deg * Math.max(0.2, (cos + Math.cos(o.lat * RAD)) / 2) < hw + o.hw + air[0]) return false;
     }
-    return false;
+    return true;
   };
+  for (const n of names) {
+    const hw = n.w / 2, top = n.size * (n.dot ? 1.4 : 0.55), foot = n.dot ? 5 : n.size * 0.55;
+    // a language has no one spot where it lives, so its word may move a little to find room
+    for (const [a, b] of n.entry ? NUDGES : NUDGES.slice(0, 1)) {
+      const lat = n.lat + b * n.size * deg, lon = n.lon + a * n.size * deg / Math.max(0.3, Math.cos(n.lat * RAD));
+      if (Math.abs(lat) > 82 || !clear(n, lat, lon, hw, top, foot)) continue;
+      out.push(Object.assign(n, { hw, top, foot }, a || b ? { lat, lon, v: vec(lat, lon) } : null)); break;
+    }
+  }
+  return out;
+}
+const NUDGES = [[0, 0], [0, -0.9], [0, 0.9], [1.4, 0], [-1.4, 0], [1.4, -0.9], [-1.4, -0.9], [1.4, 0.9], [-1.4, 0.9], [0, -1.8], [0, 1.8], [2.8, 0], [-2.8, 0], [2.4, -1.6], [-2.4, -1.6], [2.4, 1.6], [-2.4, 1.6]];
+const STEP = Math.log(1.18);
+function planned(kind) {
+  const level = Math.round(Math.log(g.R) / STEP), key = `${kind} ${level} ${edition}`;
+  let p = plans.get(key);
+  if (!p) { if (plans.size > 60) plans.clear(); const R = Math.exp(level * STEP); plans.set(key, (p = kind === 'names' ? worldNames(R) : answers(R))); }
+  return p;
+}
+function worldNames(R) {
+  const px = R * RAD, font = face(null), out = [], small = narrow(), near = step(1.3, 4, R / seat().fit);
   for (const c of lands) {
-    if (!c.v) continue;
-    const across = c.size * px, text = reader ? c.mine : c.own;
-    if (across < 13 || across > 2600) continue;
-    const size = Math.round(Math.max(12, Math.min(34, 8 + across * 0.085)));
-    if (across * 2.1 < widthOf(text, size, face0) * 0.62) continue;
-    place('c' + c.id, text, c.v, size, { font: face0, land: c, tone: across > 900 ? Math.max(0.15, 1 - (across - 900) / 1700) : 1 });
+    const across = c.size * px; if (across > 2400) continue;
+    const size = Math.round(clamp(9 + across * 0.075, small ? 14 : 15, small ? 24 : 32)), both = c.own2 && across > 2.2 * widthOf(c.own2, size, font), text = both ? c.own2 : c.own1, w = widthOf(text, size, font);
+    if (across < w * (0.72 - 0.3 * near)) continue;
+    out.push({ key: 'c' + c.id, text, v: c.v, lat: c.lat, lon: c.lon, size, w, font, land: c, colour: ink.land, tone: 1 - 0.75 * step(700, 2000, across), weight: c.size * 4 });
   }
-  const least = 2.4e7 / px ** 1.55;
-  const town = (p) => {
-    const weight = p.pop * (p.rank === 2 ? 3 : 1);
-    if (weight < least) return;
-    const own = localsOf(p.names), text = reader ? p.name : own.length > 1 && px > 14 ? own.slice(0, 2).join(' · ') : own[0];
-    place('p' + p.id, text, (p.v ??= vec(p.lat, p.lon)), Math.round(Math.min(20, 12.5 + Math.max(0, Math.log10(weight / least)) * 3.4)), { font: face0, dot: true, place: p, tone: 1 });
-  };
-  for (const p of cities) { if (p.pop * 3 < least) break; town(p); }
-  if (px > 45) for (const p of towns) town(p);
+  if (px > 9.5) {
+    const least = 5e7 / px ** 1.6, town = (p) => {
+      const weight = p.pop * (p.rank === 2 ? 3 : 1); if (weight < least) return;
+      const own = localsOf(p.names), text = own.length > 1 && px > 40 ? own.slice(0, 2).join(' · ') : own[0], size = Math.round(clamp(14.5 + Math.log10(weight / least) * 3, 14, 21));
+      out.push({ key: 'p' + p.id, text, v: (p.v ??= vec(p.lat, p.lon)), lat: p.lat, lon: p.lon, size, w: widthOf(text, size, font), font, place: p, dot: true, colour: ink.ink, tone: 1, weight: Math.log10(weight) * 10 });
+    };
+    for (const p of cities) { if (p.pop * 3 < least) break; town(p); }
+    if (px > 45) for (const p of towns) town(p);
+    out.sort((a, b) => b.weight - a.weight);
+  }
+  return plan(out, R, small ? [14, 10] : [34 - 18 * near, 22 - 12 * near]);
 }
-
-// Words fly out from the place to where each language lives, and settle where there is room
-function answerLabels() {
-  const c = tween?.to ?? cam, a = answerLabels.g ??= new Globe();
-  apply(c, a);
-  const sig = [c.lat, c.lon, c.R, c.x, c.y, W, H].join();
-  const mid = [0, 0]; g.put(vec(...chosen.at), mid);
-  if (chosen.sig !== sig) {
-    chosen.sig = sig;
-    const boxes = new Boxes(), out = [0, 0], s = seat(true), small = narrow();
-    a.put(vec(...chosen.at), out);
-    const own = chosen.own, os = small ? 21 : 30, ow = widthOf(own, os, face(chosen.ownTag));
-    boxes.add(out[0] - ow / 2 - 8, out[1] - os * 1.45, out[0] + ow / 2 + 8, out[1] + 9);
-    const left = small ? 4 : document.dir === 'rtl' ? 8 : s.x - s.fit - 34, right = small ? W - 4 : document.dir === 'rtl' ? s.x + s.fit + 34 : W - 8, top = small ? 92 : 74, foot = small ? H * 0.58 - 4 : H - 66;
-    for (const e of chosen.entries) {
-      a.put(e.v, out);
-      const size = small ? [16, 13, 12][e.tier] : [21, 16, 13][e.tier], wd = widthOf(e.text, size, e.font), h = size * 1.12;
-      e.spot = null;
-      const far = small ? 70 : e.tier ? 130 : 190;
-      for (let r = 0, t = 0; r < far; t += r < 1 ? 1 : 0.55, r = 3.1 * t) { // a spiral out from the language's home
-        const X = out[0] + Math.cos(t * 1.9) * r * 1.25, Y = out[1] + Math.sin(t * 1.9) * r * 0.85, L = X - wd / 2 - 4, T = Y - h / 2;
-        if (L < left || L + wd + 8 > right || T < top || T + h > foot || !boxes.free(L, T, L + wd + 8, T + h)) continue;
-        boxes.add(L, T, L + wd + 8, T + h); e.spot = [X, Y]; e.size = size; e.w = wd; break;
-      }
-    }
-  }
-  chosen.mid = mid;
-  const age = performance.now() - chosen.born;
-  for (const e of chosen.entries) if (e.spot && (calm.matches || age > e.wait)) want(e.key, e.text, e.spot, e.size, { font: e.font, w: e.w, entry: e, fromX: mid[0], fromY: mid[1], tone: 1, dim: 1 });
+function answers(R) {
+  const small = narrow(), near = step(1, 4, R / seat().fit), [lat, lon] = chosen.at;
+  // the place itself is a dot: its own name is written large beside the ball
+  const own = { key: 'own', text: '', v: vec(lat, lon), lat, lon, size: 14, w: 14, font: 'serif', colour: ink.hot, tone: 1, main: true };
+  // from far off, only the most spoken languages and the names that differ: the rest come as you come closer
+  const rest = chosen.entries.filter((e) => near > 0.15 || (e.text !== chosen.own && (e.tier === 0 || e.colour >= 0 || e.rank < 0))).map((e) => { const s = (small ? [17, 15, 14] : [21, 18, 16])[e.tier]; return { key: e.key, text: e.text, v: e.v, lat: e.lat, lon: e.lon, size: s, w: widthOf(e.text, s, e.font), font: e.font, entry: e, colour: hue(e.colour), tone: e.text === chosen.own ? 0.6 : 1 }; });
+  return plan([own, ...rest], R, small ? [12, 8] : [24 - 12 * near, 15 - 8 * near]);
 }
 
 // ── Drawing
-let last = 0, focus = null, hover = null;
+const shown = new Map(); // key → a name on the ball, coming or going
+let marks = [], last = 0, focus = null, hover = null;
+let wave = { from: [0, 0, 1], start: -1e9, on: false }; // the ring that runs out from a place as it is chosen, or let go
+const LAPSE = 2300;
+const smooth = (t) => t * t * t * (t * (6 * t - 15) + 10);
+
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(60, now - last); last = now;
   if (tween) {
-    const t = tween.ms ? Math.min(1, (now - tween.start) / tween.ms) : 1, s = smooth(t), { from: a, to: b } = tween;
-    for (const k of ['lat', 'lon', 'x', 'y', 'k', 'lens']) cam[k] = a[k] + (b[k] - a[k]) * s;
-    cam.R = Math.exp(Math.log(a.R) + (Math.log(b.R) - Math.log(a.R)) * s);
-    if (t === 1) { Object.assign(cam, b); tween = null; moved(); }
+    const t = tween.ms ? clamp((now - tween.start) / tween.ms, 0, 1) : 1, s = smooth(t), { from: a, to: b } = tween;
+    g.lat = a.lat + (b.lat - a.lat) * s; g.lon = a.lon + (b.lon - a.lon) * s; g.R = Math.exp(Math.log(a.R) + Math.log(b.R / a.R) * s);
+    if (t === 1) { tween = null; moved(); }
     dirty = true;
   } else if (glide && !held.size) {
-    cam.lon += glide[0] * dt; cam.lat = Math.max(-88, Math.min(88, cam.lat + glide[1] * dt));
-    const f = 0.94 ** (dt / 16); glide = [glide[0] * f, glide[1] * f];
-    if (Math.hypot(...glide) * cam.R < 0.3) { glide = null; moved(); }
+    g.lon += glide[0] * dt; g.lat = clamp(g.lat + glide[1] * dt, -STEEPEST, STEEPEST);
+    const f = 0.955 ** (dt / 16); glide = [glide[0] * f, glide[1] * f];
+    if (Math.hypot(...glide) * RAD * g.R < 0.006) { glide = null; moved(); }
     dirty = true;
-  } else if (spin && !chosen && !held.size && document.activeElement !== $('q')) { cam.lon -= dt * 0.0016; dirty = true; }
+  } else if (spin && !chosen && !held.size && document.activeElement !== $('q')) { g.lon -= dt * 0.0022; dirty = true; }
   if (!dirty) return;
-  dirty = false;
-  apply(cam);
+  dirty = false; g.aim();
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = ink.page; ctx.fillRect(0, 0, W, H);
-  const disc = g.disc, view = Math.min(Math.PI, Math.hypot(W, H) / g.R * (g.k < 1 ? 1.6 : 1));
-  ctx.beginPath(); ctx.arc(g.x, g.y, disc, 0, 2 * Math.PI); ctx.fillStyle = ink.sea; ctx.fill();
-  const px = g.R * RAD, land = (px > 90 && coasts[2]) || (px > 7.5 && !(tween && g.k < 1 && narrow()) && coasts[1]) || coasts[0];
-  if (land) { ctx.save(); ctx.clip(); ctx.beginPath(); g.trace(ctx, land, view); ctx.fillStyle = ink.land; ctx.fill('evenodd'); ctx.strokeStyle = ink.coast; ctx.lineWidth = 0.7; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore(); }
-  if (px > 90 && !coasts[2]) need(2); else if (px > 6 && !coasts[1]) need(1);
+  const gone = clamp((now - wave.start) / LAPSE, 0, 1), front = calm.matches ? 4 : Math.PI * 1.04 * (1 - (1 - gone) ** 1.7), rings = calm.matches || gone >= 1 ? 0 : 1 - gone ** 2;
+  let moving = gone < 1 && !calm.matches;
+  const close = paint?.ready ? step(1900, 3000, g.R * Math.min(dpr, 1.5)) : 1, view = Math.min(1, reach()), far = view < 1 ? Math.asin(view) : Math.PI / 2;
+  if (paint?.ready && close < 1) paint.draw(g, dpr, ink.gl, { from: wave.from, wave: front, waves: rings });
+  $('ball').style.visibility = paint?.ready && close < 1 ? '' : 'hidden';
 
-  for (const l of shown.values()) l.live = false;
-  if (chosen) answerLabels(); else exploreLabels();
-
-  // threads from the place to each of its names
-  let moving = false;
-  const step = calm.matches ? 1 : 1 - 0.86 ** (dt / 16), out = [0, 0];
-  if (chosen) {
-    ctx.lineWidth = 0.8;
-    for (const l of shown.values()) if (l.entry && l.live) {
-      ctx.globalAlpha = l.alpha * (focus === null ? 0.34 : l.entry.fam === focus ? 0.8 : 0.05);
-      ctx.strokeStyle = hue(l.entry.colour); ctx.beginPath(); ctx.moveTo(...chosen.mid); ctx.lineTo(l.x, l.y); ctx.stroke();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const px = g.R * RAD, land = (px > 90 && coasts[2]) || coasts[1] || coasts[0];
+  if (land) {
+    if (close > 0) { // close by, the land is drawn in pen and flat wash
+      ctx.save(); ctx.beginPath(); ctx.arc(g.x, g.y, g.R, 0, 7); ctx.clip(); ctx.globalAlpha = close; ctx.fillStyle = ink.glaze; ctx.fillRect(0, 0, W, H);
+      ctx.beginPath(); g.ground(ctx, land, far); ctx.fillStyle = ink.wash; ctx.fill('evenodd'); ctx.restore();
     }
-    ctx.globalAlpha = 1;
+    const pen = paint?.ready ? step(1.15, 1.7, g.R / seat().fit) : 1; // from far off the painter's own line is as fine
+    if (pen > 0) { ctx.beginPath(); g.coast(ctx, land, far); ctx.strokeStyle = ink.line; ctx.lineWidth = 0.8; ctx.lineJoin = 'round'; ctx.globalAlpha = (0.42 + 0.3 * close) * pen; ctx.stroke(); ctx.globalAlpha = 1; }
   }
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  marks = [];
+  if (px > 90 && !coasts[2]) need(2);
+
+  // A ring passes over the world, and each name it reaches turns into the other
+  for (const l of shown.values()) l.live = false;
+  const wakeOne = (n) => { const l = shown.get(n.key); if (l) Object.assign(l, n, { live: true }); else shown.set(n.key, Object.assign({ alpha: 0 }, n, { live: true })); };
+  const wake = (list, inside) => { for (const n of list) { const d = between(n.v, wave.from); if (inside ? d <= front : d > front) wakeOne(n); } };
+  if (chosen) { wake(planned('answers'), true); if (front < Math.PI) wake(planned('names'), false); } else { if (wave.on) wake(planned('names'), true); else for (const n of planned('names')) wakeOne(n); if (wave.on && front < Math.PI && wave.plan) wake(wave.plan, false); }
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; marks = [];
+  const out = [0, 0], m = g.m, ease = calm.matches ? 1 : 1 - 0.84 ** (dt / 16);
   for (const [key, l] of shown) {
-    const goal = l.live ? 1 : 0;
-    l.alpha += (goal - l.alpha) * (calm.matches ? 1 : 1 - 0.8 ** (dt / 16));
-    if (Math.abs(goal - l.alpha) > 0.02) moving = true; else l.alpha = goal;
-    if (!l.live && l.alpha < 0.03) { shown.delete(key); continue; }
-    if (l.entry) { l.x += (l.tx - l.x) * step; l.y += (l.ty - l.y) * step; if (Math.hypot(l.tx - l.x, l.ty - l.y) > 0.4) moving = true; } else if (l.live) { l.x = l.tx; l.y = l.ty; } else if (l.place || l.land) { const v = l.place ? l.place.v : l.land.v; if (g.put(v, out) > 1.4 && g.k > 0.9) l.alpha *= 0.5; l.x = out[0]; l.y = out[1] + (l.dot ? l.size * 0.75 * l.side : 0); l.dotX = out[0]; l.dotY = out[1]; }
-    let a = l.alpha * (l.tone ?? 1) * (l.dim ?? 1);
-    if (l.entry && focus !== null && l.entry.fam !== focus) a *= 0.16;
-    ctx.globalAlpha = a; ctx.font = `${l.size}px ${l.font}`;
-    ctx.strokeStyle = ink.land; ctx.lineWidth = l.entry ? 4.5 : 3; ctx.strokeText(l.text, l.x, l.y);
-    ctx.fillStyle = l.entry ? hue(l.entry.colour) : hover === key ? ink.fam[0] : ink.ink; ctx.fillText(l.text, l.x, l.y);
-    if (l.dot) { ctx.beginPath(); ctx.arc(l.dotX, l.dotY, l.size > 16 ? 2.4 : 1.8, 0, 7); ctx.fill(); }
-    if (l.live) marks.push({ key, l, x: l.x - l.w / 2 - 5, y: l.y - l.size * (l.side > 0 ? 1.2 : 0.7), w: l.w + 10, h: l.size * (l.dot ? 1.9 : 1.4) });
+    const goal = l.live ? 1 : 0; l.alpha += (goal - l.alpha) * ease;
+    if (Math.abs(goal - l.alpha) > 0.015) moving = true; else l.alpha = goal;
+    if (!l.live && l.alpha < 0.02) { shown.delete(key); continue; }
+    const z = g.put(l.v, out); if (z < 0.1) continue;
+    const X = out[0], Y = out[1]; if (X < -300 || X > W + 300 || Y < -80 || Y > H + 80) continue;
+    const c = Math.cos(l.lon * RAD), s = Math.sin(l.lon * RAD), q = Math.sin(l.lat * RAD), k = Math.cos(l.lat * RAD);
+    // the ground's own east and north, as we see them: the words lie on the ball
+    const ex = -m[0] * s + m[1] * c, ey = m[3] * s - m[4] * c, sx = m[0] * q * c + m[1] * q * s, sy = -(m[3] * q * c + m[4] * q * s) + m[5] * k;
+    const lift = l.dot ? -l.size * 0.82 : 0, faded = l.entry && focus !== null && l.entry.fam !== focus ? 0.14 : 1, hot = hover === key && !l.main;
+    ctx.setTransform(dpr * ex, dpr * ey, dpr * sx, dpr * sy, dpr * X, dpr * Y);
+    ctx.globalAlpha = l.alpha * l.tone * faded * step(0.24, 0.6, z); ctx.fillStyle = hot && !l.entry ? ink.hot : l.colour; ctx.font = `${l.size}px ${l.font}`;
+    if (l.text) ctx.fillText(l.text, 0, lift);
+    if (l.dot) { ctx.beginPath(); ctx.arc(0, 0, 1.9, 0, 7); ctx.fill(); }
+    if (l.main) { ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, 7); ctx.fill(); ctx.strokeStyle = l.colour; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, 9, 0, 7); ctx.stroke(); }
+    if (l.live && z > 0.2) marks.push({ key, l, X, Y, ex, ey, sx, sy, lift });
   }
-  ctx.globalAlpha = 1;
-  if (chosen) {
-    const [mx, my] = chosen.mid, size = narrow() ? 21 : 30;
-    ctx.fillStyle = ink.ink; ctx.beginPath(); ctx.arc(mx, my, 4, 0, 7); ctx.fill();
-    ctx.font = `${size}px ${face(chosen.ownTag)}`; ctx.strokeStyle = ink.land; ctx.lineWidth = 6; ctx.strokeText(chosen.own, mx, my - size * 0.8); ctx.fillText(chosen.own, mx, my - size * 0.8);
-    if (performance.now() - chosen.born < 2600) moving = true;
-  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
+  document.body.classList.toggle('near', g.R > seat().fit * 1.12);
   if (moving) dirty = true;
 }
 const asked = {};
-function need(i) { if (!asked[i]) asked[i] = json(`map/land-${[110, 50, 10][i]}.json`).then((d) => { coasts[i] = Globe.unpack(d); dirty = true; }, () => { asked[i] = null; }); }
+function need(i) { return (asked[i] ??= json(`map/land-${[110, 50, 10][i]}.json`).then((d) => { coasts[i] = Globe.unpack(d); dirty = true; return coasts[i]; }, () => { asked[i] = null; })); }
 
 /** The view has come to rest: at close range, fetch the towns in it. */
 let settle;
@@ -228,151 +212,168 @@ function moved() {
   clearTimeout(settle);
   if (chosen || g.R * RAD < 45) return;
   settle = setTimeout(async () => {
-    const km = Math.min(700, Math.hypot(W, H) / 2 / cam.R * 6371 * 1.15), at = [cam.lat, ((cam.lon + 540) % 360) - 180];
+    const km = Math.min(700, Math.hypot(W, H) / 2 / g.R * 6371 * 1.15), at = [g.lat, ((g.lon % 360) + 540) % 360 - 180];
     if (townsAt && townsAt.km >= km && townsAt.km < km * 4 && distance(...townsAt.at, ...at) < townsAt.km - km * 0.8) return;
     const here = { at, km: km * 1.4 }; townsAt = here;
-    const list = (await x.around(...at, here.km)).map((f) => f.place).sort((a, b) => b.pop - a.pop);
-    const core = new Set(cities.map((c) => c.id));
-    if (townsAt === here) { towns = list.filter((p) => !core.has(p.id)); dirty = true; }
+    const list = (await x.around(...at, here.km)).map((f) => f.place).sort((a, b) => b.pop - a.pop), core = new Set(cities.map((c) => c.id));
+    if (townsAt === here) { towns = list.filter((p) => !core.has(p.id)); edition++; dirty = true; }
   }, 140);
 }
 
-// ── Choosing a place
+// ── Choosing a place, and letting it go
 const ORDER = 'en zh-Hans hi es ar fr bn pt ru ur id de ja sw te tr ta vi ko it th gu fa pl my uk ha yo ro nl am ne si km az zu hu el cs sv he fi da ka hy mn'.split(' ');
 async function choose(p, { push = true } = {}) {
-  stopSpin(); glide = null;
+  spin = false; glide = null;
   const isLand = !!p.iso, all = isLand ? { local: p.local, families: p.families } : await x.allNames(p);
   const at = isLand ? spots[p.iso] ?? [p.lat ?? 0, p.lon ?? 0] : [p.lat, p.lon];
   const local = all.local.length ? all.local : [[p.names?.[0] ?? p.name, null]], mine = new Set(local.map((l) => l[1]));
   // the family of the name used there is written in ink, like the name itself; only different names get a colour
-  const home0 = all.families.findIndex((f) => f.some(([n]) => n === local[0][0]));
-  const colours = all.families.map((_, i) => (i === home0 ? -1 : i - (home0 >= 0 && i > home0 ? 1 : 0)));
-  const entries = [];
+  const home = all.families.findIndex((f) => f.some(([n]) => n === local[0][0]));
+  const colours = all.families.map((_, i) => (i === home ? -1 : i - (home >= 0 && i > home ? 1 : 0)));
+  const entries = [], reader = matchLang(x.lang, x.languages);
   all.families.forEach((f, fam) => { for (const [text, langs] of f) for (const tag of langs) (homes[tag] ?? []).forEach((h, i) => {
-    if (i === 0 && mine.has(tag)) return; // that one is written at the middle
+    if (i === 0 && mine.has(tag)) return; // that one is written at the place itself
     const rank = ORDER.indexOf(tag);
-    entries.push({ key: `n${p.id}${tag}${i}`, text, tag, tags: [tag], fam, colour: colours[fam], v: vec(...h), font: face(tag), tier: i ? 1 : rank < 0 ? 2 : rank < 14 ? 0 : 1, rank: (rank < 0 ? 60 : rank) + i * 25 });
+    entries.push({ key: `n${p.id}${tag}${i}`, text, tags: [tag], fam, colour: colours[fam], v: vec(...h), lat: h[0], lon: h[1], font: face(tag), tier: i ? 1 : rank < 0 ? 2 : rank < 14 ? 0 : 1, rank: (rank < 0 ? 60 : rank) + i * 25 - (colours[fam] >= 0 ? 16 : 0) + (text === local[0][0] ? 70 : 0) - (tag === reader && !i ? 99 : 0) });
   }); });
   entries.sort((a, b) => a.rank - b.rank || (a.key < b.key ? -1 : 1));
   // neighbours who write it alike share one word on the map
-  for (let i = 0; i < entries.length; i++) for (let j = entries.length - 1; j > i; j--) {
-    const a = entries[i], b = entries[j];
-    if (a.text === b.text && a.v[0] * b.v[0] + a.v[1] * b.v[1] + a.v[2] * b.v[2] > 0.9) { if (!a.tags.includes(b.tag)) a.tags.push(b.tag); entries.splice(j, 1); }
-  }
-  const from = vec(...at);
-  for (const e of entries) e.wait = calm.matches ? 0 : 650 + Math.acos(Math.max(-1, Math.min(1, from[0] * e.v[0] + from[1] * e.v[1] + from[2] * e.v[2]))) * 430;
-  chosen = { p, at, own: local[0][0], ownTag: local[0][1], local, families: all.families, colours, entries, born: performance.now() };
-  focus = null; zoom = 1; tip();
-  document.body.classList.add('chosen');
-  card();
-  fly({ lat: at[0], lon: at[1], ...home() }, 1700);
+  for (let i = 0; i < entries.length; i++) for (let j = entries.length - 1; j > i; j--) { const a = entries[i], b = entries[j]; if (a.text === b.text && between(a.v, b.v) < 0.45) { if (!a.tags.includes(b.tags[0])) a.tags.push(b.tags[0]); entries.splice(j, 1); } }
+  const before = chosen ? chosen.before : zoom;
+  chosen = { p, at: [at[0], at[1]], own: local[0][0], ownTag: local[0][1], local, families: all.families, colours, entries, before };
+  focus = null; hover = null; tip(); edition++;
+  wave = { from: vec(...at), start: performance.now() + (calm.matches ? 0 : 250), on: true };
+  document.body.classList.add('chosen'); card();
+  fly({ lat: at[0], lon: at[1], zoom: clamp(zoom, 1, 1.5) });
   if (push) history.pushState(null, '', '#' + p.id);
   document.title = `${chosen.own} · Exonym`;
 }
 function release({ push = true } = {}) {
   if (!chosen) return;
-  chosen = null; focus = null; zoom = 1; tip();
+  wave = { from: vec(...chosen.at), start: performance.now(), on: true, plan: planned('answers') };
+  const back = chosen.before; chosen = null; focus = null; hover = null; tip(); edition++;
   document.body.classList.remove('chosen'); $('card').hidden = true;
-  fly({ ...home(), lat: Math.max(-60, Math.min(60, cam.lat)) }, 1200);
+  if (back > zoom * 1.3) fly({ zoom: back }); // to where you were, if you had come close
   if (push) history.pushState(null, '', location.pathname + location.search);
-  document.title = 'Exonym'; canvas.focus({ preventScroll: true });
+  document.title = 'Exonym'; dirty = true;
 }
 
+const weight = (tags) => Math.max(...tags.map((t) => { const i = ORDER.indexOf(t); return i < 0 ? 0 : 100 - i; })) + tags.length / 100;
+const listOf = (tags) => new Intl.ListFormat(x.lang, { type: 'unit' }).format(tags.map(langName));
 function card() {
-  focus = null; tip();
-  const { local, families } = chosen, n = new Intl.NumberFormat(x.lang);
-  const langs = new Set(families.flat().flatMap((e) => e[1])), spellings = families.reduce((s, f) => s + f.length, 0);
+  const { local, families } = chosen, n = new Intl.NumberFormat(x.lang), reader = matchLang(x.lang, x.languages);
   $('there').replaceChildren(el('h2', { textContent: w.there }), ...local.map(([name, tag]) => el('p', { className: 'own' }, el('b', { textContent: name, lang: tag ?? '', dir: 'auto' }), el('small', { textContent: tag ? langName(tag) : '' }))));
-  const stat = (k, v) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: n.format(v) }));
   // a family is headed by the name used there, or the reader's own, or its most spoken
-  const reader = matchLang(x.lang, x.languages), first = (e) => (e[0] === chosen.own ? 2 : e[1].includes(reader) ? 1 : 0);
-  $('elsewhere').replaceChildren(
-    el('dl', { className: 'count' }, stat(w.languages, langs.size), stat(w.names, families.length), stat(w.spellings, spellings)),
-    el('h2', { textContent: w.elsewhere }),
-    ...families.map((f, i) => {
-      const forms = [...f].sort((a, b) => first(b) - first(a) || weight(b[1]) - weight(a[1])), b = el('button', { type: 'button', className: 'family' });
-      b.style.setProperty('--c', hueVar(chosen.colours[i])); b.dataset.fam = i; b.ariaExpanded = 'false';
-      const word = ([name, t]) => el('span', { textContent: name, lang: t[0], dir: 'auto' });
-      const also = el('span', { className: 'also' }); forms.slice(1, 9).forEach((e, k) => also.append(k ? '  ' : '', word(e))); if (forms.length > 9) also.append(` +${n.format(forms.length - 9)}`);
-      const lead = word(forms[0]); lead.className = 'lead';
-      b.append(lead, also, el('ul', {}, ...forms.map((e) => el('li', {}, word(e), el('small', { textContent: new Intl.ListFormat(x.lang, { type: 'unit' }).format(e[1].map(langName)) })))));
-      b.onclick = () => { const o = b.classList.toggle('open'); b.ariaExpanded = o; focus = o ? i : null; dirty = true; };
-      b.onpointerenter = () => { if (!document.querySelector('.family.open')) { focus = i; dirty = true; } };
-      b.onpointerleave = () => { if (!document.querySelector('.family.open')) { focus = null; dirty = true; } };
-      return b;
-    }));
-  $('about').replaceChildren(w.about + ' ', el('a', { href: 'https://github.com/localmeridian/exonym', textContent: 'GitHub' }));
+  const first = (e) => (e[0] === chosen.own ? 2 : e[1].includes(reader) ? 1 : 0), word = ([name, t]) => el('span', { textContent: name, lang: t[0], dir: 'auto' });
+  const rows = families.map((f, i) => {
+    const forms = [...f].sort((a, b) => first(b) - first(a) || weight(b[1]) - weight(a[1])), b = el('button', { type: 'button', className: 'family' });
+    b.style.setProperty('--c', chosen.colours[i] < 0 ? 'var(--text)' : `var(--f${Math.min(chosen.colours[i], 4)})`); b.dataset.fam = i; b.ariaExpanded = 'false';
+    const lead = word(forms[0]), also = el('span', { className: 'also' }); lead.className = 'lead';
+    forms.slice(1, 7).forEach((e, k) => also.append(k ? '   ' : '', word(e))); if (forms.length > 7) also.append(`   +${n.format(forms.length - 7)}`);
+    b.append(lead, ...(forms.length > 1 ? [also] : []), el('ul', {}, ...forms.map((e) => el('li', {}, word(e), el('small', { textContent: listOf(e[1]) })))));
+    b.onclick = () => { const o = !b.classList.contains('open'); for (const e of document.querySelectorAll('.family.open')) { e.classList.remove('open'); e.ariaExpanded = 'false'; } b.classList.toggle('open', o); b.ariaExpanded = String(o); focus = o ? i : null; dirty = true; };
+    b.onpointerenter = (e) => { if (e.pointerType === 'mouse' && !document.querySelector('.family.open')) { focus = i; dirty = true; } };
+    b.onpointerleave = (e) => { if (e.pointerType === 'mouse' && !document.querySelector('.family.open')) { focus = null; dirty = true; } };
+    return b;
+  });
+  const few = 6, more = el('button', { type: 'button', className: 'more', textContent: `+${n.format(rows.length - few)}` });
+  more.onclick = () => more.replaceWith(...rows.slice(few));
+  $('elsewhere').replaceChildren(...(rows.length ? [el('h2', { textContent: w.elsewhere }), ...rows.slice(0, few), ...(rows.length > few ? [more] : [])] : []));
+  $('about').textContent = w.about;
   $('card').hidden = false; $('card').scrollTop = 0;
 }
-const weight = (tags) => Math.max(...tags.map((t) => { const i = ORDER.indexOf(t); return i < 0 ? 0 : 100 - i; })) + tags.length / 100;
 
 // ── Hands on the globe
-const held = new Map(); let glide = null, trail = [], start = null, pinch = 0;
-const stopSpin = () => { spin = false; };
-const markAt = (X, Y, slack = 0) => { let best = null; for (const m of marks) if (X >= m.x - slack && X <= m.x + m.w + slack && Y >= m.y - slack && Y <= m.y + m.h + slack && (!best || m.l.size < best.l.size)) best = m; return best; };
+const held = new Map(); let glide = null, trail = [], start = null, pinch = 0, grip = null;
 const point = (e) => [e.clientX, e.clientY];
-function zoomBy(f, X = cam.x, Y = cam.y) {
-  const s = seat(!!chosen), max = chosen ? 9 : 2600 / (s.fit * RAD), was = zoom;
-  zoom = Math.max(chosen ? 1 : 0.8, Math.min(max, zoom * f));
-  if (zoom === was) return;
-  tween = null; const before = g.under(X, Y);
-  cam.R = home().R; apply(cam);
-  if (before) { // keep what is under the fingers under them
-    const after = g.under(X, Y);
-    if (after) { cam.lat = Math.max(-88, Math.min(88, cam.lat + before[0] - after[0])); cam.lon += ((before[1] - after[1] + 540) % 360) - 180; }
+function markAt(PX, PY, slack = 3) { // which name is under this point, lying as it does on the ball
+  let best = null;
+  for (const m of marks) {
+    const det = m.ex * m.sy - m.sx * m.ey; if (Math.abs(det) < 0.02) continue;
+    const dx = PX - m.X, dy = PY - m.Y, u = (dx * m.sy - m.sx * dy) / det, v = (m.ex * dy - dx * m.ey) / det;
+    if (Math.abs(u) > m.l.w / 2 + slack + 2 || v < m.lift - m.l.size * 0.62 - slack || v > (m.l.dot ? 6 : m.l.size * 0.62) + slack) continue;
+    if (!best || m.l.size < best.l.size) best = m;
   }
+  return best;
+}
+function zoomBy(f, X = g.x, Y = g.y) {
+  const s = seat(), next = clamp(zoom * f, 0.85, chosen ? 9 : 2600 / (s.fit * RAD));
+  if (next === zoom) return;
+  tween = null; const under = g.under(X, Y); zoom = next; g.R = s.fit * zoom;
+  if (under) g.bring(under, X, Y); // what is under the fingers stays under them
   dirty = true; moved();
 }
-canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); held.set(e.pointerId, point(e)); stopSpin(); glide = null; if (held.size === 1) { start = [...point(e), performance.now()]; trail = []; } pinch = 0; canvas.classList.add('pressed'); $('q').blur(); });
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.setPointerCapture(e.pointerId); held.set(e.pointerId, point(e)); spin = false; glide = null; tween = null; pinch = 0; $('q').blur();
+  if (held.size === 1) { start = [...point(e), performance.now()]; trail = []; const inner = Math.hypot(e.clientX - g.x, e.clientY - g.y) < g.R * 0.9; grip = inner ? g.under(...point(e)) : null; } else start = null;
+  canvas.classList.add('pressed');
+});
 canvas.addEventListener('pointermove', (e) => {
   const p = held.get(e.pointerId);
   if (!p) { if (e.pointerType === 'mouse') look(e); return; }
-  const q = point(e); held.set(e.pointerId, q);
-  if (held.size === 2) { const [a, b] = [...held.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomBy(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; start = null; return; }
+  const q = point(e);
+  if (held.size === 2) {
+    held.set(e.pointerId, q); const [a, b] = [...held.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), X = (a[0] + b[0]) / 2, Y = (a[1] + b[1]) / 2;
+    if (pinch) zoomBy(d / pinch, X, Y); pinch = d; return;
+  }
   if (start && Math.hypot(q[0] - start[0], q[1] - start[1]) < 5) return;
-  tween = null; tip();
-  const f = 1 / cam.R / RAD, dx = -(q[0] - p[0]) * f / Math.max(0.25, Math.cos(cam.lat * RAD)), dy = (q[1] - p[1]) * f;
-  cam.lon += dx; cam.lat = Math.max(-88, Math.min(88, cam.lat + dy));
-  trail.push([performance.now(), dx, dy]); if (trail.length > 6) trail.shift();
+  if (start) { start = null; if (hover) { hover = null; } tip(); }
+  held.set(e.pointerId, q);
+  const lat = g.lat, lon = g.lon;
+  if (grip) g.bring(grip, ...q); // the spot you took hold of stays under your finger
+  else { const f = 1 / g.R / RAD; g.lon -= (q[0] - p[0]) * f / Math.max(0.35, Math.cos(g.lat * RAD)); g.lat = clamp(g.lat + (q[1] - p[1]) * f, -STEEPEST, STEEPEST); g.aim(); }
+  trail.push([performance.now(), ((g.lon - lon + 540) % 360) - 180, g.lat - lat]); if (trail.length > 8) trail.shift();
   dirty = true;
 });
 const lift = (e) => {
-  const was = start; held.delete(e.pointerId); pinch = 0;
-  if (held.size) return;
-  canvas.classList.remove('pressed');
-  const now = performance.now(), recent = trail.filter((t) => now - t[0] < 90);
-  if (recent.length > 1 && !calm.matches) { const span = Math.max(16, now - recent[0][0]); glide = [recent.reduce((s, t) => s + t[1], 0) / span, recent.reduce((s, t) => s + t[2], 0) / span]; }
-  if (e.type === 'pointerup' && was && Math.hypot(e.clientX - was[0], e.clientY - was[1]) < 5) tap(e); else moved();
+  const tapped = start; held.delete(e.pointerId); pinch = 0;
+  if (held.size) { const [q] = held.values(); grip = g.under(...q); start = null; trail = []; return; }
+  canvas.classList.remove('pressed'); start = null;
+  const now = performance.now(), recent = trail.filter((t) => now - t[0] < 80);
+  if (recent.length > 1 && !calm.matches) { const span = Math.max(16, now - recent[0][0]), v = [1, 2].map((i) => recent.reduce((s, t) => s + t[i], 0) / span), top = 0.35 * Math.min(1, 700 / g.R), speed = Math.hypot(...v); glide = speed > top ? v.map((a) => a * top / speed) : v; }
+  if (e.type === 'pointerup' && tapped) tap(e); else moved();
 };
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
-canvas.addEventListener('wheel', (e) => { e.preventDefault(); stopSpin(); glide = null; zoomBy(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016) * (e.deltaMode ? 18 : 1)), e.clientX, e.clientY); }, { passive: false });
-canvas.addEventListener('dblclick', (e) => { if (!markAt(...point(e))) zoomBy(2, ...point(e)); });
-canvas.addEventListener('pointerleave', () => { hover = null; tip(); dirty = true; });
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); spin = false; glide = null; zoomBy(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016) * (e.deltaMode ? 18 : 1)), e.clientX, e.clientY); }, { passive: false });
+canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; tip(); dirty = true; } });
 
+/** With a place chosen, a touch on one of its names says who calls it that; a touch anywhere else lets it go. */
 async function tap(e) {
-  const m = markAt(...point(e), e.pointerType === 'touch' ? 10 : 2);
+  const m = markAt(...point(e), e.pointerType === 'mouse' ? 3 : 10);
   if (chosen) {
-    if (m?.l.entry) { const b = document.querySelector(`.family[data-fam="${m.l.entry.fam}"]`); focus = m.l.entry.fam; tip(m); if (!narrow()) b?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else { focus = null; tip(); const at = g.under(...point(e)); if (!at) release(); }
-    dirty = true; return;
+    if (m?.l.main) return;
+    if (!m?.l.entry) return release();
+    focus = m.l.entry.fam; tip(m); dirty = true;
+    if (!narrow()) document.querySelector(`.family[data-fam="${focus}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    return;
   }
   if (m) return choose(m.l.land ?? m.l.place);
   const at = g.under(...point(e));
-  if (!at) return;
-  const near = await x.at(...at, { nearKm: Math.min(250, 34 / cam.R * 6371) }); // somewhere without a word on it: the place nearest the finger
-  if (near) choose(near.place);
+  if (!at || g.R * RAD < 25) return; // from far off, only a name will do
+  const near = await x.at(...at, { nearKm: Math.min(150, 30 / g.R * 6371) }); // closer by, the place nearest the finger
+  if (near && !chosen) choose(near.place);
 }
 function look(e) {
   const m = markAt(...point(e)), key = m?.key ?? null;
   canvas.classList.toggle('over', !!m);
   if (key === hover) return;
   hover = key; dirty = true;
-  if (chosen) { if (!document.querySelector('.family.open')) focus = m?.l.entry?.fam ?? null; tip(m); }
+  if (chosen && !document.querySelector('.family.open')) focus = m?.l.entry?.fam ?? null;
+  tip(m);
 }
-function tip(m) { const t = $('tip'); t.hidden = !m?.l.entry; if (!t.hidden) { t.textContent = new Intl.ListFormat(x.lang, { type: 'unit' }).format(m.l.entry.tags.slice(0, 6).map(langName)) + (m.l.entry.tags.length > 6 ? ' +' + (m.l.entry.tags.length - 6) : ''); const half = t.offsetWidth / 2 + 6; t.style.left = Math.max(half, Math.min(W - half, m.l.x)) + 'px'; t.style.top = m.l.y + 'px'; } }
+/** Under a name: what the reader calls it, or who says it. */
+function tip(m) {
+  const t = $('tip'), l = m?.l; let text = '';
+  if (l?.entry) text = listOf(l.entry.tags.slice(0, 5)) + (l.entry.tags.length > 5 ? ' +' + (l.entry.tags.length - 5) : ''); else if (l?.land) text = l.land.mine; else if (l?.place) text = l.place.name;
+  if (l && !l.entry && fold(text) === fold(l.text)) text = '';
+  t.hidden = !text; if (!text) return;
+  t.textContent = text; const half = t.offsetWidth / 2 + 8;
+  t.style.left = clamp(m.X, half, W - half) + 'px'; t.style.top = Math.min(H - 40, m.Y + (l.dot ? 10 : l.size * 0.75)) + 'px';
+}
 canvas.addEventListener('keydown', (e) => {
-  const d = 60 / cam.R / RAD, k = { ArrowLeft: [0, -d], ArrowRight: [0, d], ArrowUp: [d, 0], ArrowDown: [-d, 0] }[e.key];
-  if (k) { e.preventDefault(); stopSpin(); fly({ lat: Math.max(-88, Math.min(88, cam.lat + k[0])), lon: cam.lon + k[1] }, 220); } else if (e.key === '+' || e.key === '=') zoomBy(1.4); else if (e.key === '-') zoomBy(1 / 1.4);
-  else if (e.key === 'Enter' && !chosen) { let best = null, d0 = 1e9; for (const m of marks) { const d = Math.hypot(m.l.x - cam.x, m.l.y - cam.y); if (d < d0) { d0 = d; best = m; } } if (best) choose(best.l.land ?? best.l.place); }
+  const d = 90 / g.R / RAD, k = { ArrowLeft: [0, -d], ArrowRight: [0, d], ArrowUp: [d, 0], ArrowDown: [-d, 0] }[e.key];
+  if (k) { e.preventDefault(); spin = false; glide = null; const b = tween?.to ?? g; fly({ lat: b.lat + k[0], lon: b.lon + k[1] }, 260); } else if (e.key === '+' || e.key === '=') zoomBy(1.4); else if (e.key === '-') zoomBy(1 / 1.4);
+  else if (e.key === 'Enter' && !chosen) { let best = null, d0 = 1e9; for (const m of marks) { const d = Math.hypot(m.X - g.x, m.Y - g.y); if (d < d0) { d0 = d; best = m; } } if (best) choose(best.l.land ?? best.l.place); }
 });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && chosen && !$('hits').childElementCount) release(); if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); } });
 
@@ -411,8 +412,7 @@ q.addEventListener('blur', () => setTimeout(clearHits, 120));
 $('find').addEventListener('submit', (e) => { e.preventDefault(); take(Math.max(0, at)); });
 
 // ── The other controls
-$('back').onclick = () => release();
-$('whose').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; whose = b.dataset.whose; for (const o of $('whose').children) o.setAttribute('aria-pressed', String(o === b)); dirty = true; };
+$('back').onclick = () => { release(); canvas.focus({ preventScroll: true }); };
 $('here').onclick = () => navigator.geolocation?.getCurrentPosition(async ({ coords }) => { const p = await x.at(coords.latitude, coords.longitude, { nearKm: 200 }); if (p) choose(p.place); }, () => { $('here').disabled = true; }, { maximumAge: 6e5, timeout: 12000 });
 if (!navigator.geolocation) $('here').hidden = true;
 
@@ -425,11 +425,11 @@ async function speak(tag) {
   langName = (t) => (tag === mine ? null : names.of(t)) ?? spoken[mine][spoken.tags.indexOf(t)] ?? t;
   document.documentElement.lang = mine; document.dir = ['Arab', 'Hebr', 'Thaa'].includes(scriptsFor(mine)[0]) ? 'rtl' : 'ltr';
   $('ask').textContent = w.ask; q.placeholder = w.find; q.setAttribute('aria-label', w.find); canvas.setAttribute('aria-label', 'Exonym');
-  $('whose').children[0].textContent = w.local; $('whose').children[1].textContent = w.reader; $('here').textContent = w.here; $('reading').firstElementChild.textContent = w.reading; $('lang').setAttribute('aria-label', w.reading); $('back').textContent = w.back;
-  cities = (await x.cities()).sort((a, b) => b.pop * (b.rank === 2 ? 3 : 1) - a.pop * (a.rank === 2 ? 3 : 1)); towns = []; townsAt = null;
+  $('here').textContent = w.here; $('lang').setAttribute('aria-label', w.reading); $('back').setAttribute('aria-label', w.back); $('back').title = w.back;
+  cities = (await x.cities()).sort((a, b) => b.pop * (b.rank === 2 ? 3 : 1) - a.pop * (a.rank === 2 ? 3 : 1)); towns = []; townsAt = null; edition++;
   if (lands.length) plainLands();
-  if (chosen) { card(); fly(home(), 300); }
-  dirty = true; moved();
+  if (chosen) card();
+  resize(); moved();
 }
 function languageList() {
   const sort = new Intl.Collator(x.lang);
@@ -441,26 +441,27 @@ $('lang').onchange = async (e) => { const t = e.target.value; try { localStorage
 async function follow() { // the address names a place
   const id = +location.hash.slice(1);
   if (!id) return release({ push: false });
-  const land = lands.find((c) => c.id === id), p = land ?? await x.byId(id);
+  const p = lands.find((c) => c.id === id) ?? await x.byId(id);
   if (p) choose(p, { push: false });
 }
 addEventListener('popstate', follow);
 addEventListener('resize', resize);
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readInk(); dirty = true; });
 
 // ── Begin: over the reader's own part of the world, guessed from their clock
 readInk(); resize();
-cam.lon = -new Date().getTimezoneOffset() / 4; cam.lat = 22;
-need(0);
-const ready = Promise.all([json('map/lands.json').then((d) => { spots = d; }), json('map/languages.json').then((d) => { homes = d; }), x.lands().then((l) => { lands = l; }), speak(params.get('lang') ?? remembered ?? navigator.languages[0] ?? 'en')]);
-requestAnimationFrame(frame);
-await ready;
-for (const c of lands) {
-  const s = spots[c.iso]; c.own = c.local.slice(0, 2).map((l) => l[0]).join(' · ') || c.families[0]?.[0][0]; if (s) { c.v = vec(s[0], s[1]); c.size = s[2]; }
+g.lon = -new Date().getTimezoneOffset() / 4; g.lat = 24;
+const shaped = need(1).then((land) => { if (land && paint) { const across = seat().fit * dpr * 2 * Math.PI; paint.shape(land, across > 2600 ? 4096 : 2048); } dirty = true; document.body.classList.add('ready'); });
+$('ball').addEventListener('webglcontextlost', (e) => { e.preventDefault(); paint = null; dirty = true; });
+const ready = Promise.all([json('map/lands.json').then((d) => { spots = d; }), json('map/languages.json').then((d) => { homes = d; }), x.lands(), speak(params.get('lang') ?? remembered ?? navigator.languages[0] ?? 'en')]);
+await shaped; requestAnimationFrame(frame);
+const known = (await ready)[2]; // not drawn until each has its spot
+for (const c of known) {
+  const s = spots[c.iso], own = c.local.map((l) => l[0]); c.own1 = own[0] ?? c.families[0]?.[0][0]; c.own2 = own[1] && fold(own[1]) !== fold(own[0]) ? own.slice(0, 2).join(' · ') : null; c.own = c.own2 ?? c.own1;
+  if (s) { [c.lat, c.lon, c.size] = s; c.v = vec(c.lat, c.lon); }
   c.keys = [...new Set(c.families.flat().flatMap((e) => keysOf(e[0])))];
 }
-lands = lands.filter((c) => c.v).sort((a, b) => b.size - a.size);
-plainLands(); languageList(); dirty = true;
-document.fonts?.addEventListener('loadingdone', () => { widths.clear(); if (chosen) chosen.sig = null; dirty = true; }); // measure again in the real typeface
+lands = known.filter((c) => c.v).sort((a, b) => b.size - a.size);
+plainLands(); languageList(); edition++; dirty = true;
+document.fonts?.addEventListener('loadingdone', () => { widths.clear(); edition++; dirty = true; }); // measure again in the real typeface
 if (location.hash) follow();
 Object.assign(window, { exonym: x }); // for the curious, in the console

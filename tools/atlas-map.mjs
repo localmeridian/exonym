@@ -51,7 +51,9 @@ const room = (x, y, rings) => { const k = Math.cos(y * Math.PI / 180); let d = I
 for (const g of t.objects.countries.geometries) {
   const ps = polygons(g).sort((a, b) => Math.abs(area(b[0])) - Math.abs(area(a[0])));
   if (!ps.length || !g.id) continue;
-  const rings = ps[0], xs = rings[0].map((p) => p[0]), ys = rings[0].map((p) => p[1]);
+  let rings = ps[0]; const w = rings[0].map((p) => p[0]);
+  if (Math.max(...w) - Math.min(...w) > 180) rings = rings.map((r) => r.map(([x, y]) => [x < 0 ? x + 360 : x, y])); // on both sides of 180°
+  const xs = rings[0].map((p) => p[0]), ys = rings[0].map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   let best = null, most = -1;
   for (let i = 1; i < 24; i++) for (let j = 1; j < 24; j++) { const x = x0 + (x1 - x0) * i / 24, y = y0 + (y1 - y0) * j / 24; if (!inside(x, y, rings)) continue; const d = room(x, y, rings); if (d > most) { most = d; best = [x, y]; } }

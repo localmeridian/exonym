@@ -6,7 +6,7 @@ body:
     id: place
     attributes:
       label: Which place?
-      description: Its address in the atlas is best (localmeridian.net/exonym/#2643743), or its name and country.
+      description: Its address in the atlas is best (localmeridian.github.io/exonym/#2643743), or its name and country.
     validations: { required: true }
   - type: input
     id: language
