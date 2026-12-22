@@ -48,7 +48,7 @@ function nameLocally(p) {
   const { main, all, known } = languagesOf(p.cc, p.a1 ?? p.code?.slice(3), land?.langs ?? [], [...new Set([...(region?.official ?? []), ...(p.official ?? [])])]);
   const native = new Map();
   for (const [name, code] of p.native ?? []) { const t = tidy(code); if (known.has(t) && !native.has(t) && name.length < 60) native.set(t, name.replace(/\s*\(.*\)$/, '').replace(/་$/, '')); }
-  const say = (t) => p.names.get(t)?.name ?? (byTag.has(t) && scriptOf(native.get(t) ?? '') !== scriptsFor(t)[0] ? undefined : native.get(t));
+  const say = (t) => p.names.get(t)?.name ?? (p.iso && t === 'sr-Latn' ? new Intl.DisplayNames(t, { type: 'region' }).of(p.cc) : undefined) ?? (byTag.has(t) && scriptOf(native.get(t) ?? '') !== scriptsFor(t)[0] ? undefined : native.get(t));
   const local = [];
   const add = (name, tag) => { if (name && !local.some(([n]) => n === name || (scriptOf(n) === scriptOf(name) && fold(n) === fold(name)))) local.push([name, tag]); };
   let latin;
@@ -236,7 +236,7 @@ const everyName = (p) => {
   if (p.kana && p.names.has('ja')) by.get(p.names.get('ja').name).say = roman(p.kana[0]);
   for (const [n, t] of p.local) if (!by.has(n)) by.set(n, { name: n, langs: [t] });
   if (p.cc === 'JP' && scriptOf(p.shown.at(-1)) === 'Latn') for (const [n] of p.local) if (scriptOf(n) === 'Hani') by.get(n).say = roman(p.shown.at(-1)); // 東京 is said Tokyo, whatever the reading of 東京都
-  return { names: [...by.values()], land: !!p.iso };
+  return { names: [...by.values()], land: !!p.iso, place: { id: p.id, iso: p.iso ? p.cc : undefined, cc: p.cc, name: p.names.get('en')?.name ?? p.name, local: p.local.map((l) => [l[0], l[1]]), han: p.names.get('zh-Hans')?.name } };
 };
 const sorted = (list) => Promise.all(Array.from({ length: Math.ceil(list.length / 1500) }, (_, i) => workers.run('families', { list: list.slice(i * 1500, i * 1500 + 1500).map(everyName) }))).then((parts) => parts.flat());
 const lands = LANDS.filter((c) => c.cc !== 'AQ'), landsOf = sorted(lands), allOf = await sorted(P);

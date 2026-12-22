@@ -35,6 +35,7 @@ export async function load(languages, corrections, log = () => {}) {
   for (const f of rows('cities500.txt')) {
     if (NOT_TOWNS.has(f[7]) || corrections.drop[f[0]] || /duplicate|https?:/i.test(f[1])) continue; // GeoNames' editors leave notes in names
     places.set(f[0], { id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '',  lat: +f[4], lon: +f[5], type: f[7], cc: f[8], a1: f[10], pop: +f[14] || 0, tz: f[17], fix: corrections.names[f[0]] });
+    const move = corrections.move?.[f[0]]; if (move) Object.assign(places.get(f[0]), { lat: move.at[0], lon: move.at[1], a1: move.a1 });
   }
   for (const m of [countries, regions, places]) for (const p of m.values()) if (p.id) all.set(p.id, p);
   log(`${places.size} places, ${regions.size} regions, ${countries.size} countries`);
@@ -91,7 +92,18 @@ export async function load(languages, corrections, log = () => {}) {
   const namesOf = (p) => new Set([p.name, p.ascii, ...(p.alts ?? []).map((a) => a[1])].filter(Boolean).map(fold));
   const agrees = (q, called) => Object.values(items.get(q) ?? {}).some((s) => called.has(fold(s.replace(/\s*[(,].*$/, ''))));
   const strange = (p) => { if (p.pop < 15000) return false; const called = namesOf(p); return ![...(offered.get(p.id) ?? []), said.get(p.id)].some((q) => agrees(q, called)); };
-  const close = files.includes('settlements') ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop) || strange(p)), readRows([...tsv('settlements')])) : new Map();
+  const settled = files.includes('settlements') ? readRows([...tsv('settlements')]) : [], town = new Set(settled.map((r) => r[0]));
+  // GeoNames' links to Wikipedia go astray by name: Mer to the sea, Burshtyn to amber. One must lead to somewhere near here
+  const where = new Map(settled.map((r) => [r[0], [r[2], r[3]]])), asked = new Set(town);
+  for (const f of files.filter((f) => /^where-/.test(f))) for (const [i, c] of tsv(f)) { asked.add(qid(i)); const m = /POINT\(([-\d.]+) ([-\d.]+)\)/i.exec(c ?? ''); if (m) where.set(qid(i), [+m[2], +m[1]]); }
+  const stray = (p, q) => {
+    if (!asked.has(q) || !places.has(p.id) || offered.get(p.id)?.has(q)) return false;
+    const w = where.get(q); if (!w) return true;
+    let d = Math.abs(w[1] - p.lon); if (d > 180) d = 360 - d;
+    return 111 * Math.hypot(w[0] - p.lat, d * Math.cos(p.lat * Math.PI / 180)) > 80;
+  };
+  let astray = 0; const vague = (p) => town.size > 0 && (p.pages ?? []).some((a) => about.has(a) && !town.has(about.get(a))); // to a county, a station or a people of that name
+  const close = settled.length ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop) || strange(p) || vague(p)), settled) : new Map();
   const take = (p, q, own) => {
     p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.official = official.get(p.id);
     p.native = own ? native.get(p.id) ?? nativeItem.get(q) : nativeItem.get(q);
@@ -103,7 +115,7 @@ export async function load(languages, corrections, log = () => {}) {
     const own = offered.get(id) ?? new Set(), cand = new Set(own);
     if (said.has(id) && items.has(said.get(id))) cand.add(said.get(id));
     if (close.get(id)?.[1] && items.has(close.get(id)[0])) cand.add(close.get(id)[0]);
-    const pages = new Set((p.pages ?? []).map((a) => about.get(a)).filter((q) => items.has(q))); // what GeoNames' links to Wikipedia are about
+    const pages = new Set((p.pages ?? []).map((a) => about.get(a)).filter((q) => items.has(q) && !(stray(p, q) && ++astray))); // what GeoNames' links to Wikipedia are about
     for (const q of pages) cand.add(q);
     if (!cand.size) continue;
     const called = namesOf(p);
@@ -111,7 +123,7 @@ export async function load(languages, corrections, log = () => {}) {
     for (const q of cand) {
       const n = links.get(q) ?? 0;
       if (!items.has(q)) continue;
-      const s = (agrees(q, called) ? 1000 : n >= 10 || pages.has(q) ? 0 : -1000) + n + (pages.has(q) ? 500 : 0) + (said.get(id) === q ? 0.5 : 0);
+      const s = (agrees(q, called) ? 1000 : n >= 10 || pages.has(q) ? 0 : -1000) + n + (pages.has(q) && (!town.size || town.has(q)) ? 500 : 0) + (said.get(id) === q ? 0.5 : 0);
       if (s > score) { score = s; best = q; }
     }
     if (!best) { refused++; continue; }
@@ -132,7 +144,7 @@ export async function load(languages, corrections, log = () => {}) {
     p.cityWord = p.cc === 'KR' || /市$/.test(L?.ja ?? '') || /市$/.test(L?.zh ?? '');
     p.landLabels = countries.get(p.cc)?.labels;
   }
-  log(`${linked} linked to Wikidata; ${repaired} through GeoNames' own link or by name and nearness; ${refused} links refused`);
+  log(`${linked} linked to Wikidata; ${repaired} through GeoNames' own link or by name and nearness; ${refused} links refused, ${astray} astray`);
   return { countries, regions, places };
 }
 export const snapshot = () => (existsSync(RAW + 'SNAPSHOT.json') ? JSON.parse(readFileSync(RAW + 'SNAPSHOT.json')) : {});

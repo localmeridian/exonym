@@ -66,4 +66,6 @@ Only names that differ from what the reader would see anyway (see `fallback` in 
 
 `local` has a line for each place: the languages of its local names, in the order the tile has them. `names` has for each place a list of families; a family is a list of spellings, `["Copenhague", "fr es"]`, each with the languages that use it. Families are grouped by sound, not by origin.
 
+A spelling may have a third part, how it was made: `~` another name, `#` the same Chinese characters read another way, `=` translated whole, `?` not clear, or the words that were translated, as `New>Nueva`, with `+` in front where the rest goes by the sound. Without it, the name goes by the sound. `allNames()` and `lands()` give it as the third element, `''` when there is none.
+
 `all/lands.json` has the same for countries and territories, in `lands`.

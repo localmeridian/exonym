@@ -143,6 +143,10 @@
       "ar": null,
       "why": "Audit 2026-12-22."
     },
+    "1216187": {
+      "ne": null,
+      "why": "Audit 2026-12-22."
+    },
     "1269317": {
       "en": "Jamnagar",
       "why": "Audit 2026-12-22."
@@ -542,5 +546,24 @@
   "sameRegion": {
     "IL.WE": "PS.WE",
     "UA.20": "UA.11"
+  },
+  "move": {
+    "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions.",
+    "1852139": {
+      "at": [
+        35.60917,
+        139.73017
+      ],
+      "a1": "40",
+      "why": "Shinagawa ward, Tokyo, with its population, placed in Ehime. Position from Wikidata Q233495."
+    },
+    "11209896": {
+      "at": [
+        35.67281,
+        139.81728
+      ],
+      "a1": "40",
+      "why": "Kōtō ward, Tokyo, with its population, placed near Kumamoto. Position from Wikidata Q215175."
+    }
   }
 }

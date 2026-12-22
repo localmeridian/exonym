@@ -5,10 +5,11 @@ import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { families } from './families.mjs';
+import { made } from './made.mjs';
 
 const JOBS = {
   write: ({ path, text }) => { writeFileSync(path, text); return gzipSync(text, { level: 6 }).length; },
-  families: ({ list }) => list.map(({ names, land }) => JSON.stringify(families(names, { land }).map((f) => f.map((x) => [x.name, x.langs.join(' ')])))),
+  families: ({ list }) => list.map(({ names, land, place }) => { const f = families(names, { land }), how = made(place, f); return JSON.stringify(f.map((g, i) => g.map((x, j) => [x.name, x.langs.join(' '), ...(how[i][j] ? [how[i][j]] : [])]))); }),
 };
 if (!isMainThread && parentPort) parentPort.on('message', ({ n, job, input }) => { try { parentPort.postMessage({ n, out: JOBS[job](input) }); } catch (e) { parentPort.postMessage({ n, error: String(e?.stack ?? e) }); } });
 

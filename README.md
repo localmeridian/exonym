@@ -4,9 +4,9 @@
 
 Exonym is a list of 226,000 of the world's towns and cities, in 133 languages, that a web page can search and read by itself. It is a folder of static files and a small JavaScript library: no server, no API key, no dependencies. Someone reading in Japanese or Thai sees places in Japanese or Thai, and where their language has no name for a place, they see the name its own people use, in letters they can read.
 
-[![København in the atlas, with lines running out to what a dozen other languages call it](docs/atlas.jpg)](https://localmeridian.github.io/exonym/)
+[![New Orleans in the atlas, with lines running out to what a dozen other languages call it](docs/atlas.jpg)](https://localmeridian.github.io/exonym/)
 
-The picture is the **atlas**, a globe where every place is written the way its own people write it. Choose one, and what everyone else calls it grows out of it, a word at a time: the most spoken languages, the most different names, or the languages you pick.
+The picture is the **atlas**, a globe where every place is written the way its own people write it. Choose one, and what everyone else calls it grows out of it, a word at a time, the most spoken languages first, or only the languages you choose. Each name says how it was made: by the sound (Нью-Йорк), by the meaning (*New* York → *Nueva* York), or as another name altogether (Wien, Vindobona). A small loudspeaker says it aloud, with the voices your own device has.
 
 ## Use it
 
@@ -58,14 +58,14 @@ About 170 such cases, in 15 scripts, are [checked at every change](test/search.t
 
 **Names a point**, down to towns of 500 people: `Höfn, Iceland`, `near El Calafate, Argentina`.
 
-**Loads little.** The world is 46 MB (gzipped), and a visitor reads a sliver of it:
+**Loads little.** The world is 47 MB (gzipped), and a visitor reads a sliver of it:
 
 | | gzipped |
 |---|---|
 | the library | 10 KB |
 | opening it, in one language | 65–130 KB |
 | naming a point | about 40 KB more |
-| the first search | 270–290 KB more |
+| the first search | 285–305 KB more |
 | each search after that | 0–40 KB more |
 
 **Keeps to itself.** Your visitor's search and whereabouts are never sent anywhere. All your own server could tell is which piece of the map or the alphabet was read.

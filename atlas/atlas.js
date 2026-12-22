@@ -73,27 +73,36 @@ const plainLands = () => { // a land's name for this reader, as their browser ha
   for (const c of lands) c.mine = landName(c, matchLang(x.lang, x.languages) ?? 'en') ?? d.of(c.cc);
 };
 const widths = new Map();
-function widthOf(text, size, font) { const k = size + font + text; let v = widths.get(k); if (v === undefined) { ctx.font = `${size}px ${font}`; if (widths.size > 20000) widths.clear(); widths.set(k, (v = ctx.measureText(text).width)); } return v; }
+let ruler = ''; // measured once, at one size: a word twice the size is twice as wide
+const rule = document.createElement('canvas').getContext('2d');
+function widthOf(text, size, font) { const k = font + text; let v = widths.get(k); if (v === undefined) { if (ruler !== font) rule.font = `20px ${(ruler = font)}`; if (widths.size > 60000) widths.clear(); widths.set(k, (v = rule.measureText(text).width / 20)); } return v * size; }
 
 /**
  * Which of these names to write at this nearness, the most important first, each with clear space about it. It is
  * decided on the ground, not on the screen, so turning the ball changes nothing: names come and go only as you come closer.
  */
 function plan(names, R, air) {
-  const out = [], deg = 1 / (R * RAD);
-  const clear = (lat, lon, hw, top, foot) => {
-    const cos = Math.cos(lat * RAD);
-    for (const o of out) {
-      const y = (o.lat - lat) / deg; // how far north of it the other lies, in pixels
-      if (y + o.top + air[1] < -foot || y - o.foot - air[1] > top) continue;
-      let d = Math.abs(lon - o.lon) % 360; if (d > 180) d = 360 - d;
-      if (d / deg * Math.max(0.2, (cos + Math.cos(o.lat * RAD)) / 2) < hw + o.hw + air[0]) return false;
-    }
+  const out = [], deg = 1 / (R * RAD), CELL = 90 * deg, grid = new Map(), across = Math.max(1, Math.floor(360 / CELL));
+  const wide = (lat) => Math.max(0.2, Math.cos(lat * RAD)); // a degree east is shorter towards the poles
+  const cells = (lat, lon, hw, top, foot, then) => {
+    const w = hw * deg / wide(Math.min(89, Math.abs(lat) + 90 * deg)), a = Math.floor((lon - w + 540) / 360 * across), b = Math.min(a + across - 1, Math.floor((lon + w + 540) / 360 * across));
+    for (let y = Math.floor((lat - foot * deg) / CELL); y <= Math.floor((lat + top * deg) / CELL); y++) for (let x = a; x <= b; x++) if (then(y * 1e5 + (x % across)) === false) return false;
     return true;
   };
   for (const n of names) {
-    const hw = n.w / 2, top = n.size * (n.dot ? 1.4 : 0.55), foot = n.dot ? 5 : n.size * 0.55;
-    if (clear(n.lat, n.lon, hw, top, foot)) out.push(Object.assign(n, { hw, top, foot }));
+    const hw = n.w / 2, top = n.size * (n.dot ? 1.4 : 0.55), foot = n.dot ? 5 : n.size * 0.55, cos = Math.cos(n.lat * RAD);
+    const free = cells(n.lat, n.lon, hw + air[0], top + air[1], foot + air[1], (k) => {
+      for (const o of grid.get(k) ?? []) {
+        const y = (o.lat - n.lat) / deg; // how far north of it the other lies, in pixels
+        if (y + o.top + air[1] < -foot || y - o.foot - air[1] > top) continue;
+        let d = Math.abs(n.lon - o.lon) % 360; if (d > 180) d = 360 - d;
+        if (d / deg * Math.max(0.2, (cos + Math.cos(o.lat * RAD)) / 2) < hw + o.hw + air[0]) return false;
+      }
+      return true;
+    });
+    if (!free) continue;
+    out.push(Object.assign(n, { hw, top, foot }));
+    cells(n.lat, n.lon, hw, top, foot, (k) => { const l = grid.get(k); if (l) l.push(n); else grid.set(k, [n]); });
   }
   return out;
 }
@@ -113,7 +122,7 @@ function worldNames(R) {
     out.push({ key: 'c' + c.id, text, v: c.v, lat: c.lat, lon: c.lon, size, w, font, land: c, colour: ink.land, tone: 1 - 0.75 * step(700, 2000, across), weight: c.size * 4 });
   }
   if (px > 9.5) {
-    const least = 5e7 / px ** 1.6, town = (p) => {
+    const least = 2.4e7 / px ** 1.6, town = (p) => {
       const weight = p.pop * (p.rank === 2 ? 3 : 1); if (weight < least) return;
       const own = localsOf(p.names), text = own.length > 1 && px > 40 ? own.slice(0, 2).join(' · ') : own[0], size = Math.round(clamp(14.5 + Math.log10(weight / least) * 3, 14, 21));
       out.push({ key: 'p' + p.id, text, v: (p.v ??= vec(p.lat, p.lon)), lat: p.lat, lon: p.lon, size, w: widthOf(text, size, font), font, place: p, dot: true, colour: ink.ink, tone: 1, weight: Math.log10(weight) * 10 });
@@ -122,7 +131,7 @@ function worldNames(R) {
     if (px > 45) for (const p of towns) town(p);
     out.sort((a, b) => b.weight - a.weight);
   }
-  return plan(out, R, small ? [14, 10] : [34 - 18 * near, 22 - 12 * near]);
+  return plan(out, R, small ? [14, 10] : [30 - 18 * near, 19 - 11 * near]);
 }
 // ── Drawing
 const shown = new Map(); // key → a name on the ball, coming or going
@@ -132,6 +141,9 @@ const smooth = (t) => t * t * t * (t * (6 * t - 15) + 10);
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(60, now - last); last = now;
+  if (pull) { // the wheel moves in steps, and the view glides after it
+    const left = Math.log(pull.to / zoom), f = calm.matches || Math.abs(left) < 0.002 ? 1 : 1 - 0.68 ** (dt / 16), { X, Y } = pull, end = f === 1; zoomTo(zoom * Math.exp(left * f), X, Y); if (end) { pull = null; moved(); }
+  }
   if (tween) {
     const t = tween.ms ? clamp((now - tween.start) / tween.ms, 0, 1) : 1, s = smooth(t), { from: a, to: b } = tween;
     g.lat = a.lat + (b.lat - a.lat) * s; g.lon = a.lon + (b.lon - a.lon) * s; g.R = Math.exp(Math.log(a.R) + Math.log(b.R / a.R) * s);
@@ -198,17 +210,17 @@ const asked = {};
 function need(i) { return (asked[i] ??= json(`map/land-${[110, 50, 10][i]}.json`).then((d) => { coasts[i] = Globe.unpack(d); dirty = true; return coasts[i]; }, () => { asked[i] = null; })); }
 
 /** The view has come to rest: at close range, fetch the towns in it. */
-let settle;
+let settle = 0;
 function moved() {
-  clearTimeout(settle);
-  if (g.R * RAD < 45) return;
+  if (settle || g.R * RAD < 40) return; // while the fingers still move, too: every so often, not only at the end
   settle = setTimeout(async () => {
+    settle = 0;
     const km = Math.min(700, Math.hypot(W, H) / 2 / g.R * 6371 * 1.15), at = [g.lat, ((g.lon % 360) + 540) % 360 - 180];
     if (townsAt && townsAt.km >= km && townsAt.km < km * 4 && distance(...townsAt.at, ...at) < townsAt.km - km * 0.8) return;
     const here = { at, km: km * 1.4 }; townsAt = here;
     const list = (await x.around(...at, here.km)).map((f) => f.place).sort((a, b) => b.pop - a.pop), core = new Set(cities.map((c) => c.id));
     if (townsAt === here) { towns = list.filter((p) => !core.has(p.id)); edition++; dirty = true; }
-  }, 140);
+  }, 160);
 }
 
 // ── Choosing a place, and letting it go
@@ -220,19 +232,25 @@ const rank = (t) => (t === chosen?.reader ? -1 : RANK.get(t) ?? 200);
 const byRank = (a, b) => rank(a) - rank(b) || (a < b ? -1 : 1);
 const listOf = (tags) => new Intl.ListFormat(x.lang, { type: 'unit' }).format(tags.map(langName));
 const saved = (() => { try { return JSON.parse(localStorage.getItem('exonym.view')) ?? {}; } catch { return {}; } })();
-const view = { mode: saved.mode ?? 'spoken', mine: saved.mine ?? [], picking: false };
-const keep = () => { try { localStorage.setItem('exonym.view', JSON.stringify({ mode: view.mode, mine: view.mine })); } catch { /* private window */ } };
+const view = { mine: (saved.mine ?? []).filter((t) => x.languages.includes(t)), picking: false }; // which languages to show; none chosen: all
+const keep = () => { try { localStorage.setItem('exonym.view', JSON.stringify({ mine: view.mine })); } catch { /* private window */ } };
 
+/** How a name was made, from the data's short form: by its sound, translated (and which words), the same characters, or another name. */
+function making(how = '') {
+  if (how === '~') return { kind: 'other', other: true }; if (how === '#') return { kind: 'characters' }; if (how === '?') return { kind: '' };
+  if (!how) return { kind: 'sound' };
+  return { kind: how[0] === '+' ? 'partly' : 'meaning', other: true, pairs: how === '=' ? [] : how.replace(/^\+/, '').split(/ (?=[^ >]+>)/).map((p) => p.split('>')) };
+}
 async function choose(p, { push = true, centre = false } = {}) {
-  spin = false; glide = null; tween = null;
+  spin = false; glide = null; tween = null; pull = null;
   const isLand = !!p.iso, all = isLand ? { local: p.local, families: p.families } : await x.allNames(p);
   const at = isLand ? spots[p.iso] ?? [p.lat ?? 0, p.lon ?? 0] : [p.lat, p.lon];
   const local = all.local.length ? all.local : [[p.names?.[0] ?? p.name, null]], own = [...new Set(local.map((l) => l[0]))];
-  const home = all.families.findIndex((f) => f.some(([n]) => own.includes(n)));
   // every spelling once, with the languages that use it
-  const texts = all.families.flatMap((f, fam) => f.map(([text, tags]) => ({ text, tags: [...tags], fam, other: home >= 0 && fam !== home, mine: own.includes(text) })));
-  chosen = { p, key: (isLand ? 'c' : 'p') + p.id, at: [at[0], at[1]], v: vec(...at), own, local, texts, page: 0, reader: matchLang(x.lang, x.languages), chinese: /^(CN|TW|HK|MO)$/.test(p.cc), fan: { w: 0, h: 0 } };
-  view.picking = false; focus = null; hover = null; tip(); document.body.classList.add('chosen'); $('home').hidden = true; $('card').hidden = false;
+  const texts = all.families.flatMap((f) => f.map(([text, tags, how]) => ({ text, tags: [...tags], ...making(how), mine: own.includes(text) })));
+  chosen = { p, key: (isLand ? 'c' : 'p') + p.id, at: [at[0], at[1]], v: vec(...at), own, local, texts, page: 0, word: null, reader: matchLang(x.lang, x.languages), chinese: /^(CN|TW|HK|MO)$/.test(p.cc), fan: { w: 0, h: 0 } };
+  focus = null; hover = null; tip(); document.body.classList.add('chosen'); if (view.picking) picking(false);
+  $('home').hidden = true; $('card').hidden = false;
   arrange(); card(); aim(centre); spread();
   if (push) history.pushState(null, '', '#' + p.id);
   document.title = `${own[0]} · Exonym`;
@@ -240,23 +258,15 @@ async function choose(p, { push = true, centre = false } = {}) {
 function release({ push = true } = {}) {
   if (!chosen) return;
   fade(); chosen = null; focus = null; hover = null; tip();
-  document.body.classList.remove('chosen', 'tall'); $('card').hidden = true; $('home').hidden = false;
+  document.body.classList.remove('chosen', 'tall', 'word'); $('card').hidden = true; $('home').hidden = false;
   if (push) history.pushState(null, '', location.pathname + location.search);
   document.title = 'Exonym'; dirty = true;
 }
-/** Which names to show, in what order, by the view the reader chose. */
+/** Which names to show, and in what order: the languages the reader asked for, or all, the most spoken first. */
 function arrange() {
-  const c = chosen; for (const t of c.texts) t.tags.sort(byRank);
-  const others = c.texts.filter((t) => !t.mine).sort((a, b) => byRank(a.tags[0], b.tags[0]));
-  if (view.mode === 'mine' && view.mine.length) {
-    const want = new Set(view.mine); // here a language is shown even if it says the name as it is said there
-    c.rows = c.texts.map((t) => ({ ...t, tags: t.tags.filter((g) => want.has(g)) })).filter((t) => t.tags.length).sort((a, b) => byRank(a.tags[0], b.tags[0]));
-  } else if (view.mode === 'different') { // each name that sounds unlike the one used there, once
-    const seen = new Map(); for (const t of others) if (t.other) { const s = seen.get(t.fam); if (s) s.tags.push(...t.tags); else seen.set(t.fam, { ...t, tags: [...t.tags] }); }
-    c.rows = [...seen.values()];
-  } else c.rows = others;
-  c.varied = others.some((t) => t.other);
-  c.page = 0;
+  const c = chosen, want = new Set(view.mine); for (const t of c.texts) t.tags.sort(byRank);
+  c.rows = (want.size ? c.texts.map((t) => ({ ...t, tags: t.tags.filter((g) => want.has(g)) })).filter((t) => t.tags.length) : c.texts.filter((t) => !t.mine)).sort((a, b) => byRank(a.tags[0], b.tags[0]));
+  c.page = 0; c.word = null; focus = null;
 }
 /** The map slides, and only as far as the answers need. It never comes closer or goes further away. */
 function aim(centre) {
@@ -280,7 +290,7 @@ function bearing([a, b], [c, d]) { const l = (d - b) * RAD; return (Math.atan2(M
 function fit(text, font, px, least, wide) { while (px > least && widthOf(text, px, font) > wide) px--; return { px, w: Math.min(wide, widthOf(text, px, font)) }; }
 
 function spread(still = false) {
-  const c = chosen, { small, rowH, rows } = size(), m = room(), plain = face(null), many = rows * 2;
+  const c = chosen, w0 = w, { small, rowH, rows } = size(), m = room(), plain = face(null), many = rows * 2;
   c.pages = Math.max(1, Math.ceil(c.rows.length / many)); c.page = clamp(c.page, 0, c.pages - 1); c.per = many;
   const list = c.rows.slice(c.page * many, (c.page + 1) * many), R = Math.ceil(list.length / 2), L = list.length - R;
   // clockwise from the north: down the right side, up the left. Turn the ring to whichever start suits the compass best
@@ -295,14 +305,14 @@ function spread(still = false) {
     const s = seats[(i + best) % list.length], y = (s.i - (s.n - 1) / 2) * rowH, bow = Math.sqrt(Math.max(0, 1 - (y / (high + 14)) ** 2));
     const x = 34 + (Math.max(middle + 22, small ? 0 : middle + 40) - 34) * bow, wide = far - x, f = face(e.r.tags[0]), w = fit(e.r.text, f, small ? 19 : 23, 12, wide);
     const heard = latin() ? say(e.r.text, e.r.tags[0], c.chinese ? null : han) : null, more = e.r.tags.length;
-    const notes = [2, 1].flatMap((n) => { const l = e.r.tags.slice(0, n).map(langName).join(', ') + (more > n ? ` +${more - n}` : ''); return heard ? [`${l} ≈ ${heard}`, l] : [l]; }).filter((v, i, a) => a.indexOf(v) === i);
-    if (heard) notes.sort((a, b) => b.includes('≈') - a.includes('≈'));
+    const extra = heard ? ` ≈ ${heard}` : e.r.pairs?.length ? ` · ${e.r.pairs.map((p) => p.join(' → ')).join(', ')}` : e.r.kind === 'other' ? ` · ${w0.other}` : '';
+    const langs = [2, 1].map((n) => e.r.tags.slice(0, n).map(langName).join(', ') + (more > n ? ` +${more - n}` : '')), notes = [...new Set([...langs.map((l) => l + extra), ...langs])];
     const noteWide = Math.min(half - 8, far + 30) - x, note = notes.find((n) => widthOf(n, 13, plain) <= noteWide) ?? notes.at(-1);
     return { ...e.r, order: e.order, heard, side: s.side, x: s.side * x, y: y - 6, px: w.px, tw: w.w, font: f, note, w: Math.max(w.w, Math.min(noteWide, widthOf(note, 13, plain))) };
   });
   c.fan = { w: far + 10, h: Math.max(60, high + 6) };
   if (still) blooms = blooms.filter((b) => b.gone); else fade();
-  blooms.push({ words, name, font, title, middle, v: c.v, w: c.fan.w, h: c.fan.h, born: performance.now() - (still || calm.matches ? 1e5 : tween ? -tween.ms * 0.6 : -80), gone: 0 });
+  blooms.push({ words, name, names: c.own.slice(0, 2), font, title, middle, v: c.v, w: c.fan.w, h: c.fan.h, born: performance.now() - (still || calm.matches ? 1e5 : tween ? -tween.ms * 0.6 : -80), gone: 0 });
   dirty = true; pager();
 }
 const latin = () => scriptOf(langName(chosen.reader)) === 'Latn' || scriptsFor(x.lang)[0] === 'Latn';
@@ -352,11 +362,14 @@ function lines(b, age, a, main, other, note, rule) {
     ctx.fillStyle = note; ctx.font = `13px ${face(null)}`; ctx.fillText(w.note, w.x, w.y + w.px * 0.45 + 12, w.w + 2);
   }
 }
-/** The word under this point, 'own' for the place's label, or null. */
+/** The word under this point, { own } for one of the place's own names, or null. */
 function wordAt(PX, PY) {
   const c = whereabouts(), b = blooms.find((b) => !b.gone); if (!c || !b || !chosen) return null;
   const X = PX - c.X, Y = PY - c.Y;
-  if (Math.abs(X) < b.middle + 4 && Math.abs(Y) < b.title.px) return 'own';
+  if (Math.abs(X) < b.middle + 4 && Math.abs(Y) < b.title.px) { // which of the place's own names?
+    const first = b.names.length > 1 ? widthOf(b.names[0] + ' ·', b.title.px, b.font) / Math.max(1, widthOf(b.name, b.title.px, b.font)) * b.title.w - b.title.w / 2 : 1e9;
+    return { own: b.names[X > first ? 1 : 0], X: c.X, Y: c.Y + b.title.px * 0.78 };
+  }
   return b.words.find((w) => (X - w.x) * w.side > -12 && (X - w.x) * w.side < w.w + 8 && Y > w.y - 17 && Y < w.y + 33) ?? null;
 }
 
@@ -368,36 +381,72 @@ function home() {
   $('world').replaceChildren(...(x.totals.names ? [[x.totals.places, w.places], [x.totals.names, w.names], [x.totals.languages, w.languages]].map(([n, t]) => el('div', {}, el('dd', { textContent: big(n) }), el('dt', { textContent: t }))) : []));
   $('tries').replaceChildren(...TRIES.map(([id, name]) => { const b = el('button', { type: 'button', textContent: name, dir: 'auto' }); b.onclick = async () => { const p = await x.byId(id); if (p) choose(p, { centre: true }); }; return b; }));
 }
+const own = (n) => chosen.local.filter((l) => l[0] === n && l[1]).map((l) => l[1]);
+const readingOf = (text, tag) => (latin() ? say(text, tag, scriptOf(text) === 'Hani' && !/^zh/.test(tag) ? null : han) : null);
 function card() {
   const c = chosen, tongues = new Set(c.texts.flatMap((t) => t.tags));
-  $('there').replaceChildren(...c.own.map((n) => el('p', { className: 'own' }, el('b', { textContent: n, dir: 'auto', lang: c.local.find((l) => l[0] === n)[1] ?? '' }), el('small', { textContent: listOf(c.local.filter((l) => l[0] === n && l[1]).map((l) => l[1])) }))));
+  $('there').replaceChildren(...c.own.map((n) => { const tags = own(n), heard = readingOf(n, tags[0] ?? ''); return el('p', { className: 'own' }, el('b', { textContent: n, dir: 'auto', lang: tags[0] ?? '' }), ...speakers(n, tags), el('small', { textContent: (heard ? `≈ ${heard} · ` : '') + listOf(tags) })); }));
   $('counts').replaceChildren(figure(c.own.length, w.endonym), figure(c.texts.filter((t) => !t.mine).length, w.exonym), figure(tongues.size, [w.languages, w.languages]));
-  $('about').textContent = w.about; $('different').disabled = !c.varied; picker(); pager();
+  $('about').textContent = w.about; pager();
 }
 function pager() {
   const c = chosen; if (!c?.per) return; const n = new Intl.NumberFormat(x.lang), from = c.page * c.per;
-  const mode = view.picking || (view.mode === 'mine' && view.mine.length) ? 'pick' : view.mode === 'different' && c.varied ? 'different' : 'spoken';
-  for (const id of ['spoken', 'different', 'pick']) $(id).setAttribute('aria-pressed', String(id === mode));
-  $('range').textContent = c.rows.length > c.per ? `${n.format(from + 1)}–${n.format(Math.min(c.rows.length, from + c.per))} / ${n.format(c.rows.length)}` : n.format(c.rows.length);
+  $('range').textContent = c.rows.length > c.per ? `${n.format(from + 1)}–${n.format(Math.min(c.rows.length, from + c.per))} / ${n.format(c.rows.length)}` : c.rows.length ? n.format(c.rows.length) : w.missing;
+  $('order').textContent = view.mine.length ? '' : w.spoken;
   $('prev').hidden = $('next').hidden = c.pages < 2; $('prev').disabled = c.page === 0; $('next').disabled = c.page === c.pages - 1;
-  $('languages').hidden = !view.picking;
   $('names').replaceChildren(...c.rows.slice(from, from + c.per).map((r) => {
-    const word = blooms.at(-1)?.words.find((v) => v.text === r.text), li = el('li', { className: r.other ? 'other' : '' }, el('b', { textContent: r.text, lang: r.tags[0], dir: 'auto' }), el('small', { textContent: (word?.heard ? `≈ ${word.heard} · ` : '') + listOf(r.tags.slice(0, 12)) + (r.tags.length > 12 ? ` +${n.format(r.tags.length - 12)}` : '') }));
-    li.onpointerenter = () => { focus = word ?? null; dirty = true; }; li.onpointerleave = () => { focus = null; dirty = true; };
-    return li;
+    const word = blooms.at(-1)?.words.find((v) => v.text === r.text), b = el('button', { type: 'button', className: r.other ? 'other' : '' }, el('b', { textContent: r.text, lang: r.tags[0], dir: 'auto' }), el('small', { textContent: (word?.heard ? `≈ ${word.heard} · ` : '') + listOf(r.tags.slice(0, 6)) + (r.tags.length > 6 ? ` +${n.format(r.tags.length - 6)}` : '') }));
+    b.onpointerenter = () => light(word); b.onpointerleave = () => light(null); b.onclick = () => open1(word);
+    return el('li', {}, b);
   }));
+  detail();
 }
+/** Let one word stand out: the one pointed at, or else the one opened. */
+const light = (word) => { focus = word ?? chosen?.word ?? null; dirty = true; };
+/** Open a word in the panel: how it sounds, how it was made, and everyone who says it. */
+function open1(word) { chosen.word = word ?? null; if (word && narrow()) tall(false); tip(); light(null); detail(); }
+function detail() {
+  const r = chosen?.word; document.body.classList.toggle('word', !!r); $('word').hidden = !r; $('place').hidden = !!r; if (!r) return;
+  const how = r.mine ? '' : w[r.kind] ?? '', all = [...r.tags].sort(byRank);
+  $('said').replaceChildren(el('b', { textContent: r.text, dir: 'auto', lang: all[0], className: r.other ? 'other' : '' }), ...speakers(r.text, all));
+  $('heard').textContent = r.heard ? `≈ ${r.heard}` : ''; $('heard').hidden = !r.heard;
+  $('how').replaceChildren(how, ...(r.pairs?.length ? [el('span', { dir: 'auto', textContent: r.pairs.map((p) => p.join(' → ')).join(', ') })] : [])); $('how').hidden = !how;
+  $('who').textContent = listOf(all);
+}
+$('shut').onclick = () => open1(null);
+
+// ── Hearing a name: the voices the reader's own device has. Nothing is sent anywhere, so voices that live elsewhere are left out
+const VOICE = { 'zh-Hans': 'zh-cn', 'zh-Hant': 'zh-tw', yue: 'zh-hk', nb: 'nb no', nn: 'nn nb no', tl: 'fil tl', he: 'he iw', id: 'id in', sr: 'sr', jv: 'jv jw' };
+const ROBOT = /^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph)\b/; // Apple's synthetic and joke voices
+const voices = () => (globalThis.speechSynthesis?.getVoices() ?? []).filter((v) => v.localService);
+function voiceOf(tag, all = voices()) {
+  for (const t of (VOICE[tag] ?? tag.toLowerCase()).split(' ')) { const fit = all.filter((v) => { const l = v.lang.toLowerCase().replace('_', '-'); return l === t || l.startsWith(t + '-'); }); if (fit.length) return fit.find((v) => v.default) ?? fit.find((v) => /premium|enhanced/i.test(v.name + v.voiceURI)) ?? fit.find((v) => !ROBOT.test(v.name)) ?? fit[0]; }
+  return null;
+}
+/** A small loudspeaker, if this device can say the name in one of its languages. */
+function speakers(text, tags) {
+  const all = voices(), tag = tags.find((t) => t && voiceOf(t, all)); if (!tag) return [];
+  const label = `${w.hear}: ${langName(tag)}`, b = el('button', { type: 'button', className: 'hear', title: label, ariaLabel: label });
+  b.innerHTML = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 7.8v4.4h3l4 3.3v-11l-4 3.3zM12.8 7.2a4 4 0 010 5.6M15 5a7.2 7.2 0 010 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  b.onclick = () => { const u = new SpeechSynthesisUtterance(text), v = voiceOf(tag); u.voice = v; u.lang = v.lang; u.rate = 0.85; u.onstart = () => b.classList.add('on'); u.onend = u.onerror = () => b.classList.remove('on'); speechSynthesis.cancel(); speechSynthesis.speak(u); };
+  return [b];
+}
+globalThis.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (chosen) card(); }); // some browsers find their voices late
+
+// ── Which languages to show, for every place
+function filter() {
+  const n = view.mine.length; $('filter').textContent = n ? (n === 1 ? langName(view.mine[0]) : `${w.languages}: ${new Intl.NumberFormat(x.lang).format(n)}`) : narrow() ? w.languages : w.pick; $('filter').classList.toggle('on', n > 0); $('clear').hidden = $('unfilter').hidden = !n;
+  $('clear').textContent = w.clear; $('unfilter').title = w.clear; $('unfilter').setAttribute('aria-label', w.clear); $('done').setAttribute('aria-label', w.back);
+  for (const b of $('languages').children) b.setAttribute('aria-pressed', String(view.mine.includes(b.value)));
+}
+function mineNow(list) { view.mine = list; keep(); filter(); if (chosen) { arrange(); spread(); } }
 function picker() {
-  $('languages').replaceChildren(...[...x.languages].sort(byRank).map((t) => {
-    const b = el('button', { type: 'button', textContent: langName(t) }); b.setAttribute('aria-pressed', String(view.mine.includes(t)));
-    b.onclick = () => { const on = !view.mine.includes(t); view.mine = on ? [...view.mine, t] : view.mine.filter((v) => v !== t); view.mode = view.mine.length ? 'mine' : 'spoken'; b.setAttribute('aria-pressed', String(on)); keep(); arrange(); spread(); };
-    return b;
-  }));
+  $('languages').replaceChildren(...x.languages.map((t) => [langName(t), t]).sort((a, b) => a[0].localeCompare(b[0], x.lang)).map(([, t]) => { const b = el('button', { type: 'button', textContent: langName(t), value: t }); b.onclick = () => mineNow(view.mine.includes(t) ? view.mine.filter((v) => v !== t) : [...view.mine, t]); return b; }));
+  filter();
 }
-const show = (mode) => () => { view.mode = mode; view.picking = false; keep(); arrange(); spread(); };
-$('spoken').onclick = show('spoken'); $('different').onclick = show('different');
-$('pick').onclick = () => { view.picking = !view.picking; if (view.mine.length && view.mode !== 'mine') { view.mode = 'mine'; keep(); arrange(); spread(); } else pager(); if (view.picking) tall(true); };
-const turn = (d) => () => { chosen.page += d; focus = null; tip(); spread(); };
+function picking(on) { view.picking = on; document.body.classList.toggle('picking', on); $('picker').hidden = !on; $('filter').setAttribute('aria-expanded', String(on)); }
+$('filter').onclick = () => picking(!view.picking); $('done').onclick = () => picking(false); $('clear').onclick = $('unfilter').onclick = () => mineNow([]);
+const turn = (d) => () => { chosen.page += d; chosen.word = null; focus = null; tip(); spread(); };
 $('prev').onclick = turn(-1); $('next').onclick = turn(1);
 function tall(on) { document.body.classList.toggle('tall', on); $('tall').setAttribute('aria-expanded', String(on)); }
 $('tall').onclick = () => tall(!document.body.classList.contains('tall'));
@@ -415,15 +464,19 @@ function markAt(PX, PY, slack = 3) { // which name is under this point, lying as
   }
   return best;
 }
-function zoomBy(f, X = g.x, Y = g.y) {
-  const s = seat(), next = clamp(zoom * f, 0.85, 2600 / (s.fit * RAD));
-  if (next === zoom) return;
-  tween = null; const under = g.under(X, Y); zoom = next; g.R = s.fit * zoom;
+const nearest = () => 2600 / (seat().fit * RAD);
+let pull = null; // where the wheel is taking us
+function zoomTo(next, X, Y) {
+  next = clamp(next, 0.85, nearest()); if (next === zoom) return;
+  tween = null; const under = g.under(X, Y); zoom = next; g.R = seat().fit * zoom;
   if (under) g.bring(under, X, Y); // what is under the fingers stays under them
   dirty = true; moved();
 }
+function zoomBy(f, X = g.x, Y = g.y, soft = false) {
+  if (soft) pull = { to: clamp((pull?.to ?? zoom) * f, 0.85, nearest()), X, Y }; else { pull = null; zoomTo(zoom * f, X, Y); }
+}
 canvas.addEventListener('pointerdown', (e) => {
-  canvas.setPointerCapture(e.pointerId); held.set(e.pointerId, point(e)); spin = false; glide = null; tween = null; pinch = 0; $('q').blur();
+  canvas.setPointerCapture(e.pointerId); held.set(e.pointerId, point(e)); spin = false; glide = null; tween = null; pull = null; pinch = 0; $('q').blur();
   if (held.size === 1) { start = [...point(e), performance.now()]; trail = []; const inner = Math.hypot(e.clientX - g.x, e.clientY - g.y) < g.R * 0.9; grip = inner ? g.under(...point(e)) : null; } else start = null;
   canvas.classList.add('pressed');
 });
@@ -436,7 +489,7 @@ canvas.addEventListener('pointermove', (e) => {
     if (pinch) zoomBy(d / pinch, X, Y); pinch = d; return;
   }
   if (start && Math.hypot(q[0] - start[0], q[1] - start[1]) < 5) return;
-  if (start) { start = null; hover = null; focus = null; tip(); }
+  if (start) { start = null; hover = null; light(null); tip(); }
   held.set(e.pointerId, q);
   const lat = g.lat, lon = g.lon;
   if (grip) g.bring(grip, ...q); // the spot you took hold of stays under your finger
@@ -453,15 +506,16 @@ const lift = (e) => {
   if (e.type === 'pointerup' && tapped) tap(e); else moved();
 };
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
-canvas.addEventListener('wheel', (e) => { e.preventDefault(); spin = false; glide = null; focus = null; tip(); zoomBy(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016) * (e.deltaMode ? 18 : 1)), e.clientX, e.clientY); }, { passive: false });
-canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; focus = null; tip(); dirty = true; } });
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); spin = false; glide = null; light(null); tip(); zoomBy(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016) * (e.deltaMode ? 18 : 1)), e.clientX, e.clientY, true); }, { passive: false });
+canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; light(null); tip(); } });
 
-/** With a place chosen, a touch on one of its words says who uses it, a touch on another place turns to that, and a touch anywhere else lets go. */
+/** With a place chosen, a touch on one of its words opens it, a touch on another place turns to that, and a touch anywhere else lets go. */
 async function tap(e) {
   const [X, Y] = point(e), slack = e.pointerType === 'mouse' ? 3 : 10, word = wordAt(X, Y);
-  if (word) { if (word !== 'own') { focus = focus === word ? null : word; tip(focus); dirty = true; } return; }
+  if (word) { if (word.own) { open1(null); tip(word); } else open1(chosen.word === word ? null : word); return; }
   const m = markAt(X, Y, slack);
   if (m) return choose(m.l.land ?? m.l.place);
+  if (chosen?.word) return open1(null); // first the word, then the place
   if (chosen) return release();
   const at = g.under(X, Y);
   if (!at || g.R * RAD < 25) return; // from far off, only a name will do
@@ -469,16 +523,17 @@ async function tap(e) {
   if (near && !chosen) choose(near.place);
 }
 function look(e) {
-  const word = wordAt(...point(e)), m = word ? null : markAt(...point(e)), key = word ? word.text ?? word : m?.key ?? null;
+  const word = wordAt(...point(e)), m = word ? null : markAt(...point(e)), key = word ? word.text ?? 'own ' + word.own : m?.key ?? null;
   canvas.classList.toggle('over', !!m || !!word?.text);
   if (key === hover) return;
-  hover = key; focus = word?.text ? word : null; dirty = true;
-  tip(focus ?? m);
+  hover = key; light(word?.text ? word : null);
+  tip(word ?? m);
 }
 /** Under a name on the map, what the reader calls it; under a word, everyone who uses it. */
 function tip(m) {
   const t = $('tip'), l = m?.l; let text = '', X, Y;
-  if (m?.tags) { if (m.tags.length > 1) text = listOf(m.tags.slice(0, 9)) + (m.tags.length > 9 ? ' +' + (m.tags.length - 9) : ''); const c = whereabouts(); if (c) { X = c.X + (m.x + (m.side * m.w) / 2); Y = c.Y + m.y + 24; } }
+  if (m?.own) { const tags = own(m.own), heard = readingOf(m.own, tags[0] ?? ''); text = listOf(tags) + (heard ? ` ≈ ${heard}` : ''); X = m.X; Y = m.Y; }
+  else if (m?.tags) { if (m.tags.length > 1) text = listOf(m.tags.slice(0, 9)) + (m.tags.length > 9 ? ' +' + (m.tags.length - 9) : ''); const c = whereabouts(); if (c) { X = c.X + (m.x + (m.side * m.w) / 2); Y = c.Y + m.y + 24; } }
   else if (l) { text = l.land ? l.land.mine : l.place.name; if (fold(text) === fold(l.text)) text = ''; X = m.X; Y = m.Y + (l.dot ? 10 : l.size * 0.75); }
   t.hidden = !text || X === undefined; if (t.hidden) return;
   t.textContent = text; const half = t.offsetWidth / 2 + 8;
@@ -489,7 +544,7 @@ canvas.addEventListener('keydown', (e) => {
   if (k) { e.preventDefault(); spin = false; glide = null; const b = tween?.to ?? g; fly({ lat: b.lat + k[0], lon: b.lon + k[1] }, 260); } else if (e.key === '+' || e.key === '=') zoomBy(1.4); else if (e.key === '-') zoomBy(1 / 1.4);
   else if (e.key === 'Enter' && !chosen) { let best = null, d0 = 1e9; for (const m of marks) { const d = Math.hypot(m.X - g.x, m.Y - g.y); if (d < d0) { d0 = d; best = m; } } if (best) choose(best.l.land ?? best.l.place); }
 });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && chosen && !$('hits').childElementCount) release(); if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('hits').childElementCount) { if (view.picking) picking(false); else if (chosen?.word) open1(null); else release(); } if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); } });
 
 // ── Search
 let hits = [], at = -1, ask = 0;
@@ -538,11 +593,11 @@ async function speak(tag) {
   spoken ??= await json('map/spoken.json');
   langName = (t) => (tag === mine ? null : names.of(t)) ?? spoken[mine][spoken.tags.indexOf(t)] ?? t;
   document.documentElement.lang = mine; document.dir = ['Arab', 'Hebr', 'Thaa'].includes(scriptsFor(mine)[0]) ? 'rtl' : 'ltr';
-  $('ask').textContent = w.ask; $('spoken').textContent = w.spoken; $('different').textContent = w.different; $('pick').textContent = w.pick; q.placeholder = w.find; q.setAttribute('aria-label', w.find); canvas.setAttribute('aria-label', 'Exonym');
+  $('ask').textContent = w.ask; $('picked').textContent = w.pick; $('shut').setAttribute('aria-label', w.back); q.placeholder = w.find; q.setAttribute('aria-label', w.find); canvas.setAttribute('aria-label', 'Exonym');
   $('here').textContent = w.here; $('lang').setAttribute('aria-label', w.reading); $('back').setAttribute('aria-label', w.back); $('back').title = w.back;
   cities = (await x.cities()).sort((a, b) => b.pop * (b.rank === 2 ? 3 : 1) - a.pop * (a.rank === 2 ? 3 : 1)); towns = []; townsAt = null; edition++;
   if (lands.length) plainLands();
-  home(); if (chosen) { widths.clear(); arrange(); card(); }
+  home(); picker(); if (chosen) { widths.clear(); arrange(); card(); }
   resize(); moved();
 }
 function languageList() {

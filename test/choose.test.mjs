@@ -27,3 +27,9 @@ test('where the sources disagree, the title of the article settles it', () => {
   assert.equal(told.name, 'कनंगा'); assert.ok(told.sure); assert.ok(told.others.includes('म्वेने-डितू')); // still found by the other
   assert.equal(choose({ ...place, titles: { hi: 'कनंगा' }, fix: { hi: 'कनांगा' } }, lang).name, 'कनांगा'); // our own corrections come first
 });
+test('a word without a capital is not a name', () => {
+  const at = (tag, label, name) => choose({ name, cc: 'FR', links: 40, labels: { [tag]: label }, alts: [] }, { tag, from: [tag], gn: [tag] })?.name ?? null;
+  assert.equal(at('es', 'trueno', 'Tonnerre'), null); assert.equal(at('lb', 'love', 'Cartagena'), null);
+  assert.equal(at('it', 'momax', 'Momax'), 'Momax'); assert.equal(at('ca', 'districte de Búzi', 'Búzi'), 'Búzi'); assert.equal(at('it', 'Dipartimento di Tengréla', 'Tengréla'), 'Tengréla');
+  assert.equal(at('es', 'el Puerto de Santa María', 'El Puerto de Santa María'), 'el Puerto de Santa María'); assert.equal(at('nb', '5. arrondissement', 'Paris 05'), '5. arrondissement');
+});

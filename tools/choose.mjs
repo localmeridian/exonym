@@ -10,7 +10,7 @@ const HANT = new Set(['zh-hant', 'zh-tw', 'zh-hk', 'zh-mo', 'yue']);
 // [pattern, replacement]; a name that is nothing but such words in the genitive is dropped instead (null).
 const TYPE_WORDS = {
   es: [[/^(Municipio|Ayuntamiento|Localidad|Freguesia|Subdistrito) de /i, ''], [/ (Subdistricto|CDP)$/, '']], ca: [[/^Municipi d(e |')/i, '']], pt: [[/^(Município|Concelho|Freguesia|Comuna|Distrito) (de|do|da) /i, '']], gl: [[/^(Concello|Municipio) (de|do|da) /i, '']],
-  fr: [[/^(Commune|Municipalité|Ville|Canton|Sous-district|Xian|District|Bourg|Freguesia|Bannière) (de |d'|d’|du )/i, '']], it: [[/^(Comune|Municipalità|Distretto|Contea|Contado|Città) (di |d')/i, '']], ro: [[/^(Comuna|Municipiul|Orașul) /i, '']],
+  fr: [[/^(Commune|Municipalité|Ville|Canton|Sous-district|Xian|District|Bourg|Freguesia|Bannière) (de |d'|d’|du )/i, '']], it: [[/^(Comune|Municipalità|Dipartimento|Distretto|Contea|Contado|Città) (di |d')/i, '']], ro: [[/^(Comuna|Municipiul|Orașul) /i, '']],
   de: [[/^(Gemeinde|Stadt|Stadtgemeinde|Marktgemeinde|Municipio|Freguesia de) /, ''], [/ (AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/, '']], nl: [[/^Gemeente /i, '']], en: [[/^(City|Municipality|Town|Commune|Township|District|County|Borough) of /, ''], [/ (Municipality|municipality|District|Township|Subdistrict|County)$/, '']],
   sv: [[/ (kommun|landskommun|stad)$/, null]], nb: [[/ kommune$/, null]], da: [[/ Kommune$/i, null]], fi: [[/ (kunta|kaupunki)$/, null]], et: [[/ (vald|linn|maakond)$/, null], [/ Shi$/, '']],
   lv: [[/ (novads|pagasts|pašvaldība|pilsēta)$/, null]], lt: [[/ (savivaldybė|seniūnija|rajonas|miestas)$/, null]], pl: [[/^(Gmina|Powiat) /i, null]], cs: [[/^(Obec|Okres) /i, null]], sk: [[/^(Obec|Okres) /i, null]],
@@ -129,6 +129,9 @@ export function choose(place, lang) {
   else if (preferred) [name, src] = [preferred, 'geonames'];
   else { const a = alts.find((x) => !x[2]) ?? alts[0]; if (a) [name, src] = [a[0], 'geonames']; }
   if (!name) return null;
+  // names are written with a capital in every language here with Latin letters: "trueno" is a word, "districte de Búzi" says what it is
+  if (!fixed && !/\p{Lu}|\d/u.test(name) && scriptOf(name) === 'Latn') { if (fold(name) !== fold(place.name)) return null; name = place.name; }
+  if (!fixed && /^(fr|it|ca|es|pt|gl|oc)$/.test(tag)) name = name.replace(/^(?!(?:al|as|el|es|la|le|les|los|os|sa|ses)\b)\p{Ll}[\p{Ll} ]*? (?:de |di |d['’]|du |da |do )(?=\p{Lu})/u, '');
   const others = [...new Set([wdRaw, wd, ...alts.map((a) => a[0]), ...kana])].filter((n) => n && n !== name);
   // what the other source would have said, for the audit
   const rival = src === 'exonym' || title ? undefined : src === 'wikidata' ? preferred ?? alts[0]?.[0] : wd ?? undefined;

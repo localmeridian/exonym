@@ -168,6 +168,14 @@ extra.push('settlements');
   // and the items our own corrections name
   for (const q of Object.values(JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8')).item)) if (/^Q\d+$/.test(q)) items.add(q);
   await details(items);
+
+  // GeoNames' links to Wikipedia go astray by name (Mer to the sea). Where is each of these, if it is anywhere?
+  const town = new Set(table('settlements').map((r) => idOf(r[0]))), linked = new Set(extra.filter((f) => /^articles-/.test(f)).flatMap(table).map((r) => idOf(r[0])));
+  for (const some of chunks([...linked].filter((q) => !town.has(q)).sort())) {
+    const f = `where-${name(some)}`;
+    await wikidata(f, `SELECT ?i ?c WHERE { VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} } OPTIONAL { ?i wdt:P625 ?c } }`)();
+    extra.push(f);
+  }
 }
 
 // The titles of the places' articles, which are in their addresses
