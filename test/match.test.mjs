@@ -43,6 +43,7 @@ test('the entry everybody knows, beside one hardly anyone has written about', ()
   assert.deepEqual(f.get('nt'), { town: 'Qnt' });
   assert.equal(f.get('kc'), undefined); // Kowloon City is not Kowloon
   assert.equal(f.get('big'), undefined); // known well enough already
+  assert.deepEqual(betterKnown([at('i', 'Icheon-si', 37.28, 127.44)], () => 0, [['Q42136', 'Icheon', 37.28, 127.44, 41]], []).get('i'), { town: 'Q42136' });
 });
 
 test('names that say they are an island', () => {
@@ -54,4 +55,10 @@ test('a village and the commune around it share their names', () => {
   const near = [['Qvil', 'Cristești', 47.633, 26.733, 11], ['Qcom', 'Cristești, Botoșani', 47.636, 26.736, 20], ['Qfar', 'Cristești', 46.5, 24.48, 30], ['Qdis', 'Pillpinto District', -13.954, -71.76, 13], ['Qpoor', 'Pillpinto', -13.953, -71.76, 1], ['Qsaga', 'Saga County', 29.3, 87.2, 21], ['Qkc', 'Kowloon City', 10, 10, 30]];
   const f = namesakes([{ ...at('v', 'Cristeşti', 47.633, 26.733), cc: 'RO' }, { ...at('p', 'Pillpinto', -13.953, -71.762), cc: 'PE' }, { ...at('s', 'Saga', 29.3, 87.2), cc: 'CN' }, { ...at('k', 'Kowloon', 10, 10), cc: 'IN' }], near);
   assert.deepEqual([...f], [['v', ['Qcom', 'Qvil']], ['p', ['Qdis']]]); // Saga may be written many ways; Kowloon City is another place
+});
+
+test('a town and its district, each spelt its own way', () => {
+  const rows = [['Qtown', 'Jandairis', 36.3947, 36.6889, 15], ['Qdistrict', 'Jindires', 36.4143, 36.6971, 7]];
+  assert.deepEqual(nearby([at('j', 'Jindayris', 36.395, 36.689)], rows).get('j'), ['Qtown', false]);
+  assert.equal(nearby([at('j', 'Jindayris', 36.395, 36.689)], rows.map((r) => [...r.slice(0, 4), 7])).get('j'), undefined); // alike in every way: no telling
 });

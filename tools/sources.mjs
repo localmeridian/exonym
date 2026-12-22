@@ -68,7 +68,7 @@ export async function load(languages, corrections, log = () => {}) {
   for (const f of files.filter((f) => /^labels-/.test(f))) for (const [g, i, l] of tsv(f)) {
     if (!l) continue;
     const id = bare(g), q = qid(i);
-    if (!all.has(id)) continue;
+    if (!all.has(id)) { label(q, l); continue; } // a neighbourhood's, which one of our corrections or a namesake may still want
     let o = offered.get(id); if (!o) offered.set(id, (o = new Set())); o.add(q);
     label(q, l);
   }
@@ -101,7 +101,7 @@ export async function load(languages, corrections, log = () => {}) {
   const namesOf = (p) => new Set([p.name, p.ascii, ...(p.alts ?? []).map((a) => a[1])].filter(Boolean).map(fold));
   const agrees = (q, called) => Object.values(items.get(q) ?? {}).some((s) => called.has(fold(s.replace(/\s*[(,].*$/, ''))));
   const strange = (p) => { if (p.pop < 15000) return false; const called = namesOf(p); return ![...(offered.get(p.id) ?? []), said.get(p.id)].some((q) => agrees(q, called)); };
-  const settled = files.includes('settlements') ? readRows([...tsv('settlements')]) : [], town = new Set(settled.map((r) => r[0]));
+  const settled = readRows(files.filter((f) => /^settlements/.test(f)).flatMap((f) => [...tsv(f)])), town = new Set(settled.map((r) => r[0]));
   // GeoNames' links to Wikipedia go astray by name: Mer to the sea, Burshtyn to amber. One must lead to somewhere near here
   const where = new Map(settled.map((r) => [r[0], [r[2], r[3]]])), asked = new Set(town);
   for (const f of files.filter((f) => /^where-/.test(f))) for (const [i, c] of tsv(f)) { asked.add(qid(i)); const m = /POINT\(([-\d.]+) ([-\d.]+)\)/i.exec(c ?? ''); if (m) where.set(qid(i), [+m[2], +m[1]]); }
@@ -120,7 +120,9 @@ export async function load(languages, corrections, log = () => {}) {
   };
   for (const [id, p] of all) {
     const use = corrections.item?.[id]; // an item named in our corrections
+    if (use === 'none') continue; // the item it leads to is another place's
     if (use && items.has(use)) { take(p, use, false); linked++; continue; }
+    if (use) log(`WARNING: data/corrections.json joins ${id} ${p.name} to ${use}, which was not fetched`);
     const own = offered.get(id) ?? new Set(), cand = new Set(own);
     if (said.has(id) && items.has(said.get(id))) cand.add(said.get(id));
     if (close.get(id)?.[1] && items.has(close.get(id)[0])) cand.add(close.get(id)[0]);
@@ -148,7 +150,7 @@ export async function load(languages, corrections, log = () => {}) {
     log(`${n} more by nearly the same name`);
     // Joined to the district of its name, when the town has an entry too: the town's names first, and the district's where it has none
     n = 0;
-    const around = [...places.values()].filter((p) => p.q && isArea(p.labels?.en) && !corrections.item?.[p.id]);
+    const around = [...places.values()].filter((p) => p.q && isArea(p.labels?.en ?? p.labels?.mul) && !corrections.item?.[p.id]);
     for (const [id, q] of townsOf(around, (id) => [places.get(id).q], settled)) {
       const p = places.get(id); if (!items.has(q) || taken.has(q)) continue;
       const wide = { labels: p.labels, titles: p.titles, regionalLabels: p.regionalLabels, links: p.links, native: p.native };
@@ -160,7 +162,7 @@ export async function load(languages, corrections, log = () => {}) {
     // Joined to an entry few have written about, when the one everybody knows is beside it under the same name: that one's names first
     let isles = 0; n = 0;
     const less = (own, more, ok = () => true) => ({ ...Object.fromEntries(Object.entries(more ?? {}).filter(([l, s]) => !p_.labels?.[l] && !p_.titles?.[l] && ok(s))), ...own }); let p_;
-    for (const [id, { town, isle }] of betterKnown([...places.values()].filter((p) => !corrections.item?.[p.id]), (id) => places.get(id).links ?? 0, settled, files.includes('islands') ? readRows([...tsv('islands')]) : [])) {
+    for (const [id, { town, isle }] of betterKnown([...places.values()].filter((p) => !corrections.item?.[p.id]), (id) => places.get(id).links ?? 0, settled, readRows(files.filter((f) => /^islands/.test(f)).flatMap((f) => [...tsv(f)])))) {
       const p = (p_ = places.get(id));
       if (town && items.has(town) && town !== p.q) {
         const was = { labels: p.labels, titles: p.titles, regionalLabels: p.regionalLabels, native: p.native };

@@ -37,10 +37,16 @@ export function nearby(places, rows) {
     if (name.replace(/\W/g, '').length < 4 || /[(/]/.test(p.name)) return null;
     for (let i = -1; i <= 1; i++) for (let j = -wide; j <= wide; j++) for (const r of grid.get(cell(p.lat + i / 20, p.lon + j / 20)) ?? []) {
       const km = 111 * Math.hypot(r[2] - p.lat, (r[3] - p.lon) * cos), other = heard(r[1]);
-      if (km <= NEAR && other && digits(name) === digits(other) && !(ROMANISED(p) && letters(name) !== letters(other))) by.push([apart(name, 'en', other, 'en'), km, r[0]]);
+      if (km <= NEAR && other && digits(name) === digits(other) && !(ROMANISED(p) && letters(name) !== letters(other))) by.push([apart(name, 'en', other, 'en'), km, r[0], r[4]]);
     }
     by.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    const [first, second] = by, close = name.length < 6 ? 0.03 : SAME; // Kami is not Kama
+    const close = name.length < 6 ? 0.03 : SAME; // Kami is not Kama
+    // the town and its district, spelt two ways (Jandairis, Jindires), are no reason to give up: the one far better known
+    if (by[0]?.[0] <= close) {
+      const tied = by.filter((b) => b[0] - by[0][0] < AHEAD).sort((a, b) => b[3] - a[3]);
+      if (tied.length > 1 && tied.every((b) => b[0] <= close) && tied[0][3] >= 2 * tied[1][3]) return [tied[0][2], false];
+    }
+    const [first, second] = by;
     return first && first[0] <= close && (!second || second[0] - first[0] >= AHEAD) ? [first[2], false] : null;
   };
   for (const p of places) {
@@ -110,7 +116,7 @@ export const isArea = (label) => AREA.test(label ?? '');
 // "Island", as part of a name: Ko Samui, 苏梅岛
 const ISLE = /(?<![\p{L}\p{M}])(island|isle|isla|isola|île|ilha|illa|insula|insulo|insel|eiland|sziget|sala|saar|ostrov|otok|ostrvo|wyspa|ada|adası|adasy|pulau|nusa|kisiwa|đảo|hòn|ko|koh|enez|ynys|eilean|oileán|остров|острів|острво|остриво|востраў|астраў|арал|аралы|утрау|утравы|جزيرة|جزیره|جزیرہ|האי|אי|νήσος|νησί|կղզի|კუნძული|ደሴት|बेट)(?![\p{L}\p{M}])|(insel|sziget|saari|eiland)$|島|岛|[도섬]$|द्वीप|দ্বীপ|தீவு|ద్వీప|దీవి|ದ್ವೀಪ|ദ്വീപ്|દ્વીપ|เกาะ|កោះ|ເກາະ|ကျွန်း|දූපත/iu;
 export const isIsle = (name) => ISLE.test(name ?? '');
-const whole = (s) => fold(s.replace(/\s*[(,].*$/, '')).replaceAll(' ', ''); // Kowloon City is not Kowloon, nor the City of London London
+const whole = (s) => fold(s.replace(/\s*[(,].*$/, '').replace(/-(si|gun|shi)$/, '')).replaceAll(' ', ''); // Icheon-si is Icheon; but Kowloon City is not Kowloon, nor the City of London London
 const core = (s) => fold(s.replace(/\s*[(,].*$/, '').replace(ISLE, ' ')).replaceAll(' ', '');
 /**
  * Many a place is joined to an entry hardly anyone has written about (the hamlet at its centre, its council), or to

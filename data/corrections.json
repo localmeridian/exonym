@@ -1,6 +1,11 @@
 {
   "about": "Hand-kept changes laid over GeoNames and Wikidata, by GeoNames id. Each says why. Keep it short: fix the source when you can.",
   "names": {
+    "1882155": {
+      "zh-Hans": "义顺",
+      "zh-Hant": "義順",
+      "why": "the name in Singapore; the label adds 镇, town"
+    },
     "58933": {
       "bn": "গারোওয়ে",
       "why": "bn: GeoNames has this; the label on Wikidata is cut short"
@@ -1297,38 +1302,60 @@
   "item": {
     "90532": "Q1724848",
     "91057": "Q4523051",
+    "107781": "Q3543321",
+    "149581": "Q12741940",
+    "232713": "Q6349017",
     "445694": "Q421302",
     "686254": "Q173591",
     "703883": "Q7835",
     "1195434": "Q4321798",
     "1199503": "Q6346241",
+    "1255716": "Q12435629",
+    "1529435": "Q866021",
     "1590900": "Q10825426",
+    "1744763": "Q3524047",
     "1799389": "Q1339761",
     "1799823": "Q10908190",
     "1814915": "Q10929953",
     "1819729": "Q8646",
     "1841246": "Q495387",
     "1848445": "Q734479",
+    "1850034": "Q490928",
+    "1867429": "Q196258",
     "1876124": "Q501999",
     "1880574": "Q4259440",
+    "1882155": "Q8053845",
+    "2033147": "Q197526",
+    "2294308": "Q7857921",
     "2304848": "Q20986430",
+    "2315419": "Q3140976",
+    "2473164": "Q3129751",
     "3047896": "Q207406",
+    "3514674": "Q2027082",
+    "3530049": "Q762749",
     "3641099": "Q746387",
     "7483743": "Q4384409",
     "8441115": "Q941901",
+    "8563527": "none",
     "10020191": "Q1200315",
+    "10263066": "Q1708326",
     "11876505": "Q3347768",
     "12157007": "Q3322693",
+    "12157013": "Q2566267",
     "12358576": "Q713825",
+    "12451089": "Q4120190",
     "12501153": "Q6360857",
     "13118272": "Q4854416",
+    "13589383": "Q10330273",
     "13608002": "Q662694",
     "13608003": "Q788812",
     "13631407": "Q2618523",
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead."
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
   },
   "drop": {
-    "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso."
+    "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso.",
+    "11250625": "A second Arifwala, in Balochistan; the real one, with an entry of its own, is in Punjab, some 800 km away.",
+    "1859913": "A second Kashiwara, some way into Nara; the real one, with an entry of its own, is 20 km away in Osaka."
   },
   "noCountry": {
     "about": "Places whose country is disputed. Labels give the region alone, as the big map services do for readers elsewhere. This takes no side and is not a list of claims; a site can override it.",

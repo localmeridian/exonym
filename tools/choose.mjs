@@ -32,7 +32,7 @@ const PREFECTURE = / (Αττικής|Θεσσαλονίκης|Μαγνησίας
 const CITY = { ar: /^مدينة (.+)$/u, ta: /^(.+) நகரம்$/u, si: /^(.+) නගරය$/u, kn: /^(.+) ನಗರ$/u, ur: /^(.+) شہر$/u, mr: /^(.+) शहर$/u, qu: /^(.+) llaqta$/u, nn: /^Byen (.+)$/u, ga: /^Cathair (.+)$/u, cy: /^Dinas (.+)$/u, sw: /^Jiji la (.+)$/u, ha: /^Birnin (?!Kebbi|Kudu|Gwari|Magaji|Konni|Gaour)(.+)$/u, ky: /^(.+) шаары$/u, kk: /^(.+) қаласы$/u, ba: /^(.+) ҡалаһы$/u, tt: /^(.+) шәһәре$/u, uz: /^(.+) (?:shahri|shahar)$/u, az: /^(.+) şəhəri$/u, ug: /^(.+) شەھىرى$/u, mn: /^(.+) хот$/u, tk: /^(.+) şäheri$/u, nan: /^(.+)-(?:chhī|kūn|koān|tìn|khu|hiong)$/iu, hak: /^(.+)-(?:sṳ|yen|khî)$/iu, myv: /^(.+) ош$/u, xal: /^(.+) балһсн$/u, bxr: /^(.+) (?:хото|һуурин)$/u, new: /^(.+) (?:उपमहानगर|नगरपालिका|जिल्ला)$/u, za: /^(.+) (?:Si|Gih|Yen)$/u, tly: /^(.+) rəjon$/u, su: /^Kota (.+)$/u, nds: /^Gemeen (.+)$/u, gsw: /^(.+) [A-Z]{2}$/u, udm: /^(.+) (?:кар|черкогурт)$/u, sat: /^(.+) ᱦᱚᱱᱚᱛ$/u, shn: /^ဝဵင်း(.{3,})$/u, min: /^(?:Koto|Kota) (.+)$/u, bjn: /^(?:Kuta|Kota) (.+)$/u, ace: /^(?:Kuta|Kota) (.+)$/u, ban: /^Kota (.+)$/u, bug: /^(?:Kuta|Kota) (.+)$/u, hil: /^Dakbanwa sang (.+)$/u, ilo: /^Siudad (?:ti|a) (.+)$/u, bcl: /^Syudad (?:nin|kan) (.+)$/u, war: /^Syudad han (.+)$/u, ceb: /^Dakbayan sa (.+)$/u, pam: /^Lakanbalen ning (.+)$/u, lad: /^Sivdad de (.+)$/u, kaa: /^(.+) qalası$/u, zza: /^(.+) \(?bacar\)?$/u }; // not Slovene mesto: Novo mesto is a name
 
 // Wards, counties and towns named by their kind: right for a region's name, not for a town's
-const KIND = { fr: /^(?:arrondissement|préfecture|sous-comté|kecamatan|district administratif) (?:de |d'|d’|du )(.+)$/iu, uk: /^Район (.+)$/u, ro: /^(?:Districtul|Sectorul) (\p{Lu}.+)$/u, pt: /^(?:[Cc]ondado|[Cc]idade) de (\p{Lu}.+)$/u, es: /^(?:[Cc]ondado|[Cc]iudad) de (\p{Lu}.+)$/u, ar: /^(?:منطقة|مديرية) (.+)$/u, ko: /^(\S{2,}) 지구$/u, ur: /^ضلع (.+)$/u, tr: /^(.+) şehristanı$/u };
+const KIND = { fr: /^(?:arrondissement|préfecture|sous-comté|kecamatan|district administratif) (?:de |d'|d’|du )(.+)$/iu, uk: /^Район (.+)$/u, ro: /^(?:Districtul|Sectorul) (\p{Lu}.+)$/u, pt: /^(?:[Cc]ondado|[Cc]idade) de (\p{Lu}.+)$/u, es: /^(?:[Cc]ondado|[Cc]iudad) de (\p{Lu}.+)$/u, ar: /^(?:منطقة|مديرية) (.+)$/u, ko: /^(\S{2,}) 지구$/u, ur: /^ضلع (.+)$/u, tr: /^(.+) (?:şehristanı|ili)$/u };
 
 // The same for the words left out above, dropped only where the place's own name doesn't have them (Cape Town, New District)
 const AREA_WORDS = {
@@ -120,7 +120,7 @@ export function clean(raw, tag, code, place, loose = false) {
     if (tag === 'bo') s = s.replace(/(?<=.{3})་ས་ཁུལ$/u, '');
     // "Sumner, State of Washington", the Japanese way round
     if (tag === 'ja' && place.cc !== 'JP') { const t = /^.{2,}(?:州|県)[・ ]?の?([ァ-ヺー・]{2,})$/u.exec(s); if (t && apart(t[1], tag, place.name, 'en') < 0.6) s = t[1]; }
-    if (place.cc === 'KR') s = s.replace(/^(\p{Lu}[\p{Script=Latin}'’]+)-(eup|ŭp|myeon)$/u, '$1');
+    if (/^K[RP]$/.test(place.cc)) s = s.replace(/^(\p{Lu}[\p{Script=Latin}'’]+)-(eup|ŭp|myeon|si|gun)$/u, '$1');
     if (place.cc === 'CN' && tag === 'en') s = s.replace(/^(.{2,}) City$/u, '$1');
     const e = !/^(CN|TW|HK|MO|JP)$/.test(place.cc) && (/^(ja|zh|yue)/.test(tag) ? EAST : tag === 'ko' && !/^K[RP]$/.test(place.cc) ? KOREAN : null)?.exec(s);
     if (e && apart(e[1], tag, place.name, 'en') < apart(s, tag, place.name, 'en')) s = e[1];

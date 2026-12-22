@@ -138,7 +138,8 @@ const chunks = (list, n = M) => Array.from({ length: Math.ceil(list.length / n) 
 /** Fetch the names and counts of items we don't have yet. */
 const held = new Set();
 async function details(wanted, kind = 'linked') {
-  const got = new Set(extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table).map((r) => idOf(r[0]))), x = kind === 'linked' ? 'x' : '';
+  if (!FRESH && kind !== 'linked') for (const f of ON_DISK.filter((f) => f.startsWith(kind + '-labels-'))) if (ON_DISK.includes(f.replace('labels', 'facts')) && !extra.includes(f)) extra.push(f, f.replace('labels', 'facts'));
+  const got = new Set(extra.filter((f) => f.startsWith('linked-facts-') || f.startsWith(kind + '-facts-')).flatMap(table).map((r) => idOf(r[0]))), x = kind === 'linked' ? 'x' : '';
   for (const some of chunks([...new Set(wanted)].filter((q) => !got.has(q) && !held.has(q)).sort())) {
     const v = `VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} }`, key = name(some);
     await wikidata(`${kind}-labels-${x}${key}`, `SELECT ?i ?l WHERE { ${v} ?i rdfs:label ?l }`)();
@@ -149,28 +150,32 @@ async function details(wanted, kind = 'linked') {
 
 // Places with no item on either side, or an item never called that: one of the same name a few kilometres away, or
 // the item of the article GeoNames links to
-await wikidata('settlements', `SELECT DISTINCT ?i ?n ?c ?l WHERE { { ?i wdt:P31/wdt:P279* wd:Q486972 } UNION { ?i wdt:P31/wdt:P279* wd:Q56061 } ?i wikibase:sitelinks ?n . FILTER(?n > 1) ?i wdt:P625 ?c . ?i rdfs:label ?l . FILTER(LANG(?l) = "en") }`)();
-extra.push('settlements');
-await wikidata('islands', `SELECT DISTINCT ?i ?n ?c ?l WHERE { ?i wdt:P31/wdt:P279* wd:Q23442 . ?i wikibase:sitelinks ?n . FILTER(?n > 4) ?i wdt:P625 ?c . ?i rdfs:label ?l . FILTER(LANG(?l) = "en") }`)();
-extra.push('islands');
+// Since 2025 Wikidata gives a name that is the same in most languages once, for all of them ("mul"), and takes the English one away: Cainta, 28 wikis
+const CALLED = { '': 'FILTER(LANG(?l) = "en")', '-mul': 'FILTER(LANG(?l) = "mul") FILTER NOT EXISTS { ?i rdfs:label ?e . FILTER(LANG(?e) = "en") }' };
+for (const k in CALLED) {
+  await wikidata('settlements' + k, `SELECT DISTINCT ?i ?n ?c ?l WHERE { { ?i wdt:P31/wdt:P279* wd:Q486972 } UNION { ?i wdt:P31/wdt:P279* wd:Q56061 } ?i wikibase:sitelinks ?n . FILTER(?n > 1) ?i wdt:P625 ?c . ?i rdfs:label ?l . ${CALLED[k]} }`)();
+  await wikidata('islands' + k, `SELECT DISTINCT ?i ?n ?c ?l WHERE { ?i wdt:P31/wdt:P279* wd:Q23442 . ?i wikibase:sitelinks ?n . FILTER(?n > 4) ?i wdt:P625 ?c . ?i rdfs:label ?l . ${CALLED[k]} }`)();
+  extra.push('settlements' + k, 'islands' + k);
+}
+const settlements = Object.keys(CALLED).flatMap((k) => table('settlements' + k)), islands = Object.keys(CALLED).flatMap((k) => table('islands' + k));
 {
   const has = new Map(); // geonames id → what its items are called, in every language
   batches.forEach((_, k) => { for (const [g, i, l] of table(`labels-${String(k).padStart(2, '0')}`)) { const id = g.slice(1, -1); held.add(idOf(i)); (has.get(id) ?? has.set(id, new Set()).get(id)).add(fold(l.replace(/^"|"(@[\w-]+)?$/g, '').replace(/\s*[(,].*$/, ''))); } });
   const wellKnown = (f) => known.has(f[0]) || +f[14] < 15000, called = (f) => +f[14] < 15000 || [f[1], f[2]].some((n) => has.get(f[0]).has(fold(n)));
   const towns = readFileSync(RAW + 'geonames/cities500.txt', 'utf8').split('\n').map((l) => l.split('\t')).filter((f) => f[0]);
   const lost = towns.filter((f) => !(has.has(f[0]) && wellKnown(f) && called(f))).map((f) => ({ id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '', lat: +f[4], lon: +f[5], cc: f[8], a1: f[10] }));
-  const found = nearby(lost, readRows(table('settlements'))), left = lost.filter((p) => !found.get(p.id)?.[1]);
+  const found = nearby(lost, readRows(settlements)), left = lost.filter((p) => !found.get(p.id)?.[1]);
   say(`${lost.length} places without an item, or with a doubtful one; near them, ${found.size} items of the same name, ${[...found.values()].filter((f) => !f[1]).length} of them nearly the same`);
 
   const ask = [...new Set([...left.map((p) => p.id), ...towns.filter((f) => +f[14] >= 5000).map((f) => f[0])].flatMap((id) => articles.get(id) ?? []))].sort();
   say(`${ask.length} addresses of articles GeoNames links to`);
   const items = new Set([...found.values()].map((f) => f[0]));
-  for (const q of townsOf(towns.map((f) => ({ id: f[0], name: f[1], lat: +f[4], lon: +f[5], cc: f[8], a1: f[10] })), (id) => joined.get(id), readRows(table('settlements'))).values()) items.add(q);
+  for (const q of townsOf(towns.map((f) => ({ id: f[0], name: f[1], lat: +f[4], lon: +f[5], cc: f[8], a1: f[10] })), (id) => joined.get(id), readRows(settlements)).values()) items.add(q);
   // whoever has a better known namesake beside it: the town for its centre, the island for its town
   const count = new Map([...table('sitelinks'), ...extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table).map(([i, n]) => [0, i, n.replace(/^"|".*$/g, '')])].map(([, i, n]) => [idOf(i), +n]));
-  const better = betterKnown(towns.map((f) => ({ id: f[0], name: f[1], ascii: f[2], lat: +f[4], lon: +f[5] })), (id) => Math.max(0, ...[...joined.get(id) ?? []].map((q) => count.get(q) ?? 0)), readRows(table('settlements')), readRows(table('islands')));
+  const better = betterKnown(towns.map((f) => ({ id: f[0], name: f[1], ascii: f[2], lat: +f[4], lon: +f[5] })), (id) => Math.max(0, ...[...joined.get(id) ?? []].map((q) => count.get(q) ?? 0)), readRows(settlements), readRows(islands));
   for (const b of better.values()) for (const q of Object.values(b)) items.add(q);
-  const kin = new Set(), same = namesakes(towns.map((f) => ({ id: f[0], name: f[1], lat: +f[4], lon: +f[5], cc: f[8] })), readRows(table('settlements')));
+  const kin = new Set(), same = namesakes(towns.map((f) => ({ id: f[0], name: f[1], lat: +f[4], lon: +f[5], cc: f[8] })), readRows(settlements));
   for (const [id, some] of same) for (const q of some) if (!joined.get(id)?.has(q)) kin.add(q);
   say(`${better.size} places with a better known entry of the same name beside theirs`);
   for (const some of chunks(ask)) {
@@ -185,7 +190,7 @@ extra.push('islands');
   await details(kin, 'kin'); // kept apart: these lend names, and have no say in which item a place is
 
   // GeoNames' links to Wikipedia go astray by name (Mer to the sea). Where is each of these, if it is anywhere?
-  const town = new Set(table('settlements').map((r) => idOf(r[0]))), linked = new Set(extra.filter((f) => /^articles-/.test(f)).flatMap(table).map((r) => idOf(r[0])));
+  const town = new Set(settlements.map((r) => idOf(r[0]))), linked = new Set(extra.filter((f) => /^articles-/.test(f)).flatMap(table).map((r) => idOf(r[0])));
   for (const some of chunks([...linked].filter((q) => !town.has(q)).sort())) {
     const f = `where-${name(some)}`;
     await wikidata(f, `SELECT ?i ?c WHERE { VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} } OPTIONAL { ?i wdt:P625 ?c } }`)();
