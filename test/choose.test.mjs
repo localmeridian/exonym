@@ -36,7 +36,7 @@ test('a word without a capital is not a name', () => {
 test('what is not a name is left out', () => {
   for (const [tag, label] of [['uz', 'Andoza:Morogoro tumanlari'], ['ko', '초안:멘타갑'], ['gd', 'BR-RS'], ['br', 'village in Břeclav District of Czech Republic'], ['es', 'provincia en Indonesia']]) assert.equal(say(tag, label), null, label);
   assert.equal(say('fa', 'پترا|پترا'), 'پترا'); assert.equal(say('en', 'Village of Oak Creek'), 'Village of Oak Creek');
-  assert.equal(say('id', 'Tоshkеnt', 'Tashkent', 'UZ'), 'Toshkent'); assert.equal(say('os', 'Даккæ', 'Dhaka', 'BD'), 'Даккæ'); // Cyrillic letters in a Latin name, but not the other way round
+  assert.equal(say('id', 'Tоshkеnt', 'Tashkent', 'UZ'), 'Toshkent'); assert.equal(say('os', 'Даккæ', 'Dhaka', 'BD'), 'Даккӕ'); // Cyrillic letters in a Latin name, but not the other way round
   assert.equal(say('ky', 'Кepeтapo'), 'Керетаро'); assert.equal(say('cv', 'Сарăту'), 'Сарӑту'); assert.equal(say('kk', 'Регенсбург*'), 'Регенсбург'); assert.equal(say('ja', 'エイガ―'), 'エイガー');
   assert.equal(say('fa', 'استانبول', 'Istanbul', 'TR'), 'استانبول'); assert.equal(say('fa', 'استان کرمان', 'Kerman', 'IR'), null);
   assert.equal(say('ar', 'عَمَّان', 'Amman', 'JO'), 'عمّان');
@@ -50,4 +50,19 @@ test('where there is only a municipality, the town is what it is called for', ()
   assert.equal(of('ar', 'بلدية سولنا', 'Solna'), 'سولنا'); assert.equal(of('fa', 'دهستان اورنسه', 'Ourense'), 'اورنسه'); assert.equal(of('pl', 'Powiat gdański', 'Gdańsk'), null); assert.equal(of('ar', 'بلدية ستوكهولم', 'Solna'), null);
   assert.equal(say('ru', 'Пиу XII', 'Pio XII'), 'Пиу XII'); assert.equal(say('kk', 'Елaztіг', 'Elazığ'), null);
   assert.equal(of('ja', 'ビール/ビエンヌ', 'Biel/Bienne'), 'ビール/ビエンヌ');
+});
+
+test('a language with letters of its own is written in them', () => {
+  assert.equal(say('ru', 'Moсква', 'Moscow'), 'Москва');
+  assert.equal(say('os', 'Мæскуы', 'Moscow'), 'Мӕскуы');
+  assert.equal(say('am', 'ሞግילev', 'Mahilioŭ'), null);
+  assert.equal(say('hi', 'वापी INA', 'Vapi INA', 'IN'), 'वापी');
+  assert.equal(say('ko', '워싱턴 D.C.', 'Washington', 'US'), '워싱턴 D.C.');
+  assert.equal(say('ru', 'Александр III', 'Aleksandr III', 'RU'), 'Александр III');
+});
+
+test('the town, not its office', () => {
+  assert.equal(say('de', 'Amphoe Ko Pha-ngan', 'Ko Pha Ngan', 'TH'), 'Ko Pha-ngan');
+  assert.equal(say('sv', 'Desa Labuhanlalar', 'Labuhanlalar', 'ID'), 'Labuhanlalar');
+  assert.equal(say('en', 'Desa Hilir', 'Desa Hilir', 'MY'), 'Desa Hilir');
 });

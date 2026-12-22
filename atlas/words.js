@@ -23,8 +23,8 @@ export const WORDS = {
 
 // How the names of a place are shown, and counted: [one, several]
 const V = (spoken, pick, endo, endos, exo, exos, places) => ({ spoken, pick, endonym: [endo, endos], exonym: [exo, exos], places });
-// How a name was made; and hearing it, clearing the filter, and no name in the languages chosen
-const H = (sound, meaning, partly, characters, other, hear, clear, missing) => ({ sound, meaning, partly, characters, other, hear, clear, missing });
+// How a name was made; and clearing the filter, and no name in the languages chosen
+const H = (sound, meaning, partly, characters, other, clear, missing) => ({ sound, meaning, partly, characters, other, clear, missing });
 const MORE = {
   en: V('Most spoken', 'Choose languages', 'Endonym', 'Endonyms', 'Exonym', 'Exonyms', 'Places'),
   es: V('Más hablados', 'Elegir idiomas', 'Endónimo', 'Endónimos', 'Exónimo', 'Exónimos', 'Lugares'),
@@ -46,24 +46,24 @@ const MORE = {
   'zh-Hant': V('使用最多', '選擇語言', '內名', '內名', '外名', '外名', '地點'),
 };
 const HOW = {
-  en: H('Goes by the sound', 'Translated', 'Partly translated', 'The same characters, read another way', 'Another name', 'Listen', 'Clear', 'No name in these languages'),
-  es: H('Sigue el sonido', 'Traducido', 'Traducido en parte', 'Los mismos caracteres, leídos de otro modo', 'Otro nombre', 'Escuchar', 'Borrar', 'Sin nombre en estos idiomas'),
-  fr: H('D’après le son', 'Traduit', 'Traduit en partie', 'Les mêmes caractères, lus autrement', 'Un autre nom', 'Écouter', 'Effacer', 'Pas de nom dans ces langues'),
-  de: H('Nach dem Klang', 'Übersetzt', 'Teilweise übersetzt', 'Dieselben Schriftzeichen, anders gelesen', 'Ein anderer Name', 'Anhören', 'Zurücksetzen', 'Kein Name in diesen Sprachen'),
-  pt: H('Segue o som', 'Traduzido', 'Traduzido em parte', 'Os mesmos caracteres, lidos de outro modo', 'Outro nome', 'Ouvir', 'Limpar', 'Sem nome nestas línguas'),
-  it: H('Segue il suono', 'Tradotto', 'Tradotto in parte', 'Gli stessi caratteri, letti in altro modo', 'Un altro nome', 'Ascolta', 'Cancella', 'Nessun nome in queste lingue'),
-  nl: H('Naar de klank', 'Vertaald', 'Deels vertaald', 'Dezelfde karakters, anders gelezen', 'Een andere naam', 'Beluisteren', 'Wissen', 'Geen naam in deze talen'),
-  pl: H('Według brzmienia', 'Przetłumaczona', 'Częściowo przetłumaczona', 'Te same znaki, czytane inaczej', 'Inna nazwa', 'Posłuchaj', 'Wyczyść', 'Brak nazwy w tych językach'),
-  ru: H('По звучанию', 'Перевод', 'Частичный перевод', 'Те же иероглифы, другое чтение', 'Другое название', 'Послушать', 'Сбросить', 'Нет названия на этих языках'),
-  ar: H('بحسب النطق', 'مترجم', 'مترجم جزئيًا', 'الرموز نفسها بقراءة أخرى', 'اسم آخر', 'استمع', 'مسح', 'لا اسم بهذه اللغات'),
-  hi: H('ध्वनि के अनुसार', 'अनूदित', 'आंशिक रूप से अनूदित', 'वही अक्षर, अलग उच्चारण', 'दूसरा नाम', 'सुनें', 'हटाएँ', 'इन भाषाओं में कोई नाम नहीं'),
-  id: H('Mengikuti bunyi', 'Diterjemahkan', 'Diterjemahkan sebagian', 'Aksara yang sama, dibaca berbeda', 'Nama lain', 'Dengarkan', 'Hapus', 'Tidak ada nama dalam bahasa ini'),
-  tr: H('Sese göre', 'Çeviri', 'Kısmen çeviri', 'Aynı karakterler, farklı okunuş', 'Başka bir ad', 'Dinle', 'Temizle', 'Bu dillerde ad yok'),
-  th: H('ถอดตามเสียง', 'แปลความหมาย', 'แปลบางส่วน', 'อักษรเดียวกัน อ่านต่างกัน', 'ชื่ออื่น', 'ฟังเสียง', 'ล้าง', 'ไม่มีชื่อในภาษาเหล่านี้'),
-  ja: H('音による', '意味の訳', '一部が意味の訳', '同じ漢字、別の読み', '別の名前', '聞く', '解除', '選んだ言語の名前はありません'),
-  ko: H('소리를 따름', '뜻을 번역함', '일부를 번역함', '같은 한자, 다른 읽기', '다른 이름', '듣기', '지우기', '이 언어로 된 이름이 없습니다'),
-  'zh-Hans': H('音译', '意译', '部分意译', '汉字相同，读音不同', '另一个名称', '收听', '清除', '这些语言中没有名称'),
-  'zh-Hant': H('音譯', '意譯', '部分意譯', '漢字相同，讀音不同', '另一個名稱', '收聽', '清除', '這些語言中沒有名稱'),
+  en: H('Goes by the sound', 'Translated', 'Partly translated', 'The same characters, read another way', 'Another name', 'Clear', 'No name in these languages'),
+  es: H('Sigue el sonido', 'Traducido', 'Traducido en parte', 'Los mismos caracteres, leídos de otro modo', 'Otro nombre', 'Borrar', 'Sin nombre en estos idiomas'),
+  fr: H('D’après le son', 'Traduit', 'Traduit en partie', 'Les mêmes caractères, lus autrement', 'Un autre nom', 'Effacer', 'Pas de nom dans ces langues'),
+  de: H('Nach dem Klang', 'Übersetzt', 'Teilweise übersetzt', 'Dieselben Schriftzeichen, anders gelesen', 'Ein anderer Name', 'Zurücksetzen', 'Kein Name in diesen Sprachen'),
+  pt: H('Segue o som', 'Traduzido', 'Traduzido em parte', 'Os mesmos caracteres, lidos de outro modo', 'Outro nome', 'Limpar', 'Sem nome nestas línguas'),
+  it: H('Segue il suono', 'Tradotto', 'Tradotto in parte', 'Gli stessi caratteri, letti in altro modo', 'Un altro nome', 'Cancella', 'Nessun nome in queste lingue'),
+  nl: H('Naar de klank', 'Vertaald', 'Deels vertaald', 'Dezelfde karakters, anders gelezen', 'Een andere naam', 'Wissen', 'Geen naam in deze talen'),
+  pl: H('Według brzmienia', 'Przetłumaczona', 'Częściowo przetłumaczona', 'Te same znaki, czytane inaczej', 'Inna nazwa', 'Wyczyść', 'Brak nazwy w tych językach'),
+  ru: H('По звучанию', 'Перевод', 'Частичный перевод', 'Те же иероглифы, другое чтение', 'Другое название', 'Сбросить', 'Нет названия на этих языках'),
+  ar: H('بحسب النطق', 'مترجم', 'مترجم جزئيًا', 'الرموز نفسها بقراءة أخرى', 'اسم آخر', 'مسح', 'لا اسم بهذه اللغات'),
+  hi: H('ध्वनि के अनुसार', 'अनूदित', 'आंशिक रूप से अनूदित', 'वही अक्षर, अलग उच्चारण', 'दूसरा नाम', 'हटाएँ', 'इन भाषाओं में कोई नाम नहीं'),
+  id: H('Mengikuti bunyi', 'Diterjemahkan', 'Diterjemahkan sebagian', 'Aksara yang sama, dibaca berbeda', 'Nama lain', 'Hapus', 'Tidak ada nama dalam bahasa ini'),
+  tr: H('Sese göre', 'Çeviri', 'Kısmen çeviri', 'Aynı karakterler, farklı okunuş', 'Başka bir ad', 'Temizle', 'Bu dillerde ad yok'),
+  th: H('ถอดตามเสียง', 'แปลความหมาย', 'แปลบางส่วน', 'อักษรเดียวกัน อ่านต่างกัน', 'ชื่ออื่น', 'ล้าง', 'ไม่มีชื่อในภาษาเหล่านี้'),
+  ja: H('音による', '意味の訳', '一部が意味の訳', '同じ漢字、別の読み', '別の名前', '解除', '選んだ言語の名前はありません'),
+  ko: H('소리를 따름', '뜻을 번역함', '일부를 번역함', '같은 한자, 다른 읽기', '다른 이름', '지우기', '이 언어로 된 이름이 없습니다'),
+  'zh-Hans': H('音译', '意译', '部分意译', '汉字相同，读音不同', '另一个名称', '清除', '这些语言中没有名称'),
+  'zh-Hant': H('音譯', '意譯', '部分意譯', '漢字相同，讀音不同', '另一個名稱', '清除', '這些語言中沒有名稱'),
 };
 // When a name can't be fetched
 const OFFLINE = {

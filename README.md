@@ -59,7 +59,7 @@ About 250 such cases, in 15 scripts, are [checked at every change](test/search.t
 
 **Names a point**, down to towns of 500 people: `Höfn, Iceland`, `near El Calafate, Argentina`.
 
-**Loads little.** The world is 49 MB (gzipped), and a visitor reads a sliver of it:
+**Loads little.** The world is 54 MB (gzipped), and a visitor reads a sliver of it:
 
 | | gzipped |
 |---|---|

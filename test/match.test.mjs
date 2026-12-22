@@ -1,7 +1,7 @@
 // Finding the Wikidata item a place belongs to, when nobody has linked them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nearby } from '../tools/nearby.mjs';
+import { betterKnown, isIsle, nearby } from '../tools/nearby.mjs';
 import { addresses, article, sameAddress } from '../tools/titles.mjs';
 
 const rows = [['Q10389', 'Bandung', -6.92, 107.61, 114], ['Q571126', 'Bayannur', 40.74, 107.39, 42], ['Q200251', 'Kōchi-shi', 33.56, 133.53, 69], ['Q134093', 'Kōchi Prefecture', 33.56, 133.53, 95],
@@ -33,4 +33,19 @@ test('a place spelt otherwise is found by its sound, if nothing else close by so
   assert.equal(who('Velampālaiyam', near(['Q1', 'Velampalayam', 11.1])), undefined, 'too far');
   assert.equal(who('Velampālaiyam', near(['Q1', 'Velampalayam'], ['Q2', 'Velampalaiyem'])), undefined, 'which of the two?');
   assert.equal(who('Sector 12 Rohini', near(['Q1', 'Sektor 21 Rohini'])), undefined, 'another number');
+});
+
+test('the entry everybody knows, beside one hardly anyone has written about', () => {
+  const p = [{ id: 'samui', name: 'Ko Samui', lat: 9.535, lon: 99.935 }, { id: 'kc', name: 'Kowloon City', lat: 22.33, lon: 114.19 }, { id: 'nt', name: 'Nha Trang', lat: 12.245, lon: 109.19 }, { id: 'big', name: 'Palma', lat: 39.57, lon: 2.65 }];
+  const towns = [['Qkow', 'Kowloon', 22.32, 114.18, 90], ['Qnt', 'Nha Trang', 12.25, 109.18, 160], ['Qp2', 'Palma', 39.58, 2.66, 100]], isles = [['Qsam', 'Ko Samui', 9.5, 100, 71], ['Qfar', 'Ko Samui', 7, 100, 99]];
+  const known = { samui: 4, kc: 2, nt: 4, big: 90 }, f = betterKnown(p, (id) => known[id], towns, isles);
+  assert.deepEqual(f.get('samui'), { isle: 'Qsam' });
+  assert.deepEqual(f.get('nt'), { town: 'Qnt' });
+  assert.equal(f.get('kc'), undefined); // Kowloon City is not Kowloon
+  assert.equal(f.get('big'), undefined); // known well enough already
+});
+
+test('names that say they are an island', () => {
+  for (const n of ['Ko Samui', '苏梅岛', 'Самуи (остров)', 'เกาะสมุย', '사무이섬', 'Camano Island', 'Insel Rügen']) assert.ok(isIsle(n), n);
+  for (const n of ['Samui', 'Phuket', 'Самуй', 'Koror', 'Adana']) assert.ok(!isIsle(n), n);
 });

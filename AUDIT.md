@@ -66,7 +66,15 @@ One of the first kind is enough, or two independent ones of the others. For a mi
 
 If the same fault turns up three times, fix the rule rather than the names: type words and clean-up are in [`tools/choose.mjs`](tools/choose.mjs), languages by country and region in [`tools/local.mjs`](tools/local.mjs), and the matching of GeoNames to Wikidata in [`tools/sources.mjs`](tools/sources.mjs). The first round's gain came mostly from this: one rule about "sous-district de" corrected 6,000 names.
 
-If Wikidata has an entry of its own for a city that used to stand there (Constantinople), name it under `former`: its names find the place, and are never shown.
+**A spot check** asks somebody who hasn't read our sources. `node tools/spotcheck.mjs 60` takes places at random (or in one country, `--country TH`; or around a point, `--near 9.75,99.95`), finds the Wikipedia article about each by where it is and what it is called, and prints the languages that have a name there and none here. Start with places you know: neighbours alike in size should be known in much the same languages. Three islands off Thailand that weren't led to 24,000 places joined to an empty entry while the one everybody writes about lay beside it.
+
+**Names no longer used** find a place and are never shown. If Wikidata has an entry of its own for the city that used to stand there (Constantinople, Edo), name it under `former`, and run `npm run fetch`: it brings that city's name in every language. For the rest, write down the ones you know as leads, a line for each city, and let `node tools/former.mjs leads.txt --write` check them:
+
+```
+Saint Petersburg, Russia | ru Петроград,Ленинград | ja ペトログラード
+```
+
+It asks the Wikipedia in each language where the name leads. Only a name that leads to the city, or to the one that stood there, is kept, under `once`, and only if the search does not find it yet. It also lists the names that lead somewhere else, which is how to find entries for `former`. The other names are dropped: a memory is a lead, not evidence.
 
 If a place is joined to the wrong Wikidata item, all its names will be off. Name the right one under `item` in `data/corrections.json`, run `npm run fetch` and rebuild.
 

@@ -87,3 +87,31 @@ export function townsOf(places, itemsOf, rows) {
   return found;
 }
 export const isArea = (label) => AREA.test(label ?? '');
+
+// "Island", as part of a name: Ko Samui, 苏梅岛
+const ISLE = /(?<![\p{L}\p{M}])(island|isle|isla|isola|île|ilha|illa|insula|insulo|insel|eiland|sziget|sala|saar|ostrov|otok|ostrvo|wyspa|ada|adası|adasy|pulau|nusa|kisiwa|đảo|hòn|ko|koh|enez|ynys|eilean|oileán|остров|острів|острво|остриво|востраў|астраў|арал|аралы|утрау|утравы|جزيرة|جزیره|جزیرہ|האי|אי|νήσος|νησί|կղզի|კუნძული|ደሴት|बेट)(?![\p{L}\p{M}])|(insel|sziget|saari|eiland)$|島|岛|[도섬]$|द्वीप|দ্বীপ|தீவு|ద్వీప|దీవి|ದ್ವೀಪ|ദ്വീപ്|દ્વીપ|เกาะ|កោះ|ເກາະ|ကျွန်း|දූපත/iu;
+export const isIsle = (name) => ISLE.test(name ?? '');
+const whole = (s) => fold(s.replace(/\s*[(,].*$/, '')).replaceAll(' ', ''); // Kowloon City is not Kowloon, nor the City of London London
+const core = (s) => fold(s.replace(/\s*[(,].*$/, '').replace(ISLE, ' ')).replaceAll(' ', '');
+/**
+ * Many a place is joined to an entry hardly anyone has written about (the hamlet at its centre, its council), or to
+ * none, when the one everybody writes about is beside it under the same name: the town, or the island it is on.
+ * known(id): how many wikis write about the best item it may be joined to; towns, isles: rows as above.
+ * → Map(id → { town, isle }), the better known items.
+ */
+export function betterKnown(places, known, towns, isles) {
+  const found = new Map(), step = 0.1, cell = (lat, lon) => Math.floor(lat / step) + ',' + Math.floor(lon / step);
+  const index = (rows, least, key) => { const g = new Map(); for (const r of rows) if (r[4] >= least) { const k = key(r[1]); if (k.length < 2) continue; const at = cell(r[2], r[3]) + k, a = g.get(at); if (a) a.push(r); else g.set(at, [r]); } return g; };
+  const kinds = [['town', index(towns.filter((r) => !isArea(r[1])), 5, whole), whole, 8], ['isle', index(isles, 5, core), core, 15]];
+  for (const p of places) {
+    const n = Math.max(0, known(p.id)), cos = Math.max(0.1, Math.cos(p.lat * Math.PI / 180));
+    if (/[(/]/.test(p.name)) continue;
+    for (const [kind, grid, key, far] of kinds) {
+      const high = Math.ceil(far / 111 / step), wide = Math.ceil(far / 111 / step / cos); let best = null;
+      for (const k of new Set([p.name, p.ascii].filter(Boolean).map(key))) for (let i = -high; i <= high; i++) for (let j = -wide; j <= wide; j++) for (const r of grid.get(cell(p.lat + i * step, p.lon + j * step) + k) ?? [])
+        if (r[4] >= 3 * n && (!best || r[4] > best[4]) && 111 * Math.hypot(r[2] - p.lat, (r[3] - p.lon) * cos) <= far) best = r;
+      if (best) { const f = found.get(p.id) ?? {}; f[kind] = best[0]; found.set(p.id, f); }
+    }
+  }
+  return found;
+}

@@ -138,6 +138,14 @@ function worldNames(R) {
     };
     for (const p of cities) { if (p.pop * 3 < least) break; town(p); }
     if (px > 45) for (const p of towns) town(p);
+    // a country's name lies in its middle, and so may its capital: Madrid. The country's moves up or down just enough to leave both
+    const seats = new Map(out.filter((n) => n.place?.rank === 2).map((n) => [n.place.cc, n]));
+    for (const n of out) {
+      const t = n.land && seats.get(n.land.cc); if (!t) continue;
+      const y = (n.lat - t.lat) * px, x = Math.abs(n.lon - t.lon) * px * Math.cos(n.lat * RAD), gap = n.size * 0.55 + 20 - 11 * near, up = t.size * 1.4 + gap, down = -5 - gap;
+      if (x > (n.w + t.w) / 2 + 30 || y > up || y < down) continue;
+      n.lat += ((y > (up + down) / 2 ? up : down) - y) / px; n.v = vec(n.lat, n.lon);
+    }
     out.sort((a, b) => b.weight - a.weight);
   }
   return plan(out, R, small ? [14, 10] : [30 - 18 * near, 19 - 11 * near]);
@@ -396,7 +404,7 @@ const own = (n) => chosen.local.filter((l) => l[0] === n && l[1]).map((l) => l[1
 const readingOf = (text, tag) => (latin() ? say(text, tag, scriptOf(text) === 'Hani' && !/^zh/.test(tag) ? null : han) : null);
 function card() {
   const c = chosen, tongues = new Set(c.texts.flatMap((t) => t.tags));
-  $('there').replaceChildren(...c.own.map((n) => { const tags = own(n), heard = readingOf(n, tags[0] ?? ''); return el('p', { className: 'own' }, el('b', { textContent: n, dir: 'auto', lang: tags[0] ?? '' }), ...speakers(n, tags), el('small', { textContent: (heard ? `≈ ${heard} · ` : '') + listOf(tags) })); }));
+  $('there').replaceChildren(...c.own.map((n) => { const tags = own(n), heard = readingOf(n, tags[0] ?? ''); return el('p', { className: 'own' }, el('b', { textContent: n, dir: 'auto', lang: tags[0] ?? '' }), el('small', { textContent: (heard ? `≈ ${heard} · ` : '') + listOf(tags) })); }));
   $('counts').replaceChildren(figure(c.own.length, w.endonym), figure(c.texts.filter((t) => !t.mine).length, w.exonym), figure(tongues.size, [w.languages, w.languages]));
   $('about').textContent = w.about; pager();
 }
@@ -419,30 +427,12 @@ function open1(word) { chosen.word = word ?? null; if (word && narrow()) tall(fa
 function detail() {
   const r = chosen?.word; document.body.classList.toggle('word', !!r); $('word').hidden = !r; $('place').hidden = !!r; if (!r) return;
   const how = r.mine ? '' : w[r.kind] ?? '', all = [...r.tags].sort(byRank);
-  $('said').replaceChildren(el('b', { textContent: r.text, dir: 'auto', lang: all[0], className: r.other ? 'other' : '' }), ...speakers(r.text, all));
+  $('said').replaceChildren(el('b', { textContent: r.text, dir: 'auto', lang: all[0], className: r.other ? 'other' : '' }));
   $('heard').textContent = r.heard ? `≈ ${r.heard}` : ''; $('heard').hidden = !r.heard;
   $('how').replaceChildren(how, ...(r.pairs?.length ? [el('span', { dir: 'auto', textContent: r.pairs.map((p) => p.join(' → ')).join(', ') })] : [])); $('how').hidden = !how;
   $('who').textContent = listOf(all);
 }
 $('shut').onclick = () => { const was = chosen?.word?.text; open1(null); [...$('names').querySelectorAll('button')].find((b) => b.querySelector('b').textContent === was)?.focus({ preventScroll: true }); };
-
-// ── Hearing a name: the voices the reader's own device has. Nothing is sent anywhere, so voices that live elsewhere are left out
-const VOICE = { 'zh-Hans': 'zh-cn', 'zh-Hant': 'zh-tw', yue: 'zh-hk', nb: 'nb no', nn: 'nn nb no', tl: 'fil tl', he: 'he iw', id: 'id in', sr: 'sr', jv: 'jv jw' };
-const ROBOT = /^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph)\b/; // Apple's synthetic and joke voices
-const voices = () => (globalThis.speechSynthesis?.getVoices() ?? []).filter((v) => v.localService);
-function voiceOf(tag, all = voices()) {
-  for (const t of (VOICE[tag] ?? tag.toLowerCase()).split(' ')) { const fit = all.filter((v) => { const l = v.lang.toLowerCase().replace('_', '-'); return l === t || l.startsWith(t + '-'); }); if (fit.length) return fit.find((v) => v.default) ?? fit.find((v) => /premium|enhanced/i.test(v.name + v.voiceURI)) ?? fit.find((v) => !ROBOT.test(v.name)) ?? fit[0]; }
-  return null;
-}
-/** A small loudspeaker, if this device can say the name in one of its languages. */
-function speakers(text, tags) {
-  const all = voices(), tag = tags.find((t) => t && voiceOf(t, all)); if (!tag) return [];
-  const label = `${w.hear}: ${langName(tag)}`, b = el('button', { type: 'button', className: 'hear', title: label, ariaLabel: label });
-  b.innerHTML = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 7.8v4.4h3l4 3.3v-11l-4 3.3zM12.8 7.2a4 4 0 010 5.6M15 5a7.2 7.2 0 010 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-  b.onclick = () => { const u = new SpeechSynthesisUtterance(text), v = voiceOf(tag); u.voice = v; u.lang = v.lang; u.rate = 0.85; u.onstart = () => b.classList.add('on'); u.onend = u.onerror = () => b.classList.remove('on'); speechSynthesis.cancel(); speechSynthesis.speak(u); };
-  return [b];
-}
-globalThis.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (chosen) card(); }); // some browsers find their voices late
 
 // ── Which languages to show, for every place
 function filter() {

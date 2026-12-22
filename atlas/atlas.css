@@ -100,7 +100,6 @@ h1 { margin: 0; font-size: 26px; font-weight: 400; line-height: 1; }
 #heard { font-size: 20px; color: var(--soft); margin-top: 4px !important; }
 #how { margin-top: 18px !important; font-size: 19px; } #how span { display: block; font-size: 17px; color: var(--soft); }
 #who { margin-top: 14px !important; font-size: 16px; line-height: 1.5; color: var(--soft); padding-bottom: 20px; }
-.hear { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; color: var(--soft); vertical-align: middle; } .hear:hover, .hear.on { color: var(--accent); }
 #about { margin: 0; padding-top: 10px; font-size: 13px; line-height: 1.35; color: var(--soft); }
 
 #tools { display: flex; gap: 22px; align-items: center; font-size: 16px; color: var(--soft); padding-block: 14px max(20px, env(safe-area-inset-bottom)); }

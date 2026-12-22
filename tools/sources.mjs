@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 import { gunzipSync } from 'node:zlib';
 import { fold } from '../lib/text.js';
 import { addresses, article, sameAddress } from './titles.mjs';
-import { isArea, nearby, readRows, townsOf } from './nearby.mjs';
+import { betterKnown, isArea, isIsle, nearby, readRows, townsOf } from './nearby.mjs';
 
 const RAW = new URL('../raw/', import.meta.url).pathname;
 const rows = (f) => readFileSync(RAW + 'geonames/' + f, 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
@@ -81,6 +81,8 @@ export async function load(languages, corrections, log = () => {}) {
   for (const f of files.filter((f) => /^titles-/.test(f))) for (const [i, a] of tsv(f)) { const t = a && article(a); if (!t) continue; let m = titles.get(qid(i)); if (!m) titles.set(qid(i), (m = {})); m[t[0]] = t[1]; }
   const aliases = new Map(); // item → what else it is called, in the national languages
   for (const f of files.filter((f) => /^aliases-/.test(f))) for (const [i, l] of tsv(f)) { const [text, code] = l ? literal(l) : []; if (text && national.has(code) && text.length < 60) push(aliases, qid(i), [text, code.split('-')[0]]); }
+  const before = new Map(); // a city that stood where one of these does → every name for it
+  for (const f of files.filter((f) => /^former-/.test(f))) for (const [i, l] of tsv(f)) { const [text] = l ? literal(l) : []; if (text && text.length < 60) push(before, qid(i), text.replace(/ ?[(（].*$/u, '')); }
   const about = new Map(); // an article's address → the item it is about
   for (const f of files.filter((f) => /^articles-/.test(f))) for (const [i, a] of tsv(f)) if (a) about.set(sameAddress(a), qid(i));
   const kana = new Map(), official = new Map();
@@ -110,7 +112,7 @@ export async function load(languages, corrections, log = () => {}) {
   let astray = 0; const vague = (p) => town.size > 0 && (p.pages ?? []).some((a) => about.has(a) && !town.has(about.get(a))); // to a county, a station or a people of that name
   const close = settled.length ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop) || strange(p) || vague(p)), settled) : new Map();
   const take = (p, q, own) => {
-    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.regionalLabels = regionally.get(q); p.official = official.get(p.id); p.aliases = aliases.get(q); p.once = Object.values(Object.assign({}, ...(corrections.former?.[p.id] ?? []).map((q) => items.get(q) ?? {})));
+    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.regionalLabels = regionally.get(q); p.official = official.get(p.id); p.aliases = aliases.get(q); p.once = [...new Set([...(corrections.former?.[p.id] ?? []).flatMap((q) => before.get(q) ?? []), ...Object.values(corrections.once?.[p.id] ?? {}).flat()])];
     p.native = own ? native.get(p.id) ?? nativeItem.get(q) : nativeItem.get(q);
     if (own) p.kana = kana.get(p.id);
   };
@@ -153,6 +155,25 @@ export async function load(languages, corrections, log = () => {}) {
       p.titles = rest(p.titles, wide.titles); p.regionalLabels = rest(p.regionalLabels, wide.regionalLabels); p.links = Math.max(p.links, wide.links); p.native ??= wide.native; p.labels = rest(p.labels, wide.labels);
     }
     log(`${n} towns told from the district around them`);
+    // Joined to an entry few have written about, when the one everybody knows is beside it under the same name: that one's names first
+    let isles = 0; n = 0;
+    const less = (own, more, ok = () => true) => ({ ...Object.fromEntries(Object.entries(more ?? {}).filter(([l, s]) => !p_.labels?.[l] && !p_.titles?.[l] && ok(s))), ...own }); let p_;
+    for (const [id, { town, isle }] of betterKnown([...places.values()].filter((p) => !corrections.item?.[p.id]), (id) => places.get(id).links ?? 0, settled, files.includes('islands') ? readRows([...tsv('islands')]) : [])) {
+      const p = (p_ = places.get(id));
+      if (town && items.has(town) && town !== p.q) {
+        const was = { labels: p.labels, titles: p.titles, regionalLabels: p.regionalLabels, native: p.native };
+        if (!p.q) linked++; take(p, town, false); delete p.odd; n++;
+        p.regionalLabels = less(p.regionalLabels, was.regionalLabels); p.titles = less(p.titles, was.titles); p.native = was.native ?? p.native; p.labels = less(p.labels, was.labels);
+      }
+      // Ko Samui is the island, whatever its council is called; a town on Capri is not called "Capri Island"
+      if (isle && items.has(isle) && isle !== p.q && (links.get(isle) ?? 0) >= 3 * (p.links ?? 0)) {
+        const named = isIsle(p.name) || (native.get(p.id) ?? []).some(([s]) => isIsle(s)), ok = (s) => named || !isIsle(s);
+        const labels = items.get(isle), t = titles.get(isle), r = regionally.get(isle);
+        if (!p.q) { linked++; p.q = isle; }
+        p.regionalLabels = less(p.regionalLabels, r, ok); const both = less(p.titles, t, ok); p.labels = less(p.labels, labels, ok); p.titles = both; p.links = Math.max(p.links ?? 0, links.get(isle) ?? 0); isles++;
+      }
+    }
+    log(`${n} places joined to the entry everybody knows, ${isles} told by the island they are on`);
   }
   // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?
   for (const p of places.values()) {

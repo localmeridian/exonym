@@ -44,21 +44,36 @@ pack('land-110m', 20, 0);
 pack('land-50m', 50, 0.004);
 pack('land-10m', 200, 0);
 
-// Where to write a country's name: the roomiest spot inside its largest piece
+// Where to write a country's name: in the middle of its largest piece, or of all of them for a land of islands. Where
+// that is outside it (Croatia, Vietnam) or hard by its edge, at the nearest spot with some room around it
 const t = topo('countries-50m'), polygons = decoder(t), spots = {};
 const inside = (x, y, rings) => { let c = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if (yi > y !== yj > y && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 const room = (x, y, rings) => { const k = Math.cos(y * Math.PI / 180); let d = Infinity; for (const r of rings) for (let i = 1; i < r.length; i++) { const ax = (r[i - 1][0] - x) * k, ay = r[i - 1][1] - y, bx = (r[i][0] - x) * k, by = r[i][1] - y, dx = bx - ax, dy = by - ay, u = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1))); d = Math.min(d, Math.hypot(ax + u * dx, (ay + u * dy) * 1.6)); } return d; };
-for (const g of t.objects.countries.geometries) {
-  const ps = polygons(g).sort((a, b) => Math.abs(area(b[0])) - Math.abs(area(a[0])));
-  if (!ps.length || !g.id) continue;
+const ONE = new Set(['458']); // Malaysia's two halves have a sea between them: on the larger
+/** The middle of some shapes as they lie on the globe. */
+const middle = (shapes, near) => {
+  const sum = [0, 0, 0], R = Math.PI / 180;
+  for (const rings of shapes) {
+    const xs = rings[0].map((p) => p[0]), ys = rings[0].map((p) => p[1]), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], N = shapes.length > 1 ? 16 : 60;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const x = x0 + (x1 - x0) * (i + 0.5) / N, y = y0 + (y1 - y0) * (j + 0.5) / N; if (!inside(x, y, rings)) continue; const w = Math.cos(y * R) * (x1 - x0) * (y1 - y0) / N / N; sum[0] += w * Math.cos(y * R) * Math.cos(x * R); sum[1] += w * Math.cos(y * R) * Math.sin(x * R); sum[2] += w * Math.sin(y * R); }
+  }
+  let lon = Math.atan2(sum[1], sum[0]) / R; while (lon < near - 180) lon += 360; while (lon >= near + 180) lon -= 360;
+  return [lon, Math.atan2(sum[2], Math.hypot(sum[0], sum[1])) / R];
+};
+const pieces = new Map(); for (const g of t.objects.countries.geometries) if (g.id) pieces.set(g.id, [...pieces.get(g.id) ?? [], ...polygons(g)]); // some are in several parts: Australia, and a reef of its
+for (const [id, parts] of pieces) {
+  const ps = parts.sort((a, b) => Math.abs(area(b[0])) - Math.abs(area(a[0])));
+  if (!ps.length) continue;
   let rings = ps[0]; const w = rings[0].map((p) => p[0]);
   if (Math.max(...w) - Math.min(...w) > 180) rings = rings.map((r) => r.map(([x, y]) => [x < 0 ? x + 360 : x, y])); // on both sides of 180°
   const xs = rings[0].map((p) => p[0]), ys = rings[0].map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  let best = null, most = -1;
-  for (let i = 1; i < 24; i++) for (let j = 1; j < 24; j++) { const x = x0 + (x1 - x0) * i / 24, y = y0 + (y1 - y0) * j / 24; if (!inside(x, y, rings)) continue; const d = room(x, y, rings); if (d > most) { most = d; best = [x, y]; } }
-  best ??= [(x0 + x1) / 2, (y0 + y1) / 2];
-  spots[g.id] = [+best[1].toFixed(2), +best[0].toFixed(2), +Math.sqrt(ps.reduce((n, p) => n + Math.abs(area(p[0])), 0)).toFixed(1)];
+  const whole = ps.reduce((n, p) => n + Math.abs(area(p[0])), 0), isles = Math.abs(area(ps[0][0])) < whole * 0.6 && !ONE.has(id), within = [];
+  for (let i = 1; i < 32; i++) for (let j = 1; j < 32; j++) { const x = x0 + (x1 - x0) * i / 32, y = y0 + (y1 - y0) * j / 32; if (inside(x, y, rings)) within.push([x, y, room(x, y, rings)]); }
+  const mid = middle(isles ? ps : [rings], x0 + 180), most = Math.max(0, ...within.map((p) => p[2])), off = (p) => Math.hypot((p[0] - mid[0]) * Math.cos(mid[1] * Math.PI / 180), p[1] - mid[1]);
+  const best = isles || !within.length || (inside(...mid, rings) && room(...mid, rings) >= most * 0.35) ? mid : within.filter((p) => p[2] >= most * 0.5).sort((a, b) => off(a) - off(b))[0];
+  if (best[0] > 180) best[0] -= 360;
+  spots[id] = [+best[1].toFixed(2), +best[0].toFixed(2), +Math.sqrt(ps.reduce((n, p) => n + Math.abs(area(p[0])), 0)).toFixed(1)];
 }
 // Those the map counts as part of another land, or leaves out as too small; by their two letters
 Object.assign(spots, { XK: [42.58, 20.9, 1.1], GF: [3.9, -53.1, 2.6], GP: [16.2, -61.6, 0.4], MQ: [14.65, -61.02, 0.3], RE: [-21.12, 55.53, 0.5], YT: [-12.83, 45.15, 0.2], BQ: [12.2, -68.27, 0.2], GI: [36.14, -5.35, 0.1], TV: [-8.52, 179.2, 0.1], TK: [-9.17, -171.8, 0.1], SJ: [78.7, 16.5, 2], CX: [-10.49, 105.63, 0.1], CC: [-12.17, 96.83, 0.1], BV: [-54.42, 3.36, 0.1], UM: [19.28, 166.65, 0.1] });

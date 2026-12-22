@@ -77,9 +77,11 @@ function oneOf(s, tag, place) {
 /** A label as a name: without "(Spain)" or ", Illinois", in the right script and Chinese in the right characters; or null. */
 export function clean(raw, tag, code, place, loose = false) {
   if (NOT_A_NAME.test(raw)) return null;
+  if (scriptsFor(tag)[0] === 'Latn' && fold(raw) === fold(place.name) && /^\p{Ll}{4,} /u.test(raw)) return place.name; // "villa di Serio" is not a villa
   raw = raw.replace(/_/g, ' ').replace(/\s*[|:].*$/u, '').replace(/ [–—] .*$/u, '');
   if (scriptsFor(tag)[0] === 'Latn' && /[a-z]/i.test(raw) && /[а-яіїА-ЯІ]/.test(raw)) raw = raw.replace(/[а-яіїА-ЯІ]/g, (c) => ALIKE[c] ?? c);
-  if (scriptsFor(tag)[0] === 'Cyrl' && tag !== 'os' && /\p{Script=Cyrillic}/u.test(raw) && /\p{Script=Latin}/u.test(raw)) raw = raw.normalize('NFC').replace(/(?<![\p{L}\p{M}])[IVX]+(?![\p{L}\p{M}])|\p{Script=Latin}/gu, (c) => (tag === 'cv' && CHUVASH[c]) || (ALIKE_CYRL[c] ?? c));
+  if (tag === 'os') raw = raw.replace(/æ/g, 'ӕ').replace(/Æ/g, 'Ӕ'); // the same letter, typed on a Latin keyboard
+  if (scriptsFor(tag)[0] === 'Cyrl' && /\p{Script=Cyrillic}/u.test(raw) && /\p{Script=Latin}/u.test(raw)) raw = raw.normalize('NFC').replace(/(?<![\p{L}\p{M}])[IVX]+(?![\p{L}\p{M}])|\p{Script=Latin}/gu, (c) => (tag === 'cv' && CHUVASH[c]) || (ALIKE_CYRL[c] ?? c));
   if (tag === 'ja') raw = raw.replace(/(?<=[\u30a1-\u30fa])[―—]/gu, 'ー');
   raw = raw.replace(/#.*$/u, '').replace(/[*+\\…`]+$/u, '').replace(/^["“«](.*)["”»]$/u, '$1');
   if (/^(ar|fa|ur)$/.test(tag)) raw = raw.replace(/[\u064b-\u0650\u0652]/g, ''); // vowel marks, which other names go without
@@ -109,10 +111,13 @@ export function clean(raw, tag, code, place, loose = false) {
     if (m && !/ City$/.test((place.cc === 'CN' ? null : place.labels?.en) ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
   }
   if (!place.area && !OWN_WORD.test(place.name)) {
+    const office = OFFICE.exec(s); // Amphoe Ko Pha-ngan: the office there, not the town
+    if (office && !OFFICE.test(place.name) && apart(office[1] ?? office[2], tag, place.name, 'en') < 0.6) s = office[1] ?? office[2];
     const w = AREA_WORDS[tag]?.exec(s);
     const bare = w && (/^(en|nl|uz|ur|si|te|ps|bn)$/.test(tag) ? w[1] : w[2]);
     if (bare && apart(bare, tag, place.name, 'en') < 0.6) s = bare; // but Muar is Bandar Maharani
-    if (tag === 'th') s = s.replace(/^แขวง(?=.{3})/u, '');
+    if (tag === 'th') s = s.replace(/^(?:แขวง|จังหวัด)(?=.{3})/u, '');
+    if (tag === 'bo') s = s.replace(/(?<=.{3})་ས་ཁུལ$/u, '');
     // "Sumner, State of Washington", the Japanese way round
     if (tag === 'ja' && place.cc !== 'JP') { const t = /^.{2,}(?:州|県)[・ ]?の?([ァ-ヺー・]{2,})$/u.exec(s); if (t && apart(t[1], tag, place.name, 'en') < 0.6) s = t[1]; }
     if (place.cc === 'KR') s = s.replace(/^(\p{Lu}[\p{Script=Latin}'’]+)-(eup|ŭp|myeon)$/u, '$1');
@@ -124,10 +129,15 @@ export function clean(raw, tag, code, place, loose = false) {
   s = s.replace(/\s+[.,;:]+$/u, '');
   if (s === 'Krajan' && place.name.endsWith(' Krajan')) s = place.name; // Javanese for the middle of a village: many a "X Krajan" is filed as that alone
   if (/\d/.test(s) && !/\d/.test(place.name)) return null;
-  if (scriptsFor(tag)[0] === 'Cyrl' && tag !== 'os' && /\p{Script=Latin}/u.test(s.replace(/(?<![\p{L}\p{M}])[IVX]+(?![\p{L}\p{M}])/gu, ''))) return null; // half in each
+  // A language with letters of its own is written in them: nothing half in each, but for numerals and initials (워싱턴 D.C.)
+  if (scriptsFor(tag)[0] !== 'Latn' && /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(s)) {
+    s = s.replace(/[\s・]+(?![IVX]+$)[A-Z]{2,4}$/u, ''); // "Vapi INA", from a census
+    if (/\p{Script=Latin}/u.test(s.replace(/(?<![\p{L}\p{M}])[IVX]+(?![\p{L}\p{M}])|(?<!\p{Script=Latin})\p{Lu}\.(?=\P{L}|\p{Lu}|$)/gu, ''))) return null;
+  }
   return fits(s, tag) ? s : null;
 }
 
+const OFFICE = /^(?:amphoe|king amphoe|tambon|thesaban(?: (?:tambon|mueang|nakhon))?|desa|kelurahan|kecamatan|kabupaten|reggenza di|prefettura di|nj[eë]sia administrative|municipio de|agb[eè]gb[eè] [iì]j[oọ]ba [iì]b[iíì]l[eẹ]̀?) (\p{Lu}.+)$|^(\p{Lu}.+)-distriktet$/iu;
 // What is not a name at all: a page of another kind ("Andoza:", "Category:"), a description, a province "en Indonesia"
 const NOT_A_NAME = /^[\p{L}\p{M} ]{2,}\d*(:|\.\.)|^zz|^[A-Z]{2}-[A-Z0-9]{1,3}$|^(village|town|city|commune|municipality|settlement) (in|of) |^(provincia|província|province|provinz|provincie) (en|in) \p{Lu}\p{L}+$|^இந்தோனேசியாவில் /u;
 // Cyrillic letters that look like Latin ones, typed into a Latin name (Tоshkеnt)

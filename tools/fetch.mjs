@@ -16,7 +16,7 @@ import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { nearby, readRows, townsOf } from './nearby.mjs';
+import { betterKnown, nearby, readRows, townsOf } from './nearby.mjs';
 import { addresses, sameAddress, worthTitles } from './titles.mjs';
 import { fold } from '../lib/text.js';
 
@@ -151,6 +151,8 @@ async function details(wanted) {
 // the item of the article GeoNames links to
 await wikidata('settlements', `SELECT DISTINCT ?i ?n ?c ?l WHERE { { ?i wdt:P31/wdt:P279* wd:Q486972 } UNION { ?i wdt:P31/wdt:P279* wd:Q56061 } ?i wikibase:sitelinks ?n . FILTER(?n > 1) ?i wdt:P625 ?c . ?i rdfs:label ?l . FILTER(LANG(?l) = "en") }`)();
 extra.push('settlements');
+await wikidata('islands', `SELECT DISTINCT ?i ?n ?c ?l WHERE { ?i wdt:P31/wdt:P279* wd:Q23442 . ?i wikibase:sitelinks ?n . FILTER(?n > 4) ?i wdt:P625 ?c . ?i rdfs:label ?l . FILTER(LANG(?l) = "en") }`)();
+extra.push('islands');
 {
   const has = new Map(); // geonames id → what its items are called, in every language
   batches.forEach((_, k) => { for (const [g, i, l] of table(`labels-${String(k).padStart(2, '0')}`)) { const id = g.slice(1, -1); held.add(idOf(i)); (has.get(id) ?? has.set(id, new Set()).get(id)).add(fold(l.replace(/^"|"(@[\w-]+)?$/g, '').replace(/\s*[(,].*$/, ''))); } });
@@ -164,6 +166,11 @@ extra.push('settlements');
   say(`${ask.length} addresses of articles GeoNames links to`);
   const items = new Set([...found.values()].map((f) => f[0]));
   for (const q of townsOf(towns.map((f) => ({ id: f[0], name: f[1], lat: +f[4], lon: +f[5], cc: f[8], a1: f[10] })), (id) => joined.get(id), readRows(table('settlements'))).values()) items.add(q);
+  // whoever has a better known namesake beside it: the town for its centre, the island for its town
+  const count = new Map([...table('sitelinks'), ...extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table).map(([i, n]) => [0, i, n.replace(/^"|".*$/g, '')])].map(([, i, n]) => [idOf(i), +n]));
+  const better = betterKnown(towns.map((f) => ({ id: f[0], name: f[1], ascii: f[2], lat: +f[4], lon: +f[5] })), (id) => Math.max(0, ...[...joined.get(id) ?? []].map((q) => count.get(q) ?? 0)), readRows(table('settlements')), readRows(table('islands')));
+  for (const b of better.values()) for (const q of Object.values(b)) items.add(q);
+  say(`${better.size} places with a better known entry of the same name beside theirs`);
   for (const some of chunks(ask)) {
     const f = `articles-${name(some)}`;
     await wikidata(f, `SELECT ?i ?a WHERE { VALUES ?a { ${some.map((a) => `<${a}>`).join(' ')} } ?a schema:about ?i }`)();
@@ -171,7 +178,7 @@ extra.push('settlements');
   }
   // and the items our own corrections name
   const ours = JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8'));
-  for (const q of [...Object.values(ours.item), ...Object.values(ours.former ?? {}).flat()]) if (/^Q\d+$/.test(q)) items.add(q);
+  for (const q of Object.values(ours.item)) if (/^Q\d+$/.test(q)) items.add(q);
   await details(items);
 
   // GeoNames' links to Wikipedia go astray by name (Mer to the sea). Where is each of these, if it is anywhere?
@@ -205,6 +212,25 @@ extra.push('settlements');
     await wikidata(f, `PREFIX skos: <http://www.w3.org/2004/02/skos/core#> SELECT ?i ?l WHERE { VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} } ?i skos:altLabel ?l }`)();
     extra.push(f);
   }
+}
+
+// The cities that stood there before, which our corrections name (Constantinople): a few dozen, so straight from Wikidata
+{
+  const old = [...new Set(Object.values(JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8')).former ?? {}).flat())].sort(), file = `wikidata/former-${name(old)}.tsv.gz`;
+  if (have(file)) say(`have  ${file}`);
+  else {
+    const rows = ['?i\t?l'];
+    for (const some of chunks(old, 50)) {
+      const { entities } = await retry(file, async () => {
+        const r = await fetch('https://www.wikidata.org/w/api.php?' + new URLSearchParams({ action: 'wbgetentities', format: 'json', props: 'labels|aliases', ids: some.join('|') }), { headers: UA, signal: AbortSignal.timeout(60000) });
+        if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { wait: +r.headers.get('retry-after') || 0 });
+        return r.json();
+      });
+      for (const [q, e] of Object.entries(entities)) for (const { language, value } of [...Object.values(e.labels ?? {}), ...Object.values(e.aliases ?? {}).flat()]) rows.push(`<http://www.wikidata.org/entity/${q}>\t"${value.replace(/[\t\n]/g, ' ').replace(/"/g, '\\"')}"@${language}`);
+    }
+    writeFileSync(RAW + file, gzipSync(rows.join('\n') + '\n')); say(`got   ${file} ${rows.length - 1} names`);
+  }
+  extra.push(file.slice(9, -7));
 }
 
 // ── What this snapshot is

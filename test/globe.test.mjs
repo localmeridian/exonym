@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { Globe, between, vec } from '../atlas/globe.js';
 
@@ -29,4 +30,9 @@ test('the spot you take hold of stays under your finger, with north up', () => {
       const n = seen(g, Math.min(89, g.lat + 1), g.lon); assert.ok(Math.abs(n[0]) < 0.01 && n[1] < 0);
     }
   }
+});
+
+test('a country is named in its middle', () => {
+  const spots = JSON.parse(readFileSync(new URL('../atlas/map/lands.json', import.meta.url), 'utf8')), centre = { 840: [39.8, -98.6], 250: [46.6, 2.4], 724: [40.2, -3.6], 276: [51.1, 10.4], '036': [-25.6, 134.4], 124: [60, -102], 356: [22.8, 79.6], 156: [36.5, 103.8], '076': [-10.8, -53.1], 643: [64, 97], 566: [9.6, 8.1], 360: [-2.3, 117.3] };
+  for (const [id, [lat, lon]] of Object.entries(centre)) { const [a, b] = spots[id]; assert.ok(111 * Math.hypot(a - lat, (b - lon) * Math.cos(lat * Math.PI / 180)) < 350, `${id}: ${a}, ${b}`); }
 });

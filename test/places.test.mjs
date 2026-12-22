@@ -46,3 +46,13 @@ test('a point that came with a name takes the place of that name', async () => {
   assert.deepEqual(await called(38.7, -90.3, 'Saint Louis', 'en'), ['St. Louis', false, true]);
   assert.deepEqual(await called(64.4, -15.6, 'Nowhere', 'en'), ['Höfn', true, false]); // no such place: as if no name were given
 });
+
+test('the islands of the Gulf of Thailand, alike', async () => {
+  for (const [id, want] of Object.entries({ 1154689: { ru: 'Самуи', ja: 'サムイ島', ko: '사무이섬', fr: 'Ko Samui' }, 6698658: { ru: 'Пханган', ko: '꼬팡안', uk: 'Пханган' }, 6698659: { ru: 'Тау', ja: 'タオ島', ko: '따오섬', fr: 'Ko Tao' } })) {
+    const p = await x.byId(+id); for (const [l, name] of Object.entries(want)) assert.equal((await p.in(l)).name, name, `${id} ${l}`);
+    const has = new Set((await x.allNames(p)).families.flat().flatMap((e) => e[1])); for (const l of ['en', 'es', 'fr', 'de', 'it', 'sv', 'pl', 'ru', 'he', 'ar', 'vi', 'ja', 'ko', 'zh-Hans']) assert.ok(has.has(l), `${id} has no name in ${l}`);
+  }
+});
+test('no language with letters of its own is written half in Latin ones', async () => {
+  for (const id of [2643743, 1850147, 524901, 1154689]) for (const [name, ...langs] of (await x.allNames(await x.byId(id))).families.flat().map((e) => [e[0], ...[e[1]].flat()])) if (langs.includes('ru')) assert.ok(!/\p{Script=Latin}/u.test(name), name);
+});
