@@ -1,18 +1,25 @@
 {
   "about": "Hand-kept changes laid over GeoNames and Wikidata, by GeoNames id. Each says why. Keep it short: fix the source when you can.",
   "names": {
-    "119208": {
-      "sl": null,
-      "why": "sl: Wikidata's label is Gom, a slip; the Slovenian gazetteer of exonyms has another name"
-    },
-    "1882155": {
-      "zh-Hans": "义顺",
-      "zh-Hant": "義順",
-      "why": "the name in Singapore; the label adds 镇, town"
+    "32895": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
     },
     "58933": {
       "bn": "গারোওয়ে",
       "why": "bn: GeoNames has this; the label on Wikidata is cut short"
+    },
+    "77504": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "77662": {
+      "fa": null,
+      "why": "fa: Not this place's name, and none is recorded"
+    },
+    "78909": {
+      "fa": "المراوعة",
+      "why": "fa: The same without the words for what or where it is"
     },
     "92615": {
       "tr": null,
@@ -22,13 +29,33 @@
       "bo": null,
       "why": "bo: A sentence, not a name"
     },
+    "98846": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "102585": {
+      "ur": "صفوی",
+      "why": "ur: The same without the words for what or where it is"
+    },
     "106281": {
       "hi": "हैल",
       "why": "hi: The other source has the right name; the one given is \"Hail City\""
     },
+    "110060": {
+      "fa": "العقیق",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "113090": {
+      "ur": "آبادہ طشک",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
     "116402": {
       "bn": null,
       "why": "bn: This is Sibu in Malaysia"
+    },
+    "116667": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
     },
     "118367": {
       "ga": null,
@@ -36,17 +63,53 @@
       "pt": null,
       "why": "ga: This is the name of Shahrīār, a different place nearby · nl: This is the name of Shahrīār, a different place nearby · pt: This is the name of Shahrīār, a different place nearby"
     },
+    "119208": {
+      "sl": null,
+      "why": "sl: Wikidata's label is Gom, a slip; the Slovenian gazetteer of exonyms has another name"
+    },
     "120292": {
       "ja": null,
       "why": "ja: This is Tehran Province"
+    },
+    "122989": {
+      "ur": "موسی آباد",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
     "131691": {
       "fa": "هشتگرد",
       "why": "fa: The name given is that of Mehestan; هشتگرد is in the other source"
     },
+    "133051": {
+      "ur": "گلمکان",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "136983": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "142623": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "146958": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "147610": {
       "gu": null,
       "why": "gu: This is the name of Odisha, India"
+    },
+    "161597": {
+      "fa": "اکرم",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "161957": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "166141": {
+      "fa": "قنوات",
+      "why": "fa: The same without the words for what or where it is"
     },
     "169389": {
       "sl": "Idlib",
@@ -77,6 +140,10 @@
       "hi": "ब्यूम्बा",
       "why": "hi: GeoNames has this; the label on Wikidata is Byumba Hospital"
     },
+    "204405": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
     "209228": {
       "hi": null,
       "ky": "Мбужи-Майи",
@@ -98,6 +165,22 @@
       "hi": null,
       "why": "hi: This is Ilebo, another town"
     },
+    "217831": {
+      "fa": "بوکاوو",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
+    "220223": {
+      "fa": "آرو",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "227680": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "230331": {
+      "fa": "کیگگوا",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "241450": {
       "th": null,
       "why": "th: This is the name of Porto-Novo, Benin"
@@ -106,13 +189,45 @@
       "ar": "عنجرة",
       "why": "ar: The name given is that of ‘Ajlūn; عنجرة is in the other source"
     },
+    "251280": {
+      "hu": "Zákinthosz",
+      "why": "hu: the label puts the accent on the wrong letter; the article on the island has it right"
+    },
+    "256588": {
+      "ur": "نیاپولی",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
+    "264111": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "285839": {
       "th": null,
       "why": "th: A misspelling with a Latin letter in it"
     },
+    "289317": {
+      "ur": "البریمی",
+      "why": "ur: The same without the words for what or where it is"
+    },
     "293057": {
       "da": null,
       "why": "da: This is the name of Nakskov, Denmark, another place"
+    },
+    "293273": {
+      "fa": "عزیر",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "294245": {
+      "fa": "مواسرت",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "296783": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "297435": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "301975": {
       "kk": null,
@@ -130,6 +245,14 @@
       "bn": "ইগদির",
       "why": "bn: This is in the other source"
     },
+    "313131": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "325171": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
     "338998": {
       "si": "ඩිලා",
       "why": "si: The same without the words for what or where it is"
@@ -138,13 +261,56 @@
       "he": null,
       "why": "he: Like none of its names"
     },
+    "362041": {
+      "af": null,
+      "de": "Abu Simbel",
+      "eo": "Abu Simbel",
+      "he": "אבו סימבל",
+      "hi": null,
+      "hu": "Abu Szimbel",
+      "is": null,
+      "ja": "アブ・シンベル",
+      "ko": null,
+      "la": null,
+      "lv": null,
+      "ne": null,
+      "oc": null,
+      "sv": "Abu Simbel",
+      "sw": "Abu Simbel",
+      "ta": "அபு சிம்பெல்",
+      "uk": "Абу-Сімбел",
+      "yue": null,
+      "zh-Hans": "阿布辛贝",
+      "zh-Hant": "阿布辛貝",
+      "why": "the labels are the temples'; these are from the village's own entry, Q6655437"
+    },
     "363417": {
       "he": null,
       "why": "he: Like none of its names"
     },
+    "385048": {
+      "ur": "ہادیشہر",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "399518": {
+      "fa": "المجارده",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "407096": {
+      "fa": "ظلیمه حبور",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "423327": {
       "th": null,
       "why": "th: Not this province"
+    },
+    "454910": {
+      "fa": "تروته",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was another place's"
+    },
+    "456185": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
     },
     "463829": {
       "fr": "Zelenograd",
@@ -158,9 +324,21 @@
       "it": null,
       "why": "it: This is the name of Gumrak, a different place nearby"
     },
+    "474004": {
+      "fa": "وشچوو",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "493316": {
       "ja": null,
       "why": "ja: This is the name of Saint Petersburg, a different place nearby"
+    },
+    "515024": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "516215": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
     },
     "531098": {
       "ar": null,
@@ -178,13 +356,97 @@
       "ky": null,
       "why": "ky: This is the name of Khachmaz, another place"
     },
+    "595842": {
+      "ur": null,
+      "why": "ur: Not this place's name, and none is recorded"
+    },
     "614890": {
       "ru": null,
       "why": "ru: This is the name of Dmanisi, a different place nearby"
     },
+    "625324": {
+      "ur": "مازیر",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
+    "630768": {
+      "fa": "اولی‌ویئسکا",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "636345": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "664271": {
+      "fa": "اونگنی",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
     "664910": {
       "ga": null,
       "why": "ga: This is the name of Târgu Jiu, a different place nearby"
+    },
+    "665469": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "666767": {
+      "fa": "سلاتینا",
+      "why": "fa: So spelt for other places of this name; the name in use was another place's"
+    },
+    "667437": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "667757": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "672142": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "672151": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "672497": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "674295": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "678290": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "678490": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "678704": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "682972": {
+      "fa": "کلیمانشت",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "685174": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "685657": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "685981": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "686896": {
+      "fa": "زولوچیف",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt"
     },
     "704402": {
       "de": "Teple",
@@ -210,6 +472,10 @@
       "yi": null,
       "why": "Regional check 2026-12-21, yi: a mocking nickname."
     },
+    "721472": {
+      "ur": "دیبریکین",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
     "725993": {
       "hi": "वेलिको टर्नोवो",
       "why": "hi: GeoNames has this; the label on Wikidata is garbled"
@@ -229,6 +495,10 @@
     "737071": {
       "ar": null,
       "why": "ar: A translation, \"olive cape\", not a name in use"
+    },
+    "737611": {
+      "ur": "ینی شہر",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
     "741240": {
       "te": null,
@@ -250,13 +520,50 @@
       "hy": null,
       "why": "hy: Its former name, Şarlı"
     },
+    "751922": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "755572": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "757850": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "770751": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh: the label is a camp"
+    },
+    "775210": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "783263": {
       "es": "Elbasan",
       "why": "es: The other source has the right name; the one given is \"District of Elbasan\""
     },
+    "784795": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "787306": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "793279": {
+      "fa": "بالباسوو",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "830695": {
       "el": null,
       "why": "el: This is the name of Pohjois-Savo"
+    },
+    "847512": {
+      "fa": "الا-مالمی",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
     "862974": {
       "pt": null,
@@ -278,13 +585,25 @@
       "cs": null,
       "why": "cs: This is the name of Gweru, its city"
     },
+    "921956": {
+      "fa": "بونی",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "933044": {
       "tg": null,
       "why": "tg: One of the two names is wrong"
     },
+    "933184": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "981827": {
       "si": null,
       "why": "si: Only its first word"
+    },
+    "994060": {
+      "ur": "جیمز ٹاون",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
     },
     "1127768": {
       "es": "Aibak",
@@ -293,6 +612,10 @@
     "1142170": {
       "ur": "فیض آباد",
       "why": "ur: GeoNames has this; the label on Wikidata is not this city"
+    },
+    "1154689": {
+      "zh-Hans": "苏梅岛",
+      "why": "zh-Hans: The title of the Chinese article, and the same name as the traditional label; the label is a rare spelling"
     },
     "1168718": {
       "si": "ඔකාරා",
@@ -326,9 +649,71 @@
       "he": "ווקה",
       "why": "he: The same without the words for what or where it is"
     },
+    "1253403": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1253610": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1253950": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1254709": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "1255630": {
       "pt": null,
       "why": "pt: This is the name of Darwha, another place"
+    },
+    "1257479": {
+      "en": "Sanchi",
+      "gu": "સાંચી",
+      "ha": null,
+      "he": null,
+      "hi": "साँची",
+      "hu": null,
+      "it": "Sanchi",
+      "kn": null,
+      "mr": "सांची",
+      "ne": null,
+      "sa": null,
+      "why": "the labels are the stupa's; these are from the town's own entry, Q16899727"
+    },
+    "1259395": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1260482": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "1260707": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1261050": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1261647": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1261837": {
+      "fr": null,
+      "why": "fr: the label is the power plant"
+    },
+    "1261971": {
+      "ur": "ناندگاؤں",
+      "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "1263101": {
+      "ur": "میتتور",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
     "1263968": {
       "pa": "ਮਨਾਲੀ",
@@ -342,13 +727,50 @@
       "en": "Jamnagar",
       "why": "en: The other source has the right name; the one given is that of Navanagar in Bagalkot, Karnataka"
     },
+    "1270484": {
+      "ur": "ہالی شہر",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
     "1270927": {
       "or": null,
       "why": "or: The Lok Sabha constituency of Gorakhpur"
     },
+    "1271662": {
+      "ur": "گنگا وٹی",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
+    "1271675": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "1272013": {
+      "ur": "ایروڈ",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "1272059": {
+      "en": "Ellora",
+      "fa": "الورا",
+      "why": "en: the label is the caves · fa: The same without the words for what or where it is"
+    },
+    "1273687": {
+      "ur": "داہود",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
+    "1275716": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
     "1275971": {
       "ur": "بھلائی",
       "why": "ur: The other source has the right name; the one given is misspelt"
+    },
+    "1276634": {
+      "ur": "بیاوار",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
+    "1277235": {
+      "ur": "بانس گاؤں",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
     "1278149": {
       "gom": null,
@@ -362,13 +784,25 @@
       "en": "Mount Abu",
       "why": "en: GeoNames has this; the label on Wikidata (Aburaj) matches none of its names in Hindi, Russian, French or German, which are all Mount Abu"
     },
+    "1280829": {
+      "fa": "قزل‌سو",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "1281985": {
       "gu": null,
       "why": "gu: This is the name of Abkhazia"
     },
+    "1283022": {
+      "ur": "لومانتھانگ",
+      "why": "ur: The same without the words for what or where it is"
+    },
     "1290596": {
       "hi": null,
       "why": "hi: Not a name of Taungoo"
+    },
+    "1292507": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
     },
     "1295765": {
       "ur": null,
@@ -383,9 +817,33 @@
       "bn": null,
       "why": "bn: Not a name of Muse"
     },
+    "1505438": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "1514831": {
+      "fa": "شوراب",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "1520172": {
       "bn": "পেট্রোপাভল",
       "why": "bn: GeoNames has this; the label on Wikidata is cut short"
+    },
+    "1529103": {
+      "fa": "اورقو",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "1529528": {
+      "fa": "مایتاغ",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "1529626": {
+      "fa": "جرن‌بلاغ",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "1563704": {
+      "fa": "ترانگ خان",
+      "why": "fa: The same without the words for what or where it is"
     },
     "1565022": {
       "ja": "トゥーザウモット",
@@ -404,9 +862,17 @@
       "ja": "ラックザー",
       "why": "ja: The other source has the right name; the one given is that of a ward, Vĩnh Bảo"
     },
+    "1570357": {
+      "ur": "فؤ مئی",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
     "1607000": {
       "km": null,
       "why": "km: Two names of another province"
+    },
+    "1607716": {
+      "fa": "فیمای",
+      "why": "fa: The same without the words for what or where it is"
     },
     "1628926": {
       "th": null,
@@ -416,6 +882,14 @@
       "ar": null,
       "why": "ar: This is the name of Padang, a different place nearby"
     },
+    "1638562": {
+      "ur": "لامونگان",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was another place's"
+    },
+    "1643776": {
+      "fa": "گرسیک",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "1649378": {
       "chr": null,
       "why": "Regional check 2026-12-21, chr: not a form of Bekasi."
@@ -423,6 +897,10 @@
     "1651531": {
       "ar": "أمبون",
       "why": "ar: The other source has the right name; the one given is \"Ambon Island\""
+    },
+    "1671566": {
+      "ur": "نانتو",
+      "why": "ur: The same without the words for what or where it is"
     },
     "1697459": {
       "id": null,
@@ -432,6 +910,10 @@
     "1704703": {
       "bn": null,
       "why": "bn: Not a name of Mabalacat"
+    },
+    "1710286": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "1713022": {
       "bn": null,
@@ -453,6 +935,14 @@
       "ms": "Muar",
       "why": "Bandar Maharani is its formal name; Malay usage, like every other language, is Muar."
     },
+    "1734464": {
+      "fa": "جلی",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "1734539": {
+      "fa": "باو",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "1734639": {
       "fr": null,
       "id": null,
@@ -462,6 +952,10 @@
       "vi": null,
       "why": "fr: This is the name of Ipoh, a different place nearby · id: This is the name of Ipoh, a different place nearby · it: This is the name of Ipoh, the city around it, another place · ja: This is the name of Ipoh, a different place nearby · pl: This is the name of Ipoh, the city around it, another place · vi: This is the name of Ipoh, the city around it, another place"
     },
+    "1735553": {
+      "fa": "تاناه مراه",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
     "1735902": {
       "bn": null,
       "why": "bn: Not a name of Sibu"
@@ -469,6 +963,22 @@
     "1771304": {
       "ko": null,
       "why": "ko: This is the name of Cheras"
+    },
+    "1783731": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "1786244": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1786248": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1786770": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
     },
     "1787824": {
       "id": null,
@@ -478,7 +988,8 @@
     },
     "1790442": {
       "ar": null,
-      "why": "ar: This is Kibeho in Rwanda"
+      "ur": null,
+      "why": "ar: This is Kibeho in Rwanda · ur: Misspelt past recognising, and no better one is recorded"
     },
     "1790630": {
       "pt": "Xian",
@@ -492,17 +1003,72 @@
       "ar": null,
       "why": "ar: The name given is Yan'an's or Yinan's, not Weinan's"
     },
+    "1792283": {
+      "ur": "اوتوگ",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "1793424": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "1794688": {
+      "ur": "ایسہان",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "1797632": {
+      "ja": "宜州",
+      "ur": null,
+      "zh-Hans": "宜州",
+      "zh-Hant": "宜州",
+      "why": "the labels add 区, district · ur: Misspelt past recognising, and no better one is recorded"
+    },
     "1801180": {
       "pt": null,
       "why": "pt: Chaozhou is another city of Guangdong"
+    },
+    "1802204": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "1802788": {
       "ar": null,
       "why": "ar: This is the name of Yiyang"
     },
+    "1803829": {
+      "ur": "سونگتاو",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "1805708": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1805953": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "1807492": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1809481": {
+      "ur": "شنپنگ",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "1809706": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1812728": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
     "1813253": {
       "pt": "Lijiang",
       "why": "pt: The label is that of the old town"
+    },
+    "1813658": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "1816373": {
       "ko": "비제",
@@ -516,6 +1082,10 @@
       "szl": "Bejdżing",
       "why": "Regional check 2026-12-21, szl: the title is the article on pinyin."
     },
+    "1817848": {
+      "fa": "تونگلیانگ",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "1821940": {
       "lt": null,
       "why": "lt: This is the name of Puttalam, Sri Lanka, another place"
@@ -523,6 +1093,10 @@
     "1821993": {
       "ar": "سفاي ريينج",
       "why": "ar: GeoNames has this; the label on Wikidata is Tây Ninh, Vietnam"
+    },
+    "1830454": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "1838524": {
       "ary": null,
@@ -536,9 +1110,17 @@
       "he": "גוצ'אנג",
       "why": "he: The same without the words for what or where it is"
     },
+    "1842966": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
     "1848055": {
       "bg": null,
       "why": "bg: A part of the town, Yunoshima"
+    },
+    "1848254": {
+      "ur": null,
+      "why": "ur: Not this place's name, and none is recorded"
     },
     "1850147": {
       "ja": "東京",
@@ -547,6 +1129,14 @@
       "zh-Hans": "东京",
       "zh-Hant": "東京",
       "why": "The sources name the metropolis (東京都); the city is 東京."
+    },
+    "1853483": {
+      "ur": "اویاما",
+      "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "1854807": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
     },
     "1856881": {
       "ja": "水海道",
@@ -560,26 +1150,71 @@
       "ne": null,
       "why": "ne: A description"
     },
+    "1882155": {
+      "zh-Hans": "义顺",
+      "zh-Hant": "義順",
+      "why": "the name in Singapore; the label adds 镇, town"
+    },
     "1884367": {
       "zh-Hans": "武吉班让",
       "why": "zh-Hans: The other source has the right name; the one given is that of the parliamentary constituency"
+    },
+    "1893857": {
+      "fa": "اوچئون",
+      "why": "fa: The same without the words for what or where it is"
     },
     "1894385": {
       "pt": null,
       "why": "pt: Misread: Le for Ie"
     },
+    "1912784": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "1915288": {
       "ar": null,
       "why": "ar: This is the name of Maoming, the city around it, another place"
+    },
+    "1925943": {
+      "fa": "هواوون",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2020812": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2025286": {
+      "fa": "چوگویوکا",
+      "why": "fa: The same without the words for what or where it is"
     },
     "2028462": {
       "si": null,
       "why": "si: This is the name of Ufa, Russia, another place"
     },
+    "2034135": {
+      "ur": "اونگنیود",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "2034600": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
     "2058645": {
       "ha": null,
       "si": null,
       "why": "si, ha: This is the name of South Australia"
+    },
+    "2058921": {
+      "fa": "وسلی",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2062151": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2063042": {
+      "zh-Hant": "黑德蘭港",
+      "why": "zh-Hant: the label has a letter too many"
     },
     "2075056": {
       "it": null,
@@ -593,6 +1228,10 @@
       "es": "Hitachiōmiya",
       "why": "es: The label has lost its last letter"
     },
+    "2111855": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "2112539": {
       "ar": "إيواكي",
       "why": "ar: Misspelt"
@@ -601,6 +1240,10 @@
       "he": null,
       "why": "he: This is the name of its air base"
     },
+    "2135948": {
+      "ur": "میلی",
+      "why": "ur: The same without the words for what or where it is"
+    },
     "2168459": {
       "ru": null,
       "why": "ru: This is the name of Picton, another place"
@@ -608,6 +1251,10 @@
     "2174041": {
       "ru": null,
       "why": "ru: This is the name of Leeton, another place"
+    },
+    "2177100": {
+      "fa": "بالان",
+      "why": "fa: The same without the words for what or where it is"
     },
     "2194371": {
       "ky": null,
@@ -625,6 +1272,10 @@
       "ja": null,
       "why": "ja: Its name before 1975"
     },
+    "2239520": {
+      "ur": "مبانزا کانگو",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
     "2253354": {
       "rue": null,
       "why": "Regional check 2026-12-21, rue: Senegal."
@@ -634,6 +1285,10 @@
       "eu": null,
       "sv": null,
       "why": "ca: This is the name of Sintra, the municipality around it, another place · eu: This is the name of Sintra, the municipality around it, another place · sv: This is the name of Sintra, the municipality around it, another place"
+    },
+    "2279422": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "2284647": {
       "bn": "ম্যান",
@@ -655,13 +1310,37 @@
       "kn": null,
       "why": "kn: This is the name of Bolobo"
     },
+    "2326171": {
+      "ur": "اونڈو",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "2327735": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "2327879": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
     "2335204": {
       "ja": "カノ",
       "why": "ja: The other source has the right name; the one given is the Japanese surname and place Kano, not the Nigerian city"
     },
+    "2341656": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "2352776": {
       "th": null,
       "why": "th: This is the name of the Chatham Islands"
+    },
+    "2356157": {
+      "ur": "سابا",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "2357043": {
+      "fa": "واهیگویا",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt"
     },
     "2361177": {
       "ja": "ジボ",
@@ -675,6 +1354,10 @@
       "bn": "কাগা-বান্ডোরো",
       "why": "bn: GeoNames has this; the label on Wikidata is Mysore, India"
     },
+    "2392595": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "2395915": {
       "hi": "अबोमय",
       "why": "hi: The label is that of the royal palaces"
@@ -686,6 +1369,10 @@
     "2455290": {
       "bn": "কিডাল",
       "why": "bn: GeoNames has this; the label on Wikidata is Maydanshahr, Afghanistan"
+    },
+    "2458747": {
+      "fa": "دیولا",
+      "why": "fa: The same without the words for what or where it is"
     },
     "2464470": {
       "xal": null,
@@ -707,13 +1394,289 @@
       "si": "අයින් බෙයිදා",
       "why": "si: The same without the words for what or where it is"
     },
+    "2511014": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2512250": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2512251": {
+      "fa": "لا پبلا د بایبنا",
+      "why": "fa: A list slipped by a row: this name stood at La Pobla de Farnals"
+    },
     "2512989": {
       "ar": "بالما",
       "why": "ar: The name given is that of the island, Majorca"
     },
+    "2513130": {
+      "fa": "لا ایریا",
+      "why": "fa: A list slipped by a row: this name stood at L'Ènova"
+    },
+    "2513827": {
+      "fa": "میرامار",
+      "why": "fa: A list slipped by a row: this name stood at Millares"
+    },
+    "2513874": {
+      "fa": "مییارس",
+      "why": "fa: A list slipped by a row: this name stood at Meliana"
+    },
+    "2513949": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2514066": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2514068": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2514192": {
+      "fa": "مانوئل",
+      "why": "fa: A list slipped by a row: this name stood at Manises"
+    },
+    "2514197": {
+      "fa": "مانیسس",
+      "why": "fa: A list slipped by a row: this name stood at Macastre"
+    },
+    "2514359": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2514374": {
+      "fa": "یکنو د سانت خرنی",
+      "why": "fa: A list slipped by a row: this name stood at Llocnou d'En Fenollet"
+    },
+    "2514376": {
+      "fa": "یکنو د ان فنیت",
+      "why": "fa: A list slipped by a row: this name stood at Llaurí"
+    },
+    "2514386": {
+      "fa": "یوتکسنت",
+      "why": "fa: A list slipped by a row: this name stood at Llombai"
+    },
+    "2514877": {
+      "fa": "لسا دل ابیسپو",
+      "why": "fa: A list slipped by a row: this name stood at Loriguilla"
+    },
+    "2514887": {
+      "fa": "لریگییا",
+      "why": "fa: A list slipped by a row: this name stood at Llíria"
+    },
+    "2514994": {
+      "fa": "یمبای",
+      "why": "fa: A list slipped by a row: this name stood at Llocnou de Sant Jeroni"
+    },
+    "2515005": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2515024": {
+      "fa": "یانرا د رانس",
+      "why": "fa: A list slipped by a row: this name stood at La Yesa"
+    },
+    "2515110": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2516004": {
+      "fa": "لا الیانا",
+      "why": "fa: A list slipped by a row: this name stood at L'Alcúdia de Crespìns"
+    },
     "2516326": {
       "sa": null,
       "why": "Regional check 2026-12-21, sa: half the name."
+    },
+    "2516369": {
+      "fa": "خارافوئل",
+      "why": "fa: A list slipped by a row: this name stood at Jalance"
+    },
+    "2516390": {
+      "fa": "خالانس",
+      "why": "fa: A list slipped by a row: this name stood at Higueruelas"
+    },
+    "2516414": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2516709": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2516944": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2516945": {
+      "fa": "گواداسکیس",
+      "why": "fa: A list slipped by a row: this name stood at Godelleta"
+    },
+    "2517199": {
+      "fa": "گدیتا",
+      "why": "fa: A list slipped by a row: this name stood at Godella"
+    },
+    "2517200": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2517223": {
+      "fa": "خیلت",
+      "why": "fa: A list slipped by a row: this name stood at Gestalgar"
+    },
+    "2517241": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2517252": {
+      "fa": "خنبس",
+      "why": "fa: A list slipped by a row: this name stood at Gavarda"
+    },
+    "2517473": {
+      "fa": "گاباردا",
+      "why": "fa: A list slipped by a row: this name stood at Gandia"
+    },
+    "2517509": {
+      "fa": "فوئنتربلس",
+      "why": "fa: A list slipped by a row: this name stood at Fortaleny"
+    },
+    "2517523": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2517675": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2517682": {
+      "fa": "فرتالنی",
+      "why": "fa: A list slipped by a row: this name stood at Fontanars dels Alforins"
+    },
+    "2517702": {
+      "fa": "فنتانارس دلس آلفرینس",
+      "why": "fa: A list slipped by a row: this name stood at Foios"
+    },
+    "2517753": {
+      "fa": "فابارا د لا ریبرا",
+      "why": "fa: A list slipped by a row: this name stood at Faura"
+    },
+    "2517755": {
+      "fa": "فاورا",
+      "why": "fa: A list slipped by a row: this name stood at Estubeny"
+    },
+    "2517803": {
+      "fa": "استوبنی",
+      "why": "fa: A list slipped by a row: this name stood at Estivella"
+    },
+    "2517812": {
+      "fa": "استیبیا",
+      "why": "fa: A list slipped by a row: this name stood at Enguera"
+    },
+    "2517989": {
+      "fa": "لا انبا",
+      "why": "fa: A list slipped by a row: this name stood at L'Eliana"
+    },
+    "2518011": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2518019": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2518607": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "2518797": {
+      "fa": "دس آگواس",
+      "why": "fa: A list slipped by a row: this name stood at Domeño"
+    },
+    "2518840": {
+      "fa": "دمنیو",
+      "why": "fa: A list slipped by a row: this name stood at Daimús"
+    },
+    "2518923": {
+      "fa": "دایموس",
+      "why": "fa: A list slipped by a row: this name stood at Càrcer"
+    },
+    "2518949": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2519197": {
+      "fa": "کرتس د پایاس",
+      "why": "fa: A list slipped by a row: this name stood at Corbera"
+    },
+    "2519264": {
+      "fa": "کربرا د آلسیرا",
+      "why": "fa: A list slipped by a row: this name stood at Cofrentes"
+    },
+    "2519373": {
+      "fa": "کفرنتس",
+      "why": "fa: A list slipped by a row: this name stood at Chulilla"
+    },
+    "2519444": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2519464": {
+      "fa": "چیبا",
+      "why": "fa: A list slipped by a row: this name stood at Cheste"
+    },
+    "2519522": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2519529": {
+      "fa": "چیا",
+      "why": "fa: A list slipped by a row: this name stood at Cerdà"
+    },
+    "2519623": {
+      "fa": "سردا",
+      "why": "fa: A list slipped by a row: this name stood at Caudete de las Fuentes"
+    },
+    "2519683": {
+      "fa": "کاودته د لاس فوئنتس",
+      "why": "fa: A list slipped by a row: this name stood at Catarroja"
+    },
+    "2519690": {
+      "fa": "کاتارخا",
+      "why": "fa: A list slipped by a row: this name stood at Catadau"
+    },
+    "2519694": {
+      "fa": "کاتاداو",
+      "why": "fa: A list slipped by a row: this name stood at Castellonet de la Conquesta"
+    },
+    "2519749": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2520144": {
+      "fa": "کارسر",
+      "why": "fa: A list slipped by a row: this name stood at Cullera"
+    },
+    "2520604": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "2520968": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "2521029": {
+      "ur": "بینزو",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "2522084": {
+      "fa": "لا آلکودیا د کرسپینس",
+      "why": "fa: A list slipped by a row: this name stood at L'Alcúdia"
+    },
+    "2522085": {
+      "fa": "لا آلکودیا",
+      "why": "fa: A list slipped by a row: this name stood at Jarafuel"
     },
     "2542997": {
       "mai": null,
@@ -723,6 +1686,10 @@
       "ne": "फेस",
       "why": "ne: The label is that of the old town, Fes el Bali"
     },
+    "2552292": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "2563232": {
       "th": null,
       "why": "th: Like none of its names"
@@ -731,9 +1698,73 @@
       "bn": null,
       "why": "bn: This is the name of Cuvette"
     },
+    "2596483": {
+      "fa": "اینکار",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2596901": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2609904": {
+      "fa": "دانسکویی",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2611132": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "2615718": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2619650": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2634014": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "2634294": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "2634590": {
+      "fa": "ولفورد",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2634822": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
     "2636389": {
       "zh-Hans": "斯温顿",
       "why": "zh-Hans: The other source has the right name; the one given is Wiltshire, the county"
+    },
+    "2639123": {
+      "fa": "رزت",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2639563": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "2639788": {
+      "fa": "کوینزفری",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "2640969": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2641284": {
+      "ur": "نارتھ پیتھیرٹن",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was another place's"
+    },
+    "2642972": {
+      "ur": "مارسٹن",
+      "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
     },
     "2643567": {
       "he": null,
@@ -745,6 +1776,27 @@
       "vi": "Thành phố Luân Đôn",
       "why": "ar: The name given is that of London; مدينة لندن is in the other source · ur: The name given is that of London; لندن شہر is in the other source · vi: The name given is that of London; Thành phố Luân Đôn is in the other source"
     },
+    "2644081": {
+      "fa": "لنفیرفچان",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2644100": {
+      "fa": "لنلی",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2646263": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "2647227": {
+      "fa": "هینور",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2647297": {
+      "zh-Hans": "霍伊克",
+      "zh-Hant": "霍伊克",
+      "why": "zh: the article's title; the label reads the w, which is silent"
+    },
     "2647425": {
       "he": null,
       "why": "he: This is the name of London, a different place nearby"
@@ -752,6 +1804,10 @@
     "2647878": {
       "zh-Hans": "格里姆斯比",
       "why": "zh-Hans: The other source has the right name; the one given is that of Sheffield"
+    },
+    "2648828": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "2650225": {
       "vec": null,
@@ -761,49 +1817,322 @@
       "lt": null,
       "why": "lt: This is the name of Airdrie, another place"
     },
+    "2652000": {
+      "ur": "کریوکیرنی",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was another place's"
+    },
     "2652857": {
       "ja": null,
       "why": "ja: This is the name of the county, Lancashire"
+    },
+    "2653601": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "2654389": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "2654430": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
     },
     "2655775": {
       "sr": "Бексли",
       "why": "sr: The same without the words for what or where it is"
     },
+    "2656975": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2658123": {
+      "fa": "ویلنوو",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "2660281": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "2660522": {
       "ln": null,
       "why": "ln: A description"
+    },
+    "2660594": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2686649": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2688172": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2743985": {
+      "fa": "زایژن",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2744608": {
+      "fa": "وست-ترسخلینگ",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was another place's"
+    },
+    "2744650": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2744885": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "2747231": {
+      "fa": "سینت نیکولاس‌خا",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2750850": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "2751524": {
       "uk": null,
       "why": "uk: A description, \"village in the Netherlands\", not a name"
     },
+    "2753908": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2757379": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2758245": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "2758820": {
+      "fa": "بلیجه",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
     "2759821": {
       "arz": null,
       "why": "Regional check 2026-12-21, arz: cut short."
+    },
+    "2760485": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2763199": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2764026": {
+      "fa": "سولتس",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2765383": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2767471": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "2768006": {
       "ru": null,
       "why": "ru: This is the name of Peiting, Germany, another place"
     },
+    "2768071": {
+      "fa": "رایدینگ",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "2768746": {
       "kk": null,
       "why": "kk: This is the name of Inzenhof, another place"
+    },
+    "2768905": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2771998": {
+      "fa": "مانینگ",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2772255": {
+      "fa": "لورتو",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2774295": {
+      "fa": "کلوس",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2775040": {
+      "fa": "جویس",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2775327": {
+      "de": "Illmitz",
+      "why": "de: The other source, and the municipality, write it with two l"
+    },
+    "2777185": {
+      "fa": "گوتنباخ",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2777237": {
+      "fa": "گورک",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2778355": {
+      "fa": "گولز",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2778427": {
+      "fa": "گناس",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2781196": {
+      "fa": "بورگو",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2782528": {
+      "fa": "آنگر",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2783087": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2786694": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2789232": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "2792413": {
       "scn": null,
       "why": "Regional check 2026-12-21, scn: the Sicilian word for cork, liège in French."
     },
+    "2793548": {
+      "fa": "لئولپ",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2795232": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2795398": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "2795699": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2796005": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2796012": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2796297": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2796637": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2796696": {
+      "fa": "هال",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2796833": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2797770": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "2800866": {
       "tr": "Brüksel",
       "why": "tr: The label is of the municipality; GeoNames has the city's name"
+    },
+    "2802985": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2803588": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2804157": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "2804867": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2811860": {
+      "fa": "وایسنزی",
+      "why": "fa: The same without the words for what or where it is"
     },
     "2820256": {
       "si": null,
       "why": "si: Misspelt (Uim)"
     },
+    "2859691": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "2874545": {
       "azb": null,
       "why": "Regional check 2026-12-21, azb: Dortmund."
+    },
+    "2885050": {
+      "fa": "کرام",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2904741": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2913433": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "2922089": {
+      "fa": "گفل",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2924585": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "2925307": {
+      "fa": "فراونشتاین",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2932924": {
+      "fa": "اهینگن",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "2933965": {
+      "zh-Hans": "埃伯斯巴赫",
+      "zh-Hant": "埃伯斯巴赫",
+      "why": "zh: the label adds the state, Saxony"
+    },
+    "2936787": {
+      "fa": "دیسن",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "2951111": {
+      "fa": "بندورف",
+      "why": "fa: The same without the words for what or where it is"
     },
     "2960275": {
       "uk": null,
@@ -813,17 +2142,81 @@
       "fi": null,
       "why": "fi: This is the name of Mullerthal, a part of it"
     },
+    "2968601": {
+      "fa": "ویلنوو",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2975961": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2978642": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2980376": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2980402": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2980625": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2980662": {
+      "ur": "سینٹ کروکس",
+      "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "2981084": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
     "2984438": {
       "ja": null,
       "why": "ja: Only its first word"
+    },
+    "2989317": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "3000060": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3007631": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
     },
     "3012319": {
       "nb": null,
       "why": "nb: This is the name of Castelnovo di Sotto, Italy, another place"
     },
+    "3014103": {
+      "ja": null,
+      "why": "ja: the label is the airfield"
+    },
     "3014393": {
       "ja": null,
       "why": "ja: This is the name of the department around it, Morbihan"
+    },
+    "3018062": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "3020251": {
+      "fa": "امبرون",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "3021889": {
+      "fa": "دامباچ",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "3027197": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "3030365": {
       "ko": null,
@@ -833,22 +2226,127 @@
       "ace": null,
       "why": "Regional check 2026-12-21, ace: a former name."
     },
+    "3032876": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "3034334": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "3034506": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3034515": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3035537": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3036137": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3036288": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3036585": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3036609": {
+      "fa": "آرزانو",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "3037352": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3037631": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3038717": {
+      "fa": "اکن",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "3044861": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3050872": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3053297": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "3053828": {
       "hi": null,
       "te": null,
       "why": "hi: The English word \"dad\" translated · te: The English word \"dad\" translated"
     },
+    "3062342": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "3063548": {
       "bn": "উস্তী নাদ লাবেম",
       "why": "bn: GeoNames has this; the label on Wikidata is something else"
+    },
+    "3064257": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3064413": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3072345": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3078545": {
+      "fa": "برونتال",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "3078547": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh: the label is a camp"
     },
     "3080644": {
       "ja": null,
       "why": "ja: This is the name of the province around it, Lubusz"
     },
+    "3082870": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3086541": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3089823": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3093283": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
     "3095194": {
       "ba": null,
       "why": "ba: This is the name of Burgstädt, Germany, another place"
+    },
+    "3097896": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
     },
     "3097902": {
       "he": null,
@@ -862,26 +2360,270 @@
       "lv": null,
       "why": "lv: This is the name of Gogolin, a different place nearby"
     },
+    "3102046": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
     "3103476": {
       "ja": null,
       "why": "ja: Its German name before 1945"
+    },
+    "3104390": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3104656": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3105501": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3106213": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3106551": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3106830": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "3107607": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3109325": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3110132": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "3111185": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3111748": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3112073": {
+      "fa": "رینسو",
+      "why": "fa: A list slipped by a row: this name stood at Regumiel de la Sierra"
+    },
+    "3112088": {
+      "fa": "رگومیل د لا سیرا",
+      "why": "fa: A list slipped by a row: this name stood at Redecilla del Campo"
+    },
+    "3112167": {
+      "fa": "ردسییا دل کامپو",
+      "why": "fa: A list slipped by a row: this name stood at Redecilla del Camino"
+    },
+    "3112168": {
+      "fa": "ردسییا دل کامینو",
+      "why": "fa: A list slipped by a row: this name stood at Rebolledo de la Torre"
+    },
+    "3112222": {
+      "fa": "ربیدو د لا تره",
+      "why": "fa: A list slipped by a row: this name stood at Rabé de las Calzadas"
+    },
+    "3112363": {
+      "fa": "رابه د لاس کالساداس",
+      "why": "fa: A list slipped by a row: this name stood at Rábanos"
+    },
+    "3112366": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "3112493": {
+      "fa": "کینتانابیدس",
+      "why": "fa: A list slipped by a row: this name stood at Quintanar de la Sierra"
+    },
+    "3112509": {
+      "fa": "کینتانار د لا سیرا",
+      "why": "fa: A list slipped by a row: this name stood at Quintanapalla"
+    },
+    "3112512": {
+      "fa": "کینتاناپایا",
+      "why": "fa: A list slipped by a row: this name stood at Quintanaortuño"
+    },
+    "3112513": {
+      "fa": "کینتانائرتونیو",
+      "why": "fa: A list slipped by a row: this name stood at Quintanaélez"
+    },
+    "3112528": {
+      "fa": "کینتانائلس",
+      "why": "fa: A list slipped by a row: this name stood at Quintanavides"
+    },
+    "3112856": {
+      "fa": "پرسنسیو",
+      "why": "fa: A list slipped by a row: this name stood at Pradoluengo"
+    },
+    "3112907": {
+      "fa": "پرادلوئنگو",
+      "why": "fa: A list slipped by a row: this name stood at Prádanos de Bureba"
+    },
+    "3112970": {
+      "fa": "پرادانس د بوربا",
+      "why": "fa: A list slipped by a row: this name stood at Presencio"
+    },
+    "3113348": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3113443": {
+      "fa": "پینییا د لس مرس",
+      "why": "fa: A list slipped by a row: this name stood at Pinilla de los Barruecos"
+    },
+    "3113444": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "3113521": {
+      "fa": null,
+      "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
+    },
+    "3113574": {
+      "fa": "پیرنیگاس",
+      "why": "fa: A list slipped by a row: this name stood at Pinilla de los Moros"
+    },
+    "3113818": {
+      "fa": "پرال د آرلانسا",
+      "why": "fa: A list slipped by a row: this name stood at Peñaranda de Duero"
+    },
+    "3113909": {
+      "fa": "پنیاراندا د دوئرو",
+      "why": "fa: A list slipped by a row: this name stood at Peral de Arlanza"
+    },
+    "3115349": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3115739": {
+      "fa": null,
+      "why": "fa: Not this place's name, and none is recorded"
+    },
+    "3116462": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "3116552": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3118241": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3118370": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3121519": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3122393": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3125294": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3125563": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3125891": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3129447": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3130422": {
+      "fa": "الیلا",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
     "3130616": {
       "sa": null,
       "why": "Regional check 2026-12-21, sa: half the name."
     },
+    "3130753": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3153890": {
+      "ur": null,
+      "why": "ur: Reads as another word, and no better one is recorded"
+    },
+    "3157679": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "3162651": {
       "uk": "Аскім",
       "why": "uk: The same without the words for what or where it is"
+    },
+    "3165314": {
+      "fa": "تراساکو",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "3165896": {
+      "fa": "تاوانیاکو",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
     "3166650": {
       "la": null,
       "why": "la: Not Serravalle's name"
     },
+    "3171933": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3172107": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3174253": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3174366": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "3175458": {
       "ce": null,
       "tt": null,
       "why": "ce: This is the name of Gragnano, a different place nearby · tt: This is the name of Gragnano, a different place nearby"
+    },
+    "3177815": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3179338": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3180838": {
+      "zh-Hans": "卡尼诺",
+      "why": "zh-Hans: The label is of the princes of Canino"
+    },
+    "3182763": {
+      "fa": "آرزنه",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was another place's"
+    },
+    "3190391": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "3230000": {
       "fr": null,
@@ -899,26 +2641,91 @@
       "ar": "لوينا",
       "why": "ar: The other source has the right name; the one given is missing its first letter"
     },
+    "3349435": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3357804": {
+      "ur": "ایننہانا",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "3371860": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "3376407": {
       "th": null,
       "why": "th: This is the name of another place"
     },
+    "3380892": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3398050": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh: the label is the name of another town, São Bento do Sul"
+    },
     "3401845": {
       "he": null,
       "why": "he: This is the name of Río Cuarto"
+    },
+    "3402655": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "3427582": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3430029": {
+      "en": "Perugorría",
+      "why": "en: Wikidata's label is a funeral home in another country"
+    },
+    "3431367": {
+      "de": null,
+      "why": "de: the label is the railway station"
+    },
+    "3433638": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "3435103": {
       "en": "Curuzú Cuatiá",
       "hi": null,
       "why": "en: Its name in Spanish and every other language; Goya is another city · hi: This is the name of Goya, another city"
     },
+    "3435234": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3438872": {
+      "ur": "یگازو",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
     "3439389": {
       "ms": "Asunción",
       "why": "ms: The label is that of a volcano, Asuncion"
     },
+    "3440379": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3444915": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
     "3445451": {
       "ja": null,
       "why": "ja: This is the state of Mato Grosso"
+    },
+    "3445728": {
+      "ur": "اوراندی",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "3445824": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "3448136": {
       "mr": "साओ व्हिसेंटे",
@@ -933,6 +2740,10 @@
       "bn": null,
       "why": "bn: This is not São Caetano"
     },
+    "3455195": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "3460535": {
       "lt": null,
       "why": "lt: This is the name of São Paulo, the city around it"
@@ -941,10 +2752,22 @@
       "mg": null,
       "why": "mg: This is the name of Reserva, a different place nearby"
     },
+    "3461563": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
     "3462672": {
       "zh-Hans": null,
       "zh-Hant": null,
       "why": "zh: This is the name of Santa Maria, another town of the Federal District"
+    },
+    "3463030": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "3463558": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "3464739": {
       "th": null,
@@ -956,13 +2779,53 @@
       "th": null,
       "why": "fa: The word for a rattlesnake, which is what cascavel means · ko: The word for a rattlesnake, which is what cascavel means · th: The word for a rattlesnake, which is what cascavel means"
     },
+    "3467968": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
     "3468879": {
       "bn": "ব্রুস্কে",
       "why": "bn: The same without the words for what or where it is"
     },
+    "3470034": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3472164": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "3472344": {
       "hy": null,
       "why": "hy: This is the name of Irecê, a different place nearby"
+    },
+    "3514292": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3516428": {
+      "ur": "تادزیبیچین",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "3518542": {
+      "ur": "چیاوتزینگو",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "3520339": {
+      "fa": "رینوسا",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "3522350": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3522468": {
+      "ur": "اوکوتیپیک",
+      "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "3522790": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
     },
     "3523272": {
       "fi": null,
@@ -973,22 +2836,70 @@
       "sk": null,
       "why": "fi, lv, lt, pl, sk, mk: This is the name of Mexico City, or the country"
     },
+    "3526279": {
+      "ur": "کوچول",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "3526682": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "3529663": {
+      "ur": "سیبیکاک",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "3530139": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
     "3530240": {
       "gu": null,
       "why": "gu: This is the name of Veracruz"
+    },
+    "3532598": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "3567869": {
       "cy": null,
       "da": null,
       "why": "cy: This is the name of Holguín, a different place nearby · da: This is the name of Holguín, a different place nearby"
     },
+    "3573364": {
+      "fa": "وست اند",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "3573385": {
+      "fa": "ساوث هیل",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "3573420": {
+      "fa": "نورث هیل",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "3573473": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "3580678": {
+      "ur": "ایسٹ اینڈ",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
     "3583334": {
       "ar": "سانتا آنا",
       "why": "ar: The other source has the right name; the one given is \"Santa Ana municipality\""
     },
+    "3587498": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "3591062": {
       "gu": null,
       "why": "gu: This is the name of Guatemala City"
+    },
+    "3598529": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "3609672": {
       "nah": null,
@@ -998,6 +2909,10 @@
       "ps": null,
       "why": "ps: This is not El Paraíso"
     },
+    "3627683": {
+      "ur": "سان رافائل دے کارواخال",
+      "why": "ur: The same without the words for what or where it is"
+    },
     "3628952": {
       "ja": null,
       "why": "ja: This is the name of Venezuela"
@@ -1006,21 +2921,69 @@
       "ja": null,
       "why": "ja: This is Margarita Island"
     },
+    "3652325": {
+      "fa": "ریوبرده",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "3652567": {
       "ar": null,
       "why": "ar: This is Riobamba, another city"
+    },
+    "3662252": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3665900": {
+      "fa": "ویلاویسنسیو",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt"
     },
     "3668332": {
       "ar": null,
       "why": "ar: This is the name of Barranquilla, a different place nearby"
     },
+    "3669729": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
     "3674453": {
       "tr": "Montería",
       "why": "tr: The name given is that of Guayaquil in Ecuador; Turkish keeps the Spanish spelling"
     },
+    "3690733": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3708911": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3822418": {
+      "ur": "شماتکوئل",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "3822429": {
+      "ur": "ایکناکان",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "3832773": {
+      "fa": "ویلا کورا بروچرو",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
     "3836620": {
       "ar": null,
       "why": "ar: This is the name of Oran, Algeria, another place"
+    },
+    "3838874": {
+      "ur": "ریو کوارٹو",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
+    "3841232": {
+      "fa": "پیدرا دل آگیلا",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "3846915": {
+      "fa": "لیبرتادور جنرال سان مارتین",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
     "3854985": {
       "zh-Hans": null,
@@ -1031,25 +2994,69 @@
       "tr": "Casilda",
       "why": "tr: The name given is that of Rosario; Casilda is in the other source"
     },
+    "3887127": {
+      "fa": "ایکیکه",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
     "3909234": {
       "bn": "ওরুরো",
       "why": "bn: GeoNames has this; the label on Wikidata is misspelt (Kruro)"
+    },
+    "3925568": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3925607": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "3931470": {
       "bn": "পুয়ের্তো মালদোনাদো",
       "why": "bn: GeoNames has this; the label on Wikidata is only the word for port"
     },
+    "3932254": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "3941584": {
       "sw": "Cusco",
       "why": "sw: The other source has the right name; the one given is \"World Heritage Site of Cusco\""
+    },
+    "3946084": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3979673": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "3979855": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3982213": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
     },
     "3991347": {
       "ar": null,
       "why": "ar: This is the name of Porto, another place"
     },
+    "3994533": {
+      "ur": "میلچور اوکامپو",
+      "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "4004618": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "4007676": {
       "ru": null,
       "why": "ru: This is the name of El Salto, a different place nearby"
+    },
+    "4011743": {
+      "ur": "دورانگو",
+      "why": "ur: The same without the words for what or where it is"
     },
     "4013708": {
       "fr": "Ciudad Juárez",
@@ -1059,10 +3066,34 @@
       "hi": null,
       "why": "hi: The Spanish word for \"cinnamon\" translated"
     },
+    "4031110": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4034872": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4038282": {
+      "ur": "انگاؤر",
+      "why": "ur: The same without the words for what or where it is"
+    },
     "4097257": {
       "zh-Hans": "威屯卡",
       "zh-Hant": "威屯卡",
       "why": "zh-Hans: The name given is that of Montgomery; 威屯卡 is in the other source · zh-Hant: The name given is that of Montgomery; 威屯卡 is in the other source"
+    },
+    "4105435": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4117358": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4128927": {
+      "fa": "رولند",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
     },
     "4132093": {
       "si": null,
@@ -1076,6 +3107,14 @@
       "he": null,
       "why": "he: This is the name of the state of Delaware, another place"
     },
+    "4152564": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4180114": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "4180386": {
       "new": null,
       "why": "Regional check 2026-12-21, new: the county."
@@ -1084,49 +3123,290 @@
       "hi": null,
       "why": "hi: Not a name but an obscenity: vandalism in the source"
     },
+    "4245302": {
+      "fa": null,
+      "why": "fa: Not this place's name, and none is recorded"
+    },
     "4273837": {
       "bn": null,
       "why": "bn: This is Isahaya in Japan"
+    },
+    "4291884": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "4292067": {
+      "fa": "فورت میچل",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "4292072": {
+      "fa": "فورت رایت",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "4293473": {
+      "ur": "گرین اپ",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
     "4300152": {
       "ur": null,
       "why": "ur: The word limestone"
     },
+    "4317639": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "4335045": {
       "pnb": null,
       "why": "Regional check 2026-12-21, pnb: Orleans Parish."
+    },
+    "4346053": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "4348888": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "4351887": {
+      "ur": "کاکیزویل",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "4352015": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "4356188": {
       "fa": null,
       "why": "fa: This is the name of Ney, Iran, another place"
     },
+    "4360321": {
+      "fa": "لانهام",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "4362001": {
       "fa": null,
       "why": "fa: This is the name of Edgewater, a different place nearby"
+    },
+    "4362638": {
+      "ur": "مونڈاومن",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "4362880": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4363124": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4366966": {
+      "fa": "ریویرا بیچ",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
     },
     "4367417": {
       "pl": null,
       "why": "pl: This is the name of Leisure World, next to it, another place"
     },
+    "4369224": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4370890": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "4398103": {
       "he": "מקסיקו",
       "why": "he: The same without the words for what or where it is"
+    },
+    "4400974": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4453184": {
+      "fa": "آرورا",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "4480497": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4492687": {
+      "fa": "ساوت ولدون",
+      "why": "fa: The same without the words for what or where it is"
+    },
+    "4496304": {
+      "fa": "یونیون‌ویل",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt"
+    },
+    "4501018": {
+      "ur": "کیمڈن",
+      "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "4514746": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "4520905": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "4526576": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
     },
     "4588682": {
       "ar": null,
       "why": "ar: This is the name of Myrtle Beach, a different place nearby"
     },
+    "4599937": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4658948": {
+      "fa": "ساوت فولتون",
+      "why": "fa: So spelt for other places of this name; the name in use was another place's"
+    },
+    "4659005": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "4664218": {
+      "fa": "یونیون‌ویل",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "4700718": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4728357": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4784352": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "4798308": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4820938": {
+      "fa": "سنت آلبانز",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "4821087": {
+      "fa": "سنت ماریز",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "4832272": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4832745": {
+      "ur": "ڈربی",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
+    "4833222": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "4833304": {
+      "ur": "کامدن",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "4838887": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "4839222": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "4854329": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4866897": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4884121": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "4919175": {
+      "ur": "کولفیکس",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
     "4931353": {
       "zh-Hant": null,
       "why": "zh-Hant: This is the name of the state of Massachusetts"
+    },
+    "4940157": {
+      "ur": "ہنٹنگٹن",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
+    "4941835": {
+      "ur": "لیسٹر",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
     "4955786": {
       "el": null,
       "why": "el: This is the name of Massachusetts"
     },
+    "4972398": {
+      "ur": "مونٹیسیلو",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
+    "4987154": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5007548": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "5011908": {
       "zh-Hans": "泰勒",
       "why": "zh-Hans: The other source has the right name; the one given is a person's"
+    },
+    "5014413": {
+      "fa": "وست برنچ",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "5015351": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5016877": {
+      "fa": "آرورا",
+      "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "5077237": {
+      "fa": "سینت پال",
+      "why": "fa: So spelt for other places of this name; the name in use was another place's"
+    },
+    "5095325": {
+      "fa": "اونول",
+      "ur": "ایوینل",
+      "why": "fa: The same without the words for what or where it is · ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "5097402": {
+      "ur": "مشرقی برنزوک",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "5102339": {
+      "ur": "اوکسفرڈ",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "5104855": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "5106399": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "5108219": {
       "el": "Μπέικον",
@@ -1136,13 +3416,69 @@
       "ja": null,
       "why": "ja: This is the name of New York City, a different place nearby"
     },
+    "5115962": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5119251": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "5124931": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "5131692": {
       "th": null,
       "why": "th: This is the name of New York City, another place"
     },
+    "5132016": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "5149493": {
+      "ur": "سیلینا",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
+    "5150132": {
+      "ur": "کرسچین برگ",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
+    "5178027": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "5185237": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "5188133": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5193169": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5220401": {
+      "ur": "ینگس ویل",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
     "5246835": {
       "el": null,
       "why": "el: Typed on the wrong keyboard"
+    },
+    "5279715": {
+      "ur": "ووڈ ویل",
+      "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "5283386": {
+      "fa": "کینن",
+      "why": "fa: So spelt for other places of this name; the name in use was another place's"
+    },
+    "5309135": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "5312476": {
       "he": null,
@@ -1156,6 +3492,23 @@
       "th": null,
       "why": "th: This is the name of West Covina, a different place nearby"
     },
+    "5341210": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5346111": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "5349803": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5350057": {
+      "fa": "فورت ایروین",
+      "pt": null,
+      "why": "pt: the label is the training centre · fa: The same without the words for what or where it is"
+    },
     "5375938": {
       "ja": null,
       "why": "ja: This is the name of San Bernardino, a different place nearby"
@@ -1163,6 +3516,10 @@
     "5376803": {
       "he": "ניוארק",
       "why": "he: The same without the words for what or where it is"
+    },
+    "5383600": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
     },
     "5391811": {
       "lrc": null,
@@ -1172,13 +3529,73 @@
       "he": null,
       "why": "he: This is the name of Texas"
     },
+    "5552323": {
+      "ur": "اورا ویلی",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "5675755": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5678917": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
     "5720575": {
       "hi": null,
       "why": "hi: The French word for \"shell\" translated"
     },
+    "5721551": {
+      "fa": "کرسول",
+      "why": "fa: A list slipped by a row: this name stood at Warrenton"
+    },
+    "5741646": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5759289": {
+      "fa": "ورنتن",
+      "why": "fa: A list slipped by a row: this name stood at Creswell"
+    },
+    "5774685": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5779036": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5781061": {
+      "ur": "سینڈی",
+      "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
     "5783695": {
       "he": "טולה",
       "why": "he: The same without the words for what or where it is"
+    },
+    "5784607": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "5788416": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5848308": {
+      "ur": "کا پاؤ",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "5864145": {
+      "fa": "هومر",
+      "why": "fa: So spelt for other places of this name; the name in use was another place's"
+    },
+    "5883074": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "5966622": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
     },
     "6049429": {
       "th": null,
@@ -1187,6 +3604,10 @@
     "6066513": {
       "ta": null,
       "why": "ta: This is Yongle"
+    },
+    "6137764": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "6167865": {
       "lrc": null,
@@ -1200,6 +3621,10 @@
       "ig": null,
       "why": "ig: A description"
     },
+    "6310357": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "6316298": {
       "fi": null,
       "why": "fi: This is the name of Kannur, India, another place"
@@ -1208,9 +3633,25 @@
       "he": "סינאן",
       "why": "he: The same without the words for what or where it is"
     },
+    "6534442": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "6535745": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "6611854": {
       "sw": null,
       "why": "sw: This is Pyinmana, the town beside it"
+    },
+    "6671378": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "6682545": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "6693562": {
       "ba": null,
@@ -1220,9 +3661,54 @@
       "lt": null,
       "why": "lt: This is the name of Mooka, a different place nearby"
     },
+    "6825407": {
+      "fa": null,
+      "why": "fa: Not this place's name, and none is recorded"
+    },
+    "6929992": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "6940395": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "6947637": {
       "ur": "عطا شہر",
       "why": "ur: The last word is part of the name"
+    },
+    "6947639": {
+      "ur": "باشاک شہر",
+      "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "7258752": {
+      "fa": null,
+      "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "7258897": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "7261437": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "7262790": {
+      "fa": "شوفیلد باراکس",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "7302453": {
+      "en": "Vagator",
+      "why": "en: the label adds Beach"
+    },
+    "7306520": {
+      "fa": "رانگلپ",
+      "ur": "رونگیلاپ",
+      "why": "fa: The same without the words for what or where it is · ur: The same without the words for what or where it is"
+    },
+    "7306523": {
+      "fa": "میجیت",
+      "why": "fa: The same without the words for what or where it is"
     },
     "7521941": {
       "th": null,
@@ -1236,6 +3722,19 @@
       "th": null,
       "why": "th: This is the name of another place"
     },
+    "7576141": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "7602373": {
+      "fa": "ساواوه",
+      "ur": "ساواوے",
+      "why": "fa: The same without the words for what or where it is · ur: The same without the words for what or where it is"
+    },
+    "7645191": {
+      "fa": "موریلو",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "7670856": {
       "th": null,
       "why": "th: This is the name of Cochabamba, Bolivia"
@@ -1244,21 +3743,78 @@
       "th": null,
       "why": "th: This is the name of Punjab"
     },
+    "7697836": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "7733099": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "7799991": {
       "th": null,
       "why": "th: This is the name of Cairo, a different place nearby"
+    },
+    "7845495": {
+      "zh-Hans": "夏阳",
+      "zh-Hant": "夏陽",
+      "why": "GeoNames gives the name of Qingpu, the district around it"
+    },
+    "7931312": {
+      "ur": "گولوگ",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "8051538": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "8051687": {
+      "ur": "جنگار",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "8052067": {
+      "ur": "اوشین",
+      "why": "ur: The same without the words for what or where it is"
     },
     "8096217": {
       "bn": null,
       "why": "bn: This is the name of Denton"
     },
+    "8199422": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "8299847": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "8308627": {
+      "fa": "جوانینگ",
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
     "8341919": {
       "ja": "ヴァラシュ",
       "why": "ja: GeoNames has this; the label on Wikidata is its name before 2016, Kuznetsovsk"
     },
+    "8389511": {
+      "ur": "چاووائی",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "8413208": {
+      "fa": null,
+      "why": "fa: Not this place's name, and none is recorded"
+    },
+    "8413242": {
+      "fa": null,
+      "why": "fa: Not this place's name, and none is recorded"
+    },
     "8581480": {
       "ar": null,
       "why": "ar: Not this place; no other name or source like it"
+    },
+    "8581594": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "9036385": {
       "nl": null,
@@ -1269,172 +3825,150 @@
       "zh-Hant": null,
       "why": "zh-Hans: This is the name of Buenos Aires, a different place nearby · zh-Hant: This is the name of Buenos Aires, a different place nearby"
     },
+    "10244618": {
+      "ur": "وشرام پور",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "10345315": {
+      "fa": "پاموک‌کاله",
+      "ur": "پاموک قلعہ",
+      "why": "fa: So spelt for other places of this name; the name in use was another place's · ur: So spelt for other places of this name; the name in use was another place's"
+    },
+    "10438617": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "10929715": {
+      "ur": null,
+      "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "10929727": {
+      "ur": "کٹیکاٹور",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "10942282": {
+      "fa": "لا پبلا د فارنالس",
+      "why": "fa: A list slipped by a row: this name stood at La Pobla Llarga"
+    },
+    "11009767": {
+      "fa": "باتانگ",
+      "why": "fa: The same without the words for what or where it is"
+    },
     "11281876": {
       "uk": null,
       "why": "uk: This is the name of Fes, its city"
+    },
+    "11281930": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "11282176": {
+      "fa": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded"
     },
     "11523293": {
       "ja": "世宗",
       "why": "ja: 世宗特別自治市 is the full title of the city; 特別自治 alone is half of it"
     },
+    "11593182": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
     "11612342": {
       "ta": null,
       "why": "ta: Like none of its names"
     },
+    "12382221": {
+      "ur": "اگیتی",
+      "why": "ur: The same without the words for what or where it is"
+    },
+    "12446699": {
+      "fa": "خینگان بزرگ",
+      "ur": "داشینگآنلینگ",
+      "zh-Hans": "大兴安岭",
+      "zh-Hant": "大興安嶺",
+      "why": "the labels add 地区, prefecture · fa: The same without the words for what or where it is · ur: The same without the words for what or where it is"
+    },
+    "12489673": {
+      "ur": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
     "12908892": {
       "eu": null,
       "why": "eu: This is the name of Taipei, a different place nearby"
+    },
+    "12949640": {
+      "ur": null,
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "13132711": {
+      "fa": "دوار هیشر",
+      "why": "fa: The same without the words for what or where it is"
     },
     "13156902": {
       "hi": null,
       "ne": null,
       "why": "hi: This is the name of Tinsukia, a different place nearby · ne: This is the name of Tinsukia, a different place nearby"
     },
-    "3180838": {
-      "zh-Hans": "卡尼诺",
-      "why": "zh-Hans: The label is of the princes of Canino"
+    "13237018": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
-    "2775327": {
-      "de": "Illmitz",
-      "why": "de: The other source, and the municipality, write it with two l"
+    "13303098": {
+      "fa": null,
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
-    "1154689": {
-      "zh-Hans": "苏梅岛",
-      "why": "zh-Hans: The title of the Chinese article, and the same name as the traditional label; the label is a rare spelling"
-    },
-    "7845495": {
-      "zh-Hans": "夏阳",
-      "zh-Hant": "夏陽",
-      "why": "GeoNames gives the name of Qingpu, the district around it"
-    },
-    "1797632": {
-      "zh-Hans": "宜州",
-      "zh-Hant": "宜州",
-      "ja": "宜州",
-      "why": "the labels add 区, district"
-    },
-    "12446699": {
-      "zh-Hans": "大兴安岭",
-      "zh-Hant": "大興安嶺",
-      "why": "the labels add 地区, prefecture"
-    },
-    "1272059": {
-      "en": "Ellora",
-      "why": "en: the label is the caves"
-    },
-    "7302453": {
-      "en": "Vagator",
-      "why": "en: the label adds Beach"
-    },
-    "3430029": {
-      "en": "Perugorría",
-      "why": "en: Wikidata's label is a funeral home in another country"
-    },
-    "3431367": {
-      "de": null,
-      "why": "de: the label is the railway station"
-    },
-    "1261837": {
-      "fr": null,
-      "why": "fr: the label is the power plant"
-    },
-    "3014103": {
-      "ja": null,
-      "why": "ja: the label is the airfield"
-    },
-    "3078547": {
-      "zh-Hans": null,
-      "zh-Hant": null,
-      "why": "zh: the label is a camp"
-    },
-    "770751": {
-      "zh-Hans": null,
-      "zh-Hant": null,
-      "why": "zh: the label is a camp"
-    },
-    "5350057": {
-      "pt": null,
-      "why": "pt: the label is the training centre"
-    },
-    "2647297": {
-      "zh-Hans": "霍伊克",
-      "zh-Hant": "霍伊克",
-      "why": "zh: the article's title; the label reads the w, which is silent"
-    },
-    "2063042": {
-      "zh-Hant": "黑德蘭港",
-      "why": "zh-Hant: the label has a letter too many"
-    },
-    "2933965": {
-      "zh-Hans": "埃伯斯巴赫",
-      "zh-Hant": "埃伯斯巴赫",
-      "why": "zh: the label adds the state, Saxony"
-    },
-    "3398050": {
-      "zh-Hans": null,
-      "zh-Hant": null,
-      "why": "zh: the label is the name of another town, São Bento do Sul"
-    },
-    "251280": {
-      "hu": "Zákinthosz",
-      "why": "hu: the label puts the accent on the wrong letter; the article on the island has it right"
-    },
-    "362041": {
-      "af": null,
-      "hi": null,
-      "is": null,
-      "ko": null,
-      "la": null,
-      "lv": null,
-      "ne": null,
-      "oc": null,
-      "yue": null,
-      "de": "Abu Simbel",
-      "eo": "Abu Simbel",
-      "he": "אבו סימבל",
-      "hu": "Abu Szimbel",
-      "ja": "アブ・シンベル",
-      "sv": "Abu Simbel",
-      "sw": "Abu Simbel",
-      "ta": "அபு சிம்பெல்",
-      "uk": "Абу-Сімбел",
-      "zh-Hans": "阿布辛贝",
-      "zh-Hant": "阿布辛貝",
-      "why": "the labels are the temples'; these are from the village's own entry, Q6655437"
-    },
-    "1257479": {
-      "ha": null,
-      "he": null,
-      "hu": null,
-      "kn": null,
-      "ne": null,
-      "sa": null,
-      "en": "Sanchi",
-      "gu": "સાંચી",
-      "hi": "साँची",
-      "it": "Sanchi",
-      "mr": "सांची",
-      "why": "the labels are the stupa's; these are from the town's own entry, Q16899727"
+    "13732303": {
+      "ur": "سینٹ کروکس",
+      "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
     }
   },
   "item": {
+    "39271": "Q16902056",
+    "58831": "Q5515405",
     "90532": "Q1724848",
     "91057": "Q4523051",
+    "99106": "Q13141363",
     "107781": "Q3543321",
     "149581": "Q12741940",
+    "193624": "Q6373732",
+    "193627": "none",
     "232713": "Q6349017",
+    "289847": "Q310786",
+    "433774": "Q5352068",
     "445694": "Q421302",
+    "527697": "Q19669370",
+    "535885": "Q19638887",
+    "557657": "Q221858",
+    "613964": "Q12871430",
+    "656913": "Q207753",
     "686254": "Q173591",
     "703883": "Q7835",
+    "932341": "none",
+    "958273": "Q7594032",
+    "1180983": "Q4518335",
+    "1192366": "Q4312927",
     "1195434": "Q4321798",
     "1199503": "Q6346241",
+    "1254170": "Q2554855",
     "1255716": "Q12435629",
+    "1259494": "Q87206525",
+    "1274613": "none",
+    "1278697": "Q3429927",
     "1529435": "Q866021",
+    "1560565": "Q5258599",
     "1590900": "Q10825426",
+    "1637823": "none",
+    "1735799": "Q2181742",
     "1744763": "Q3524047",
+    "1764160": "Q2330218",
+    "1788396": "Q14419133",
+    "1789703": "Q10932202",
+    "1797632": "Q1028080",
     "1799389": "Q1339761",
     "1799823": "Q10908190",
     "1814915": "Q10929953",
+    "1815427": "Q855220",
     "1819729": "Q8646",
     "1841246": "Q495387",
     "1848445": "Q734479",
@@ -1444,109 +3978,81 @@
     "1880574": "Q4259440",
     "1882155": "Q8053845",
     "2033147": "Q197526",
+    "2219356": "Q3976467",
+    "2238832": "Q10355488",
     "2294308": "Q7857921",
     "2304848": "Q20986430",
     "2315419": "Q3140976",
+    "2325457": "Q3320817",
     "2473164": "Q3129751",
+    "2704620": "Q492575",
+    "2736791": "Q1024273",
     "3047896": "Q207406",
+    "3048986": "none",
+    "3089658": "Q7342",
+    "3397941": "Q2021022",
+    "3451059": "Q65305970",
     "3514674": "Q2027082",
     "3530049": "Q762749",
     "3641099": "Q746387",
+    "3700802": "none",
+    "3825094": "none",
+    "4929314": "none",
+    "4930258": "none",
+    "4939417": "none",
+    "4945289": "Q12064016",
+    "4946402": "none",
+    "4949152": "none",
+    "5793348": "Q1515877",
+    "7289746": "none",
+    "7481843": "none",
     "7483743": "Q4384409",
+    "7506720": "none",
+    "7845495": "Q10932208",
+    "8299875": "Q13423629",
+    "8335333": "Q298273",
     "8441115": "Q941901",
     "8563527": "none",
+    "8949344": "Q528312",
+    "8949986": "none",
     "10020191": "Q1200315",
     "10263066": "Q1708326",
+    "10263097": "Q2452681",
+    "10375207": "Q542826",
+    "11664565": "Q585528",
+    "11670045": "Q12215319",
     "11876505": "Q3347768",
     "12157007": "Q3322693",
     "12157013": "Q2566267",
+    "12326384": "Q312095",
     "12358576": "Q713825",
+    "12446699": "Q984457",
     "12451089": "Q4120190",
+    "12495725": "Q2884439",
     "12501153": "Q6360857",
+    "12718663": "Q895029",
     "13118272": "Q4854416",
+    "13308246": "Q10811310",
+    "13527052": "Q1026100",
     "13589383": "Q10330273",
     "13608002": "Q662694",
     "13608003": "Q788812",
     "13631407": "Q2618523",
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's.",
-    "1815427": "Q855220",
-    "2325457": "Q3320817",
-    "99106": "Q13141363",
-    "13308246": "Q10811310",
-    "1764160": "Q2330218",
-    "11670045": "Q12215319",
-    "1560565": "Q5258599",
-    "8299875": "Q13423629",
-    "193624": "Q6373732",
-    "193627": "none",
-    "1735799": "Q2181742",
-    "1797632": "Q1028080",
-    "12446699": "Q984457",
-    "13527052": "Q1026100",
-    "1192366": "Q4312927",
-    "1789703": "Q10932202",
-    "7845495": "Q10932208",
-    "11664565": "Q585528",
-    "12495725": "Q2884439",
-    "10263097": "Q2452681",
-    "1254170": "Q2554855",
-    "10375207": "Q542826",
-    "2219356": "Q3976467",
-    "1278697": "Q3429927",
-    "12718663": "Q895029",
-    "58831": "Q5515405",
-    "8335333": "Q298273",
-    "433774": "Q5352068",
-    "289847": "Q310786",
-    "12326384": "Q312095",
-    "3397941": "Q2021022",
-    "1180983": "Q4518335",
-    "3089658": "Q7342",
-    "656913": "Q207753",
-    "958273": "Q7594032",
-    "1788396": "Q14419133",
-    "7481843": "none",
-    "7289746": "none",
-    "4945289": "Q12064016",
-    "4929314": "none",
-    "4949152": "none",
-    "4946402": "none",
-    "4939417": "none",
-    "4930258": "none",
-    "8949344": "Q528312",
-    "8949986": "none",
-    "7506720": "none",
-    "557657": "Q221858",
-    "613964": "Q12871430",
-    "3451059": "Q65305970",
-    "932341": "none",
-    "3825094": "none",
-    "2238832": "Q10355488",
-    "1637823": "none",
-    "527697": "Q19669370",
-    "3048986": "none",
-    "1259494": "Q87206525",
-    "1274613": "none",
-    "535885": "Q19638887",
-    "39271": "Q16902056",
-    "2736791": "Q1024273",
-    "3700802": "none",
-    "5793348": "Q1515877",
-    "2704620": "Q492575"
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
   },
   "drop": {
+    "101313": "Turaif (101312) a second time, spelt another way.",
+    "166285": "Qabbāsīn (168061) a second time, spelt another way.",
+    "1791748": "Wanxian, the older name of Wanzhou, which has an entry of its own; found by that name too.",
+    "1815463": "A second Changzhi, 165 km from the city, with the population it had years ago; the city has an entry of its own.",
+    "1850707": "Kyōtanabe (11612555) a second time, by the name it had before 1997.",
+    "1859913": "A second Kashiwara, some way into Nara; the real one, with an entry of its own, is 20 km away in Osaka.",
     "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso.",
     "11250625": "A second Arifwala, in Balochistan; the real one, with an entry of its own, is in Punjab, some 800 km away.",
-    "1859913": "A second Kashiwara, some way into Nara; the real one, with an entry of its own, is 20 km away in Osaka.",
-    "1815463": "A second Changzhi, 165 km from the city, with the population it had years ago; the city has an entry of its own.",
-    "1791748": "Wanxian, the older name of Wanzhou, which has an entry of its own; found by that name too.",
-    "101313": "Turaif (101312) a second time, spelt another way.",
-    "13156777": "Jaggayyapeta (1269570) a second time, spelt another way.",
-    "166285": "Qabbāsīn (168061) a second time, spelt another way.",
-    "13631665": "Solnechnogorsk (490996) a second time, spelt another way.",
     "11612482": "Tamba (13132799) a second time, spelt another way.",
     "13156739": "Minami-Alps (11205269) a second time, spelt another way.",
-    "1850707": "Kyōtanabe (11612555) a second time, by the name it had before 1997."
+    "13156777": "Jaggayyapeta (1269570) a second time, spelt another way.",
+    "13631665": "Solnechnogorsk (490996) a second time, spelt another way."
   },
   "noCountry": {
     "about": "Places whose country is disputed. Labels give the region alone, as the big map services do for readers elsewhere. This takes no side and is not a list of claims; a site can override it.",
@@ -1589,6 +4095,14 @@
       "a1": "40",
       "why": "Shinagawa ward, Tokyo, with its population, placed in Ehime. Position from Wikidata Q233495."
     },
+    "8299875": {
+      "at": [
+        22.3,
+        91.9
+      ],
+      "a1": "84",
+      "why": "Karnaphuli upazila, with its population, placed near Rangamati. Position from Wikidata Q13423629."
+    },
     "11209896": {
       "at": [
         35.67281,
@@ -1597,15 +4111,7 @@
       "a1": "40",
       "why": "Kōtō ward, Tokyo, with its population, placed near Kumamoto. Position from Wikidata Q215175."
     },
-    "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions.",
-    "8299875": {
-      "at": [
-        22.3,
-        91.9
-      ],
-      "a1": "84",
-      "why": "Karnaphuli upazila, with its population, placed near Rangamati. Position from Wikidata Q13423629."
-    }
+    "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions."
   },
   "former": {
     "99072": [
@@ -1718,6 +4224,9 @@
     "3054643": [
       "Q623345"
     ],
+    "3089658": [
+      "Q7341"
+    ],
     "3104324": [
       "Q2932882"
     ],
@@ -1735,15 +4244,22 @@
     ],
     "5128581": [
       "Q223308"
-    ],
-    "3089658": [
-      "Q7341"
     ]
   },
   "once": {
+    "101312": {
+      "en": [
+        "Ţurayf"
+      ]
+    },
     "132144": {
       "hy": [
         "Էկբատան"
+      ]
+    },
+    "168061": {
+      "en": [
+        "Kabbasin"
       ]
     },
     "295721": {
@@ -1825,6 +4341,11 @@
     "479123": {
       "ja": [
         "シンビルスク"
+      ]
+    },
+    "490996": {
+      "en": [
+        "Solnetchnogorsk"
       ]
     },
     "498817": {
@@ -2159,6 +4680,11 @@
     "1265873": {
       "zh": [
         "古里"
+      ]
+    },
+    "1269570": {
+      "en": [
+        "Jaggaiahpet"
       ]
     },
     "1270642": {
@@ -2648,39 +5174,6 @@
         "Rhages"
       ]
     },
-    "12358576": {
-      "zh-Hans": [
-        "万县"
-      ],
-      "en": [
-        "Wanxian"
-      ]
-    },
-    "101312": {
-      "en": [
-        "Ţurayf"
-      ]
-    },
-    "1269570": {
-      "en": [
-        "Jaggaiahpet"
-      ]
-    },
-    "168061": {
-      "en": [
-        "Kabbasin"
-      ]
-    },
-    "490996": {
-      "en": [
-        "Solnetchnogorsk"
-      ]
-    },
-    "13132799": {
-      "en": [
-        "Tanba"
-      ]
-    },
     "11205269": {
       "en": [
         "Minamiarupusu"
@@ -2690,33 +5183,61 @@
       "en": [
         "Tanabe"
       ]
+    },
+    "12358576": {
+      "zh-Hans": [
+        "万县"
+      ],
+      "en": [
+        "Wanxian"
+      ]
+    },
+    "13132799": {
+      "en": [
+        "Tanba"
+      ]
     }
   },
   "pop": {
-    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known.",
-    "1723510": {
+    "193627": {
       "is": 0,
-      "why": "a barangay; the largest in the country has about 260,000 people"
+      "why": "the population of Karuri in Kiambu (193624)"
     },
-    "1978681": {
+    "379302": {
       "is": 0,
-      "why": "a barangay; the largest in the country has about 260,000 people"
+      "why": "a quarter or suburb with nearly the whole city's population"
     },
-    "1701500": {
+    "1230089": {
       "is": 0,
-      "why": "a barangay; the largest in the country has about 260,000 people"
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1586357": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1649881": {
+      "is": 0,
+      "why": "a village; Batang the town, 118 km away, had none"
+    },
+    "1650233": {
+      "is": 209791,
+      "why": "given to a village of the same name (1650234)"
+    },
+    "1650234": {
+      "is": 0,
+      "why": "the population of the city of Banjar (1650233), which had none"
     },
     "1687687": {
       "is": 0,
       "why": "a barangay; the largest in the country has about 260,000 people"
     },
-    "1701472": {
-      "is": 0,
-      "why": "a barangay; the largest in the country has about 260,000 people"
+    "1691487": {
+      "is": 128352,
+      "why": "given to a village of the same name 24 km away (1691490)"
     },
-    "1706684": {
+    "1691490": {
       "is": 0,
-      "why": "a barangay, given a large part of its whole city"
+      "why": "the population of Rosario, Batangas (1691487), which had none"
     },
     "1695743": {
       "is": 0,
@@ -2726,17 +5247,29 @@
       "is": 0,
       "why": "a barangay, given a large part of its whole city"
     },
+    "1701472": {
+      "is": 0,
+      "why": "a barangay; the largest in the country has about 260,000 people"
+    },
+    "1701500": {
+      "is": 0,
+      "why": "a barangay; the largest in the country has about 260,000 people"
+    },
+    "1706684": {
+      "is": 0,
+      "why": "a barangay, given a large part of its whole city"
+    },
     "1722930": {
       "is": 0,
       "why": "a barangay, given a large part of its whole city"
     },
-    "2422488": {
+    "1723510": {
       "is": 0,
-      "why": "a quarter or suburb with nearly the whole city's population"
+      "why": "a barangay; the largest in the country has about 260,000 people"
     },
-    "1865689": {
+    "1771023": {
       "is": 0,
-      "why": "a quarter or suburb with nearly the whole city's population"
+      "why": "a village; the figure is that of a city near by"
     },
     "1852383": {
       "is": 0,
@@ -2746,61 +5279,34 @@
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
     },
+    "1865689": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
     "1880159": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
     },
-    "1230089": {
+    "1978681": {
+      "is": 0,
+      "why": "a barangay; the largest in the country has about 260,000 people"
+    },
+    "2422488": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
-    },
-    "6138671": {
-      "is": 0,
-      "why": "a quarter or suburb with nearly the whole city's population"
-    },
-    "1586357": {
-      "is": 0,
-      "why": "a quarter or suburb with nearly the whole city's population"
-    },
-    "379302": {
-      "is": 0,
-      "why": "a quarter or suburb with nearly the whole city's population"
-    },
-    "1771023": {
-      "is": 0,
-      "why": "a village; the figure is that of a city near by"
-    },
-    "1691490": {
-      "is": 0,
-      "why": "the population of Rosario, Batangas (1691487), which had none"
-    },
-    "1691487": {
-      "is": 128352,
-      "why": "given to a village of the same name 24 km away (1691490)"
-    },
-    "1650234": {
-      "is": 0,
-      "why": "the population of the city of Banjar (1650233), which had none"
-    },
-    "1650233": {
-      "is": 209791,
-      "why": "given to a village of the same name (1650234)"
-    },
-    "1649881": {
-      "is": 0,
-      "why": "a village; Batang the town, 118 km away, had none"
     },
     "3448742": {
       "is": 0,
       "why": "a hamlet; São José the city is 85 km away"
     },
+    "6138671": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
     "11947989": {
       "is": 0,
       "why": "a village in the small commune of Quilleco"
     },
-    "193627": {
-      "is": 0,
-      "why": "the population of Karuri in Kiambu (193624)"
-    }
+    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known."
   }
 }

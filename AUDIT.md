@@ -11,7 +11,7 @@ npm run audit -- status                             # what has been looked into,
 npm run --silent audit -- next --n=60 > raw/batch.ndjson
 ```
 
-A name that is also the title of the place's Wikipedia article in that language counts as settled, and is never asked about. Each line of the batch is one doubt about the rest: a place, a language, the name we have (`was`), and why it is in doubt (`kind`).
+A name that is also the title of the place's Wikipedia article in that language counts as settled, and is never asked about. (That holds nearly always. In Persian, a run of towns near Burgos had one another's articles.) Each line of the batch is one doubt about the rest: a place, a language, the name we have (`was`), and why it is in doubt (`kind`).
 
 | kind | the doubt |
 |---|---|

@@ -87,3 +87,28 @@ test('Traditional Chinese: a name keeps its plain letters, and simplified ones a
     ['松江', 'zh', 'CN', '松江'], ['布尔津', 'zh', 'CN', '布爾津'], ['裏海城', 'zh-tw', 'IR', '裏海城'], ['臺北', 'zh-tw', 'TW', '臺北'], ['台中', 'zh-tw', 'TW', '台中'], ['沙埔裏', 'zh-hk', 'HK', '沙埔裏'], ['勐海', 'zh-hant', 'CN', '勐海'], ['靈巖', 'zh-hant', 'KR', '靈巖'], ['騰衝', 'zh-hant', 'CN', '騰衝'], ['澱山湖鎮', 'zh-hant', 'CN', '澱山湖鎮'], ['道裏區', 'zh-hant', 'CN', '道里區'],
   ]) assert.equal(hant(from, code, cc), to);
 });
+
+test('Persian and Urdu names without the words for what a place is', () => {
+  const of = (tag, raw, name, cc) => clean(raw, tag, tag, { name, cc });
+  assert.equal(of('fa', 'ناحیه المفتاح', 'Al Miftāḩ', 'YE'), 'المفتاح'); assert.equal(of('fa', 'روهربرگ-آنهالت', 'Rohrberg', 'DE'), 'روهربرگ');
+  assert.equal(of('fa', 'منطقه ۱۰ پاریس', 'Paris 10 Entrepôt', 'FR'), 'منطقه ۱۰ پاریس'); assert.equal(of('fa', 'روستای آتافو', 'Atafu Village', 'TK'), 'روستای آتافو');
+  assert.equal(of('ur', 'کامبوئی بلدیہ', 'Cambuí', 'BR'), 'کامبوئی'); assert.equal(of('ur', 'رورل میونسپلٹی آف ہیڈنگلی', 'Headingley', 'CA'), 'ہیڈنگلی');
+  assert.equal(of('ur', 'سوپ موئیضلع', 'Sop Moei', 'TH'), 'سوپ موئی'); assert.equal(of('ur', 'چاپچال شیبے خود مختار', 'Chapchal', 'CN'), 'چاپچال');
+  assert.equal(of('ur', 'گل شہر', 'Gülşehir', 'TR'), 'گل شہر'); // the town is called so
+  assert.equal(of('ur', 'چالیس گاؤں', 'Chālīsgaon', 'IN'), 'چالیس گاؤں');
+  assert.equal(of('ur', 'نووا گاؤں', 'Morigaon', 'IN'), 'نووا گاؤں'); // what is left must sound like the place
+});
+
+test('A name keeps the parts that are its own', () => {
+  const of = (tag, raw, name, cc) => clean(raw, tag, tag, { name, cc });
+  assert.equal(of('fa', 'فورت، میچل', 'Fort Mitchell', 'US'), 'فورت میچل'); assert.equal(of('fa', 'سس، اروگوئه', 'Sauce', 'UY'), 'سس');
+  assert.equal(of('ur', 'تیرا نووا، باہیا', 'Terra Nova', 'BR'), 'تیرا نووا');
+  assert.equal(of('fa', 'شهرک صدر', 'Sadr City', 'IQ'), 'شهرک صدر'); assert.equal(of('fa', 'شهر رم', 'Rome', 'IT'), 'رم');
+  assert.equal(of('ur', 'اسکی شہر', 'Eskişehir', 'TR'), 'اسکی شہر'); assert.equal(of('ur', 'روم شہر', 'Rome', 'IT'), 'روم');
+  const moved = choose({ name: 'Dos Aguas', cc: 'ES', links: 20, labels: { fa: 'ال پالمار' }, fix: { fa: 'دس آگواس' } }, { tag: 'fa', from: ['fa'], gn: ['fa'] });
+  assert.deepEqual([moved.name, moved.others], ['دس آگواس', []]);
+  const p = { name: 'Boyne City', cc: 'US', links: 20, labels: { fa: 'بوین' }, titles: { fa: 'بوین سیتی' } }, fa = { tag: 'fa', from: ['fa'], gn: ['fa'] };
+  assert.equal(choose(p, fa).name, 'بوین سیتی'); assert.equal(choose({ ...p, name: 'Boyne' }, fa).name, 'بوین');
+  const terra = { name: 'Terra Nova', cc: 'BR', links: 20, labels: { ur: 'تیرا نووا' }, titles: { ur: 'تیرا نووا باہیا' } };
+  assert.equal(choose(terra, { tag: 'ur', from: ['ur'], gn: ['ur'] }).name, 'تیرا نووا'); assert.equal(of('fa', 'شهر کاکبرن', 'City of Cockburn', 'AU'), 'کاکبرن');
+});

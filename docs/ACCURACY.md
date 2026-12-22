@@ -1,6 +1,6 @@
 # How accurate it is
 
-Measured in December 2026, for release 0.1.10. Everything here can be run again; the commands are at the end.
+Measured in December 2026, for release 0.1.10, and again for Persian and Urdu in 0.1.11. Everything here can be run again; the commands are at the end.
 
 ## In short
 
@@ -77,7 +77,32 @@ Exonym holds 5,152,511 names. 3,458,169 are spelt just as the place spells its o
 | A poor spelling, or a word too many | 35: 11.7% |
 | Wrong | 1: 0.3% (0.1–1.9) |
 
-Most of the 35 are spelt out letter by letter and not by their sound, in another script: Redding, in Tamil, reads "Retting". Persian and Urdu have the most of them. This is the weakest part of the data.
+Most of the 35 are spelt out letter by letter and not by their sound, in another script: Redding, in Tamil, reads "Retting". Persian and Urdu had the most of them, so they were looked at next.
+
+## Persian and Urdu, a closer look
+
+For 0.1.11 we went through the names in these two languages that sound unlike anything else the place is called: 2,831 of about 165,000, with 300 that seemed fine mixed in. Four AI readers judged them. About a quarter turned out to be faulty, for a few reasons:
+
+- **Another town's name.** Around Valencia and Burgos, a list had slipped by a row: Dos Aguas had the Persian name of El Palmar, and its own stood at Domeño. Most could be put back.
+- **Our own clean-up.** A rule that takes away "city" had made Eskişehir, in Urdu, "Eski", and Eslamshahr "Islam".
+- **Words that say what a place is**, such as "district" and "municipality".
+- **Broken spellings**, with letters lost or swapped.
+
+A name was only replaced by one that is recorded: in Wikidata, as a title in that Wikipedia, or for another place of the same name. Where there was none, the faulty name was taken out, and the place is shown by its local name.
+
+Then 400 names in each language were drawn at random from all that were left, except where the language is a local one, with 25 wrong ones hidden among each. Two fresh judges caught all 50.
+
+| | Persian, of 400 | Urdu, of 400 |
+|---|--:|--:|
+| Right | 351: 87.8% (84.2–90.6) | 337: 84.2% (80.4–87.5) |
+| A poor spelling | 34: 8.5% | 53: 13.2% |
+| A word too many | 3: 0.8% | 2: 0.5% |
+| Broken: letters lost or swapped | 12: 3.0% (1.7–5.2) | 8: 2.0% (1.0–3.9) |
+| Another place's name | 0 (0–1.0) | 0 (0–1.0) |
+
+So roughly one name in forty is still broken in these languages, some 4,000 in all. In the sample, 14 of the 20 are the titles of articles in the Persian or Urdu Wikipedia, so that is what a reader finds there too. A poor spelling reads the name by the rules of another language: a French town with its silent letters sounded, a Spanish j said as in English. We left those alone, because a better one would have to be made up.
+
+The faults found in this sample were put right after it was scored. So were 35 more, among the names of places with over 100,000 people.
 
 ## What we fixed
 
@@ -95,6 +120,7 @@ The last two were fixed after the scores were taken. **The scores above are from
 - **The lists favour famous places.** Villages are only tested by the random sample, and by the Chinese list.
 - **Ten languages** have a large enough list. We have none for Arabic, Russian, Hindi or Japanese, for instance; for those there is only the random sample, with a few names each.
 - **Names spelt as they are locally were not judged.** For most languages in the same alphabet that is right, but a true exonym that we don't know would be missed there.
+- **The Persian and Urdu figures have no "before"** to set beside them: nobody drew such a sample from 0.1.10.
 - **Local names, positions and populations** come from GeoNames and Wikidata, and were not measured.
 
 ## The lists

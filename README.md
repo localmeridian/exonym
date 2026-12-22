@@ -87,7 +87,7 @@ The names come from GeoNames and Wikidata, chosen by rules, and both have mistak
 
 An audit is work that a person or an AI can do, an hour here and there: [AUDIT.md](AUDIT.md) is written for either. If you only want to fix the name of your own town, [open an issue](https://github.com/localmeridian/exonym/issues), or better, correct it in [Wikidata](https://www.wikidata.org/) or [GeoNames](https://www.geonames.org/), where everyone gains by it.
 
-How well does that work? In December 2026 we drew 300 names at random from those that differ from the local spelling: 264 were right, 35 were a poor spelling or said a word too much, and one was wrong. Against the lists of national naming bodies, Exonym agrees more often than GeoNames or Wikidata do. The judges were AI models, and some languages have no list to compare with. The figures, the method and what it doesn't show are in [docs/ACCURACY.md](docs/ACCURACY.md).
+How well does that work? In December 2026 we drew 300 names at random from those that differ from the local spelling: 264 were right, 35 were a poor spelling or said a word too much, and one was wrong. Against the lists of national naming bodies, Exonym agrees more often than GeoNames or Wikidata do. Persian and Urdu are the weakest we know of: about one name in forty there is broken. The judges were AI models, and some languages have no list to compare with. The figures, the method and what it doesn't show are in [docs/ACCURACY.md](docs/ACCURACY.md).
 
 ## Other projects
 
