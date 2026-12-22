@@ -20,7 +20,7 @@ const TYPE_WORDS = {
   tr: [[/ (Belediyesi|ilçesi)$/i, null]], th: [[/^ประเทศ/, ''], [/^(เทศบาลนคร|เทศบาลเมือง|เทศบาลตำบล|อำเภอ|ตำบล)/, '']], hi: [[/ (जिला|ज़िला|जिल्हा|नगर निगम|काउंटी|नगरपालिका)$/, ''], [/ गाँव$/, '']],
   he: [[/^עיריית /, '']], fa: [[/^(شهرستان|بخش|دهستان|شهرداری) /, null], [/^(شهر|شهرک) /, '']], ar: [[/^(بلدية|محافظة|قضاء|ناحية|مركز|مقاطعة|ولاية) /, null], [/^(قرية|ريف|بلدة|حي|بلد) /, '']], el: [[/^Δήμος /, null]], ka: [[/ს (მუნიციპალიტეტი|რაიონი)$/, null]],
   sw: [[/^(Tarafa|Wilaya|Mkoa|Mji) (ya|wa|la) /i, '']], cy: [[/^(Ardal|Bwrdeistref|Sir|Bwrdeisdref) /, '']], jv: [[/^Kutha /, '']], mg: [[/^Kota /, '']], tg: [[/^(Вилояти|Шаҳри|Ноҳияи) /, '']], sq: [[/^(Komuna|Bashkia) /, '']], ur: [[/ (کاؤنٹی|ضلع|میونسپلٹی|تحصیل)$/, '']],
-  ko: [[/ (시|군|구)$/, '']], mn: [[/ (сум|аймаг|дүүрэг)$/, '']], ug: [[/ (يېزىسى|بازىرى|ناھىيىسى|ناھىيەسى)$/, '']], eu: [[/ (barrutia|konderria|udalerria)$/i, '']], hu: [[/ (járás|község|megye)$/, '']], uz: [[/ tumani$/, '']], ba: [[/ ауылы$/, '']], ta: [[/ (நகராட்சி|மாவட்டம்)$/, '']], bn: [[/ (পৌরসভা|জেলা|উপজেলা)$/, '']], ne: [[/ (नगरपालिका|जिल्ला|गाउँपालिका)$/, '']], gu: [[/ (મ્યુનિસિપાલિટી|જિલ્લો)$/, '']], te: [[/ (మున్సిపాలిటీ|మండలం|జిల్లా)$/, '']], mr: [[/ (म्युन्सिपाल्टी|जिल्हा)$/, '']], kn: [[/ (ಪುರಸಭೆ|ಜಿಲ್ಲೆ)$/, '']], hy: [[/ (շրջան|համայնք)$/, null]], kk: [[/ (Тауншип|ауданы)$/, '']], ky: [[/ (Тауншип|району)$/, '']], fo: [[/ kommuna$/, null]], qu: [[/ kitilli$/, '']], nn: [[/ kommune$/, null], [/ i \p{Lu}[\p{L} ]+$/u, '']], oc: [[/^Comuna de /, '']], eo: [[/ (AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/, '']],
+  ko: [[/ (시|군|구)$/, '']], mn: [[/ (сум|аймаг|дүүрэг)$/, '']], ug: [[/ (يېزىسى|بازىرى|ناھىيىسى|ناھىيەسى)$/, '']], eu: [[/ (barrutia|konderria|udalerria)$/i, '']], hu: [[/ (járás|község|megye)$/, '']], uz: [[/ tumani$/, '']], ba: [[/ ауылы$/, '']], ta: [[/ (நகராட்சி|மாவட்டம்)$/, '']], bn: [[/ (পৌরসভা|জেলা|উপজেলা)$/, '']], ne: [[/ (नगरपालिका|जिल्ला|गाउँपालिका)$/, '']], gu: [[/ (મ્યુનિસિપાલિટી|જિલ્લો)$/, '']], te: [[/ (మున్సిపాలిటీ|మండలం|జిల్లా)$/, '']], mr: [[/ (म्युन्सिपाल्टी|जिल्हा)$/, '']], kn: [[/ (ಪುರಸಭೆ|ಜಿಲ್ಲೆ)$/, '']], hy: [[/ (շրջան|համայնք)$/, null]], kk: [[/ (Тауншип|ауданы)$/, '']], ky: [[/ (Тауншип|району)$/, '']], fo: [[/ kommuna$/, null]], qu: [[/ (kitilli|distritu)$/, '']], ay: [[/ jisk'a t'aqa suyu$/, '']], nn: [[/ kommune$/, null], [/ i \p{Lu}[\p{L} ]+$/u, '']], oc: [[/^Comuna de /, '']], eo: [[/ (AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/, '']],
 };
 
 // Another language's word for a town, copied along with its name: "Obec Petrovice" is only Czech
@@ -145,6 +145,15 @@ const ALIKE = { а: 'a', е: 'e', о: 'o', р: 'p', с: 'c', х: 'x', у: 'y', �
 // and Latin ones in a Cyrillic name (Кepeтapo, Медельín); Chuvash has letters of its own that are often typed so
 const ALIKE_CYRL = { a: 'а', á: 'а', e: 'е', é: 'е', o: 'о', ó: 'о', p: 'р', c: 'с', x: 'х', y: 'у', i: 'і', í: 'и', k: 'к', m: 'м', h: 'һ', A: 'А', B: 'В', E: 'Е', K: 'К', M: 'М', H: 'Н', O: 'О', P: 'Р', C: 'С', T: 'Т', X: 'Х' }, CHUVASH = { ă: 'ӑ', ĕ: 'ӗ', ç: 'ҫ', Ă: 'Ӑ', Ĕ: 'Ӗ', Ç: 'Ҫ' };
 
+// A name from the entry for the commune or province of the same name: only if it is no longer than the place's own ("Lalawigan ng Bursa")
+const LENT_EAST = /^(.{2,}?)[乡鄉镇鎮村]$/u;
+function lent(name, tag, place, code) {
+  if (!name || !place.lent?.has(code)) return name;
+  if (/^(zh|yue|ja)/.test(tag)) { if (/[省州縣县郡區区]$/u.test(name)) return null; name = LENT_EAST.exec(name)?.[1] ?? name; }
+  const words = (s) => s.split(/[\s-]+/).length;
+  return words(name) > words(place.name) ? null : name;
+}
+
 const ABBREVIATION = /^[\p{Lu}. ]{1,5}$/u, KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・ ]+$/u;
 
 /**
@@ -157,10 +166,10 @@ export function choose(place, lang) {
   const fixed = place.fix?.[tag];
   const labels = lang.regional ? place.regionalLabels : place.labels, names = lang.regional ? place.regionalAlts : place.alts;
   let wd = null, wdRaw = null;
-  if (labels) for (const c of from) { const r = labels[c]; if (r && (wd = clean(r, tag, c, place))) { wdRaw = r; break; } }
+  if (labels) for (const c of from) { const r = labels[c]; if (r && (wd = lent(clean(r, tag, c, place), tag, place, c))) { wdRaw = r; break; } }
   // the title of its article; not where that says more than the label does ("municipality of", "and suburbs")
   let title = null;
-  if (place.titles && !place.code) for (const c of from) { const r = place.titles[c]; if (r && (title = clean(r, tag, c, place))) break; }
+  if (place.titles && !place.code) for (const c of from) { const r = place.titles[c]; if (r && (title = lent(clean(r, tag, c, place), tag, place, c))) break; }
   const called = title; // even where the label is preferred, the title finds the place
   if (title && wd && title.split(/[\s-]+/).length > wd.split(/[\s-]+/).length) title = null;
   // the Chinese encyclopedia is one for all, with Dubai under its name in Taiwan; a label is for one kind of reader
@@ -188,7 +197,7 @@ export function choose(place, lang) {
   else if (preferred) [name, src] = [preferred, 'geonames'];
   else { const a = alts.find((x) => !x[2]) ?? alts[0]; if (a) [name, src] = [a[0], 'geonames']; }
   // nothing better than "Municipality of Solna": then what it is the municipality of, if that is this town
-  if (!name && labels && !place.area && !place.iso) for (const c of from) { const n = labels[c] && clean(labels[c], tag, c, place, true); if (n && apart(n, tag, place.name, 'en') < 0.45) { [name, src] = [n, 'wikidata']; break; } }
+  if (!name && labels && !place.area && !place.iso) for (const c of from) { const n = labels[c] && !place.lent?.has(c) && clean(labels[c], tag, c, place, true); if (n && apart(n, tag, place.name, 'en') < 0.45) { [name, src] = [n, 'wikidata']; break; } }
   if (!name) return null;
   // names are written with a capital in every language here with Latin letters: "trueno" is a word, "districte de Búzi" says what it is
   if (!fixed && !/\p{Lu}|\d/u.test(name) && scriptOf(name) === 'Latn') { if (fold(name) !== fold(place.name)) return null; name = place.name; }

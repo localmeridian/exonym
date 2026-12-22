@@ -66,3 +66,10 @@ test('the town, not its office', () => {
   assert.equal(say('sv', 'Desa Labuhanlalar', 'Labuhanlalar', 'ID'), 'Labuhanlalar');
   assert.equal(say('en', 'Desa Hilir', 'Desa Hilir', 'MY'), 'Desa Hilir');
 });
+
+test('names lent by the commune or province of the same name', () => {
+  const p = { name: 'Bursa', ascii: 'Bursa', cc: 'TR', links: 90, labels: { cv: 'Бурса', tl: 'Lalawigan ng Bursa', ml: 'ബർസ ജില്ല', zh: '布尔萨乡', yue: '布爾沙省' }, lent: new Set(['cv', 'tl', 'ml', 'zh', 'yue']) };
+  const get = (tag, from = [tag]) => choose(p, { tag, from, gn: [tag] })?.name ?? null;
+  assert.equal(get('cv'), 'Бурса'); assert.equal(get('tl'), null); assert.equal(get('ml'), null); assert.equal(get('yue'), null);
+  assert.equal(get('zh-Hans', ['zh']), '布尔萨');
+});

@@ -1,8 +1,9 @@
 // A spot check against the world outside: take some places at random, find the Wikipedia article about each by where
 // it is and what it is called (not by any link our sources hold), and see which languages have a name there but not here.
 //   node tools/spotcheck.mjs [how many, 60] [--country TH] [--seed 1] [--near 9.5,100 (within 100 km)] [--least 0 (people)]
-// Needs raw/chosen.ndjson (npm run build writes it). Three seconds a place, and one copy at a time: Wikipedia turns away whoever asks faster. What it prints is a lead, not a verdict.
-import { createReadStream } from 'node:fs';
+// Needs raw/chosen.ndjson (npm run build writes it). Ten seconds a place the first time, and one copy at a time: Wikipedia turns away whoever asks faster.
+// Its answers are kept in raw/spots.json, so the same places can be checked again at once after a rebuild. What it prints is a lead, not a verdict.
+import { createReadStream, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { fold } from '../lib/text.js';
 import { isIsle } from './nearby.mjs';
@@ -24,24 +25,48 @@ const wiki = async (q) => {
   for (let tries = 0; ; tries++) {
     await new Promise((f) => setTimeout(f, due - Date.now())); due = Date.now() + 1500; // what Wikipedia puts up with
     const r = await fetch('https://en.wikipedia.org/w/api.php?' + new URLSearchParams({ format: 'json', formatversion: 2, action: 'query', ...q }), { headers: { 'User-Agent': 'exonym-build/1 (static multilingual gazetteer)' } });
-    if (r.ok) return (await r.json()).query ?? {};
+    if (r.ok) return r.json();
     if (tries > 4) throw new Error('HTTP ' + r.status);
     const s = +r.headers.get('retry-after') || 10; console.error(`HTTP ${r.status}; again in ${s} s`); due = Date.now() + s * 1000;
   }
 };
-const plain = (s) => fold(s.replace(/\s*[(,].*$/, '').replace(/ (District|Municipality|City|Town|County|Province)$/, '').replace(/^(Koh?|Pulau|Isla|Île|Ilha) (?=\p{Lu})/u, '')).replaceAll(' ', '');
+const KIND = / (District|Municipality|City|Town|County|Province)$/;
+const plain = (s) => fold(s.replace(/\s*[(,].*$/, '').replace(KIND, '').replace(/^(Koh?|Pulau|Isla|Île|Ilha) (?=\p{Lu})/u, '').replace(/^(Al|El|Ad|An|Ar|As|Ash|At|Az)[- ](?=\p{Lu})/u, '')).replaceAll(' ', '');
+const KEPT = new URL('../raw/spots.json', import.meta.url), kept = existsSync(KEPT) ? JSON.parse(readFileSync(KEPT, 'utf8')) : { near: {}, links: {} }, save = () => writeFileSync(KEPT, JSON.stringify(kept));
+const where = (p) => `${p.lat}|${p.lon}`, began = Date.now(), say = (s) => console.error(`${Math.round((Date.now() - began) / 1000)} s: ${s}`);
+const fresh = picked.filter((p) => !kept.near[where(p)]);
+say(`${picked.length} places, ${fresh.length} to look up`);
+for (const [i, p] of fresh.entries()) {
+  const spots = (await wiki({ list: 'geosearch', gscoord: where(p), gsradius: 10000, gslimit: 100 })).query?.geosearch;
+  if (!spots) throw new Error('no answer about ' + p.name);
+  kept.near[where(p)] = spots.map((s) => [s.pageid, s.title]); save();
+  if (i % 10 === 9) say(`${i + 1} of ${fresh.length} looked up`);
+}
+const hits = new Map(picked.map((p) => {
+  const mine = new Set([p.name, p.names.en?.[0]].filter(Boolean).map(plain));
+  const all = kept.near[where(p)].filter((s) => mine.has(plain(s[1]))), towns = all.filter((s) => !KIND.test(s[1].replace(/\s*[(,].*$/, ''))); // the town's article before its county's
+  return [p, (towns.length ? towns : all).slice(0, 4)];
+}));
+const unread = [...new Set([...hits.values()].flat().map((h) => h[0]).filter((id) => !kept.links[id]))];
+for (let i = 0; i < unread.length; i += 20) {
+  const got = Object.fromEntries(unread.slice(i, i + 20).map((id) => [id, {}]));
+  for (let more = {}; more;) {
+    const a = await wiki({ prop: 'langlinks', lllimit: 500, pageids: Object.keys(got).join('|'), ...more });
+    for (const g of a.query.pages) for (const l of g.langlinks ?? []) got[g.pageid][l.lang] = l.title;
+    more = a.continue;
+  }
+  Object.assign(kept.links, got); save(); say(`${Math.min(i + 20, unread.length)} of ${unread.length} articles read`);
+}
+
 let none = 0, good = 0, lacking = 0; const tally = {};
 for (const p of picked) {
-  const spots = (await wiki({ list: 'geosearch', gscoord: `${p.lat}|${p.lon}`, gsradius: 10000, gslimit: 100 })).geosearch ?? [];
-  const mine = new Set([p.name, p.names.en?.[0]].filter(Boolean).map(plain)), hits = spots.filter((s) => mine.has(plain(s.title))).slice(0, 4);
-  if (!hits.length) { none++; continue; }
-  const pages = (await wiki({ prop: 'langlinks', lllimit: 500, pageids: hits.map((h) => h.pageid).join('|') })).pages ?? [];
-  const best = pages.sort((a, b) => (b.langlinks?.length ?? 0) - (a.langlinks?.length ?? 0))[0], there = Object.fromEntries((best.langlinks ?? []).map((l) => [l.lang, l.title]));
+  if (!hits.get(p).length) { none++; continue; }
+  const size = (h) => Object.keys(kept.links[h[0]]).length, best = hits.get(p).sort((a, b) => size(b) - size(a))[0], there = kept.links[best[0]];
   const here = (l) => l === 'zh' ? p.names['zh-Hans'] ?? p.names['zh-Hant'] : p.names[l] ?? (p.local.some((x) => x[1]?.includes?.(l)) || null);
   const gaps = LANGS.filter((l) => there[l] && !here(l));
   if (gaps.length < 2) { good++; continue; }
   lacking++; for (const l of gaps) tally[l] = (tally[l] ?? 0) + 1;
-  console.log(`${p.id} ${p.name}, ${p.cc} (${p.pop}; ${p.q ?? 'no item'}, ${p.links ?? 0} wikis) · “${best.title}”${isIsle(best.title) ? ' (island)' : ''} in ${(best.langlinks?.length ?? 0) + 1} languages · not here: ${gaps.map((l) => `${l} ${there[l]}`).join(', ')}`);
+  console.log(`${p.id} ${p.name}, ${p.cc} (${p.pop}; ${p.q ?? 'no item'}, ${p.links ?? 0} wikis) · “${best[1]}”${isIsle(best[1]) ? ' (island)' : ''} in ${size(best) + 1} languages · not here: ${gaps.map((l) => `${l} ${there[l]}`).join(', ')}`);
 }
 console.log(`\n${picked.length} places: ${good} agree, ${lacking} lack two languages or more, ${none} without an article of that name nearby`);
 console.log('lacking most often:', Object.entries(tally).sort((a, b) => b[1] - a[1]).map((x) => x.join(' ')).join(', '));

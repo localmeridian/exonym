@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 import { gunzipSync } from 'node:zlib';
 import { fold } from '../lib/text.js';
 import { addresses, article, sameAddress } from './titles.mjs';
-import { betterKnown, isArea, isIsle, nearby, readRows, townsOf } from './nearby.mjs';
+import { betterKnown, isArea, isIsle, namesakes, nearby, readRows, townsOf } from './nearby.mjs';
 
 const RAW = new URL('../raw/', import.meta.url).pathname;
 const rows = (f) => readFileSync(RAW + 'geonames/' + f, 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
@@ -72,6 +72,8 @@ export async function load(languages, corrections, log = () => {}) {
     let o = offered.get(id); if (!o) offered.set(id, (o = new Set())); o.add(q);
     label(q, l);
   }
+  const kin = new Map(); // entries of the same name beside a place: they lend names, and have no say in which item it is
+  for (const f of files.filter((f) => /^kin-labels-/.test(f))) for (const [i, l] of tsv(f)) if (l) { const [text, code] = literal(l), q = qid(i); if (!national.has(code)) continue; let m = kin.get(q); if (!m) kin.set(q, (m = {})); m[code] = text; }
   const native = new Map(), nativeItem = new Map();
   const push = (m, k, v) => { const a = m.get(k); if (a) a.push(v); else m.set(k, [v]); };
   for (const f of files.filter((f) => /^linked-labels-/.test(f))) for (const [i, l] of tsv(f)) if (l) label(qid(i), l);
@@ -173,7 +175,18 @@ export async function load(languages, corrections, log = () => {}) {
         p.regionalLabels = less(p.regionalLabels, r, ok); const both = less(p.titles, t, ok); p.labels = less(p.labels, labels, ok); p.titles = both; p.links = Math.max(p.links ?? 0, links.get(isle) ?? 0); isles++;
       }
     }
-    log(`${n} places joined to the entry everybody knows, ${isles} told by the island they are on`);
+    // The village and the commune around it, under one name: each may be known in languages the other isn't
+    let shared = 0;
+    for (const [id, some] of namesakes([...places.values()].filter((p) => p.labels && !corrections.item?.[p.id]), settled)) {
+      const p = (p_ = places.get(id)), spoken = new Set((p.alts ?? []).map((a) => a[0])), own = Object.keys(p.labels).length, base = (l) => l.split('-')[0], has = new Set([...Object.keys(p.labels), ...Object.keys(p.titles ?? {})].map(base)); // not one kind of Chinese from here and one from there
+      for (const q of some) if (q !== p.q && (items.has(q) || kin.has(q))) {
+        const gap = (more) => Object.fromEntries(Object.entries(more ?? {}).filter(([l]) => l !== 'mul' && national.has(l) && !spoken.has(l) && !has.has(base(l))));
+        const t = less(p.titles, gap(titles.get(q))); p.labels = less(p.labels, gap(items.get(q) ?? kin.get(q))); p.titles = t;
+      }
+      p.lent = new Set([...Object.keys(p.labels), ...Object.keys(p.titles ?? {})].filter((l) => !has.has(base(l))));
+      if (Object.keys(p.labels).length > own) shared++;
+    }
+    log(`${n} places joined to the entry everybody knows, ${isles} told by the island they are on, ${shared} known in more languages by an entry of the same name around them`);
   }
   // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?
   for (const p of places.values()) {

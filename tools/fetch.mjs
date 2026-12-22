@@ -16,7 +16,7 @@ import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { betterKnown, nearby, readRows, townsOf } from './nearby.mjs';
+import { betterKnown, namesakes, nearby, readRows, townsOf } from './nearby.mjs';
 import { addresses, sameAddress, worthTitles } from './titles.mjs';
 import { fold } from '../lib/text.js';
 
@@ -137,13 +137,13 @@ const idOf = (s) => s.slice(s.lastIndexOf('/') + 1, -1), name = (list) => create
 const chunks = (list, n = M) => Array.from({ length: Math.ceil(list.length / n) }, (_, k) => list.slice(k * n, (k + 1) * n));
 /** Fetch the names and counts of items we don't have yet. */
 const held = new Set();
-async function details(wanted) {
-  const got = new Set(extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table).map((r) => idOf(r[0])));
+async function details(wanted, kind = 'linked') {
+  const got = new Set(extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table).map((r) => idOf(r[0]))), x = kind === 'linked' ? 'x' : '';
   for (const some of chunks([...new Set(wanted)].filter((q) => !got.has(q) && !held.has(q)).sort())) {
     const v = `VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} }`, key = name(some);
-    await wikidata(`linked-labels-x${key}`, `SELECT ?i ?l WHERE { ${v} ?i rdfs:label ?l }`)();
-    await wikidata(`linked-facts-x${key}`, `SELECT ?i ?n ?l WHERE { ${v} ?i wikibase:sitelinks ?n . OPTIONAL { ?i wdt:P1705 ?l } }`)();
-    extra.push(`linked-labels-x${key}`, `linked-facts-x${key}`);
+    await wikidata(`${kind}-labels-${x}${key}`, `SELECT ?i ?l WHERE { ${v} ?i rdfs:label ?l }`)();
+    await wikidata(`${kind}-facts-${x}${key}`, `SELECT ?i ?n ?l WHERE { ${v} ?i wikibase:sitelinks ?n . OPTIONAL { ?i wdt:P1705 ?l } }`)();
+    extra.push(`${kind}-labels-${x}${key}`, `${kind}-facts-${x}${key}`);
   }
 }
 
@@ -170,6 +170,8 @@ extra.push('islands');
   const count = new Map([...table('sitelinks'), ...extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table).map(([i, n]) => [0, i, n.replace(/^"|".*$/g, '')])].map(([, i, n]) => [idOf(i), +n]));
   const better = betterKnown(towns.map((f) => ({ id: f[0], name: f[1], ascii: f[2], lat: +f[4], lon: +f[5] })), (id) => Math.max(0, ...[...joined.get(id) ?? []].map((q) => count.get(q) ?? 0)), readRows(table('settlements')), readRows(table('islands')));
   for (const b of better.values()) for (const q of Object.values(b)) items.add(q);
+  const kin = new Set(), same = namesakes(towns.map((f) => ({ id: f[0], name: f[1], lat: +f[4], lon: +f[5], cc: f[8] })), readRows(table('settlements')));
+  for (const [id, some] of same) for (const q of some) if (!joined.get(id)?.has(q)) kin.add(q);
   say(`${better.size} places with a better known entry of the same name beside theirs`);
   for (const some of chunks(ask)) {
     const f = `articles-${name(some)}`;
@@ -180,6 +182,7 @@ extra.push('islands');
   const ours = JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8'));
   for (const q of Object.values(ours.item)) if (/^Q\d+$/.test(q)) items.add(q);
   await details(items);
+  await details(kin, 'kin'); // kept apart: these lend names, and have no say in which item a place is
 
   // GeoNames' links to Wikipedia go astray by name (Mer to the sea). Where is each of these, if it is anywhere?
   const town = new Set(table('settlements').map((r) => idOf(r[0]))), linked = new Set(extra.filter((f) => /^articles-/.test(f)).flatMap(table).map((r) => idOf(r[0])));
@@ -193,7 +196,7 @@ extra.push('islands');
 // The titles of the places' articles, which are in their addresses
 {
   const pops = new Map(readFileSync(RAW + 'geonames/cities500.txt', 'utf8').split('\n').filter(Boolean).map((l) => l.split('\t')).map((f) => [f[0], +f[14]]));
-  const want = worthTitles(pops, table('sitelinks'), extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table));
+  const want = worthTitles(pops, table('sitelinks'), extra.filter((f) => /^(linked|kin)-facts-/.test(f)).flatMap(table));
   const got = new Set(FRESH ? [] : ON_DISK.filter((f) => /^titles-/.test(f)).flatMap((f) => { extra.push(f); return table(f).map((r) => idOf(r[0])); }));
   const need = want.filter((q) => !got.has(q));
   say(`${need.length} items to ask for their articles' titles`);

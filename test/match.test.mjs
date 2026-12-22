@@ -1,7 +1,7 @@
 // Finding the Wikidata item a place belongs to, when nobody has linked them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { betterKnown, isIsle, nearby } from '../tools/nearby.mjs';
+import { betterKnown, isIsle, namesakes, nearby } from '../tools/nearby.mjs';
 import { addresses, article, sameAddress } from '../tools/titles.mjs';
 
 const rows = [['Q10389', 'Bandung', -6.92, 107.61, 114], ['Q571126', 'Bayannur', 40.74, 107.39, 42], ['Q200251', 'Kōchi-shi', 33.56, 133.53, 69], ['Q134093', 'Kōchi Prefecture', 33.56, 133.53, 95],
@@ -48,4 +48,10 @@ test('the entry everybody knows, beside one hardly anyone has written about', ()
 test('names that say they are an island', () => {
   for (const n of ['Ko Samui', '苏梅岛', 'Самуи (остров)', 'เกาะสมุย', '사무이섬', 'Camano Island', 'Insel Rügen']) assert.ok(isIsle(n), n);
   for (const n of ['Samui', 'Phuket', 'Самуй', 'Koror', 'Adana']) assert.ok(!isIsle(n), n);
+});
+
+test('a village and the commune around it share their names', () => {
+  const near = [['Qvil', 'Cristești', 47.633, 26.733, 11], ['Qcom', 'Cristești, Botoșani', 47.636, 26.736, 20], ['Qfar', 'Cristești', 46.5, 24.48, 30], ['Qdis', 'Pillpinto District', -13.954, -71.76, 13], ['Qpoor', 'Pillpinto', -13.953, -71.76, 1], ['Qsaga', 'Saga County', 29.3, 87.2, 21], ['Qkc', 'Kowloon City', 10, 10, 30]];
+  const f = namesakes([{ ...at('v', 'Cristeşti', 47.633, 26.733), cc: 'RO' }, { ...at('p', 'Pillpinto', -13.953, -71.762), cc: 'PE' }, { ...at('s', 'Saga', 29.3, 87.2), cc: 'CN' }, { ...at('k', 'Kowloon', 10, 10), cc: 'IN' }], near);
+  assert.deepEqual([...f], [['v', ['Qcom', 'Qvil']], ['p', ['Qdis']]]); // Saga may be written many ways; Kowloon City is another place
 });

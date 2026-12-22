@@ -86,6 +86,25 @@ export function townsOf(places, itemsOf, rows) {
   }
   return found;
 }
+/**
+ * A village and the commune around it are two entries under one name, and the languages are shared out between them
+ * (Cristești, Pillpinto). Every entry of the very same name within 8 km, the best known first: for the languages a place's own
+ * entry lacks, and no others. Not where one spelling in our letters may stand for two names: Chinese, Japanese, Korean, Vietnamese.
+ * → Map(id → [items]), its own among them.
+ */
+export function namesakes(places, rows) {
+  const found = new Map(), step = 0.1, far = 8, cell = (lat, lon) => Math.floor(lat / step) + ',' + Math.floor(lon / step), key = (s) => whole(s.replace(/\s*[(,].*$/, '').replace(AREA, '')), grid = new Map();
+  for (const r of rows) if (r[4] >= 5) { const at = cell(r[2], r[3]) + key(r[1]), a = grid.get(at); if (a) a.push(r); else grid.set(at, [r]); }
+  for (const p of places) {
+    if (/^(CN|TW|HK|MO|JP|KR|KP|VN)$/.test(p.cc) || /[(/]/.test(p.name)) continue;
+    const cos = Math.max(0.1, Math.cos(p.lat * Math.PI / 180)), high = Math.ceil(far / 111 / step), wide = Math.ceil(far / 111 / step / cos), k = key(p.name), near = [];
+    if (k.length < 2) continue;
+    for (let i = -high; i <= high; i++) for (let j = -wide; j <= wide; j++) for (const r of grid.get(cell(p.lat + i * step, p.lon + j * step) + k) ?? [])
+      if (111 * Math.hypot(r[2] - p.lat, (r[3] - p.lon) * cos) <= far) near.push(r);
+    if (near.length) found.set(p.id, near.sort((a, b) => b[4] - a[4]).slice(0, 3).map((r) => r[0]));
+  }
+  return found;
+}
 export const isArea = (label) => AREA.test(label ?? '');
 
 // "Island", as part of a name: Ko Samui, 苏梅岛

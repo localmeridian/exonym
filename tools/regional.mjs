@@ -15,11 +15,12 @@ function away(p, l) {
   return Math.min(...l.at.map(([lat, lon]) => { let d = Math.abs(lon - p.lon); if (d > 180) d = 360 - d; return 111 * Math.hypot(lat - p.lat, d * Math.cos((lat + p.lat) / 2 * RAD)); }));
 }
 
-/** Every spelling the national languages have for a place. */
+const FROM = new Map(LANGUAGES.map((l) => [l.tag, l.from]));
+/** Every spelling the national languages have for a place, but for those lent by an entry beside it. */
 export function national(p) {
   const set = new Set([p.name, p.ascii].filter(Boolean).map(plain));
-  for (const c of p.names.values()) { set.add(plain(c.name)); for (const o of c.others) set.add(plain(bare(o))); }
-  if (p.labels) for (const c of NATIONAL) if (p.labels[c]) set.add(plain(bare(p.labels[c])));
+  for (const [tag, c] of p.names) { if (p.lent && FROM.get(tag)?.some((f) => p.lent.has(f))) continue; set.add(plain(c.name)); for (const o of c.others) set.add(plain(bare(o))); }
+  if (p.labels) for (const c of NATIONAL) if (p.labels[c] && !p.lent?.has(c)) set.add(plain(bare(p.labels[c])));
   return set;
 }
 
