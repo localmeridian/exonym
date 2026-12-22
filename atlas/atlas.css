@@ -81,11 +81,11 @@ h1 { margin: 0; font-size: 26px; font-weight: 400; line-height: 1; }
 #filter.on { color: var(--accent); } #unfilter { width: 40px; height: 40px; display: grid; place-items: center; } #unfilter svg { width: 14px; }
 #picker { flex: 1; min-height: 0; padding-block: 14px 0; padding-inline: var(--edge) 0; display: flex; flex-direction: column; }
 .picking #panel { display: none; }
-#picks { display: flex; align-items: center; gap: 20px; min-height: 44px; } #picks h2 { font-size: 20px; font-weight: 400; margin: 0; margin-inline-end: auto; }
+#picks { display: flex; align-items: center; gap: 20px; min-height: 44px; } #sift { flex: 1; min-width: 0; height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; font-size: 18px; outline: none; appearance: none; } #sift:focus { border-bottom-color: var(--text); } #sift::placeholder { color: var(--soft); opacity: 1; } #sift::-webkit-search-cancel-button { display: none; }
 #clear { min-height: 40px; color: var(--accent); } #done { width: 40px; height: 40px; display: grid; place-items: center; color: var(--soft); } #done:hover { color: var(--text); }
 #languages { display: flex; flex-wrap: wrap; align-content: start; gap: 6px; overflow: auto; flex: 1; min-height: 0; padding: 8px 4px 30px; margin-inline: -4px; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
 #languages button { padding: 4px 12px; min-height: 34px; border: 1px solid var(--rule); border-radius: 17px; font-size: 15px; color: var(--soft); }
-#languages button:hover { color: var(--text); } #languages button[aria-pressed=true] { background: var(--glaze); color: var(--ink); border-color: var(--glaze); }
+#languages button[hidden] { display: none; } #languages button:hover { color: var(--text); } #languages button[aria-pressed=true] { background: var(--glaze); color: var(--ink); border-color: var(--glaze); }
 #names { list-style: none; margin: 0; padding: 0 0 30px; overflow: auto; flex: 1; scrollbar-width: none; mask: linear-gradient(#000 calc(100% - 30px), transparent); }
 #place { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 #names button { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; align-items: baseline; padding: 6px 0; line-height: 1.25; text-align: start; } #names button:hover { background: #ffffff12; }

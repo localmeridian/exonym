@@ -2,7 +2,7 @@
 
 **What do people call the place where they live? What does everyone else call it?**
 
-Exonym is a list of 226,000 of the world's towns and cities, in 133 languages, that a web page can search and read by itself. It is a folder of static files and a small JavaScript library: no server, no API key, no dependencies. Someone reading in Japanese or Thai sees places in Japanese or Thai, and where their language has no name for a place, they see the name its own people use, in letters they can read.
+Exonym is a list of 226,000 of the world's towns and cities, in 231 languages, that a web page can search and read by itself. It is a folder of static files and a small JavaScript library: no server, no API key, no dependencies. Someone reading in Japanese or Thai sees places in Japanese or Thai, and where their language has no name for a place, they see the name its own people use, in letters they can read.
 
 [![New Orleans in the atlas, with lines running out to what a dozen other languages call it](docs/atlas.jpg)](https://localmeridian.github.io/exonym/)
 
@@ -58,12 +58,12 @@ About 170 such cases, in 15 scripts, are [checked at every change](test/search.t
 
 **Names a point**, down to towns of 500 people: `Höfn, Iceland`, `near El Calafate, Argentina`.
 
-**Loads little.** The world is 47 MB (gzipped), and a visitor reads a sliver of it:
+**Loads little.** The world is 48 MB (gzipped), and a visitor reads a sliver of it:
 
 | | gzipped |
 |---|---|
 | the library | 10 KB |
-| opening it, in one language | 65–130 KB |
+| opening it, in one language | 65–135 KB |
 | naming a point | about 40 KB more |
 | the first search | 285–305 KB more |
 | each search after that | 0–40 KB more |

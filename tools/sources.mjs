@@ -27,6 +27,7 @@ const literal = (s) => { const i = s.lastIndexOf('"@'); return i < 0 ? [bare(s),
 
 export async function load(languages, corrections, log = () => {}) {
   const codes = new Set(languages.flatMap((l) => l.from)), gnCodes = new Set(languages.flatMap((l) => l.gn));
+  const national = new Set(languages.filter((l) => !l.regional).flatMap((l) => l.from)), nationalGn = new Set(languages.filter((l) => !l.regional).flatMap((l) => l.gn)); national.add('mul'); nationalGn.add('');
   codes.add('mul'); for (const c of ['wkdt', 'link', 'abbr', '']) gnCodes.add(c);
 
   const countries = new Map(), regions = new Map(), places = new Map(), all = new Map();
@@ -53,14 +54,16 @@ export async function load(languages, corrections, log = () => {}) {
     if (f[0] === 'link') { const [a] = addresses(f[1]); if (a) (p.pages ??= []).push(sameAddress(a)); continue; }
     if (f[0] === 'abbr') { if (p.pop >= 100000 && f[4] !== '1' && f[5] !== '1' && f[1].length > 1) (p.short ??= []).push(f[1]); continue; }
     if (f[4] === '1' || f[5] === '1') { (p.old ??= []).push([f[0], f[1]]); continue; }
-    (p.alts ??= []).push([f[0], f[1], f[2] === '1', f[3] === '1']);
+    (nationalGn.has(f[0]) ? (p.alts ??= []) : (p.regionalAlts ??= [])).push([f[0], f[1], f[2] === '1', f[3] === '1']);
   }
   log('GeoNames names read');
 
   // Wikidata items: labels, and how many wikis write about them
   const links = new Map(), items = new Map(), offered = new Map();
   for (const [, i, n] of tsv('sitelinks')) links.set(qid(i), +n);
-  const label = (q, l) => { const [text, code] = literal(l); if (!codes.has(code)) return; let m = items.get(q); if (!m) items.set(q, (m = {})); m[code] = text; };
+  // labels in regional languages are kept apart: many are made by programs, and must not decide which item a place is
+  const regionally = new Map();
+  const label = (q, l) => { const [text, code] = literal(l); if (!codes.has(code)) return; const to = national.has(code) ? items : regionally; let m = to.get(q); if (!m) to.set(q, (m = {})); m[code] = text; };
   const files = readdirSync(RAW + 'wikidata').map((f) => f.replace('.tsv.gz', ''));
   for (const f of files.filter((f) => /^labels-/.test(f))) for (const [g, i, l] of tsv(f)) {
     if (!l) continue;
@@ -105,7 +108,7 @@ export async function load(languages, corrections, log = () => {}) {
   let astray = 0; const vague = (p) => town.size > 0 && (p.pages ?? []).some((a) => about.has(a) && !town.has(about.get(a))); // to a county, a station or a people of that name
   const close = settled.length ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop) || strange(p) || vague(p)), settled) : new Map();
   const take = (p, q, own) => {
-    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.official = official.get(p.id);
+    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.regionalLabels = regionally.get(q); p.official = official.get(p.id);
     p.native = own ? native.get(p.id) ?? nativeItem.get(q) : nativeItem.get(q);
     if (own) p.kana = kana.get(p.id);
   };

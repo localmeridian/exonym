@@ -11,7 +11,7 @@ export function worthTitles(pops, sitelinks, facts) {
 }
 
 /** Some wikis' names are not the code Wikidata uses for labels in that language. */
-const CODES = { no: 'nb', 'zh-yue': 'yue', 'zh-min-nan': 'nan', 'be-tarask': 'be-tarask', als: 'gsw' };
+const CODES = { no: 'nb', 'zh-yue': 'yue', 'zh-min-nan': 'nan', 'be-tarask': 'be-tarask', als: 'gsw', 'bat-smg': 'sgs', 'fiu-vro': 'vro' };
 /** An article's address → [language code, title], or null for anything but a Wikipedia. */
 export function article(url) {
   const m = /^<?https:\/\/([a-z-]+)\.wikipedia\.org\/wiki\/([^>]+)>?$/.exec(url);

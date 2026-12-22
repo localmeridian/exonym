@@ -11,5 +11,5 @@ for (const lang of ['en', 'ja', 'ar', 'de', 'hi']) test(`what ${lang} downloads`
   const d = disk(), x = await open({ base: DATA, lang, fetch: d.get }), spent = {};
   spent.open = d.take().kb; await x.at(48.2, 16.37); spent.point = d.take().kb; await x.search('vien'); spent.first = d.take().kb; await x.search('vienn'); spent.next = d.take().kb; await x.byId(2761369); spent.id = d.take().kb;
   console.log(lang, JSON.stringify(spent));
-  assert.ok(spent.open <= 130, `open ${spent.open} KB`); assert.ok(spent.point <= 80, `point ${spent.point} KB`); assert.ok(spent.first <= 310, `first search ${spent.first} KB`); assert.ok(spent.next <= 90, `next search ${spent.next} KB`);
+  assert.ok(spent.open <= 135, `open ${spent.open} KB`); assert.ok(spent.point <= 80, `point ${spent.point} KB`); assert.ok(spent.first <= 310, `first search ${spent.first} KB`); assert.ok(spent.next <= 90, `next search ${spent.next} KB`);
 });

@@ -11,6 +11,7 @@ import { choose, kanaOf } from './choose.mjs';
 import { roman } from './families.mjs';
 import { LANGUAGES } from './languages.mjs';
 import { languagesOf, tidy } from './local.mjs';
+import { itsOwn, national } from './regional.mjs';
 import { pool } from './pool.mjs';
 import { load, snapshot } from './sources.mjs';
 
@@ -37,15 +38,19 @@ function nameEverything(p) {
   for (const l of LANGUAGES) {
     const land = p.iso && LAND_NAMES.get(l.tag)?.[PLAIN.has(p.cc) ? 1 : 0].of(p.cc);
     if (land) { p.names.set(l.tag, { name: land, src: 'cldr', others: [] }); continue; }
+    // nothing recorded in it, as for most languages here: no need to look further
+    if (l.regional && !p.fix && !l.from.some((c) => p.regionalLabels?.[c] || p.titles?.[c]) && !p.regionalAlts?.some((a) => l.gn.includes(a[0]))) continue;
     const c = choose(p, l);
+    if (c && l.regional && !itsOwn(p, l, c, (p.known ??= national(p)))) continue; // the national languages come first in the list
     if (c) p.names.set(l.tag, c);
   }
+  delete p.known;
 }
 
 /** p.local: what people there call it, main name first, as [name, language]; p.shown: those, then a Latin form. */
 function nameLocally(p) {
   const land = countries.get(p.cc), region = p.iso ? null : regions.get(p.iso || p.code ? p.code : `${p.cc}.${p.a1}`);
-  const { main, all, known } = languagesOf(p.cc, p.a1 ?? p.code?.slice(3), land?.langs ?? [], [...new Set([...(region?.official ?? []), ...(p.official ?? [])])]);
+  const { main, all, known } = languagesOf(p, p.a1 ?? p.code?.slice(3), land?.langs ?? [], [...new Set([...(region?.official ?? []), ...(p.official ?? [])])]);
   const native = new Map();
   for (const [name, code] of p.native ?? []) { const t = tidy(code); if (known.has(t) && !native.has(t) && name.length < 60) native.set(t, name.replace(/\s*\(.*\)$/, '').replace(/་$/, '')); }
   const say = (t) => p.names.get(t)?.name ?? (p.iso && t === 'sr-Latn' ? new Intl.DisplayNames(t, { type: 'region' }).of(p.cc) : undefined) ?? (byTag.has(t) && scriptOf(native.get(t) ?? '') !== scriptsFor(t)[0] ? undefined : native.get(t));
@@ -75,7 +80,7 @@ function nameLocally(p) {
   for (const [t, n] of native) if (byTag.has(t) && !all.includes(t)) add(p.names.get(t)?.name ?? n, t);
   p.local = local.slice(0, 4);
   p.shown = p.local.map(([n]) => n.replace(/[|\n]/g, ' '));
-  if (!isLatin(main) || !p.shown.length) { if (!p.shown.includes(latin)) p.shown.push(latin); }
+  if (!isLatin(main) || !p.shown.length) { if (p.shown.at(-1) !== latin) p.shown.push(latin); } // always last, for a reader of neither
   // in a place of several names the readable Latin one comes last, and must be there
   else if (scriptOf(p.shown[p.shown.length - 1]) !== 'Latn') p.shown.push(latin);
 }
@@ -211,19 +216,19 @@ write('core.json', { row: deltas(core.map((p) => p.row)), ...columns(core), k: c
 write('regions.json', { zones, regions: { c: R.map((r) => (r.hide ? r.cc.toLowerCase() : r.cc)).join(''), n: regionNames.join('\n'), s: Object.fromEntries(R.map(({ code }, i) => [i, letters(code.replace('*', ''))]).filter(([, s]) => s)) } });
 
 manifest.langs = {};
+const spoken = new Map(LANGUAGES.map((l) => [l.tag, { big: [], small: [], n: 0 }]));
+for (const p of P) for (const tag of p.names.keys()) {
+  const s = spoken.get(tag), name = overlay(p, tag); s.n++;
+  if (name) (inCore(p) ? s.big : s.small).push([p, name.replace(/\n/g, ' ')]);
+}
 for (const l of LANGUAGES) {
-  const { tag } = l, dir = `lang/${tag}/`;
-  const big = [], small = [];
-  for (const p of P) {
-    const name = overlay(p, tag);
-    if (name) (inCore(p) ? big : small).push([p, name.replace(/\n/g, ' ')]);
-  }
+  const { tag } = l, dir = `lang/${tag}/`, { big, small, n } = spoken.get(tag);
   const list = (a) => ({ r: deltas(a.map(([p]) => p.row)), n: a.map(([, n]) => n).join('\n') });
   const runs = small.length ? cut(small, 30000, ([, n]) => bytes(n) + 5) : [];
   runs.forEach((r, i) => write(`${dir}names-${i}.json`, list(r)));
   const areas = R.map(({ r }, i) => [i, r && overlay(r, tag)]).filter((x) => x[1]);
   write(`${dir}core.json`, { ...list(big), regions: { i: deltas(areas.map((a) => a[0])), n: areas.map((a) => a[1]).join('\n') }, names: deltas(runs.map((r) => r[0][0].row)) });
-  manifest.langs[tag] = P.reduce((n, p) => n + p.names.has(tag), 0);
+  manifest.langs[tag] = n;
 }
 log('languages written');
 

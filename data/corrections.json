@@ -27,6 +27,10 @@
       "sl": "Idlib",
       "why": "Audit 2026-12-22."
     },
+    "170017": {
+      "gsw": null,
+      "why": "Regional check 2026-12-21, gsw: an ancient name."
+    },
     "192126": {
       "ar": null,
       "fa": null,
@@ -111,6 +115,10 @@
       "zh-Hant": null,
       "why": "Audit 2026-12-22."
     },
+    "712165": {
+      "yi": null,
+      "why": "Regional check 2026-12-21, yi: a mocking nickname."
+    },
     "733941": {
       "bg": null,
       "why": "Audit 2026-12-22."
@@ -122,6 +130,10 @@
     "737071": {
       "ar": null,
       "why": "Audit 2026-12-22."
+    },
+    "745028": {
+      "fur": null,
+      "why": "Regional check 2026-12-21, fur: the province."
     },
     "783263": {
       "es": "Elbasan",
@@ -143,6 +155,10 @@
       "ar": null,
       "why": "Audit 2026-12-22."
     },
+    "1215502": {
+      "ceb": null,
+      "why": "Regional check 2026-12-21, ceb: the province."
+    },
     "1216187": {
       "ne": null,
       "why": "Audit 2026-12-22."
@@ -154,6 +170,10 @@
     "1275971": {
       "ur": "بھلائی",
       "why": "Audit 2026-12-22."
+    },
+    "1278149": {
+      "gom": null,
+      "why": "Regional check 2026-12-21, gom: Ajanta."
     },
     "1290596": {
       "hi": null,
@@ -179,6 +199,10 @@
     "1633375": {
       "ar": null,
       "why": "Audit 2026-12-22."
+    },
+    "1649378": {
+      "chr": null,
+      "why": "Regional check 2026-12-21, chr: not a form of Bekasi."
     },
     "1651531": {
       "ar": "أمبون",
@@ -243,6 +267,14 @@
       "kn": null,
       "why": "Audit 2026-12-22."
     },
+    "1816670": {
+      "szl": "Bejdżing",
+      "why": "Regional check 2026-12-21, szl: the title is the article on pinyin."
+    },
+    "1838524": {
+      "ary": null,
+      "why": "Regional check 2026-12-21, ary: a district of Casablanca."
+    },
     "1841811": {
       "ja": "光州",
       "why": "Audit 2026-12-22."
@@ -279,6 +311,10 @@
       "hi": "नगाउंडेरे",
       "why": "Audit 2026-12-22."
     },
+    "2253354": {
+      "rue": null,
+      "why": "Regional check 2026-12-21, rue: Senegal."
+    },
     "2284647": {
       "bn": "ম্যান",
       "why": "Audit 2026-12-22."
@@ -299,9 +335,21 @@
       "hi": "अबोमय",
       "why": "Audit 2026-12-22."
     },
+    "2464470": {
+      "xal": null,
+      "why": "Regional check 2026-12-21, xal: Tunisia."
+    },
     "2512989": {
       "ar": "بالما",
       "why": "Audit 2026-12-22."
+    },
+    "2516326": {
+      "sa": null,
+      "why": "Regional check 2026-12-21, sa: half the name."
+    },
+    "2542997": {
+      "mai": null,
+      "why": "Regional check 2026-12-21, mai: the medina only."
     },
     "2548885": {
       "ne": "फेस",
@@ -325,6 +373,10 @@
       "zh-Hans": "格里姆斯比",
       "why": "Audit 2026-12-22."
     },
+    "2650225": {
+      "vec": null,
+      "why": "Regional check 2026-12-21, vec: York or Évora, not Edinburgh."
+    },
     "2652857": {
       "ja": null,
       "why": "Audit 2026-12-22."
@@ -333,6 +385,22 @@
       "uk": null,
       "why": "Audit 2026-12-22."
     },
+    "2759821": {
+      "arz": null,
+      "why": "Regional check 2026-12-21, arz: cut short."
+    },
+    "2792413": {
+      "scn": null,
+      "why": "Regional check 2026-12-21, scn: the Sicilian word for cork, liège in French."
+    },
+    "2874545": {
+      "azb": null,
+      "why": "Regional check 2026-12-21, azb: Dortmund."
+    },
+    "3031137": {
+      "ace": null,
+      "why": "Regional check 2026-12-21, ace: a former name."
+    },
     "3099654": {
       "he": null,
       "why": "Audit 2026-12-22."
@@ -340,6 +408,10 @@
     "3100342": {
       "lv": null,
       "why": "Audit 2026-12-22."
+    },
+    "3130616": {
+      "sa": null,
+      "why": "Regional check 2026-12-21, sa: half the name."
     },
     "3175458": {
       "ce": null,
@@ -440,9 +512,17 @@
       "zh-Hant": "威屯卡",
       "why": "Audit 2026-12-22."
     },
+    "4180386": {
+      "new": null,
+      "why": "Regional check 2026-12-21, new: the county."
+    },
     "4273837": {
       "bn": null,
       "why": "Audit 2026-12-22."
+    },
+    "4335045": {
+      "pnb": null,
+      "why": "Regional check 2026-12-21, pnb: Orleans Parish."
     },
     "4362001": {
       "fa": null,
@@ -472,9 +552,17 @@
       "ja": null,
       "why": "Audit 2026-12-22."
     },
+    "5391811": {
+      "lrc": null,
+      "why": "Regional check 2026-12-21, lrc: Sunnyvale."
+    },
     "6066513": {
       "ta": null,
       "why": "Audit 2026-12-22."
+    },
+    "6167865": {
+      "lrc": null,
+      "why": "Regional check 2026-12-21, lrc: the CN Tower."
     },
     "6611854": {
       "sw": null,

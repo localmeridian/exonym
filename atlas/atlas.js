@@ -226,7 +226,7 @@ function moved() {
 // ── Choosing a place, and letting it go
 // Which languages come first: how many people speak it, and how many of those would not as soon read English.
 // So Japanese stands above its numbers, and Dutch and Swedish below theirs.
-const ORDER = 'es zh-Hans pt ja ar ru hi fr ko id de tr bn vi fa it ur th uk pl en ta te mr gu pa kn ml sw am ha yo ig zu my km lo si ne ka hy el he uz kk az tg ky tk ug bo mn ps sd ku ckb ro hu cs sk bg sr hr be lt lv et ms jv tl zh-Hant yue ca eu gl sl mk sq bs so om ti rw ln wo xh af mg ht qu ay gn kab as or dv dz ga cy gd br is mt fo se fi da nb sv nl nn'.split(' ');
+const ORDER = 'es zh-Hans pt ja ar ru hi fr ko id de tr bn vi fa it ur th uk pl en ta te mr gu pa kn ml sw am ha yo ig zu my km lo si ne ka hy el he uz kk az tg ky tk ug bo mn ps sd ku ckb ro hu cs sk bg sr hr be lt lv et ms jv tl zh-Hant yue ca eu gl sl mk sq bs so om ti rw ln wo xh af mg ht qu ay gn kab as or dv dz ga cy gd br is mt fo se fi da nb sv nl nn arz pnb bho su nan ary azb hak mai ceb za cdo sat ks bar nds lmo scn nap vec gsw glk mzn shn bm ak st min ban ace pam tly zza lrc new gom kaa yi pms sco li pcd wa zgh'.split(' ');
 const RANK = new Map(ORDER.map((t, i) => [t, i]));
 const rank = (t) => (t === chosen?.reader ? -1 : RANK.get(t) ?? 200);
 const byRank = (a, b) => rank(a) - rank(b) || (a < b ? -1 : 1);
@@ -444,7 +444,13 @@ function picker() {
   $('languages').replaceChildren(...x.languages.map((t) => [langName(t), t]).sort((a, b) => a[0].localeCompare(b[0], x.lang)).map(([, t]) => { const b = el('button', { type: 'button', textContent: langName(t), value: t }); b.onclick = () => mineNow(view.mine.includes(t) ? view.mine.filter((v) => v !== t) : [...view.mine, t]); return b; }));
   filter();
 }
-function picking(on) { view.picking = on; document.body.classList.toggle('picking', on); $('picker').hidden = !on; $('filter').setAttribute('aria-expanded', String(on)); }
+function picking(on) { view.picking = on; document.body.classList.toggle('picking', on); $('picker').hidden = !on; $('filter').setAttribute('aria-expanded', String(on)); $('sift').value = ''; sift(); }
+/** Only the languages called something like what is typed, in the reader's language or their own. */
+function sift() {
+  const want = fold($('sift').value), start = (s) => { s = fold(s ?? ''); return want.length > 2 || scriptOf(want) !== 'Latn' ? s.includes(want) : s.split(/[\s-]+/).some((v) => v.startsWith(want)); };
+  for (const b of $('languages').children) b.hidden = !!want && b.value !== want && !start(langName(b.value)) && !start(spoken.own[spoken.tags.indexOf(b.value)]);
+}
+$('sift').oninput = sift; $('sift').onkeydown = (e) => { if (e.key === 'Enter') [...$('languages').children].find((b) => !b.hidden && $('sift').value)?.click(); };
 $('filter').onclick = () => picking(!view.picking); $('done').onclick = () => picking(false); $('clear').onclick = $('unfilter').onclick = () => mineNow([]);
 const turn = (d) => () => { chosen.page += d; chosen.word = null; focus = null; tip(); spread(); };
 $('prev').onclick = turn(-1); $('next').onclick = turn(1);
@@ -593,7 +599,7 @@ async function speak(tag) {
   spoken ??= await json('map/spoken.json');
   langName = (t) => (tag === mine ? null : names.of(t)) ?? spoken[mine][spoken.tags.indexOf(t)] ?? t;
   document.documentElement.lang = mine; document.dir = ['Arab', 'Hebr', 'Thaa'].includes(scriptsFor(mine)[0]) ? 'rtl' : 'ltr';
-  $('ask').textContent = w.ask; $('picked').textContent = w.pick; $('shut').setAttribute('aria-label', w.back); q.placeholder = w.find; q.setAttribute('aria-label', w.find); canvas.setAttribute('aria-label', 'Exonym');
+  $('ask').textContent = w.ask; $('sift').placeholder = w.pick; $('sift').setAttribute('aria-label', w.pick); $('shut').setAttribute('aria-label', w.back); q.placeholder = w.find; q.setAttribute('aria-label', w.find); canvas.setAttribute('aria-label', 'Exonym');
   $('here').textContent = w.here; $('lang').setAttribute('aria-label', w.reading); $('back').setAttribute('aria-label', w.back); $('back').title = w.back;
   cities = (await x.cities()).sort((a, b) => b.pop * (b.rank === 2 ? 3 : 1) - a.pop * (a.rank === 2 ? 3 : 1)); towns = []; townsAt = null; edition++;
   if (lands.length) plainLands();

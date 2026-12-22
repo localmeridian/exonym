@@ -33,7 +33,7 @@ Columns, one entry for each place, in row order.
 | `p` | population, to three figures |
 | `r` | region, a position in `regions.json` |
 | `z` | time zone, a position in `zones` of `regions.json` |
-| `n` | names, one line for each place; on it, parted by a bar, up to four local names (the main one first) and a form in Latin letters last. Where the last local name is in Latin letters already, there is no other. |
+| `n` | names, one line for each place; on it, parted by a bar, up to four local names (the main one first) and a form in Latin letters last. Where the main name is in Latin letters and so is the last, there is no other. |
 
 ### `core.json`: the big places
 

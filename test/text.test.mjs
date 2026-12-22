@@ -22,3 +22,11 @@ test('languages asked for and languages there are', () => {
   const have = ['en', 'nb', 'zh-Hans', 'zh-Hant', 'pt', 'he', 'sr', 'tl'];
   for (const [want, got] of [['no', 'nb'], ['zh-TW', 'zh-Hant'], ['zh-CN', 'zh-Hans'], ['zh', 'zh-Hans'], ['pt-BR', 'pt'], ['iw', 'he'], ['fil', 'tl'], ['xx', null], [['xx', 'en-GB'], 'en'], ['', null]]) assert.equal(matchLang(want, have), got, String(want));
 });
+
+test('a regional name does not pass for the Latin form everyone knows', () => {
+  const taipei = ['臺北', 'Tâi-pak', 'Taipei'];
+  assert.equal(fallback(taipei, 'fr'), 'Taipei'); assert.equal(fallback(taipei, 'ja'), '臺北'); assert.equal(fallback(['Palermo', 'Palermu'], 'fr'), 'Palermo');
+});
+test('languages whose tags Intl turns into another are still found', () => {
+  for (const tag of ['pnb', 'mhr', 'bxr', 'gom']) for (const want of [tag, new Intl.Locale(tag).toString()]) assert.equal(matchLang(want, ['en', tag]), tag);
+});

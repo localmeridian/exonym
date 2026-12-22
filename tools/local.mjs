@@ -3,6 +3,8 @@
 // Every language official or native somewhere counts, and all their names are kept. Where one must come
 // first, it is the most widely spoken local language that is written there. The default is the country's
 // first language in GeoNames; MAIN holds what differs, by country or by region (GeoNames admin1 code).
+import { LANGUAGES, atHome } from './languages.mjs';
+const REGIONAL = LANGUAGES.filter((l) => l.regional);
 const MAIN = {
   AF: 'fa', ...by('AF', { ps: '28 29 36 37 18 23 10 39 34 17' }),
   IN: 'hi', ...by('IN', { bn: '28 26', te: '40 02', ta: '25 22', ne: '29', pa: '23', or: '21', mr: '16', ml: '13 14', kn: '19', ur: '12', gu: '09 52', as: '03', en: '20 31 18 17 33 30 41' }),
@@ -36,9 +38,10 @@ const FIX = { no: 'nb', zh: 'zh-Hans', cmn: 'zh-Hans', 'zh-tw': 'zh-Hant', 'zh-h
 export const tidy = (l) => FIX[l.toLowerCase()] ?? (l.startsWith('zh-') ? l : l.split('-')[0]);
 
 /** The languages of a place, its main one first. `official` is what Wikidata lists for its region. */
-export function languagesOf(cc, a1, countryLangs, official = []) {
+export function languagesOf(p, a1, countryLangs, official = []) {
+  const { cc } = p;
   const main = MAIN[`${cc}.${a1}`] ?? MAIN[cc] ?? tidy(countryLangs[0] || 'en');
-  const rest = ALSO[`${cc}.${a1}`] ?? ALSO[cc] ?? [];
+  const rest = [...(ALSO[`${cc}.${a1}`] ?? ALSO[cc] ?? []), ...REGIONAL.filter((l) => atHome(l, { cc, a1, lat: p.lat, lon: p.lon })).map((l) => l.tag)];
   // a long list for a region is a census, not its road signs
   const off = official.length <= 4 && cc !== 'IN' ? official.map(tidy) : [];
   return { main, all: [...new Set([main, ...off, ...rest])], known: new Set([main, ...off, ...rest, ...countryLangs.map(tidy)]) };

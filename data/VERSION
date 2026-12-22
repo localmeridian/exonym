@@ -1,7 +1,7 @@
 {
-  "version": "v0.1.1",
+  "version": "v0.1.2",
   "data": "2026-12-22",
-  "build": "91af15fb",
-  "url": "https://github.com/localmeridian/exonym/releases/download/v0.1.1/exonym-v0.1.1.tar.gz",
-  "sha256": "075e64f53a5887cd97e553ac24aa7efec9c32e1026e9353513c4be8faf44aef9"
+  "build": "4206b53c",
+  "url": "https://github.com/localmeridian/exonym/releases/download/v0.1.2/exonym-v0.1.2.tar.gz",
+  "sha256": "7da9f9234aa5e0fe246bc3a13e52c9884b5fd50694719ea4ef4a0205c79a4ac5"
 }
