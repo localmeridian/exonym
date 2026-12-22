@@ -63,7 +63,7 @@ About 170 such cases, in 15 scripts, are [checked at every change](test/search.t
 | | gzipped |
 |---|---|
 | the library | 10 KB |
-| opening it, in one language | 65–120 KB |
+| opening it, in one language | 65–130 KB |
 | naming a point | about 40 KB more |
 | the first search | 270–290 KB more |
 | each search after that | 0–40 KB more |
