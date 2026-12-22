@@ -1,16 +1,23 @@
 {
   "name": "exonym",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "description": "What people call the place where they live, and what everyone else calls it: a multilingual gazetteer that runs in the browser from static files.",
   "type": "module",
   "license": "MIT",
-  "exports": { ".": "./lib/exonym.js", "./text": "./lib/text.js" },
+  "exports": {
+    ".": "./lib/exonym.js",
+    "./text": "./lib/text.js"
+  },
   "scripts": {
     "fetch": "node tools/fetch.mjs",
     "build": "node --max-old-space-size=8192 tools/build.mjs --dump",
     "audit": "node tools/audit.mjs",
     "test": "node --test test/*.test.mjs"
   },
-  "devDependencies": { "any-ascii": "0.3.2", "opencc-js": "1.0.5", "world-atlas": "2.0.2" }
+  "devDependencies": {
+    "any-ascii": "0.3.2",
+    "opencc-js": "1.0.5",
+    "world-atlas": "2.0.2"
+  }
 }

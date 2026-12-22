@@ -161,6 +161,7 @@ export function choose(place, lang) {
   // the title of its article; not where that says more than the label does ("municipality of", "and suburbs")
   let title = null;
   if (place.titles && !place.code) for (const c of from) { const r = place.titles[c]; if (r && (title = clean(r, tag, c, place))) break; }
+  const called = title; // even where the label is preferred, the title finds the place
   if (title && wd && title.split(/[\s-]+/).length > wd.split(/[\s-]+/).length) title = null;
   // the Chinese encyclopedia is one for all, with Dubai under its name in Taiwan; a label is for one kind of reader
   if (wd && /^zh/.test(tag) && from.slice(0, 2).some((c) => labels[c] === wdRaw)) title = null;
@@ -192,7 +193,7 @@ export function choose(place, lang) {
   // names are written with a capital in every language here with Latin letters: "trueno" is a word, "districte de Búzi" says what it is
   if (!fixed && !/\p{Lu}|\d/u.test(name) && scriptOf(name) === 'Latn') { if (fold(name) !== fold(place.name)) return null; name = place.name; }
   if (!fixed && /^(fr|it|ca|es|pt|gl|oc)$/.test(tag)) name = name.replace(/^(?!(?:al|as|el|es|la|le|les|los|os|sa|ses)\b)\p{Ll}[\p{Ll} ]*? (?:de |di |d['’]|du |da |do )(?=\p{Lu})/u, '');
-  const others = [...new Set([wdRaw, wd, ...alts.map((a) => a[0]), ...kana])].filter((n) => n && n !== name);
+  const others = [...new Set([wdRaw, wd, called, ...alts.map((a) => a[0]), ...kana])].filter((n) => n && n !== name);
   // what the other source would have said, for the audit
   const rival = src === 'exonym' || title ? undefined : src === 'wikidata' ? preferred ?? alts[0]?.[0] : wd ?? undefined;
   return { name, src, others, rival: rival === name ? undefined : rival, sure: !!title };
