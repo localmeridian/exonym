@@ -13,7 +13,7 @@ const TYPE_WORDS = {
   fr: [[/^(Commune|Municipalité|Ville|Canton|Sous-district|Xian|District|Bourg|Freguesia|Bannière) (de |d'|d’|du )/i, '']], it: [[/^(Comune|Municipalità|Distretto|Contea|Contado|Città) (di |d')/i, '']], ro: [[/^(Comuna|Municipiul|Orașul) /i, '']],
   de: [[/^(Gemeinde|Stadt|Stadtgemeinde|Marktgemeinde|Municipio|Freguesia de) /, ''], [/ (AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/, '']], nl: [[/^Gemeente /i, '']], en: [[/^(City|Municipality|Town|Commune|Township|District|County|Borough) of /, ''], [/ (Municipality|municipality|District|Township|Subdistrict|County)$/, '']],
   sv: [[/ (kommun|landskommun|stad)$/, null]], nb: [[/ kommune$/, null]], da: [[/ Kommune$/i, null]], fi: [[/ (kunta|kaupunki)$/, null]], et: [[/ (vald|linn|maakond)$/, null], [/ Shi$/, '']],
-  lv: [[/ (novads|pagasts|pašvaldība)$/, null]], lt: [[/ (savivaldybė|seniūnija|rajonas)$/, null]], pl: [[/^(Gmina|Powiat) /i, null]], cs: [[/^(Obec|Okres) /i, null]], sk: [[/^(Obec|Okres) /i, null]],
+  lv: [[/ (novads|pagasts|pašvaldība|pilsēta)$/, null]], lt: [[/ (savivaldybė|seniūnija|rajonas|miestas)$/, null]], pl: [[/^(Gmina|Powiat) /i, null]], cs: [[/^(Obec|Okres) /i, null]], sk: [[/^(Obec|Okres) /i, null]],
   hr: [[/^(Općina|Grad) /, null]], bs: [[/^(Općina|Grad) /, null]], sl: [[/^(Občina|Mestna občina) /, null]], sr: [[/^(Општина|Град) /, null]], mk: [[/^(Општина|Град) /, null]], bg: [[/^Община /, null]],
   uk: [[/ (район|міськрада|громада|сільрада)$/, null]], ru: [[/ (район|сельсовет|муниципалитет)$/, null]], be: [[/ (раён|сельсавет)$/, null]],
   vi: [[/^(Thành phố|Thị xã|Thị trấn|Huyện|Xã) /i, '']], id: [[/^(Kota|Kotamadya|Munisipalitas|Distrik) /, ''], [/^Kabupaten /, null]], ms: [[/^Bandar Raya /, ''], [/^(Daerah|Majlis|Kabupaten) /, null]], tl: [[/^Lungsod ng /i, '']],
@@ -29,7 +29,10 @@ const COPIED = /^(Obec|Město|Městys|Občina|Gmina|Município|Freguesia|Kecamat
 const PREFECTURE = / (Αττικής|Θεσσαλονίκης|Μαγνησίας|Πρέβεζας|Κοζάνης|Εύβοιας|Βοιωτίας|Θεσπρωτίας|Κέρκυρας|Χαλκιδικής|Σερρών|Πέλλας|Ημαθίας|Πιερίας|Κιλκίς|Δράμας|Καβάλας|Ξάνθης|Ροδόπης|Έβρου|Φλώρινας|Καστοριάς|Γρεβενών|Ιωαννίνων|Άρτας|Λάρισας|Τρικάλων|Καρδίτσας|Φθιώτιδας|Φωκίδας|Ευρυτανίας|Αιτωλοακαρνανίας|Αχαΐας|Ηλείας|Κορινθίας|Αργολίδας|Αρκαδίας|Λακωνίας|Μεσσηνίας|Ηρακλείου|Χανίων|Ρεθύμνης|Ρεθύμνου|Λασιθίου|Λέσβου|Χίου|Σάμου|Κυκλάδων|Δωδεκανήσου|Ζακύνθου|Κεφαλληνίας|Λευκάδας|Αιτωλίας|Ρόδου|Κρήτης)$/u;
 
 // Languages whose sources write "Lhasa city" for Lhasa
-const CITY = { ar: /^مدينة (.+)$/u, ta: /^(.+) நகரம்$/u, si: /^(.+) නගරය$/u, kn: /^(.+) ನಗರ$/u, ur: /^(.+) شہر$/u, mr: /^(.+) शहर$/u, qu: /^(.+) llaqta$/u, nn: /^Byen (.+)$/u, ga: /^Cathair (.+)$/u, cy: /^Dinas (.+)$/u, sw: /^Jiji la (.+)$/u, ha: /^Birnin (?!Kebbi|Kudu|Gwari|Magaji|Konni|Gaour)(.+)$/u, ky: /^(.+) шаары$/u, kk: /^(.+) қаласы$/u, ba: /^(.+) ҡалаһы$/u, tt: /^(.+) шәһәре$/u, uz: /^(.+) (?:shahri|shahar)$/u, az: /^(.+) şəhəri$/u, ug: /^(.+) شەھىرى$/u, mn: /^(.+) хот$/u, tk: /^(.+) şäheri$/u, lt: /^(.+) miestas$/u, lv: /^(.+) pilsēta$/u }; // not Slovene mesto: Novo mesto is a name
+const CITY = { ar: /^مدينة (.+)$/u, ta: /^(.+) நகரம்$/u, si: /^(.+) නගරය$/u, kn: /^(.+) ನಗರ$/u, ur: /^(.+) شہر$/u, mr: /^(.+) शहर$/u, qu: /^(.+) llaqta$/u, nn: /^Byen (.+)$/u, ga: /^Cathair (.+)$/u, cy: /^Dinas (.+)$/u, sw: /^Jiji la (.+)$/u, ha: /^Birnin (?!Kebbi|Kudu|Gwari|Magaji|Konni|Gaour)(.+)$/u, ky: /^(.+) шаары$/u, kk: /^(.+) қаласы$/u, ba: /^(.+) ҡалаһы$/u, tt: /^(.+) шәһәре$/u, uz: /^(.+) (?:shahri|shahar)$/u, az: /^(.+) şəhəri$/u, ug: /^(.+) شەھىرى$/u, mn: /^(.+) хот$/u, tk: /^(.+) şäheri$/u }; // not Slovene mesto: Novo mesto is a name
+
+// Wards, counties and towns named by their kind: right for a region's name, not for a town's
+const KIND = { fr: /^(?:arrondissement|préfecture|sous-comté|kecamatan|district administratif) (?:de |d'|d’|du )(.+)$/iu, uk: /^Район (.+)$/u, ro: /^(?:Districtul|Sectorul) (\p{Lu}.+)$/u, pt: /^(?:[Cc]ondado|[Cc]idade) de (\p{Lu}.+)$/u, es: /^(?:[Cc]ondado|[Cc]iudad) de (\p{Lu}.+)$/u, ar: /^(?:منطقة|مديرية) (.+)$/u, ko: /^(\S{2,}) 지구$/u, ur: /^ضلع (.+)$/u, tr: /^(.+) şehristanı$/u };
 
 const SCRIPT = {};
 const fits = (name, tag) => {
@@ -61,7 +64,7 @@ function oneOf(s, tag, place) {
 
 /** A label as a name: without "(Spain)" or ", Illinois", in the right script and Chinese in the right characters; or null. */
 export function clean(raw, tag, code, place) {
-  let s = raw.normalize('NFC').replace(/\s*[(（[].*?[)）\]]/gu, '').replace(/\s*[(（[].*$/u, '').replace(/([\p{L}\p{N}]\p{M}*['’׳.\u200e\u200f]*)\s*[,،٬、，;፥፣].*$/u, '$1').replace(/^[\s,،]+/u, '').replace(/\s+/g, ' ').trim();
+  let s = raw.normalize('NFC').replace(/\s*[(（[].*?[)）\]]/gu, '').replace(/\s*[(（[].*$/u, '').replace(/([\p{L}\p{N}]\p{M}*['’׳.\u200e\u200f]*)\s*[,،٬、，;፥፣၊].*$/u, '$1').replace(/^[\s,،]+/u, '').replace(/\s+/g, ' ').trim();
   if (s.includes('/')) s = oneOf(s, tag, place);
   if (!s || s.length > 70 || /^Q\d+$/.test(s)) return null;
   if (tag === 'zh-Hans') s = simplify(s);
@@ -72,18 +75,19 @@ export function clean(raw, tag, code, place) {
     if (tag === 'km') s = s.replace(/^(ទី)?ក្រុង(?!ទេព)\s*(?=.{3})/u, '').replace(/\s+រដ្ឋ.*$/u, ''); // Krung Thep is a name
     if (tag === 'my') s = s.replace(/(?<=.{3})\s*မြို့$/u, '');
     if (tag === 'lo' && place.cc !== 'LA') s = s.replace(/^ເມືອງ(?=.{3})/u, ''); // in Laos, muang begins many names
-    if (tag === 'bo' || tag === 'dz') s = s.replace(/^གྲོང་ཁྱེར[་།]?\s*(?=.{3})/u, '').replace(/(?<=.{2})(?<!འི་)(?<!འི)[་།]*\s*གྲོང་(ཁྱེར|རྡལ)[་།]*$/u, '').replace(/[་།\s]+$/u, '');
+    if (tag === 'bo' || tag === 'dz') s = s.replace(/(?<=.{2})།\s.+$/u, '').replace(/^གྲོང་ཁྱེར[་།]?\s*(?=.{3})/u, '').replace(/(?<=.{2})(?<!འི་)(?<!འི)[་།]*\s*གྲོང་(ཁྱེར|རྡལ)[་།]*$/u, '').replace(/[་།\s]+$/u, '');
     if (/^(zh|yue)/.test(tag) && place.cc === 'CN') s = s.replace(/^(.{2,})街道$/u, '$1');
     if (tag !== 'cs' && COPIED.test(s)) s = s.replace(COPIED, '');
     if (tag === 'el' && place.cc === 'GR' && PREFECTURE.test(s) && s.split(' ').length > place.name.split(/[ -]/).length) s = s.replace(PREFECTURE, '');
     if (/prefe[ck]t|префект|توابع|استان/iu.test(s)) return null; // a label for the region around it
     // 札幌市 → 札幌 and 上海市 → 上海, but 四日市 and 余市 are whole names
-    if (/^(ja|zh|yue)/.test(tag)) s = s.replace(/^(.{2,}?)(特別|特别|广域|廣域)市$/u, '$1');
+    if (/^(ja|zh|yue)/.test(tag)) s = s.replace(/^(.{2,}?)(特別|特别|特別自治|特别自治|广域|廣域|広域)市$/u, '$1');
     if (/^(ja|zh|yue)/.test(tag) && /^.{2,}市$/u.test(s) && !/[一二三四五六七八九十廿]日市$/u.test(s)) s = s.slice(0, -1);
     if (tag === 'ko' && place.cityWord) s = s.replace(/^(.{2,}?)(특별자치시|특별시|광역시|시)$/u, '$1');
     // "city" is kept where it tells a city from its country (Kuwait City, Mexico City), or is part of the name (Carson City)
-    const m = CITY[tag]?.exec(s), own = m && place.landLabels?.[code ?? tag];
-    if (m && !/ City$/.test(place.labels?.en ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
+    if (tag === 'th' && place.cc !== 'TH') s = s.replace(/^เขต(?=.{2})/u, '');
+    const m = CITY[tag]?.exec(s) ?? (/^(ciudad|cidade|condado)| town$/i.test(place.name) ? null : KIND[tag]?.exec(s)), own = m && place.landLabels?.[code ?? tag];
+    if (m && !/ City$/.test((place.cc === 'CN' ? null : place.labels?.en) ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
   }
   if (tag === 'ro' || tag === 'mo') s = s.replace(/ş/g, 'ș').replace(/ţ/g, 'ț').replace(/Ş/g, 'Ș').replace(/Ţ/g, 'Ț');
   s = s.replace(/\s+[.,;:]+$/u, '');

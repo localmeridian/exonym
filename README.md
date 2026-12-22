@@ -4,7 +4,7 @@
 
 Exonym is a list of 226,000 of the world's towns and cities, in 133 languages, that a web page can search and read by itself. It is a folder of static files and a small JavaScript library: no server, no API key, no dependencies. Someone reading in Japanese or Thai sees places in Japanese or Thai, and where their language has no name for a place, they see the name its own people use, in letters they can read.
 
-[![København in the atlas: every language's name for it, written where that language is spoken](docs/atlas.jpg)](https://localmeridian.github.io/exonym/)
+[![København in the atlas, with lines running out to what a dozen other languages call it](docs/atlas.jpg)](https://localmeridian.github.io/exonym/)
 
 The picture is the **atlas**, a globe where every place is written the way its own people write it. Choose one, and what everyone else calls it grows out of it, a word at a time: the most spoken languages, the most different names, or the languages you pick.
 

@@ -10,11 +10,13 @@ test('words for what a place is are taken off', () => {
     ['es', 'Municipio de Tequila', 'Tequila'], ['fr', 'Sous-district de Longhua', 'Longhua'], ['en', 'Springfield, Illinois', 'Springfield'], ['de', 'Freiburg im Breisgau', 'Freiburg im Breisgau'],
     ['fa', 'تولوکا٬ استادو د مخیکو', 'تولوکا'], ['am', 'ጃክሰን፣ ሚሲሲፒ', 'ጃክሰን'], ['zh-Hans', '森林公园，奥克拉荷马州', '森林公园'], ['he', "דולות', ג'ורג'יה", "דולות'"], // every script has its own comma
     ['km', 'ទីក្រុងឡុង', 'ឡុង'], ['my', 'ရန်ကုန်မြို့', 'ရန်ကုန်'], ['lo', 'ເມືອງເອັບຊຳ', 'ເອັບຊຳ'], ['bo', 'ཕག་རི་གྲོང་རྡལ།', 'ཕག་རི'], ['zh-Hans', '梅里斯街道', '梅里斯', 'Meilisi', 'CN'], ['ja', '札幌市', '札幌', 'Sapporo', 'JP'],
+    ['fr', "arrondissement d'Ōta", 'Ōta', 'Ōta', 'JP'], ['uk', 'Район Баоань', 'Баоань'], ['pt', 'Cidade de Xiaogan', 'Xiaogan', 'Xiaogan', 'CN'], ['ja', '光州広域市', '光州', 'Gwangju', 'KR'], ['ja', '世宗特別自治市', '世宗', 'Sejong', 'KR'], ['dz', 'ཤང་ཧའེ། རྒྱ་ནག། Shanghai', 'ཤང་ཧའེ'],
   ]) assert.equal(say(tag, label, name, cc), want, label);
 });
 test('words that are the name are left on', () => {
   for (const [tag, label, name, cc] of [
     ['en', 'Carson City', 'Carson City', 'US'], ['en', 'Johnson City', 'Johnson City', 'US'], ['ja', '四日市', 'Yokkaichi', 'JP'], ['ja', '廿日市', 'Hatsukaichi', 'JP'],
+    ['es', 'Ciudad de Nutrias', 'Ciudad de Nutrias', 'VE'], ['es', 'Ciudad de México', 'Mexico City', 'MX'], ['es', 'Ciudad de las Estrellas', 'Zvyozdny Gorodok', 'RU'], ['pt', 'Cidade de Cockburn', 'Cockburn Town', 'TC'], ['pt', 'Cidade do Cabo', 'Cape Town', 'ZA'],
     ['km', 'ក្រុងទេព', 'Bangkok', 'TH'], ['lo', 'ເມືອງໄຊ', 'Muang Xay', 'LA'], ['bo', 'ཚྭ་མཚོའི་གྲོང་ཁྱེར', 'Salt Lake City', 'US'], ['sl', 'Novo mesto', 'Novo Mesto', 'SI'],
   ]) assert.equal(say(tag, label, name, cc), label);
 });
