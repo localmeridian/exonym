@@ -61,7 +61,7 @@ function oneOf(s, tag, place) {
 
 /** A label as a name: without "(Spain)" or ", Illinois", in the right script and Chinese in the right characters; or null. */
 export function clean(raw, tag, code, place) {
-  let s = raw.normalize('NFC').replace(/\s*[(（[].*?[)）\]]/gu, '').replace(/\s*[(（[].*$/u, '').replace(/(\p{L}\p{M}*)\s*[,،、;፥].*$/u, '$1').replace(/^[\s,،]+/u, '').replace(/\s+/g, ' ').trim();
+  let s = raw.normalize('NFC').replace(/\s*[(（[].*?[)）\]]/gu, '').replace(/\s*[(（[].*$/u, '').replace(/([\p{L}\p{N}]\p{M}*['’׳.\u200e\u200f]*)\s*[,،٬、，;፥፣].*$/u, '$1').replace(/^[\s,،]+/u, '').replace(/\s+/g, ' ').trim();
   if (s.includes('/')) s = oneOf(s, tag, place);
   if (!s || s.length > 70 || /^Q\d+$/.test(s)) return null;
   if (tag === 'zh-Hans') s = simplify(s);

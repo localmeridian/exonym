@@ -8,6 +8,7 @@ const say = (tag, label, name = 'X', cc = 'XX', more = {}) => clean(label, tag, 
 test('words for what a place is are taken off', () => {
   for (const [tag, label, want, name, cc] of [
     ['es', 'Municipio de Tequila', 'Tequila'], ['fr', 'Sous-district de Longhua', 'Longhua'], ['en', 'Springfield, Illinois', 'Springfield'], ['de', 'Freiburg im Breisgau', 'Freiburg im Breisgau'],
+    ['fa', 'تولوکا٬ استادو د مخیکو', 'تولوکا'], ['am', 'ጃክሰን፣ ሚሲሲፒ', 'ጃክሰን'], ['zh-Hans', '森林公园，奥克拉荷马州', '森林公园'], ['he', "דולות', ג'ורג'יה", "דולות'"], // every script has its own comma
     ['km', 'ទីក្រុងឡុង', 'ឡុង'], ['my', 'ရန်ကုန်မြို့', 'ရန်ကုန်'], ['lo', 'ເມືອງເອັບຊຳ', 'ເອັບຊຳ'], ['bo', 'ཕག་རི་གྲོང་རྡལ།', 'ཕག་རི'], ['zh-Hans', '梅里斯街道', '梅里斯', 'Meilisi', 'CN'], ['ja', '札幌市', '札幌', 'Sapporo', 'JP'],
   ]) assert.equal(say(tag, label, name, cc), want, label);
 });

@@ -1,19 +1,361 @@
 {
   "about": "Hand-kept changes laid over GeoNames and Wikidata, by GeoNames id. Each says why. Keep it short: fix the source when you can.",
   "names": {
+    "106281": {
+      "hi": "हैल",
+      "why": "Audit 2026-12-22."
+    },
+    "118367": {
+      "ga": null,
+      "nl": null,
+      "pt": null,
+      "why": "Audit 2026-12-22."
+    },
+    "131691": {
+      "fa": "هشتگرد",
+      "why": "Audit 2026-12-22."
+    },
+    "169389": {
+      "sl": "Idlib",
+      "why": "Audit 2026-12-22."
+    },
+    "202905": {
+      "fr": "Gisenyi",
+      "why": "Audit 2026-12-22."
+    },
+    "209228": {
+      "hi": null,
+      "why": "Audit 2026-12-22."
+    },
+    "214481": {
+      "hi": "कनांगा",
+      "why": "Audit 2026-12-22."
+    },
+    "250420": {
+      "ar": "عنجرة",
+      "why": "Audit 2026-12-22."
+    },
+    "308988": {
+      "en": "Karşıyaka",
+      "why": "Audit 2026-12-22."
+    },
+    "309647": {
+      "hi": "अग्री",
+      "why": "Audit 2026-12-22."
+    },
+    "463829": {
+      "fr": "Zelenograd",
+      "why": "Audit 2026-12-22."
+    },
+    "472942": {
+      "it": null,
+      "why": "Audit 2026-12-22."
+    },
+    "493316": {
+      "ja": null,
+      "why": "Audit 2026-12-22."
+    },
+    "614890": {
+      "ru": null,
+      "why": "Audit 2026-12-22."
+    },
+    "664910": {
+      "ga": null,
+      "why": "Audit 2026-12-22."
+    },
+    "704402": {
+      "de": "Teple",
+      "ru": "Тёплое",
+      "why": "Audit 2026-12-22."
+    },
+    "709993": {
+      "es": null,
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "Audit 2026-12-22."
+    },
+    "733941": {
+      "bg": null,
+      "why": "Audit 2026-12-22."
+    },
+    "734256": {
+      "ja": null,
+      "why": "Audit 2026-12-22."
+    },
+    "783263": {
+      "es": "Elbasan",
+      "why": "Audit 2026-12-22."
+    },
+    "1127768": {
+      "es": "Aibak",
+      "why": "Audit 2026-12-22."
+    },
+    "1269317": {
+      "en": "Jamnagar",
+      "why": "Audit 2026-12-22."
+    },
+    "1275971": {
+      "ur": "بھلائی",
+      "why": "Audit 2026-12-22."
+    },
+    "1565022": {
+      "ja": "トゥーザウモット",
+      "zh-Hans": "土龙木",
+      "why": "Audit 2026-12-22."
+    },
+    "1568510": {
+      "ja": "ラックザー",
+      "why": "Audit 2026-12-22."
+    },
+    "1633375": {
+      "ar": null,
+      "why": "Audit 2026-12-22."
+    },
+    "1651531": {
+      "ar": "أمبون",
+      "why": "Audit 2026-12-22."
+    },
+    "1697459": {
+      "id": null,
+      "ms": null,
+      "why": "Audit 2026-12-22."
+    },
+    "1716771": {
+      "id": "Cotabato",
+      "why": "Audit 2026-12-22."
+    },
+    "1734639": {
+      "fr": null,
+      "id": null,
+      "ja": null,
+      "why": "Audit 2026-12-22."
+    },
+    "1791636": {
+      "ar": null,
+      "why": "Audit 2026-12-22."
+    },
+    "1801180": {
+      "pt": null,
+      "why": "Audit 2026-12-22."
+    },
+    "1816373": {
+      "ko": "비제",
+      "why": "Audit 2026-12-22."
+    },
+    "1841811": {
+      "ja": "光州",
+      "why": "Audit 2026-12-22."
+    },
     "1850147": {
       "ja": "東京",
-      "zh-Hans": "东京",
-      "zh-Hant": "東京",
       "ko": "도쿄",
       "yue": "東京",
+      "zh-Hans": "东京",
+      "zh-Hant": "東京",
       "why": "The sources name the metropolis (東京都); the city is 東京."
+    },
+    "1856881": {
+      "ja": "水海道",
+      "why": "Audit 2026-12-22."
+    },
+    "1884367": {
+      "zh-Hans": "武吉班让",
+      "why": "Audit 2026-12-22."
+    },
+    "1886760": {
+      "tr": null,
+      "why": "Audit 2026-12-22."
+    },
+    "2111425": {
+      "es": "Hitachiōmiya",
+      "why": "Audit 2026-12-22."
+    },
+    "2224827": {
+      "hi": "नगाउंडेरे",
+      "why": "Audit 2026-12-22."
+    },
+    "2284647": {
+      "bn": "ম্যান",
+      "why": "Audit 2026-12-22."
+    },
+    "2290486": {
+      "bn": "দালোয়া",
+      "why": "Audit 2026-12-22."
+    },
+    "2313002": {
+      "bn": "মাতাদি",
+      "why": "Audit 2026-12-22."
+    },
+    "2335204": {
+      "ja": "カノ",
+      "why": "Audit 2026-12-22."
+    },
+    "2636389": {
+      "zh-Hans": "斯温顿",
+      "why": "Audit 2026-12-22."
+    },
+    "2643741": {
+      "ar": "مدينة لندن",
+      "ur": "لندن شہر",
+      "vi": "Thành phố Luân Đôn",
+      "why": "Audit 2026-12-22."
+    },
+    "2647425": {
+      "he": null,
+      "why": "Audit 2026-12-22."
+    },
+    "2647878": {
+      "zh-Hans": "格里姆斯比",
+      "why": "Audit 2026-12-22."
+    },
+    "2652857": {
+      "ja": null,
+      "why": "Audit 2026-12-22."
+    },
+    "2751524": {
+      "uk": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3099654": {
+      "he": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3100342": {
+      "lv": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3175458": {
+      "ce": null,
+      "tt": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3347719": {
+      "ar": "لوينا",
+      "why": "Audit 2026-12-22."
+    },
+    "3448136": {
+      "mr": "साओ व्हिसेंटे",
+      "th": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3448906": {
+      "zh-Hant": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3461388": {
+      "mg": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3472344": {
+      "hy": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3567869": {
+      "cy": null,
+      "da": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3583334": {
+      "ar": "سانتا آنا",
+      "why": "Audit 2026-12-22."
+    },
+    "3668332": {
+      "ar": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3674453": {
+      "tr": "Montería",
+      "why": "Audit 2026-12-22."
+    },
+    "3854985": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "Audit 2026-12-22."
+    },
+    "3862351": {
+      "tr": "Casilda",
+      "why": "Audit 2026-12-22."
+    },
+    "3941584": {
+      "sw": "Cusco",
+      "why": "Audit 2026-12-22."
+    },
+    "4007676": {
+      "ru": null,
+      "why": "Audit 2026-12-22."
+    },
+    "4013708": {
+      "fr": "Ciudad Juárez",
+      "why": "Audit 2026-12-22."
+    },
+    "4097257": {
+      "zh-Hans": "威屯卡",
+      "zh-Hant": "威屯卡",
+      "why": "Audit 2026-12-22."
+    },
+    "4362001": {
+      "fa": null,
+      "why": "Audit 2026-12-22."
+    },
+    "4588682": {
+      "ar": null,
+      "why": "Audit 2026-12-22."
+    },
+    "4931353": {
+      "zh-Hant": null,
+      "why": "Audit 2026-12-22."
+    },
+    "5011908": {
+      "zh-Hans": "泰勒",
+      "why": "Audit 2026-12-22."
+    },
+    "5115960": {
+      "ja": null,
+      "why": "Audit 2026-12-22."
+    },
+    "5340175": {
+      "th": null,
+      "why": "Audit 2026-12-22."
+    },
+    "5375938": {
+      "ja": null,
+      "why": "Audit 2026-12-22."
+    },
+    "6822176": {
+      "lt": null,
+      "why": "Audit 2026-12-22."
+    },
+    "7799991": {
+      "th": null,
+      "why": "Audit 2026-12-22."
+    },
+    "9036385": {
+      "nl": null,
+      "why": "Audit 2026-12-22."
+    },
+    "10172104": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "Audit 2026-12-22."
+    },
+    "11523293": {
+      "ja": "世宗",
+      "why": "Audit 2026-12-22."
+    },
+    "12908892": {
+      "eu": null,
+      "why": "Audit 2026-12-22."
+    },
+    "13156902": {
+      "hi": null,
+      "ne": null,
+      "why": "Audit 2026-12-22."
     }
   },
   "item": {
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead.",
+    "703883": "Q7835",
     "1819729": "Q8646",
-    "703883": "Q7835"
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead."
   },
   "drop": {
     "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso."
