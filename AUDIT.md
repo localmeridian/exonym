@@ -76,6 +76,6 @@ Saint Petersburg, Russia | ru Петроград,Ленинград | ja ペト�
 
 It asks the Wikipedia in each language where the name leads. Only a name that leads to the city, or to the one that stood there, is kept, under `once`, and only if the search does not find it yet. It also lists the names that lead somewhere else, which is how to find entries for `former`. The other names are dropped: a memory is a lead, not evidence.
 
-If a place is joined to the wrong Wikidata item, all its names will be off. Name the right one under `item` in `data/corrections.json`, run `npm run fetch` and rebuild.
+If a place is joined to the wrong Wikidata item, all its names will be off. Name the right one under `item` in `data/corrections.json`, run `npm run fetch` and rebuild. The build warns when an item named there wasn't fetched. A population that can't be the place's own goes under `pop`, with `"is": 0` for not known. The places most worth a look are large ones with no entry, or one hardly any Wikipedia writes about; `node tools/large.mjs` lists them with the entries around each.
 
 And fix it at the source when you can: Wikidata and GeoNames both take corrections from anyone, and the next snapshot then no longer needs ours.

@@ -111,6 +111,32 @@ export function namesakes(places, rows) {
   }
   return found;
 }
+/**
+ * GeoNames has given many a suburb the people of the whole city (East Chattanooga, Tempe Junction), and has some towns
+ * twice, spelt two ways (Shertallai, Cherthala). Told by a little-known place with nearly the population of a well-known one
+ * beside it, and nearly its name.
+ * places: { id, name, lat, lon, cc, a1, pop, links } → { suburbs: Map(id → the city's id), twice: Map(id → the other's id) }
+ */
+export function borrowed(places) {
+  const grid = new Map(), step = 0.1, cell = (lat, lon) => Math.floor(lat / step) + ',' + Math.floor(lon / step), suburbs = new Map(), twice = new Map();
+  for (const p of places) if (p.pop >= 5000 && p.links >= 10) { const k = cell(p.lat, p.lon), a = grid.get(k); if (a) a.push(p); else grid.set(k, [p]); }
+  for (const p of places) {
+    if (p.pop < 5000 || p.links >= 5) continue;
+    const cos = Math.max(0.1, Math.cos(p.lat * Math.PI / 180)), wide = Math.ceil(10 / 111 / step / cos), words = heard(p.name).split(' ');
+    for (let i = -1; i <= 1; i++) for (let j = -wide; j <= wide; j++) for (const r of grid.get(cell(p.lat + i * step, p.lon + j * step)) ?? []) {
+      const km = 111 * Math.hypot(r.lat - p.lat, (r.lon - p.lon) * cos); if (r === p || r.cc !== p.cc || km > 10 || Math.abs(Math.log(r.pop / p.pop)) > 0.25) continue;
+      const city = heard(r.name).split(' ');
+      if (city.length < words.length && city.every((w) => words.includes(w))) suburbs.set(p.id, r.id);
+      else if (km <= 3.5 && r.a1 === p.a1 && digits(p.name) === digits(r.name) && !/village/i.test(p.name + r.name) && !(ROMANISED(p) && letters(heard(p.name)) !== letters(heard(r.name))) && apart(heard(p.name), 'en', heard(r.name), 'en') <= SAME) twice.set(p.id, r.id);
+    }
+  }
+  return { suburbs, twice };
+}
+/** Is the entry called what the place is, or that and something more? Esslingen, Esslingen am Neckar; not Licheng, Zengcheng, nor a quarter and its city. */
+export const sameName = (place, label) => {
+  const a = heard(place), b = heard(label ?? ''); if (!a || !b || digits(a) !== digits(b)) return false;
+  return b === a || b.startsWith(a + ' ') || (a.length >= 6 && apart(a, 'en', b, 'en') <= SAME);
+};
 export const isArea = (label) => AREA.test(label ?? '');
 
 // "Island", as part of a name: Ko Samui, 苏梅岛

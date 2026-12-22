@@ -1297,6 +1297,22 @@
     "1154689": {
       "zh-Hans": "苏梅岛",
       "why": "zh-Hans: The title of the Chinese article, and the same name as the traditional label; the label is a rare spelling"
+    },
+    "7845495": {
+      "zh-Hans": "夏阳",
+      "zh-Hant": "夏陽",
+      "why": "GeoNames gives the name of Qingpu, the district around it"
+    },
+    "1797632": {
+      "zh-Hans": "宜州",
+      "zh-Hant": "宜州",
+      "ja": "宜州",
+      "why": "the labels add 区, district"
+    },
+    "12446699": {
+      "zh-Hans": "大兴安岭",
+      "zh-Hant": "大興安嶺",
+      "why": "the labels add 地区, prefecture"
     }
   },
   "item": {
@@ -1350,12 +1366,53 @@
     "13608002": "Q662694",
     "13608003": "Q788812",
     "13631407": "Q2618523",
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's.",
+    "1815427": "Q855220",
+    "2325457": "Q3320817",
+    "99106": "Q13141363",
+    "13308246": "Q10811310",
+    "1764160": "Q2330218",
+    "11670045": "Q12215319",
+    "1560565": "Q5258599",
+    "8299875": "Q13423629",
+    "193624": "Q6373732",
+    "193627": "none",
+    "1735799": "Q2181742",
+    "1797632": "Q1028080",
+    "12446699": "Q984457",
+    "13527052": "Q1026100",
+    "1192366": "Q4312927",
+    "1789703": "Q10932202",
+    "7845495": "Q10932208",
+    "11664565": "Q585528",
+    "12495725": "Q2884439",
+    "10263097": "Q2452681",
+    "1254170": "Q2554855",
+    "10375207": "Q542826",
+    "2219356": "Q3976467",
+    "1278697": "Q3429927",
+    "12718663": "Q895029",
+    "58831": "Q5515405",
+    "8335333": "Q298273",
+    "433774": "Q5352068",
+    "289847": "Q310786",
+    "12326384": "Q312095",
+    "3397941": "Q2021022",
+    "1180983": "Q4518335"
   },
   "drop": {
     "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso.",
     "11250625": "A second Arifwala, in Balochistan; the real one, with an entry of its own, is in Punjab, some 800 km away.",
-    "1859913": "A second Kashiwara, some way into Nara; the real one, with an entry of its own, is 20 km away in Osaka."
+    "1859913": "A second Kashiwara, some way into Nara; the real one, with an entry of its own, is 20 km away in Osaka.",
+    "1815463": "A second Changzhi, 165 km from the city, with the population it had years ago; the city has an entry of its own.",
+    "1791748": "Wanxian, the older name of Wanzhou, which has an entry of its own; found by that name too.",
+    "101313": "Turaif (101312) a second time, spelt another way.",
+    "13156777": "Jaggayyapeta (1269570) a second time, spelt another way.",
+    "166285": "Qabbāsīn (168061) a second time, spelt another way.",
+    "13631665": "Solnechnogorsk (490996) a second time, spelt another way.",
+    "11612482": "Tamba (13132799) a second time, spelt another way.",
+    "13156739": "Minami-Alps (11205269) a second time, spelt another way.",
+    "1850707": "Kyōtanabe (11612555) a second time, by the name it had before 1997."
   },
   "noCountry": {
     "about": "Places whose country is disputed. Labels give the region alone, as the big map services do for readers elsewhere. This takes no side and is not a list of claims; a site can override it.",
@@ -1406,7 +1463,15 @@
       "a1": "40",
       "why": "Kōtō ward, Tokyo, with its population, placed near Kumamoto. Position from Wikidata Q215175."
     },
-    "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions."
+    "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions.",
+    "8299875": {
+      "at": [
+        22.3,
+        91.9
+      ],
+      "a1": "84",
+      "why": "Karnaphuli upazila, with its population, placed near Rangamati. Position from Wikidata Q13423629."
+    }
   },
   "former": {
     "99072": [
@@ -2445,6 +2510,160 @@
       "en": [
         "Rhages"
       ]
+    },
+    "12358576": {
+      "zh-Hans": [
+        "万县"
+      ],
+      "en": [
+        "Wanxian"
+      ]
+    },
+    "101312": {
+      "en": [
+        "Ţurayf"
+      ]
+    },
+    "1269570": {
+      "en": [
+        "Jaggaiahpet"
+      ]
+    },
+    "168061": {
+      "en": [
+        "Kabbasin"
+      ]
+    },
+    "490996": {
+      "en": [
+        "Solnetchnogorsk"
+      ]
+    },
+    "13132799": {
+      "en": [
+        "Tanba"
+      ]
+    },
+    "11205269": {
+      "en": [
+        "Minamiarupusu"
+      ]
+    },
+    "11612555": {
+      "en": [
+        "Tanabe"
+      ]
+    }
+  },
+  "pop": {
+    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known.",
+    "1723510": {
+      "is": 0,
+      "why": "a barangay; the largest in the country has about 260,000 people"
+    },
+    "1978681": {
+      "is": 0,
+      "why": "a barangay; the largest in the country has about 260,000 people"
+    },
+    "1701500": {
+      "is": 0,
+      "why": "a barangay; the largest in the country has about 260,000 people"
+    },
+    "1687687": {
+      "is": 0,
+      "why": "a barangay; the largest in the country has about 260,000 people"
+    },
+    "1701472": {
+      "is": 0,
+      "why": "a barangay; the largest in the country has about 260,000 people"
+    },
+    "1706684": {
+      "is": 0,
+      "why": "a barangay, given a large part of its whole city"
+    },
+    "1695743": {
+      "is": 0,
+      "why": "a barangay, given a large part of its whole city"
+    },
+    "1699054": {
+      "is": 0,
+      "why": "a barangay, given a large part of its whole city"
+    },
+    "1722930": {
+      "is": 0,
+      "why": "a barangay, given a large part of its whole city"
+    },
+    "2422488": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1865689": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1852383": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1857144": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1880159": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1230089": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "6138671": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1586357": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "379302": {
+      "is": 0,
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1771023": {
+      "is": 0,
+      "why": "a village; the figure is that of a city near by"
+    },
+    "1691490": {
+      "is": 0,
+      "why": "the population of Rosario, Batangas (1691487), which had none"
+    },
+    "1691487": {
+      "is": 128352,
+      "why": "given to a village of the same name 24 km away (1691490)"
+    },
+    "1650234": {
+      "is": 0,
+      "why": "the population of the city of Banjar (1650233), which had none"
+    },
+    "1650233": {
+      "is": 209791,
+      "why": "given to a village of the same name (1650234)"
+    },
+    "1649881": {
+      "is": 0,
+      "why": "a village; Batang the town, 118 km away, had none"
+    },
+    "3448742": {
+      "is": 0,
+      "why": "a hamlet; São José the city is 85 km away"
+    },
+    "11947989": {
+      "is": 0,
+      "why": "a village in the small commune of Quilleco"
+    },
+    "193627": {
+      "is": 0,
+      "why": "the population of Karuri in Kiambu (193624)"
     }
   }
 }

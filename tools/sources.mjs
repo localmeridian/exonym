@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 import { gunzipSync } from 'node:zlib';
 import { fold } from '../lib/text.js';
 import { addresses, article, sameAddress } from './titles.mjs';
-import { betterKnown, isArea, isIsle, namesakes, nearby, readRows, townsOf } from './nearby.mjs';
+import { betterKnown, borrowed, isArea, isIsle, namesakes, nearby, readRows, sameName, townsOf } from './nearby.mjs';
 
 const RAW = new URL('../raw/', import.meta.url).pathname;
 const rows = (f) => readFileSync(RAW + 'geonames/' + f, 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
@@ -96,11 +96,18 @@ export async function load(languages, corrections, log = () => {}) {
   // so an item must be called what GeoNames calls the place, or at least be widely written about.
   let linked = 0, refused = 0, repaired = 0;
   // where neither side links to the other, or a sizeable town leads to something hardly anyone writes about: an item of the same name close by
-  const obscure = (id, pop) => { const o = [...(offered.get(id) ?? []), said.get(id)].filter((q) => items.has(q)), n = Math.max(-1, ...o.map((q) => links.get(q) ?? 0)); return n < 0 || (pop >= 15000 && n < 10); };
+  const obscure = (id, pop) => { const o = [...(offered.get(id) ?? []), said.get(id)].filter((q) => items.has(q)), n = Math.max(-1, ...o.map((q) => links.get(q) ?? 0)); return n < 0 || (pop >= 15000 && n < 10) || (pop >= 1000 && n < 2); }; // Isny's leads to an entry with nothing in it; Isny im Allgäu's is beside it
   // or it leads to something never called that, in any language: Santos to its whole metropolitan area
   const namesOf = (p) => new Set([p.name, p.ascii, ...(p.alts ?? []).map((a) => a[1])].filter(Boolean).map(fold));
   const agrees = (q, called) => Object.values(items.get(q) ?? {}).some((s) => called.has(fold(s.replace(/\s*[(,].*$/, ''))));
   const strange = (p) => { if (p.pop < 15000) return false; const called = namesOf(p); return ![...(offered.get(p.id) ?? []), said.get(p.id)].some((q) => agrees(q, called)); };
+  // found close by as "Songnan Town": Songnan, unless both are written in Chinese and differ
+  const han = (s) => /^\p{Script=Han}+$/u.test(s), beside = (p, q) => {
+    if (!close.get(p.id)?.[1] || close.get(p.id)[0] !== q || !where.has(q)) return false;
+    const [lat, lon] = where.get(q); if (111 * Math.hypot(lat - p.lat, (lon - p.lon) * Math.cos(p.lat * Math.PI / 180)) > 5) return false;
+    const ours = (p.alts ?? []).map((a) => a[1]).filter(han), theirs = Object.values(items.get(q) ?? {}).filter(han);
+    return !ours.length || !theirs.length || ours.some((a) => theirs.some((b) => a.slice(0, 2) === b.slice(0, 2)));
+  };
   const settled = readRows(files.filter((f) => /^settlements/.test(f)).flatMap((f) => [...tsv(f)])), town = new Set(settled.map((r) => r[0]));
   // GeoNames' links to Wikipedia go astray by name: Mer to the sea, Burshtyn to amber. One must lead to somewhere near here
   const where = new Map(settled.map((r) => [r[0], [r[2], r[3]]])), asked = new Set(town);
@@ -134,7 +141,7 @@ export async function load(languages, corrections, log = () => {}) {
     for (const q of cand) {
       const n = links.get(q) ?? 0;
       if (!items.has(q)) continue;
-      const s = (agrees(q, called) ? 1000 : n >= 10 || pages.has(q) ? 0 : -1000) + n + (pages.has(q) && (!town.size || town.has(q)) ? 500 : 0) + (said.get(id) === q ? 0.5 : 0);
+      const s = (agrees(q, called) || beside(p, q) ? 1000 : n >= 10 || pages.has(q) ? 0 : -1000) + n + (pages.has(q) && (!town.size || town.has(q)) ? 500 : 0) + (said.get(id) === q ? 0.5 : 0);
       if (s > score) { score = s; best = q; }
     }
     if (!best) { refused++; continue; }
@@ -142,9 +149,10 @@ export async function load(languages, corrections, log = () => {}) {
     take(p, best, own.has(best));
     if (p.pop >= 15000 && !agrees(best, called) && !pages.has(best)) p.odd = p.labels.en ?? Object.values(p.labels)[0]; // for the audit to look at
   }
+  const title = (q) => items.get(q)?.en ?? items.get(q)?.mul;
   // whoever is left: an item close by with nearly the same name, unless another town has it already
   {
-    const taken = new Set([...places.values()].filter((p) => p.q && !p.odd).map((p) => p.q)), left = [...places.values()].filter((p) => (!p.q || p.odd) && !corrections.item?.[p.id]).sort((a, b) => b.pop - a.pop);
+    const taken = new Set([...places.values()].filter((p) => p.q && !p.odd).map((p) => p.q)), left = [...places.values()].filter((p) => (!p.q || p.odd || (p.pop >= 1000 && p.links < 2 && !/^(CN|JP)$/.test(p.cc) && (links.get(close.get(p.id)?.[0]) ?? 0) >= 5 && sameName(p.name, title(close.get(p.id)[0])))) && !corrections.item?.[p.id]).sort((a, b) => b.pop - a.pop);
     let n = 0;
     for (const p of left) { const [q, exact] = close.get(p.id) ?? []; if (!q || exact || !items.has(q) || taken.has(q)) continue; if (!p.q) linked++; take(p, q, false); delete p.odd; taken.add(q); n++; }
     log(`${n} more by nearly the same name`);
@@ -189,6 +197,13 @@ export async function load(languages, corrections, log = () => {}) {
       if (Object.keys(p.labels).length > own) shared++;
     }
     log(`${n} places joined to the entry everybody knows, ${isles} told by the island they are on, ${shared} known in more languages by an entry of the same name around them`);
+  }
+  {
+    for (const [id, { is }] of Object.entries(corrections.pop ?? {})) if (places.has(id)) places.get(id).pop = is; // not before: a large place is looked at harder
+    const { suburbs, twice } = borrowed([...places.values()].map((p) => ({ ...p, links: p.links ?? 0 })));
+    for (const id of suburbs.keys()) places.get(id).pop = 0; // the city's, not its own
+    for (const [id, other] of twice) { const p = places.get(id), o = places.get(other); o.once = [...new Set([...(o.once ?? []), p.name])]; places.delete(id); }
+    log(`${suburbs.size} suburbs had their city's population; ${twice.size} towns were here twice: ${[...twice].map(([id, o]) => `${id}=${o}`).join(' ')}`);
   }
   // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?
   for (const p of places.values()) {

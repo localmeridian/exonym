@@ -1,7 +1,7 @@
 // Finding the Wikidata item a place belongs to, when nobody has linked them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { betterKnown, isIsle, namesakes, nearby } from '../tools/nearby.mjs';
+import { betterKnown, borrowed, isIsle, namesakes, nearby, sameName } from '../tools/nearby.mjs';
 import { addresses, article, sameAddress } from '../tools/titles.mjs';
 
 const rows = [['Q10389', 'Bandung', -6.92, 107.61, 114], ['Q571126', 'Bayannur', 40.74, 107.39, 42], ['Q200251', 'Kōchi-shi', 33.56, 133.53, 69], ['Q134093', 'Kōchi Prefecture', 33.56, 133.53, 95],
@@ -61,4 +61,19 @@ test('a town and its district, each spelt its own way', () => {
   const rows = [['Qtown', 'Jandairis', 36.3947, 36.6889, 15], ['Qdistrict', 'Jindires', 36.4143, 36.6971, 7]];
   assert.deepEqual(nearby([at('j', 'Jindayris', 36.395, 36.689)], rows).get('j'), ['Qtown', false]);
   assert.equal(nearby([at('j', 'Jindayris', 36.395, 36.689)], rows.map((r) => [...r.slice(0, 4), 7])).get('j'), undefined); // alike in every way: no telling
+});
+
+test('a suburb with its city\'s population, and a town listed twice', () => {
+  const p = (id, name, lat, lon, pop, links, cc = 'US') => ({ id, name, lat, lon, pop, links, cc, a1: '1' });
+  const { suburbs, twice } = borrowed([
+    p('c', 'Chattanooga', 35.0456, -85.3097, 181099, 86), p('e', 'East Chattanooga', 35.0654, -85.2491, 154024, 1),
+    p('r', 'Red Bank', 35.1123, -85.2941, 11769, 34), p('k', 'Cherthala', 9.6844, 76.3356, 45827, 27, 'IN'), p('s', 'Shertallai', 9.6860, 76.3400, 45474, 0, 'IN'),
+    p('7', 'Marseille 07', 43.2828, 5.3626, 35981, 10, 'FR'), p('6', 'Marseille 06', 43.2872, 5.3806, 43360, 1, 'FR'),
+  ]);
+  assert.deepEqual([...suburbs], [['e', 'c']]);
+  assert.deepEqual([...twice], [['s', 'k']]);
+});
+test('the same name, or the same and something more', () => {
+  for (const [a, b] of [['Esslingen', 'Esslingen am Neckar'], ['Hennef (Sieg)', 'Hennef'], ['Al Khafjī', 'Khafji']]) assert.ok(sameName(a, b), a);
+  for (const [a, b] of [['Licheng', 'Zengcheng District'], ['Narutochō-mitsuishi', 'Naruto'], ['Cẩm Phả Mines', 'Cẩm Phả']]) assert.ok(!sameName(a, b), a);
 });

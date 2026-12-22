@@ -161,10 +161,11 @@ const settlements = Object.keys(CALLED).flatMap((k) => table('settlements' + k))
 {
   const has = new Map(); // geonames id → what its items are called, in every language
   batches.forEach((_, k) => { for (const [g, i, l] of table(`labels-${String(k).padStart(2, '0')}`)) { const id = g.slice(1, -1); held.add(idOf(i)); (has.get(id) ?? has.set(id, new Set()).get(id)).add(fold(l.replace(/^"|"(@[\w-]+)?$/g, '').replace(/\s*[(,].*$/, ''))); } });
-  const wellKnown = (f) => known.has(f[0]) || +f[14] < 15000, called = (f) => +f[14] < 15000 || [f[1], f[2]].some((n) => has.get(f[0]).has(fold(n)));
+  const wellKnown = (f) => known.has(f[0]) || +f[14] < 1000 || (+f[14] < 15000 && heard.has(f[0])), called = (f) => +f[14] < 15000 || [f[1], f[2]].some((n) => has.get(f[0]).has(fold(n)));
+  const heard = new Set(table('sitelinks').map(([g]) => g.slice(1, -1))); // a small town's entry in four wikis or more is good enough
   const towns = readFileSync(RAW + 'geonames/cities500.txt', 'utf8').split('\n').map((l) => l.split('\t')).filter((f) => f[0]);
-  const lost = towns.filter((f) => !(has.has(f[0]) && wellKnown(f) && called(f))).map((f) => ({ id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '', lat: +f[4], lon: +f[5], cc: f[8], a1: f[10] }));
-  const found = nearby(lost, readRows(settlements)), left = lost.filter((p) => !found.get(p.id)?.[1]);
+  const lost = towns.filter((f) => !(has.has(f[0]) && wellKnown(f) && called(f))).map((f) => ({ id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '', lat: +f[4], lon: +f[5], cc: f[8], a1: f[10], small: has.has(f[0]) && +f[14] < 15000 })); // small: has an entry, if a poor one; only looked for close by
+  const found = nearby(lost, readRows(settlements)), left = lost.filter((p) => !found.get(p.id)?.[1] && !p.small);
   say(`${lost.length} places without an item, or with a doubtful one; near them, ${found.size} items of the same name, ${[...found.values()].filter((f) => !f[1]).length} of them nearly the same`);
 
   const ask = [...new Set([...left.map((p) => p.id), ...towns.filter((f) => +f[14] >= 5000).map((f) => f[0])].flatMap((id) => articles.get(id) ?? []))].sort();

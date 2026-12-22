@@ -187,6 +187,8 @@ export function choose(place, lang) {
     const rest = alts.filter((a) => !KANA.test(a[0]));
     if (rest.length || (wd && !KANA.test(wd))) alts = rest; else kana = [];
   }
+  // 洛门镇, "Luomen Town": without the word for town, if GeoNames knows it so (it is part of the name of 景德镇)
+  if (place.cc === 'CN' && !place.area && /^(zh|yue)/.test(tag)) { const bare = (n) => (n && /^.{2,}[乡鄉镇鎮]$/u.test(n) && alts.some((a) => a[0] === n.slice(0, -1)) ? n.slice(0, -1) : n); wd = bare(wd); title = bare(title); }
   const same = wd && alts.some((a) => fold(a[0]) === fold(wd)), preferred = alts.find((a) => a[1])?.[0];
   let name, src;
   if (fixed === null) return null; // looked into, and no name was found

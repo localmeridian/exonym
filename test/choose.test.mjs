@@ -73,3 +73,9 @@ test('names lent by the commune or province of the same name', () => {
   assert.equal(get('cv'), 'Бурса'); assert.equal(get('tl'), null); assert.equal(get('ml'), null); assert.equal(get('yue'), null);
   assert.equal(get('zh-Hans', ['zh']), '布尔萨');
 });
+
+test('a Chinese town without the word for town, where GeoNames knows it so', () => {
+  const zh = { tag: 'zh-Hans', from: ['zh'], gn: ['zh'] }, at = (label, ...alts) => choose({ name: 'X', cc: 'CN', links: 3, labels: { zh: label }, alts: alts.map((a) => ['zh', a, false, false]) }, zh).name;
+  assert.equal(at('洛门镇', '洛门', '洛门镇'), '洛门');
+  assert.equal(at('景德镇', '景德镇'), '景德镇');
+});
