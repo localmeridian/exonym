@@ -92,6 +92,27 @@ export function townsOf(places, itemsOf, rows) {
   }
   return found;
 }
+// What stands in or beside a town and is called after it. Not "beach", "bay" or "port": a town is often called that itself
+const SITE = /(?<![\p{L}\p{M}])(station|stop|halt|airport|airfield|abbey|priory|monastery|convent|cathedral|castle|schloss|palace|manor|house|hall|tower|fortress|citadel|camp|prison|circuit|racecourse|stadium|power plant|mine|museum|park|river|falls|battle|massacre)(?![\p{L}\p{M}])/giu;
+/** Is the entry about something in the town and not the town? Cluny Abbey, for Cluny; not Battle, for Battle. */
+export const isSite = (label, name) => { const own = fold(name); return [...(label ?? '').replace(/\s*[(,].*$/, '').matchAll(SITE)].some((m) => !own.includes(fold(m[0]))); };
+/**
+ * A town joined to its abbey, its castle, its station or the camp beside it (Cluny, Fossoli, Orchard), when it has an entry too:
+ * places: { id, name, lat, lon }; labelsOf(id): what the items it may be joined to are called in English; rows as above.
+ * → Map(id → the town's own entry): of the very same name, within 3 km, the best known.
+ */
+export function besideSite(places, labelsOf, rows) {
+  const grid = new Map(), cell = (lat, lon) => Math.floor(lat * 20) + ',' + Math.floor(lon * 20), found = new Map(), far = 3;
+  const lost = places.filter((p) => (labelsOf(p.id) ?? []).some((l) => isSite(l, p.name))); if (!lost.length) return found;
+  for (const r of rows) { const k = cell(r[2], r[3]), a = grid.get(k); if (a) a.push(r); else grid.set(k, [r]); }
+  for (const p of lost) {
+    const cos = Math.max(0.1, Math.cos(p.lat * Math.PI / 180)), wide = Math.ceil(far / 5.5 / cos); let best = null;
+    for (let i = -1; i <= 1; i++) for (let j = -wide; j <= wide; j++) for (const r of grid.get(cell(p.lat + i / 20, p.lon + j / 20)) ?? [])
+      if (whole(r[1]) === whole(p.name) && 111 * Math.hypot(r[2] - p.lat, (r[3] - p.lon) * cos) <= far && (!best || r[4] > best[4])) best = r;
+    if (best) found.set(p.id, best[0]);
+  }
+  return found;
+}
 /**
  * A village and the commune around it are two entries under one name, and the languages are shared out between them
  * (Cristești, Pillpinto). Every entry of the very same name within 8 km, the best known first: for the languages a place's own

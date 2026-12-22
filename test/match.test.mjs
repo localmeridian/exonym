@@ -1,7 +1,7 @@
 // Finding the Wikidata item a place belongs to, when nobody has linked them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { betterKnown, borrowed, isIsle, namesakes, nearby, sameName } from '../tools/nearby.mjs';
+import { besideSite, betterKnown, borrowed, isIsle, isSite, namesakes, nearby, sameName } from '../tools/nearby.mjs';
 import { addresses, article, sameAddress } from '../tools/titles.mjs';
 
 const rows = [['Q10389', 'Bandung', -6.92, 107.61, 114], ['Q571126', 'Bayannur', 40.74, 107.39, 42], ['Q200251', 'Kōchi-shi', 33.56, 133.53, 69], ['Q134093', 'Kōchi Prefecture', 33.56, 133.53, 95],
@@ -76,4 +76,14 @@ test('a suburb with its city\'s population, and a town listed twice', () => {
 test('the same name, or the same and something more', () => {
   for (const [a, b] of [['Esslingen', 'Esslingen am Neckar'], ['Hennef (Sieg)', 'Hennef'], ['Al Khafjī', 'Khafji']]) assert.ok(sameName(a, b), a);
   for (const [a, b] of [['Licheng', 'Zengcheng District'], ['Narutochō-mitsuishi', 'Naruto'], ['Cẩm Phả Mines', 'Cẩm Phả']]) assert.ok(!sameName(a, b), a);
+});
+
+test('a town is not its abbey, its station or the camp beside it', () => {
+  const rows = [['Q1', 'Cluny Abbey', 46.434, 4.659, 51], ['Q2', 'Cluny', 46.434, 4.66, 58], ['Q3', 'canton of Cluny', 46.43, 4.65, 13], ['Q4', 'Cluny', 46.6, 4.66, 90]];
+  const cluny = { id: '1', name: 'Cluny', lat: 46.43318, lon: 4.65845 }, found = (labels) => besideSite([cluny], () => labels, rows).get('1');
+  assert.equal(found(['Cluny Abbey']), 'Q2'); // beside it, not the one farther off
+  assert.equal(found(['Cluny']), undefined);
+  assert.equal(isSite('Battle', 'Battle'), false); assert.equal(isSite('Orchard MRT station', 'Orchard'), true);
+  assert.equal(isSite('Newcastle', 'Newcastle'), false); assert.equal(isSite('Sanur Beach', 'Sanur'), false);
+  assert.equal(isSite('Shankill (Castle ward)', 'Shankill'), false);
 });

@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 import { gunzipSync } from 'node:zlib';
 import { fold } from '../lib/text.js';
 import { addresses, article, sameAddress } from './titles.mjs';
-import { betterKnown, borrowed, isArea, isIsle, namesakes, nearby, readRows, sameName, townsOf } from './nearby.mjs';
+import { besideSite, betterKnown, borrowed, isArea, isIsle, namesakes, nearby, readRows, sameName, townsOf } from './nearby.mjs';
 
 const RAW = new URL('../raw/', import.meta.url).pathname;
 const rows = (f) => readFileSync(RAW + 'geonames/' + f, 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
@@ -167,6 +167,13 @@ export async function load(languages, corrections, log = () => {}) {
       p.titles = rest(p.titles, wide.titles); p.regionalLabels = rest(p.regionalLabels, wide.regionalLabels); p.links = Math.max(p.links, wide.links); p.native ??= wide.native; p.labels = rest(p.labels, wide.labels);
     }
     log(`${n} towns told from the district around them`);
+    // Joined to its abbey, its station or the camp beside it, when the town has an entry too: the town's names, and none of the other's
+    n = 0;
+    for (const [id, q] of besideSite([...places.values()].filter((p) => p.q && !corrections.item?.[p.id]), (id) => [places.get(id).labels?.en], settled)) {
+      const p = places.get(id); if (q === p.q || !items.has(q) || taken.has(q)) continue;
+      take(p, q, false); delete p.odd; taken.add(q); n++;
+    }
+    log(`${n} towns told from an abbey, a station or the like`);
     // Joined to an entry few have written about, when the one everybody knows is beside it under the same name: that one's names first
     let isles = 0; n = 0;
     const less = (own, more, ok = () => true) => ({ ...Object.fromEntries(Object.entries(more ?? {}).filter(([l, s]) => !p_.labels?.[l] && !p_.titles?.[l] && ok(s))), ...own }); let p_;

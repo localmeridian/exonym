@@ -1,6 +1,10 @@
 {
   "about": "Hand-kept changes laid over GeoNames and Wikidata, by GeoNames id. Each says why. Keep it short: fix the source when you can.",
   "names": {
+    "119208": {
+      "sl": null,
+      "why": "sl: Wikidata's label is Gom, a slip; the Slovenian gazetteer of exonyms has another name"
+    },
     "1882155": {
       "zh-Hans": "义顺",
       "zh-Hant": "義順",
@@ -1313,6 +1317,104 @@
       "zh-Hans": "大兴安岭",
       "zh-Hant": "大興安嶺",
       "why": "the labels add 地区, prefecture"
+    },
+    "1272059": {
+      "en": "Ellora",
+      "why": "en: the label is the caves"
+    },
+    "7302453": {
+      "en": "Vagator",
+      "why": "en: the label adds Beach"
+    },
+    "3430029": {
+      "en": "Perugorría",
+      "why": "en: Wikidata's label is a funeral home in another country"
+    },
+    "3431367": {
+      "de": null,
+      "why": "de: the label is the railway station"
+    },
+    "1261837": {
+      "fr": null,
+      "why": "fr: the label is the power plant"
+    },
+    "3014103": {
+      "ja": null,
+      "why": "ja: the label is the airfield"
+    },
+    "3078547": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh: the label is a camp"
+    },
+    "770751": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh: the label is a camp"
+    },
+    "5350057": {
+      "pt": null,
+      "why": "pt: the label is the training centre"
+    },
+    "2647297": {
+      "zh-Hans": "霍伊克",
+      "zh-Hant": "霍伊克",
+      "why": "zh: the article's title; the label reads the w, which is silent"
+    },
+    "2063042": {
+      "zh-Hant": "黑德蘭港",
+      "why": "zh-Hant: the label has a letter too many"
+    },
+    "2933965": {
+      "zh-Hans": "埃伯斯巴赫",
+      "zh-Hant": "埃伯斯巴赫",
+      "why": "zh: the label adds the state, Saxony"
+    },
+    "3398050": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh: the label is the name of another town, São Bento do Sul"
+    },
+    "251280": {
+      "hu": "Zákinthosz",
+      "why": "hu: the label puts the accent on the wrong letter; the article on the island has it right"
+    },
+    "362041": {
+      "af": null,
+      "hi": null,
+      "is": null,
+      "ko": null,
+      "la": null,
+      "lv": null,
+      "ne": null,
+      "oc": null,
+      "yue": null,
+      "de": "Abu Simbel",
+      "eo": "Abu Simbel",
+      "he": "אבו סימבל",
+      "hu": "Abu Szimbel",
+      "ja": "アブ・シンベル",
+      "sv": "Abu Simbel",
+      "sw": "Abu Simbel",
+      "ta": "அபு சிம்பெல்",
+      "uk": "Абу-Сімбел",
+      "zh-Hans": "阿布辛贝",
+      "zh-Hant": "阿布辛貝",
+      "why": "the labels are the temples'; these are from the village's own entry, Q6655437"
+    },
+    "1257479": {
+      "ha": null,
+      "he": null,
+      "hu": null,
+      "kn": null,
+      "ne": null,
+      "sa": null,
+      "en": "Sanchi",
+      "gu": "સાંચી",
+      "hi": "साँची",
+      "it": "Sanchi",
+      "mr": "सांची",
+      "why": "the labels are the stupa's; these are from the town's own entry, Q16899727"
     }
   },
   "item": {
@@ -1398,7 +1500,39 @@
     "289847": "Q310786",
     "12326384": "Q312095",
     "3397941": "Q2021022",
-    "1180983": "Q4518335"
+    "1180983": "Q4518335",
+    "3089658": "Q7342",
+    "656913": "Q207753",
+    "958273": "Q7594032",
+    "1788396": "Q14419133",
+    "7481843": "none",
+    "7289746": "none",
+    "4945289": "Q12064016",
+    "4929314": "none",
+    "4949152": "none",
+    "4946402": "none",
+    "4939417": "none",
+    "4930258": "none",
+    "8949344": "Q528312",
+    "8949986": "none",
+    "7506720": "none",
+    "557657": "Q221858",
+    "613964": "Q12871430",
+    "3451059": "Q65305970",
+    "932341": "none",
+    "3825094": "none",
+    "2238832": "Q10355488",
+    "1637823": "none",
+    "527697": "Q19669370",
+    "3048986": "none",
+    "1259494": "Q87206525",
+    "1274613": "none",
+    "535885": "Q19638887",
+    "39271": "Q16902056",
+    "2736791": "Q1024273",
+    "3700802": "none",
+    "5793348": "Q1515877",
+    "2704620": "Q492575"
   },
   "drop": {
     "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso.",
@@ -1601,6 +1735,9 @@
     ],
     "5128581": [
       "Q223308"
+    ],
+    "3089658": [
+      "Q7341"
     ]
   },
   "once": {

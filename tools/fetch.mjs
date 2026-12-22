@@ -16,7 +16,7 @@ import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { betterKnown, namesakes, nearby, readRows, townsOf } from './nearby.mjs';
+import { besideSite, betterKnown, namesakes, nearby, readRows, townsOf } from './nearby.mjs';
 import { addresses, sameAddress, worthTitles } from './titles.mjs';
 import { fold } from '../lib/text.js';
 
@@ -172,6 +172,9 @@ const settlements = Object.keys(CALLED).flatMap((k) => table('settlements' + k))
   say(`${ask.length} addresses of articles GeoNames links to`);
   const items = new Set([...found.values()].map((f) => f[0]));
   for (const q of townsOf(towns.map((f) => ({ id: f[0], name: f[1], lat: +f[4], lon: +f[5], cc: f[8], a1: f[10] })), (id) => joined.get(id), readRows(settlements)).values()) items.add(q);
+  // the town's own entry, where its abbey or station is what GeoNames leads to
+  const english = new Map(); for (const [g, , l] of batches.flatMap((_, k) => table(`labels-${String(k).padStart(2, '0')}`))) if (/"@en$/.test(l)) { const id = g.slice(1, -1); (english.get(id) ?? english.set(id, []).get(id)).push(l.slice(1, -4)); }
+  for (const q of besideSite(towns.map((f) => ({ id: f[0], name: f[1], lat: +f[4], lon: +f[5] })), (id) => english.get(id), readRows(settlements)).values()) items.add(q);
   // whoever has a better known namesake beside it: the town for its centre, the island for its town
   const count = new Map([...table('sitelinks'), ...extra.filter((f) => /^linked-facts-/.test(f)).flatMap(table).map(([i, n]) => [0, i, n.replace(/^"|".*$/g, '')])].map(([, i, n]) => [idOf(i), +n]));
   const better = betterKnown(towns.map((f) => ({ id: f[0], name: f[1], ascii: f[2], lat: +f[4], lon: +f[5] })), (id) => Math.max(0, ...[...joined.get(id) ?? []].map((q) => count.get(q) ?? 0)), readRows(settlements), readRows(islands));

@@ -1,7 +1,7 @@
 // Cleaning a source's label down to the name: what goes, and what only looks as if it should.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { choose, clean } from '../tools/choose.mjs';
+import { choose, clean, hant } from '../tools/choose.mjs';
 
 const say = (tag, label, name = 'X', cc = 'XX', more = {}) => clean(label, tag, tag, { name, cc, labels: { en: name }, ...more });
 
@@ -78,4 +78,12 @@ test('a Chinese town without the word for town, where GeoNames knows it so', () 
   const zh = { tag: 'zh-Hans', from: ['zh'], gn: ['zh'] }, at = (label, ...alts) => choose({ name: 'X', cc: 'CN', links: 3, labels: { zh: label }, alts: alts.map((a) => ['zh', a, false, false]) }, zh).name;
   assert.equal(at('洛门镇', '洛门', '洛门镇'), '洛门');
   assert.equal(at('景德镇', '景德镇'), '景德镇');
+});
+
+test('Traditional Chinese: a name keeps its plain letters, and simplified ones are turned', () => {
+  for (const [from, code, cc, to] of [
+    ['巴拉瓜里', 'zh', 'PY', '巴拉瓜里'], ['巴拉瓜裏', 'zh-hk', 'PY', '巴拉瓜里'], ['平托', 'zh-cn', 'BR', '平托'], ['尚布雷', 'zh', 'BR', '尚布雷'], ['里奥夸尔托', 'zh', 'AR', '里奧夸爾托'],
+    ['弗兰肯塔尔', 'zh-hant', 'DE', '弗蘭肯塔爾'], ['卡爾萨多', 'zh-tw', 'BR', '卡爾薩多'], ['乌斯怀亚', 'zh-hant', 'AR', '烏斯懷亞'], ['冲繩移住地', 'zh', 'BO', '沖繩移住地'], ['黎巴嫩峯', 'zh-hant', 'US', '黎巴嫩峰'],
+    ['松江', 'zh', 'CN', '松江'], ['布尔津', 'zh', 'CN', '布爾津'], ['裏海城', 'zh-tw', 'IR', '裏海城'], ['臺北', 'zh-tw', 'TW', '臺北'], ['台中', 'zh-tw', 'TW', '台中'], ['沙埔裏', 'zh-hk', 'HK', '沙埔裏'], ['勐海', 'zh-hant', 'CN', '勐海'], ['靈巖', 'zh-hant', 'KR', '靈巖'], ['騰衝', 'zh-hant', 'CN', '騰衝'], ['澱山湖鎮', 'zh-hant', 'CN', '澱山湖鎮'], ['道裏區', 'zh-hant', 'CN', '道里區'],
+  ]) assert.equal(hant(from, code, cc), to);
 });

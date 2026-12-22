@@ -6,7 +6,7 @@ Exonym is a list of 226,000 of the world's towns and cities, in 231 languages, t
 
 [![New Orleans in the atlas, with lines running out to what a dozen other languages call it](docs/atlas.jpg)](https://localmeridian.github.io/exonym/)
 
-The picture is the **atlas**, a globe where every place is written the way its own people write it. Choose one, and what everyone else calls it grows out of it, a word at a time, the most spoken languages first, or only the languages you choose. Each name says how it was made: by the sound (Нью-Йорк), by the meaning (*New* York → *Nueva* York), or as another name altogether (Wien, Vindobona). A small loudspeaker says it aloud, with the voices your own device has.
+The picture is the **atlas**, a globe where every place is written the way its own people write it. Choose one, and what everyone else calls it grows out of it, a word at a time, the most spoken languages first, or only the languages you choose. Each name says how it was made: by the sound (Нью-Йорк), by the meaning (*New* York → *Nueva* York), or as another name altogether (Wien, Vindobona).
 
 ## Use it
 
@@ -86,6 +86,8 @@ Local names come from every language official or native to a place, equally. Whe
 The names come from GeoNames and Wikidata, chosen by rules, and both have mistakes in them. So Exonym keeps a list of its own doubts: names where the two sources disagree, two towns sharing one name in a language, a name that sounds like no other. It ranks them by how many people would meet them. An **audit** takes the top of that list, looks each one up, and records what it found and on what evidence. Later rounds carry on from there, and corrections survive every rebuild.
 
 An audit is work that a person or an AI can do, an hour here and there: [AUDIT.md](AUDIT.md) is written for either. If you only want to fix the name of your own town, [open an issue](https://github.com/localmeridian/exonym/issues), or better, correct it in [Wikidata](https://www.wikidata.org/) or [GeoNames](https://www.geonames.org/), where everyone gains by it.
+
+How well does that work? In December 2026 we drew 300 names at random from those that differ from the local spelling: 264 were right, 35 were a poor spelling or said a word too much, and one was wrong. Against the lists of national naming bodies, Exonym agrees more often than GeoNames or Wikidata do. The judges were AI models, and some languages have no list to compare with. The figures, the method and what it doesn't show are in [docs/ACCURACY.md](docs/ACCURACY.md).
 
 ## Other projects
 
