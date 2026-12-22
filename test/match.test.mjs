@@ -26,3 +26,11 @@ test('an article’s address, however GeoNames wrote it', () => {
   assert.equal(sameAddress('<https://en.wikipedia.org/wiki/A_%28b%29>'), sameAddress(addresses('https://en.wikipedia.org/wiki/A_(b)')[0]));
   assert.deepEqual(article('<https://ja.wikipedia.org/wiki/%E9%AB%98%E7%9F%A5%E5%B8%82>'), ['ja', '高知市']);
 });
+
+test('a place spelt otherwise is found by its sound, if nothing else close by sounds like it', () => {
+  const near = (...names) => names.map(([q, n, lat = 11, lon = 77]) => [q, n, lat, lon, 2]), who = (name, rows) => nearby([at('p', name, 11, 77)], rows).get('p')?.[0];
+  assert.equal(who('Velampālaiyam', near(['Q1', 'Velampalayam'], ['Q2', 'Tiruppur'])), 'Q1');
+  assert.equal(who('Velampālaiyam', near(['Q1', 'Velampalayam', 11.1])), undefined, 'too far');
+  assert.equal(who('Velampālaiyam', near(['Q1', 'Velampalayam'], ['Q2', 'Velampalaiyem'])), undefined, 'which of the two?');
+  assert.equal(who('Sector 12 Rohini', near(['Q1', 'Sektor 21 Rohini'])), undefined, 'another number');
+});

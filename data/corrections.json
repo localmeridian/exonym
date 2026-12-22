@@ -1,159 +1,305 @@
 {
   "about": "Hand-kept changes laid over GeoNames and Wikidata, by GeoNames id. Each says why. Keep it short: fix the source when you can.",
   "names": {
+    "58933": {
+      "bn": "গারোওয়ে",
+      "why": "bn: GeoNames has this; the label on Wikidata is cut short"
+    },
+    "92615": {
+      "tr": null,
+      "why": "tr: This is the name of Ranya, another place"
+    },
+    "98227": {
+      "bo": null,
+      "why": "bo: A sentence, not a name"
+    },
     "106281": {
       "hi": "हैल",
-      "why": "Audit 2026-12-22."
+      "why": "hi: The other source has the right name; the one given is \"Hail City\""
     },
     "116402": {
       "bn": null,
-      "why": "Audit 2026-12-22."
+      "why": "bn: This is Sibu in Malaysia"
     },
     "118367": {
       "ga": null,
       "nl": null,
       "pt": null,
-      "why": "Audit 2026-12-22."
+      "why": "ga: This is the name of Shahrīār, a different place nearby · nl: This is the name of Shahrīār, a different place nearby · pt: This is the name of Shahrīār, a different place nearby"
     },
     "120292": {
       "ja": null,
-      "why": "Audit 2026-12-22."
+      "why": "ja: This is Tehran Province"
     },
     "131691": {
       "fa": "هشتگرد",
-      "why": "Audit 2026-12-22."
+      "why": "fa: The name given is that of Mehestan; هشتگرد is in the other source"
+    },
+    "147610": {
+      "gu": null,
+      "why": "gu: This is the name of Odisha, India"
     },
     "169389": {
       "sl": "Idlib",
-      "why": "Audit 2026-12-22."
+      "why": "sl: The name given is that of Aleppo; Idlib is in the other source"
     },
     "170017": {
       "gsw": null,
       "why": "Regional check 2026-12-21, gsw: an ancient name."
     },
+    "170652": {
+      "bg": null,
+      "why": "bg: This is the name of Quneitra"
+    },
+    "188025": {
+      "de": null,
+      "why": "de: This is the name of Singapore, another place"
+    },
     "192126": {
       "ar": null,
       "fa": null,
-      "why": "Audit 2026-12-22."
+      "why": "ar: This is the Kikuyu people · fa: This is the Kikuyu people"
     },
     "202905": {
       "fr": "Gisenyi",
-      "why": "Audit 2026-12-22."
+      "why": "fr: The other source has the right name; the one given is a description, \"the town of Rubavu\""
+    },
+    "203104": {
+      "hi": "ब्यूम्बा",
+      "why": "hi: GeoNames has this; the label on Wikidata is Byumba Hospital"
     },
     "209228": {
       "hi": null,
-      "why": "Audit 2026-12-22."
+      "ky": "Мбужи-Майи",
+      "why": "hi: The name given is that of Gandajika, another town · ky: GeoNames has this; the label on Wikidata is its name before 1966, Bakwanga"
     },
     "214481": {
       "hi": "कनांगा",
-      "why": "Audit 2026-12-22."
+      "why": "hi: The name given is that of Mwene-Ditu, another city; GeoNames has कनांगा"
+    },
+    "215771": {
+      "gu": null,
+      "why": "gu: This is the name of Birni N'Konni"
     },
     "215976": {
       "hi": null,
-      "why": "Audit 2026-12-22."
+      "why": "hi: This is Kananga, another city"
     },
     "216449": {
       "hi": null,
-      "why": "Audit 2026-12-22."
+      "why": "hi: This is Ilebo, another town"
+    },
+    "241450": {
+      "th": null,
+      "why": "th: This is the name of Porto-Novo, Benin"
     },
     "250420": {
       "ar": "عنجرة",
-      "why": "Audit 2026-12-22."
+      "why": "ar: The name given is that of ‘Ajlūn; عنجرة is in the other source"
     },
     "285839": {
       "th": null,
-      "why": "Audit 2026-12-22."
+      "why": "th: A misspelling with a Latin letter in it"
+    },
+    "293057": {
+      "da": null,
+      "why": "da: This is the name of Nakskov, Denmark, another place"
+    },
+    "301975": {
+      "kk": null,
+      "why": "kk: This is the name of Birecik, another place"
     },
     "308988": {
       "en": "Karşıyaka",
-      "why": "Audit 2026-12-22."
+      "why": "en: \"Karşıyaka district\" is a description"
     },
     "309647": {
       "hi": "अग्री",
-      "why": "Audit 2026-12-22."
+      "why": "hi: The other source has the right name; the one given is not this city"
     },
     "311665": {
       "bn": "ইগদির",
-      "why": "Audit 2026-12-22."
+      "why": "bn: This is in the other source"
+    },
+    "338998": {
+      "si": "ඩිලා",
+      "why": "si: The same without the words for what or where it is"
+    },
+    "353802": {
+      "he": null,
+      "why": "he: Like none of its names"
+    },
+    "363417": {
+      "he": null,
+      "why": "he: Like none of its names"
+    },
+    "423327": {
+      "th": null,
+      "why": "th: Not this province"
     },
     "463829": {
       "fr": "Zelenograd",
-      "why": "Audit 2026-12-22."
+      "why": "fr: The other source has the right name; the one given is \"administrative district of Zelenograd\""
     },
     "472757": {
       "my": null,
-      "why": "Audit 2026-12-22."
+      "why": "my: This is the old name, Stalingrad"
     },
     "472942": {
       "it": null,
-      "why": "Audit 2026-12-22."
+      "why": "it: This is the name of Gumrak, a different place nearby"
     },
     "493316": {
       "ja": null,
-      "why": "Audit 2026-12-22."
+      "why": "ja: This is the name of Saint Petersburg, a different place nearby"
+    },
+    "531098": {
+      "ar": null,
+      "why": "ar: Not a place but a person's name"
+    },
+    "566751": {
+      "he": null,
+      "why": "he: Its name before 1918"
+    },
+    "572665": {
+      "ja": null,
+      "why": "ja: This is the name of the province around it, Nizhny Novgorod"
+    },
+    "585225": {
+      "ky": null,
+      "why": "ky: This is the name of Khachmaz, another place"
     },
     "614890": {
       "ru": null,
-      "why": "Audit 2026-12-22."
+      "why": "ru: This is the name of Dmanisi, a different place nearby"
     },
     "664910": {
       "ga": null,
-      "why": "Audit 2026-12-22."
+      "why": "ga: This is the name of Târgu Jiu, a different place nearby"
     },
     "704402": {
       "de": "Teple",
       "ru": "Тёплое",
-      "why": "Audit 2026-12-22."
+      "why": "de: The name given is that of Sorokyne; Teple is in the other source · ru: The name given is that of Sorokyne; Тёплое is in the other source"
     },
     "709930": {
+      "lo": null,
       "my": "ဒနီပရို",
-      "why": "Audit 2026-12-22."
+      "why": "my: The label is not a name; this is in the other source · lo: The words \"delivery date\""
     },
     "709993": {
       "es": null,
       "zh-Hans": null,
       "zh-Hant": null,
-      "why": "Audit 2026-12-22."
+      "why": "es: This is the name of Dmytrivka, a different place nearby · zh-Hans: This is the name of Dmytrivka, a different place nearby · zh-Hant: This is the name of Dmytrivka, a different place nearby"
+    },
+    "711134": {
+      "ko": null,
+      "why": "ko: The word amber: the town is named for it, but not called it"
     },
     "712165": {
       "yi": null,
       "why": "Regional check 2026-12-21, yi: a mocking nickname."
     },
+    "725993": {
+      "hi": "वेलिको टर्नोवो",
+      "why": "hi: GeoNames has this; the label on Wikidata is garbled"
+    },
     "733941": {
       "bg": null,
-      "why": "Audit 2026-12-22."
+      "why": "bg: This is the name of Thérmi, a different place nearby"
     },
     "734256": {
       "ja": null,
-      "why": "Audit 2026-12-22."
+      "why": "ja: This is the name of Aigínio, a different place nearby"
+    },
+    "735521": {
+      "tr": null,
+      "why": "tr: This is the name of Kozani, another place"
     },
     "737071": {
       "ar": null,
-      "why": "Audit 2026-12-22."
+      "why": "ar: A translation, \"olive cape\", not a name in use"
+    },
+    "741240": {
+      "te": null,
+      "why": "te: The English word \"of\" translated"
+    },
+    "743165": {
+      "th": null,
+      "why": "th: This is the name of Manafwa, Uganda"
     },
     "745028": {
       "fur": null,
       "why": "Regional check 2026-12-21, fur: the province."
     },
+    "749780": {
+      "ps": "چناق قلعه",
+      "why": "ps: GeoNames has this; the label on Wikidata is the Dardanelles strait"
+    },
+    "750735": {
+      "hy": null,
+      "why": "hy: Its former name, Şarlı"
+    },
     "783263": {
       "es": "Elbasan",
-      "why": "Audit 2026-12-22."
+      "why": "es: The other source has the right name; the one given is \"District of Elbasan\""
+    },
+    "830695": {
+      "el": null,
+      "why": "el: This is the name of Pohjois-Savo"
+    },
+    "862974": {
+      "pt": null,
+      "why": "pt: This is the name of Glarus, Switzerland"
+    },
+    "863838": {
+      "th": null,
+      "why": "th: Not this municipality"
+    },
+    "863841": {
+      "bg": null,
+      "why": "bg: Not this municipality"
+    },
+    "879431": {
+      "he": null,
+      "why": "he: This is the name of the national park"
+    },
+    "886119": {
+      "cs": null,
+      "why": "cs: This is the name of Gweru, its city"
+    },
+    "933044": {
+      "tg": null,
+      "why": "tg: One of the two names is wrong"
+    },
+    "981827": {
+      "si": null,
+      "why": "si: Only its first word"
     },
     "1127768": {
       "es": "Aibak",
-      "why": "Audit 2026-12-22."
+      "why": "es: The other source has the right name; the one given is that of the province, Samangan"
+    },
+    "1142170": {
+      "ur": "فیض آباد",
+      "why": "ur: GeoNames has this; the label on Wikidata is not this city"
+    },
+    "1168718": {
+      "si": "ඔකාරා",
+      "why": "si: The same without the words for what or where it is"
     },
     "1177654": {
       "th": null,
-      "why": "Audit 2026-12-22."
+      "why": "th: This is Ahmedabad in India"
     },
     "1185056": {
       "ur": "ایبٹ آباد",
-      "why": "Audit 2026-12-22."
+      "why": "ur: The name given is that of Mansehra, another town"
     },
     "1214369": {
       "ar": null,
-      "why": "Audit 2026-12-22."
+      "why": "ar: This is Padang, another city"
     },
     "1215502": {
       "ceb": null,
@@ -161,44 +307,105 @@
     },
     "1216187": {
       "ne": null,
-      "why": "Audit 2026-12-22."
+      "why": "ne: \"Historic centre of Shahrisabz\", the World Heritage Site"
+    },
+    "1249978": {
+      "bn": null,
+      "why": "bn: This is the name of České Budějovice"
+    },
+    "1252840": {
+      "he": "ווקה",
+      "why": "he: The same without the words for what or where it is"
+    },
+    "1255630": {
+      "pt": null,
+      "why": "pt: This is the name of Darwha, another place"
+    },
+    "1263968": {
+      "pa": "ਮਨਾਲੀ",
+      "why": "pa: The same without the words for what or where it is"
+    },
+    "1268381": {
+      "he": null,
+      "why": "he: This is the name of Humenné, Slovakia, another place"
     },
     "1269317": {
       "en": "Jamnagar",
-      "why": "Audit 2026-12-22."
+      "why": "en: The other source has the right name; the one given is that of Navanagar in Bagalkot, Karnataka"
+    },
+    "1270927": {
+      "or": null,
+      "why": "or: The Lok Sabha constituency of Gorakhpur"
     },
     "1275971": {
       "ur": "بھلائی",
-      "why": "Audit 2026-12-22."
+      "why": "ur: The other source has the right name; the one given is misspelt"
     },
     "1278149": {
       "gom": null,
       "why": "Regional check 2026-12-21, gom: Ajanta."
     },
+    "1278553": {
+      "he": null,
+      "why": "he: Like none of its names"
+    },
+    "1279396": {
+      "en": "Mount Abu",
+      "why": "en: GeoNames has this; the label on Wikidata (Aburaj) matches none of its names in Hindi, Russian, French or German, which are all Mount Abu"
+    },
+    "1281985": {
+      "gu": null,
+      "why": "gu: This is the name of Abkhazia"
+    },
     "1290596": {
       "hi": null,
-      "why": "Audit 2026-12-22."
+      "why": "hi: Not a name of Taungoo"
     },
     "1295765": {
       "ur": null,
-      "why": "Audit 2026-12-22."
+      "why": "ur: Misspelt"
+    },
+    "1298987": {
+      "he": null,
+      "sr": null,
+      "why": "sr: This is the name of Yangon, another place · he: A person's name"
     },
     "1308318": {
       "bn": null,
-      "why": "Audit 2026-12-22."
+      "why": "bn: Not a name of Muse"
+    },
+    "1520172": {
+      "bn": "পেট্রোপাভল",
+      "why": "bn: GeoNames has this; the label on Wikidata is cut short"
     },
     "1565022": {
       "ja": "トゥーザウモット",
       "zh-Hans": "土龙木",
-      "why": "Audit 2026-12-22."
+      "why": "ja: The other source has the right name; the one given is that of a ward, Phú Cường · zh-Hans: The other source has the right name; the one given is that of another place; 土龙木 is the usual name"
+    },
+    "1566166": {
+      "bg": null,
+      "why": "bg: This is the name of Vinh, another place"
+    },
+    "1567681": {
+      "th": null,
+      "why": "th: This is the name of Lạng Sơn"
     },
     "1568510": {
       "ja": "ラックザー",
-      "why": "Audit 2026-12-22."
+      "why": "ja: The other source has the right name; the one given is that of a ward, Vĩnh Bảo"
+    },
+    "1607000": {
+      "km": null,
+      "why": "km: Two names of another province"
+    },
+    "1628926": {
+      "th": null,
+      "why": "th: This is the name of Ko Samet, Thailand, another place"
     },
     "1633375": {
       "ar": null,
-      "why": "Audit 2026-12-22."
+      "why": "ar: This is the name of Padang, a different place nearby"
     },
     "1649378": {
       "chr": null,
@@ -206,70 +413,107 @@
     },
     "1651531": {
       "ar": "أمبون",
-      "why": "Audit 2026-12-22."
+      "why": "ar: The other source has the right name; the one given is \"Ambon Island\""
     },
     "1697459": {
       "id": null,
       "ms": null,
-      "why": "Audit 2026-12-22."
+      "why": "id: This is the name of Jordan, a different place nearby · ms: This is the name of Jordan, a different place nearby"
     },
     "1704703": {
       "bn": null,
-      "why": "Audit 2026-12-22."
+      "why": "bn: Not a name of Mabalacat"
     },
     "1713022": {
       "bn": null,
-      "why": "Audit 2026-12-22."
+      "why": "bn: This is Mabalacat, another city"
     },
     "1716771": {
       "id": "Cotabato",
-      "why": "Audit 2026-12-22."
+      "why": "id: The other source has the right name; the one given is not the city"
+    },
+    "1720402": {
+      "th": null,
+      "why": "th: This is the name of the island, Samar"
     },
     "1721080": {
       "id": null,
-      "why": "Audit 2026-12-22."
+      "why": "id: Not a name in use for it"
+    },
+    "1732869": {
+      "ms": "Muar",
+      "why": "Bandar Maharani is its formal name; Malay usage, like every other language, is Muar."
     },
     "1734639": {
       "fr": null,
       "id": null,
+      "it": null,
       "ja": null,
-      "why": "Audit 2026-12-22."
+      "pl": null,
+      "vi": null,
+      "why": "fr: This is the name of Ipoh, a different place nearby · id: This is the name of Ipoh, a different place nearby · it: This is the name of Ipoh, the city around it, another place · ja: This is the name of Ipoh, a different place nearby · pl: This is the name of Ipoh, the city around it, another place · vi: This is the name of Ipoh, the city around it, another place"
     },
     "1735902": {
       "bn": null,
-      "why": "Audit 2026-12-22."
+      "why": "bn: Not a name of Sibu"
+    },
+    "1771304": {
+      "ko": null,
+      "why": "ko: This is the name of Cheras"
+    },
+    "1787824": {
+      "id": null,
+      "pl": null,
+      "pt": null,
+      "why": "id: This is the name of Xuzhou, the city around it, another place · pl: This is the name of Xuzhou, the city around it, another place · pt: This is the name of Xuzhou, the city around it, another place"
     },
     "1790442": {
       "ar": null,
-      "why": "Audit 2026-12-22."
+      "why": "ar: This is Kibeho in Rwanda"
+    },
+    "1790630": {
+      "pt": "Xian",
+      "why": "pt: The title of its article; the label Xiam is hardly used"
     },
     "1790645": {
       "ha": null,
-      "why": "Audit 2026-12-22."
+      "why": "ha: Åmøy is an island in Norway"
     },
     "1791636": {
       "ar": null,
-      "why": "Audit 2026-12-22."
+      "why": "ar: The name given is Yan'an's or Yinan's, not Weinan's"
     },
     "1801180": {
       "pt": null,
-      "why": "Audit 2026-12-22."
+      "why": "pt: Chaozhou is another city of Guangdong"
+    },
+    "1802788": {
+      "ar": null,
+      "why": "ar: This is the name of Yiyang"
     },
     "1813253": {
       "pt": "Lijiang",
-      "why": "Audit 2026-12-22."
+      "why": "pt: The label is that of the old town"
     },
     "1816373": {
       "ko": "비제",
-      "why": "Audit 2026-12-22."
+      "why": "ko: The other source has the right name; the one given is \"Bijie district\""
     },
     "1816440": {
       "kn": null,
-      "why": "Audit 2026-12-22."
+      "why": "kn: Not a name of Bengbu"
     },
     "1816670": {
       "szl": "Bejdżing",
       "why": "Regional check 2026-12-21, szl: the title is the article on pinyin."
+    },
+    "1821940": {
+      "lt": null,
+      "why": "lt: This is the name of Puttalam, Sri Lanka, another place"
+    },
+    "1821993": {
+      "ar": "سفاي ريينج",
+      "why": "ar: GeoNames has this; the label on Wikidata is Tây Ninh, Vietnam"
     },
     "1838524": {
       "ary": null,
@@ -277,7 +521,15 @@
     },
     "1841811": {
       "ja": "光州",
-      "why": "Audit 2026-12-22."
+      "why": "ja: 光州広域市 is the full title of the city; 広域 alone is half of it"
+    },
+    "1842859": {
+      "he": "גוצ'אנג",
+      "why": "he: The same without the words for what or where it is"
+    },
+    "1848055": {
+      "bg": null,
+      "why": "bg: A part of the town, Yunoshima"
     },
     "1850147": {
       "ja": "東京",
@@ -289,59 +541,166 @@
     },
     "1856881": {
       "ja": "水海道",
-      "why": "Audit 2026-12-22."
+      "why": "ja: 常総 is the city made in 2006 when 水海道 joined 石下; this place is 水海道"
+    },
+    "1861835": {
+      "bn": null,
+      "why": "bn: This is the name of Brisbane"
+    },
+    "1865694": {
+      "ne": null,
+      "why": "ne: A description"
     },
     "1884367": {
       "zh-Hans": "武吉班让",
-      "why": "Audit 2026-12-22."
+      "why": "zh-Hans: The other source has the right name; the one given is that of the parliamentary constituency"
     },
-    "1886760": {
-      "tr": null,
-      "why": "Audit 2026-12-22."
+    "1894385": {
+      "pt": null,
+      "why": "pt: Misread: Le for Ie"
+    },
+    "1915288": {
+      "ar": null,
+      "why": "ar: This is the name of Maoming, the city around it, another place"
+    },
+    "2028462": {
+      "si": null,
+      "why": "si: This is the name of Ufa, Russia, another place"
+    },
+    "2058645": {
+      "ha": null,
+      "si": null,
+      "why": "si, ha: This is the name of South Australia"
+    },
+    "2075056": {
+      "it": null,
+      "why": "it: This is the name of Rostrevor, another place"
+    },
+    "2110437": {
+      "pt": null,
+      "why": "pt: This is the name of the country"
     },
     "2111425": {
       "es": "Hitachiōmiya",
-      "why": "Audit 2026-12-22."
+      "why": "es: The label has lost its last letter"
     },
     "2112539": {
       "ar": "إيواكي",
-      "why": "Audit 2026-12-22."
+      "why": "ar: Misspelt"
+    },
+    "2129211": {
+      "he": null,
+      "why": "he: This is the name of its air base"
+    },
+    "2168459": {
+      "ru": null,
+      "why": "ru: This is the name of Picton, another place"
+    },
+    "2174041": {
+      "ru": null,
+      "why": "ru: This is the name of Leeton, another place"
+    },
+    "2194371": {
+      "ky": null,
+      "why": "ky: This is the name of Eastern"
+    },
+    "2221788": {
+      "te": null,
+      "why": "te: This says north-west"
     },
     "2224827": {
       "hi": "नगाउंडेरे",
-      "why": "Audit 2026-12-22."
+      "why": "hi: The other source has the right name; the one given is that of Gondia in India"
+    },
+    "2236967": {
+      "ja": null,
+      "why": "ja: Its name before 1975"
     },
     "2253354": {
       "rue": null,
       "why": "Regional check 2026-12-21, rue: Senegal."
     },
+    "2269142": {
+      "ca": null,
+      "eu": null,
+      "sv": null,
+      "why": "ca: This is the name of Sintra, the municipality around it, another place · eu: This is the name of Sintra, the municipality around it, another place · sv: This is the name of Sintra, the municipality around it, another place"
+    },
     "2284647": {
       "bn": "ম্যান",
-      "why": "Audit 2026-12-22."
+      "why": "bn: The other source has the right name; the one given is that of Slavonski Brod"
+    },
+    "2289887": {
+      "si": "ඩිවෝ",
+      "why": "si: The same without the words for what or where it is"
     },
     "2290486": {
       "bn": "দালোয়া",
-      "why": "Audit 2026-12-22."
+      "why": "bn: The other source has the right name; the one given is that of another place"
     },
     "2313002": {
       "bn": "মাতাদি",
-      "why": "Audit 2026-12-22."
+      "why": "bn: The other source has the right name; the one given is that of Caripito in Venezuela"
+    },
+    "2316702": {
+      "kn": null,
+      "why": "kn: This is the name of Bolobo"
     },
     "2335204": {
       "ja": "カノ",
-      "why": "Audit 2026-12-22."
+      "why": "ja: The other source has the right name; the one given is the Japanese surname and place Kano, not the Nigerian city"
+    },
+    "2352776": {
+      "th": null,
+      "why": "th: This is the name of the Chatham Islands"
+    },
+    "2361177": {
+      "ja": "ジボ",
+      "why": "ja: GeoNames has this; the label on Wikidata is Djibo Airport"
+    },
+    "2367164": {
+      "hi": "दापाओंग",
+      "why": "hi: GeoNames has this; the label on Wikidata is something else (Durham Town)"
+    },
+    "2386012": {
+      "bn": "কাগা-বান্ডোরো",
+      "why": "bn: GeoNames has this; the label on Wikidata is Mysore, India"
     },
     "2395915": {
       "hi": "अबोमय",
-      "why": "Audit 2026-12-22."
+      "why": "hi: The label is that of the royal palaces"
+    },
+    "2455216": {
+      "ta": null,
+      "why": "ta: A description, with a stray letter"
+    },
+    "2455290": {
+      "bn": "কিডাল",
+      "why": "bn: GeoNames has this; the label on Wikidata is Maydanshahr, Afghanistan"
     },
     "2464470": {
       "xal": null,
       "why": "Regional check 2026-12-21, xal: Tunisia."
     },
+    "2476027": {
+      "lv": null,
+      "why": "lv: This is the name of Tébessa"
+    },
+    "2479536": {
+      "he": null,
+      "why": "he: Its French name before 1962"
+    },
+    "2485618": {
+      "he": null,
+      "why": "he: This is the name of Algeria"
+    },
+    "2508287": {
+      "si": "අයින් බෙයිදා",
+      "why": "si: The same without the words for what or where it is"
+    },
     "2512989": {
       "ar": "بالما",
-      "why": "Audit 2026-12-22."
+      "why": "ar: The name given is that of the island, Majorca"
     },
     "2516326": {
       "sa": null,
@@ -353,259 +712,607 @@
     },
     "2548885": {
       "ne": "फेस",
-      "why": "Audit 2026-12-22."
+      "why": "ne: The label is that of the old town, Fes el Bali"
+    },
+    "2563232": {
+      "th": null,
+      "why": "th: Like none of its names"
+    },
+    "2593118": {
+      "bn": null,
+      "why": "bn: This is the name of Cuvette"
     },
     "2636389": {
       "zh-Hans": "斯温顿",
-      "why": "Audit 2026-12-22."
+      "why": "zh-Hans: The other source has the right name; the one given is Wiltshire, the county"
+    },
+    "2643567": {
+      "he": null,
+      "why": "he: This is the name of its university"
     },
     "2643741": {
       "ar": "مدينة لندن",
       "ur": "لندن شہر",
       "vi": "Thành phố Luân Đôn",
-      "why": "Audit 2026-12-22."
+      "why": "ar: The name given is that of London; مدينة لندن is in the other source · ur: The name given is that of London; لندن شہر is in the other source · vi: The name given is that of London; Thành phố Luân Đôn is in the other source"
     },
     "2647425": {
       "he": null,
-      "why": "Audit 2026-12-22."
+      "why": "he: This is the name of London, a different place nearby"
     },
     "2647878": {
       "zh-Hans": "格里姆斯比",
-      "why": "Audit 2026-12-22."
+      "why": "zh-Hans: The other source has the right name; the one given is that of Sheffield"
     },
     "2650225": {
       "vec": null,
       "why": "Regional check 2026-12-21, vec: York or Évora, not Edinburgh."
     },
+    "2650918": {
+      "lt": null,
+      "why": "lt: This is the name of Airdrie, another place"
+    },
     "2652857": {
       "ja": null,
-      "why": "Audit 2026-12-22."
+      "why": "ja: This is the name of the county, Lancashire"
+    },
+    "2655775": {
+      "sr": "Бексли",
+      "why": "sr: The same without the words for what or where it is"
+    },
+    "2660522": {
+      "ln": null,
+      "why": "ln: A description"
     },
     "2751524": {
       "uk": null,
-      "why": "Audit 2026-12-22."
+      "why": "uk: A description, \"village in the Netherlands\", not a name"
     },
     "2759821": {
       "arz": null,
       "why": "Regional check 2026-12-21, arz: cut short."
     },
+    "2768006": {
+      "ru": null,
+      "why": "ru: This is the name of Peiting, Germany, another place"
+    },
+    "2768746": {
+      "kk": null,
+      "why": "kk: This is the name of Inzenhof, another place"
+    },
     "2792413": {
       "scn": null,
       "why": "Regional check 2026-12-21, scn: the Sicilian word for cork, liège in French."
+    },
+    "2800866": {
+      "tr": "Brüksel",
+      "why": "tr: The label is of the municipality; GeoNames has the city's name"
+    },
+    "2820256": {
+      "si": null,
+      "why": "si: Misspelt (Uim)"
     },
     "2874545": {
       "azb": null,
       "why": "Regional check 2026-12-21, azb: Dortmund."
     },
+    "2960275": {
+      "uk": null,
+      "why": "uk: This is the name of Luxembourg"
+    },
+    "2960629": {
+      "fi": null,
+      "why": "fi: This is the name of Mullerthal, a part of it"
+    },
+    "2984438": {
+      "ja": null,
+      "why": "ja: Only its first word"
+    },
+    "3012319": {
+      "nb": null,
+      "why": "nb: This is the name of Castelnovo di Sotto, Italy, another place"
+    },
+    "3014393": {
+      "ja": null,
+      "why": "ja: This is the name of the department around it, Morbihan"
+    },
+    "3030365": {
+      "ko": null,
+      "why": "ko: The Bren machine gun"
+    },
     "3031137": {
       "ace": null,
       "why": "Regional check 2026-12-21, ace: a former name."
     },
+    "3053828": {
+      "hi": null,
+      "te": null,
+      "why": "hi: The English word \"dad\" translated · te: The English word \"dad\" translated"
+    },
+    "3063548": {
+      "bn": "উস্তী নাদ লাবেম",
+      "why": "bn: GeoNames has this; the label on Wikidata is something else"
+    },
+    "3080644": {
+      "ja": null,
+      "why": "ja: This is the name of the province around it, Lubusz"
+    },
+    "3095194": {
+      "ba": null,
+      "why": "ba: This is the name of Burgstädt, Germany, another place"
+    },
+    "3097902": {
+      "he": null,
+      "why": "he: Its German name before 1945"
+    },
     "3099654": {
       "he": null,
-      "why": "Audit 2026-12-22."
+      "why": "he: This is the name of Bydgoszcz, a different place nearby"
     },
     "3100342": {
       "lv": null,
-      "why": "Audit 2026-12-22."
+      "why": "lv: This is the name of Gogolin, a different place nearby"
+    },
+    "3103476": {
+      "ja": null,
+      "why": "ja: Its German name before 1945"
     },
     "3130616": {
       "sa": null,
       "why": "Regional check 2026-12-21, sa: half the name."
     },
+    "3162651": {
+      "uk": "Аскім",
+      "why": "uk: The same without the words for what or where it is"
+    },
+    "3166650": {
+      "la": null,
+      "why": "la: Not Serravalle's name"
+    },
     "3175458": {
       "ce": null,
       "tt": null,
-      "why": "Audit 2026-12-22."
+      "why": "ce: This is the name of Gragnano, a different place nearby · tt: This is the name of Gragnano, a different place nearby"
+    },
+    "3230000": {
+      "fr": null,
+      "why": "fr: This is Bosnia, the whole of it"
+    },
+    "3344934": {
+      "bn": null,
+      "why": "bn: This is the name of Komenda"
+    },
+    "3344942": {
+      "gu": null,
+      "why": "gu: This is the name of Lakshadweep, India"
     },
     "3347719": {
       "ar": "لوينا",
-      "why": "Audit 2026-12-22."
+      "why": "ar: The other source has the right name; the one given is missing its first letter"
+    },
+    "3376407": {
+      "th": null,
+      "why": "th: This is the name of another place"
+    },
+    "3401845": {
+      "he": null,
+      "why": "he: This is the name of Río Cuarto"
+    },
+    "3435103": {
+      "en": "Curuzú Cuatiá",
+      "hi": null,
+      "why": "en: Its name in Spanish and every other language; Goya is another city · hi: This is the name of Goya, another city"
     },
     "3439389": {
       "ms": "Asunción",
-      "why": "Audit 2026-12-22."
+      "why": "ms: The label is that of a volcano, Asuncion"
     },
     "3445451": {
       "ja": null,
-      "why": "Audit 2026-12-22."
+      "why": "ja: This is the state of Mato Grosso"
     },
     "3448136": {
       "mr": "साओ व्हिसेंटे",
       "th": null,
-      "why": "Audit 2026-12-22."
+      "why": "mr: The name given is that of São Paulo; साओ व्हिसेंटे is in the other source · th: This is the name of Diadema, a different place nearby"
     },
     "3448906": {
       "zh-Hant": null,
-      "why": "Audit 2026-12-22."
+      "why": "zh-Hant: This is the name of Tijucas, a different place nearby"
     },
     "3449324": {
       "bn": null,
-      "why": "Audit 2026-12-22."
+      "why": "bn: This is not São Caetano"
+    },
+    "3460535": {
+      "lt": null,
+      "why": "lt: This is the name of São Paulo, the city around it"
     },
     "3461388": {
       "mg": null,
-      "why": "Audit 2026-12-22."
+      "why": "mg: This is the name of Reserva, a different place nearby"
+    },
+    "3462672": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh: This is the name of Santa Maria, another town of the Federal District"
     },
     "3464739": {
       "th": null,
-      "why": "Audit 2026-12-22."
+      "why": "th: This is São Paulo"
     },
     "3466779": {
       "fa": null,
       "ko": null,
       "th": null,
-      "why": "Audit 2026-12-22."
+      "why": "fa: The word for a rattlesnake, which is what cascavel means · ko: The word for a rattlesnake, which is what cascavel means · th: The word for a rattlesnake, which is what cascavel means"
+    },
+    "3468879": {
+      "bn": "ব্রুস্কে",
+      "why": "bn: The same without the words for what or where it is"
     },
     "3472344": {
       "hy": null,
-      "why": "Audit 2026-12-22."
+      "why": "hy: This is the name of Irecê, a different place nearby"
+    },
+    "3523272": {
+      "fi": null,
+      "lt": null,
+      "lv": null,
+      "mk": null,
+      "pl": null,
+      "sk": null,
+      "why": "fi, lv, lt, pl, sk, mk: This is the name of Mexico City, or the country"
+    },
+    "3530240": {
+      "gu": null,
+      "why": "gu: This is the name of Veracruz"
     },
     "3567869": {
       "cy": null,
       "da": null,
-      "why": "Audit 2026-12-22."
+      "why": "cy: This is the name of Holguín, a different place nearby · da: This is the name of Holguín, a different place nearby"
     },
     "3583334": {
       "ar": "سانتا آنا",
-      "why": "Audit 2026-12-22."
+      "why": "ar: The other source has the right name; the one given is \"Santa Ana municipality\""
+    },
+    "3591062": {
+      "gu": null,
+      "why": "gu: This is the name of Guatemala City"
+    },
+    "3609672": {
+      "nah": null,
+      "why": "nah: This is the name of Cabañas"
+    },
+    "3610942": {
+      "ps": null,
+      "why": "ps: This is not El Paraíso"
+    },
+    "3628952": {
+      "ja": null,
+      "why": "ja: This is the name of Venezuela"
     },
     "3629965": {
       "ja": null,
-      "why": "Audit 2026-12-22."
+      "why": "ja: This is Margarita Island"
     },
     "3652567": {
       "ar": null,
-      "why": "Audit 2026-12-22."
+      "why": "ar: This is Riobamba, another city"
     },
     "3668332": {
       "ar": null,
-      "why": "Audit 2026-12-22."
+      "why": "ar: This is the name of Barranquilla, a different place nearby"
     },
     "3674453": {
       "tr": "Montería",
-      "why": "Audit 2026-12-22."
+      "why": "tr: The name given is that of Guayaquil in Ecuador; Turkish keeps the Spanish spelling"
+    },
+    "3836620": {
+      "ar": null,
+      "why": "ar: This is the name of Oran, Algeria, another place"
     },
     "3854985": {
       "zh-Hans": null,
       "zh-Hant": null,
-      "why": "Audit 2026-12-22."
+      "why": "zh-Hans: This is the name of Rosario, a different place nearby · zh-Hant: This is the name of Rosario, a different place nearby"
     },
     "3862351": {
       "tr": "Casilda",
-      "why": "Audit 2026-12-22."
+      "why": "tr: The name given is that of Rosario; Casilda is in the other source"
+    },
+    "3909234": {
+      "bn": "ওরুরো",
+      "why": "bn: GeoNames has this; the label on Wikidata is misspelt (Kruro)"
+    },
+    "3931470": {
+      "bn": "পুয়ের্তো মালদোনাদো",
+      "why": "bn: GeoNames has this; the label on Wikidata is only the word for port"
     },
     "3941584": {
       "sw": "Cusco",
-      "why": "Audit 2026-12-22."
+      "why": "sw: The other source has the right name; the one given is \"World Heritage Site of Cusco\""
+    },
+    "3991347": {
+      "ar": null,
+      "why": "ar: This is the name of Porto, another place"
     },
     "4007676": {
       "ru": null,
-      "why": "Audit 2026-12-22."
+      "why": "ru: This is the name of El Salto, a different place nearby"
     },
     "4013708": {
       "fr": "Ciudad Juárez",
-      "why": "Audit 2026-12-22."
+      "why": "fr: The other source has the right name; the one given is not in use in French"
+    },
+    "4015640": {
+      "hi": null,
+      "why": "hi: The Spanish word for \"cinnamon\" translated"
     },
     "4097257": {
       "zh-Hans": "威屯卡",
       "zh-Hant": "威屯卡",
-      "why": "Audit 2026-12-22."
+      "why": "zh-Hans: The name given is that of Montgomery; 威屯卡 is in the other source · zh-Hant: The name given is that of Montgomery; 威屯卡 is in the other source"
+    },
+    "4132093": {
+      "si": null,
+      "why": "si: This is the name of San Juan"
+    },
+    "4138666": {
+      "ru": "Фогги Боттом",
+      "why": "ru: GeoNames has this; the label on Wikidata translates the words of the name"
+    },
+    "4141363": {
+      "he": null,
+      "why": "he: This is the name of the state of Delaware, another place"
     },
     "4180386": {
       "new": null,
       "why": "Regional check 2026-12-21, new: the county."
     },
+    "4216423": {
+      "hi": null,
+      "why": "hi: Not a name but an obscenity: vandalism in the source"
+    },
     "4273837": {
       "bn": null,
-      "why": "Audit 2026-12-22."
+      "why": "bn: This is Isahaya in Japan"
+    },
+    "4300152": {
+      "ur": null,
+      "why": "ur: The word limestone"
     },
     "4335045": {
       "pnb": null,
       "why": "Regional check 2026-12-21, pnb: Orleans Parish."
     },
+    "4356188": {
+      "fa": null,
+      "why": "fa: This is the name of Ney, Iran, another place"
+    },
     "4362001": {
       "fa": null,
-      "why": "Audit 2026-12-22."
+      "why": "fa: This is the name of Edgewater, a different place nearby"
+    },
+    "4367417": {
+      "pl": null,
+      "why": "pl: This is the name of Leisure World, next to it, another place"
+    },
+    "4398103": {
+      "he": "מקסיקו",
+      "why": "he: The same without the words for what or where it is"
     },
     "4588682": {
       "ar": null,
-      "why": "Audit 2026-12-22."
+      "why": "ar: This is the name of Myrtle Beach, a different place nearby"
     },
     "4931353": {
       "zh-Hant": null,
-      "why": "Audit 2026-12-22."
+      "why": "zh-Hant: This is the name of the state of Massachusetts"
+    },
+    "4955786": {
+      "el": null,
+      "why": "el: This is the name of Massachusetts"
     },
     "5011908": {
       "zh-Hans": "泰勒",
-      "why": "Audit 2026-12-22."
+      "why": "zh-Hans: The other source has the right name; the one given is a person's"
+    },
+    "5108219": {
+      "el": "Μπέικον",
+      "why": "el: The same without the words for what or where it is"
     },
     "5115960": {
       "ja": null,
-      "why": "Audit 2026-12-22."
+      "why": "ja: This is the name of New York City, a different place nearby"
+    },
+    "5131692": {
+      "th": null,
+      "why": "th: This is the name of New York City, another place"
+    },
+    "5246835": {
+      "el": null,
+      "why": "el: Typed on the wrong keyboard"
+    },
+    "5312476": {
+      "he": null,
+      "why": "he: This is the name of a ranger district"
+    },
+    "5336537": {
+      "lt": null,
+      "why": "lt: This is the name of Chino Hills, another place"
     },
     "5340175": {
       "th": null,
-      "why": "Audit 2026-12-22."
+      "why": "th: This is the name of West Covina, a different place nearby"
     },
     "5375938": {
       "ja": null,
-      "why": "Audit 2026-12-22."
+      "why": "ja: This is the name of San Bernardino, a different place nearby"
+    },
+    "5376803": {
+      "he": "ניוארק",
+      "why": "he: The same without the words for what or where it is"
     },
     "5391811": {
       "lrc": null,
       "why": "Regional check 2026-12-21, lrc: Sunnyvale."
     },
+    "5531968": {
+      "he": null,
+      "why": "he: This is the name of Texas"
+    },
+    "5720575": {
+      "hi": null,
+      "why": "hi: The French word for \"shell\" translated"
+    },
+    "5783695": {
+      "he": "טולה",
+      "why": "he: The same without the words for what or where it is"
+    },
+    "6049429": {
+      "th": null,
+      "why": "th: Misspelt, with the province added"
+    },
     "6066513": {
       "ta": null,
-      "why": "Audit 2026-12-22."
+      "why": "ta: This is Yongle"
     },
     "6167865": {
       "lrc": null,
       "why": "Regional check 2026-12-21, lrc: the CN Tower."
     },
+    "6204696": {
+      "sr": null,
+      "why": "sr: This is the name of something else"
+    },
+    "6269131": {
+      "ig": null,
+      "why": "ig: A description"
+    },
+    "6316298": {
+      "fi": null,
+      "why": "fi: This is the name of Kannur, India, another place"
+    },
+    "6395804": {
+      "he": "סינאן",
+      "why": "he: The same without the words for what or where it is"
+    },
     "6611854": {
       "sw": null,
-      "why": "Audit 2026-12-22."
+      "why": "sw: This is Pyinmana, the town beside it"
+    },
+    "6693562": {
+      "ba": null,
+      "why": "ba: Only half of the name"
     },
     "6822176": {
       "lt": null,
-      "why": "Audit 2026-12-22."
+      "why": "lt: This is the name of Mooka, a different place nearby"
     },
     "6947637": {
       "ur": "عطا شہر",
-      "why": "Audit 2026-12-22."
+      "why": "ur: The last word is part of the name"
+    },
+    "7521941": {
+      "th": null,
+      "why": "th: This is the name of another place"
+    },
+    "7521944": {
+      "th": null,
+      "why": "th: This is the name of another place"
+    },
+    "7521946": {
+      "th": null,
+      "why": "th: This is the name of another place"
+    },
+    "7670856": {
+      "th": null,
+      "why": "th: This is the name of Cochabamba, Bolivia"
+    },
+    "7670904": {
+      "th": null,
+      "why": "th: This is the name of Punjab"
     },
     "7799991": {
       "th": null,
-      "why": "Audit 2026-12-22."
+      "why": "th: This is the name of Cairo, a different place nearby"
+    },
+    "8096217": {
+      "bn": null,
+      "why": "bn: This is the name of Denton"
+    },
+    "8341919": {
+      "ja": "ヴァラシュ",
+      "why": "ja: GeoNames has this; the label on Wikidata is its name before 2016, Kuznetsovsk"
+    },
+    "8581480": {
+      "ar": null,
+      "why": "ar: Not this place; no other name or source like it"
     },
     "9036385": {
       "nl": null,
-      "why": "Audit 2026-12-22."
+      "why": "nl: This is the name of Marotta, a different place nearby"
     },
     "10172104": {
       "zh-Hans": null,
       "zh-Hant": null,
-      "why": "Audit 2026-12-22."
+      "why": "zh-Hans: This is the name of Buenos Aires, a different place nearby · zh-Hant: This is the name of Buenos Aires, a different place nearby"
+    },
+    "11281876": {
+      "uk": null,
+      "why": "uk: This is the name of Fes, its city"
     },
     "11523293": {
       "ja": "世宗",
-      "why": "Audit 2026-12-22."
+      "why": "ja: 世宗特別自治市 is the full title of the city; 特別自治 alone is half of it"
+    },
+    "11612342": {
+      "ta": null,
+      "why": "ta: Like none of its names"
     },
     "12908892": {
       "eu": null,
-      "why": "Audit 2026-12-22."
+      "why": "eu: This is the name of Taipei, a different place nearby"
     },
     "13156902": {
       "hi": null,
       "ne": null,
-      "why": "Audit 2026-12-22."
+      "why": "hi: This is the name of Tinsukia, a different place nearby · ne: This is the name of Tinsukia, a different place nearby"
     }
   },
   "item": {
+    "90532": "Q1724848",
+    "91057": "Q4523051",
+    "445694": "Q421302",
+    "686254": "Q173591",
     "703883": "Q7835",
+    "1195434": "Q4321798",
+    "1199503": "Q6346241",
+    "1590900": "Q10825426",
+    "1799389": "Q1339761",
+    "1799823": "Q10908190",
+    "1814915": "Q10929953",
     "1819729": "Q8646",
+    "1841246": "Q495387",
+    "1848445": "Q734479",
+    "1876124": "Q501999",
+    "1880574": "Q4259440",
+    "2304848": "Q20986430",
+    "3047896": "Q207406",
+    "3641099": "Q746387",
+    "7483743": "Q4384409",
+    "8441115": "Q941901",
+    "10020191": "Q1200315",
+    "11876505": "Q3347768",
+    "12157007": "Q3322693",
+    "12358576": "Q713825",
+    "12501153": "Q6360857",
+    "13118272": "Q4854416",
+    "13608002": "Q662694",
+    "13608003": "Q788812",
+    "13631407": "Q2618523",
     "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead."
   },
   "drop": {
@@ -636,7 +1343,14 @@
     "UA.20": "UA.11"
   },
   "move": {
-    "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions.",
+    "1841246": {
+      "at": [
+        35.18333,
+        128.55
+      ],
+      "a1": "20",
+      "why": "Masan, in Changwon, with its population, placed near Gwangju. Position from Wikidata Q495387."
+    },
     "1852139": {
       "at": [
         35.60917,
@@ -652,6 +1366,7 @@
       ],
       "a1": "40",
       "why": "Kōtō ward, Tokyo, with its population, placed near Kumamoto. Position from Wikidata Q215175."
-    }
+    },
+    "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions."
   }
 }

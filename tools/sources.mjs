@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 import { gunzipSync } from 'node:zlib';
 import { fold } from '../lib/text.js';
 import { addresses, article, sameAddress } from './titles.mjs';
-import { nearby, readRows } from './nearby.mjs';
+import { isArea, nearby, readRows, townsOf } from './nearby.mjs';
 
 const RAW = new URL('../raw/', import.meta.url).pathname;
 const rows = (f) => readFileSync(RAW + 'geonames/' + f, 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
@@ -79,6 +79,8 @@ export async function load(languages, corrections, log = () => {}) {
   for (const [g, l] of tsv('native')) if (l && all.has(bare(g))) push(native, bare(g), literal(l));
   const titles = new Map(); // item → language code → the title of its article
   for (const f of files.filter((f) => /^titles-/.test(f))) for (const [i, a] of tsv(f)) { const t = a && article(a); if (!t) continue; let m = titles.get(qid(i)); if (!m) titles.set(qid(i), (m = {})); m[t[0]] = t[1]; }
+  const aliases = new Map(); // item → what else it is called, in the national languages
+  for (const f of files.filter((f) => /^aliases-/.test(f))) for (const [i, l] of tsv(f)) { const [text, code] = l ? literal(l) : []; if (text && national.has(code) && text.length < 60) push(aliases, qid(i), text); }
   const about = new Map(); // an article's address → the item it is about
   for (const f of files.filter((f) => /^articles-/.test(f))) for (const [i, a] of tsv(f)) if (a) about.set(sameAddress(a), qid(i));
   const kana = new Map(), official = new Map();
@@ -108,7 +110,7 @@ export async function load(languages, corrections, log = () => {}) {
   let astray = 0; const vague = (p) => town.size > 0 && (p.pages ?? []).some((a) => about.has(a) && !town.has(about.get(a))); // to a county, a station or a people of that name
   const close = settled.length ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop) || strange(p) || vague(p)), settled) : new Map();
   const take = (p, q, own) => {
-    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.regionalLabels = regionally.get(q); p.official = official.get(p.id);
+    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.regionalLabels = regionally.get(q); p.official = official.get(p.id); p.aliases = aliases.get(q);
     p.native = own ? native.get(p.id) ?? nativeItem.get(q) : nativeItem.get(q);
     if (own) p.kana = kana.get(p.id);
   };
@@ -140,6 +142,17 @@ export async function load(languages, corrections, log = () => {}) {
     let n = 0;
     for (const p of left) { const [q, exact] = close.get(p.id) ?? []; if (!q || exact || !items.has(q) || taken.has(q)) continue; if (!p.q) linked++; take(p, q, false); delete p.odd; taken.add(q); n++; }
     log(`${n} more by nearly the same name`);
+    // Joined to the district of its name, when the town has an entry too: the town's names first, and the district's where it has none
+    n = 0;
+    const around = [...places.values()].filter((p) => p.q && isArea(p.labels?.en) && !corrections.item?.[p.id]);
+    for (const [id, q] of townsOf(around, (id) => [places.get(id).q], settled)) {
+      const p = places.get(id); if (!items.has(q) || taken.has(q)) continue;
+      const wide = { labels: p.labels, titles: p.titles, regionalLabels: p.regionalLabels, links: p.links, native: p.native };
+      take(p, q, false); taken.add(q); n++;
+      const rest = (own, more) => ({ ...Object.fromEntries(Object.entries(more ?? {}).filter(([l]) => !p.labels[l])), ...own });
+      p.titles = rest(p.titles, wide.titles); p.regionalLabels = rest(p.regionalLabels, wide.regionalLabels); p.links = Math.max(p.links, wide.links); p.native ??= wide.native; p.labels = rest(p.labels, wide.labels);
+    }
+    log(`${n} towns told from the district around them`);
   }
   // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?
   for (const p of places.values()) {

@@ -6,7 +6,7 @@ const han = { 慕: 'mu', 尼: 'ni', 黑: 'hei' };
 for (const [name, tag, want] of [
   ['ミュンヘン', 'ja', 'Myunhen'], ['オクラホマシティ', 'ja', 'Okurahomashiti'], ['シャーロット', 'ja', 'Sharotto'], ['ウィーン', 'ja', 'Win'],
   ['뮌헨', 'ko', 'Mwinhen'], ['오클라호마시티', 'ko', 'Okeullahomasiti'], ['म्यूनिख', 'hi', 'Myunikh'], ['कोपनहेगन', 'hi', 'Kopanhegan'], ['मुंबई', 'hi', 'Mumbai'],
-  ['লন্ডন', 'bn', 'Landan'], ['மியூனிக்', 'ta', 'Miyunik'], ['ਲੰਡਨ', 'pa', 'Landan'], ['Мюнхен', 'ru', 'Myunkhen'], ['Λονδίνο', 'el', 'Londino'], ['Μπουένος', 'el', 'Buenos'],
+  ['লন্ডন', 'bn', 'Landan'], ['மியூனிக்', 'ta', 'Miyunik'], ['ਲੰਡਨ', 'pa', 'Landan'], ['Мюнхен', 'ru', 'Myunkhen'], ['Търговище', 'bg', 'Targovishte'], ['Горлівка', 'uk', 'Horlivka'], ['Λονδίνο', 'el', 'Londino'], ['Μπουένος', 'el', 'Buenos'],
   ['მიუნხენი', 'ka', 'Miunkheni'], ['Երևան', 'hy', 'Yerevan'], ['ሙኒክ', 'am', 'Munik'], ['慕尼黑', 'zh-Hans', 'Muniheі'.replace('і', 'i')],
 ]) test(`${name} sounds like ${want}`, () => assert.equal(say(name, tag, han), want));
 

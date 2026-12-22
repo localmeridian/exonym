@@ -3,6 +3,7 @@
 //   tag       BCP 47, as a page would ask for it
 //   from      Wikidata label codes to read, best first (default: the tag)
 //   gn        GeoNames codes to read, best first (default: the tag)
+//   of        for a variety of another language here: only the names that differ from that one's are kept
 //   at        where the language lives, for the atlas: [lat, lon] pairs, its heartland first.
 //             One point stands for a whole people, so these are places to write a word, not claims.
 //
@@ -14,7 +15,7 @@ export const LANGUAGES = [
   L('fr', [[46.8, 2.4], [48.5, -73], [14.5, -8]]),
   L('de', [[51, 10.3]]),
   L('es', [[40, -3.8], [23.5, -102.5], [-34.5, -64]]),
-  L('pt', [[39.6, -8.2], [-11, -51]], { from: ['pt', 'pt-br'] }),
+  L('pt', [[-11, -51], [39.6, -8.2]], { from: ['pt-br', 'pt'] }), L('pt-PT', [[39.6, -8.2]], { from: ['pt', 'pt-br'], gn: ['pt'], of: 'pt' }), // as browsers have it, pt is Brazil's
   L('it', [[42.8, 12.6]]),
   L('nl', [[52.2, 5.5]]),
   L('ca', [[41.6, 1.6]]),
@@ -106,8 +107,8 @@ export const LANGUAGES = [
   L('bo', [[31.2, 89]]),
   L('mn', [[46.8, 103.5]]),
   L('sah', [[64, 126]]),
-  L('zh-Hans', [[33.5, 110]], { from: ['zh-hans', 'zh-cn', 'zh-sg', 'zh-my', 'zh', 'zh-hant', 'zh-tw', 'zh-hk'], gn: ['zh-Hans', 'zh-CN', 'zh', 'zh-Hant'] }),
-  L('zh-Hant', [[23.8, 121]], { from: ['zh-hant', 'zh-tw', 'zh-hk', 'zh-mo', 'zh', 'zh-hans', 'zh-cn'], gn: ['zh-Hant', 'zh-TW', 'zh', 'zh-CN'] }),
+  L('zh-Hans', [[33.5, 110]], { from: ['zh-cn', 'zh-hans', 'zh-sg', 'zh-my', 'zh', 'zh-hant', 'zh-tw', 'zh-hk'], gn: ['zh-Hans', 'zh-CN', 'zh', 'zh-Hant'] }),
+  L('zh-Hant', [[23.8, 121]], { from: ['zh-tw', 'zh-hant', 'zh-hk', 'zh-mo', 'zh', 'zh-hans', 'zh-cn'], gn: ['zh-Hant', 'zh-TW', 'zh', 'zh-CN'] }),
   L('yue', [[22.8, 113.2]]),
   L('ja', [[36.4, 138.4]]),
   L('ko', [[36.5, 127.9]]),

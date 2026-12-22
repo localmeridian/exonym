@@ -87,7 +87,7 @@ if (command === 'next') {
   for (const d of pick) console.log(JSON.stringify(compact(d)));
   console.error(`${list.length} doubts open: ` + Object.keys(KINDS).filter((k) => kinds.has(k)).map((k) => `${k} ${list.filter((d) => d.kind === k).length}`).join(', '));
 } else if (command === 'record') {
-  const by = opt('by', ''), date = new Date().toISOString().slice(0, 10), fixes = JSON.parse(readFileSync(FIXES, 'utf8'));
+  const by = opt('by', ''), date = new Date().toLocaleDateString('sv'), fixes = JSON.parse(readFileSync(FIXES, 'utf8'));
   const answers = readFileSync(rest.find((a) => !a.startsWith('--')), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   const bad = [], good = [];
   for (const a of answers) {
@@ -99,7 +99,7 @@ if (command === 'next') {
   if (bad.length) { console.error(`Nothing recorded. ${bad.length} answers need fixing:\n  ` + bad.join('\n  ')); process.exit(1); }
   for (const a of good) {
     appendFileSync(LEDGER, JSON.stringify({ id: a.id, place: a.place, lang: a.lang, kind: a.kind, was: a.was ?? '', verdict: a.verdict, ...(a.name ? { name: a.name } : {}), ...(a.item ? { item: a.item } : {}), ...(a.evidence ? { evidence: a.evidence } : {}), date, ...(by ? { by } : {}) }) + '\n');
-    if (a.kind === 'item') { if (a.verdict === 'change') fixes.item[a.id] = a.item; } else if (a.verdict === 'change' || a.verdict === 'remove') { const f = (fixes.names[a.id] ??= {}); f[a.lang] = a.verdict === 'remove' ? null : a.name; f.why = [...new Set([...(f.why ? [f.why] : []), `Audit ${date}.`])].join(' '); }
+    if (a.kind === 'item') { if (a.verdict === 'change') fixes.item[a.id] = a.item; } else if (a.verdict === 'change' || a.verdict === 'remove') { const f = (fixes.names[a.id] ??= {}); f[a.lang] = a.verdict === 'remove' ? null : a.name; f.why = [f.why, `${a.lang}: ${a.evidence}`].filter(Boolean).join(' · '); }
   }
   const names = Object.fromEntries(Object.entries(fixes.names).sort((a, b) => a[0] - b[0]).map(([id, { why, ...n }]) => [id, { ...Object.fromEntries(Object.entries(n).sort()), why }]));
   writeFileSync(FIXES, JSON.stringify({ ...fixes, names }, null, 2) + '\n');

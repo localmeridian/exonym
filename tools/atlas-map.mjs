@@ -60,6 +60,8 @@ for (const g of t.objects.countries.geometries) {
   best ??= [(x0 + x1) / 2, (y0 + y1) / 2];
   spots[g.id] = [+best[1].toFixed(2), +best[0].toFixed(2), +Math.sqrt(ps.reduce((n, p) => n + Math.abs(area(p[0])), 0)).toFixed(1)];
 }
+// Those the map counts as part of another land, or leaves out as too small; by their two letters
+Object.assign(spots, { XK: [42.58, 20.9, 1.1], GF: [3.9, -53.1, 2.6], GP: [16.2, -61.6, 0.4], MQ: [14.65, -61.02, 0.3], RE: [-21.12, 55.53, 0.5], YT: [-12.83, 45.15, 0.2], BQ: [12.2, -68.27, 0.2], GI: [36.14, -5.35, 0.1], TV: [-8.52, 179.2, 0.1], TK: [-9.17, -171.8, 0.1], SJ: [78.7, 16.5, 2], CX: [-10.49, 105.63, 0.1], CC: [-12.17, 96.83, 0.1], BV: [-54.42, 3.36, 0.1], UM: [19.28, 166.65, 0.1] });
 writeFileSync(OUT + 'lands.json', JSON.stringify(spots));
 console.log('lands.json', Object.keys(spots).length, 'spots;', ['276', '356', '156', '158', '275', '840', '578', '152'].map((k) => k + ':' + spots[k]).join('  '));
 

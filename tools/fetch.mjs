@@ -16,7 +16,7 @@ import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { nearby, readRows } from './nearby.mjs';
+import { nearby, readRows, townsOf } from './nearby.mjs';
 import { addresses, sameAddress, worthTitles } from './titles.mjs';
 import { fold } from '../lib/text.js';
 
@@ -108,10 +108,13 @@ const table = (f) => gunzipSync(readFileSync(RAW + 'wikidata/' + f + '.tsv.gz'))
 const known = new Map(); // geonames id → items well known enough to trust
 for (const [g, i, n] of table('sitelinks')) if (+n >= 10) (known.get(g.slice(1, -1)) ?? known.set(g.slice(1, -1), new Set()).get(g.slice(1, -1))).add(i.slice(1, -1).split('/').pop());
 const wanted = new Set([...ids, ...areas]), more = new Set(), articles = new Map(); // geonames id → its article's address
+const joined = new Map(), join = (g, q) => (joined.get(g) ?? joined.set(g, new Set()).get(g)).add(q); // geonames id → every item it may be
+for (const [g, i] of table('sitelinks')) join(g.slice(1, -1), i.slice(1, -1).split('/').pop());
 const alt = spawn('unzip', ['-p', RAW + 'geonames/alternateNamesV2.zip', 'alternateNamesV2.txt'], { stdio: ['ignore', 'pipe', 'inherit'] });
 for await (const line of createInterface({ input: alt.stdout })) {
   const f = line.split('\t', 4);
   if (f[2] === 'link' && wanted.has(f[1])) for (const u of addresses(f[3])) (articles.get(f[1]) ?? articles.set(f[1], []).get(f[1])).push(u);
+  if (f[2] === 'wkdt') join(f[1], f[3]);
   if (f[2] === 'wkdt' && wanted.has(f[1]) && /^Q\d+$/.test(f[3]) && !known.get(f[1])?.has(f[3])) more.add(f[3]);
 }
 say(`${more.size} items named only by GeoNames`);
@@ -153,13 +156,14 @@ extra.push('settlements');
   batches.forEach((_, k) => { for (const [g, i, l] of table(`labels-${String(k).padStart(2, '0')}`)) { const id = g.slice(1, -1); held.add(idOf(i)); (has.get(id) ?? has.set(id, new Set()).get(id)).add(fold(l.replace(/^"|"(@[\w-]+)?$/g, '').replace(/\s*[(,].*$/, ''))); } });
   const wellKnown = (f) => known.has(f[0]) || +f[14] < 15000, called = (f) => +f[14] < 15000 || [f[1], f[2]].some((n) => has.get(f[0]).has(fold(n)));
   const towns = readFileSync(RAW + 'geonames/cities500.txt', 'utf8').split('\n').map((l) => l.split('\t')).filter((f) => f[0]);
-  const lost = towns.filter((f) => !(has.has(f[0]) && wellKnown(f) && called(f))).map((f) => ({ id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '', lat: +f[4], lon: +f[5] }));
+  const lost = towns.filter((f) => !(has.has(f[0]) && wellKnown(f) && called(f))).map((f) => ({ id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '', lat: +f[4], lon: +f[5], cc: f[8], a1: f[10] }));
   const found = nearby(lost, readRows(table('settlements'))), left = lost.filter((p) => !found.get(p.id)?.[1]);
   say(`${lost.length} places without an item, or with a doubtful one; near them, ${found.size} items of the same name, ${[...found.values()].filter((f) => !f[1]).length} of them nearly the same`);
 
   const ask = [...new Set([...left.map((p) => p.id), ...towns.filter((f) => +f[14] >= 5000).map((f) => f[0])].flatMap((id) => articles.get(id) ?? []))].sort();
   say(`${ask.length} addresses of articles GeoNames links to`);
   const items = new Set([...found.values()].map((f) => f[0]));
+  for (const q of townsOf(towns.map((f) => ({ id: f[0], name: f[1], lat: +f[4], lon: +f[5], cc: f[8], a1: f[10] })), (id) => joined.get(id), readRows(table('settlements'))).values()) items.add(q);
   for (const some of chunks(ask)) {
     const f = `articles-${name(some)}`;
     await wikidata(f, `SELECT ?i ?a WHERE { VALUES ?a { ${some.map((a) => `<${a}>`).join(' ')} } ?a schema:about ?i }`)();
@@ -188,6 +192,17 @@ extra.push('settlements');
   for (const some of chunks(need)) {
     await wikidata(`titles-${name(some)}`, `SELECT ?i ?a WHERE { VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} } ?a schema:about ?i }`)();
     extra.push(`titles-${name(some)}`);
+  }
+}
+
+// What else the big places are called, or were (キエフ, Bombay): to be found by, not to be shown
+{
+  const big = readFileSync(RAW + 'geonames/cities500.txt', 'utf8').split('\n').map((l) => l.split('\t')).filter((f) => f[0] && (+f[14] >= 100000 || f[7] === 'PPLC' || f[7] === 'PPLA'));
+  const many = new Map(table('sitelinks').map(([, i, n]) => [idOf(i), +n]));
+  for (const some of chunks([...new Set(big.flatMap((f) => [...(joined.get(f[0]) ?? [])]))].filter((q) => (many.get(q) ?? 0) >= 10).sort(), 5000)) {
+    const f = `aliases-${name(some)}`;
+    await wikidata(f, `PREFIX skos: <http://www.w3.org/2004/02/skos/core#> SELECT ?i ?l WHERE { VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} } ?i skos:altLabel ?l }`)();
+    extra.push(f);
   }
 }
 

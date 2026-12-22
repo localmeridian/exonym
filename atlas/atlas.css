@@ -42,6 +42,8 @@ h1 { margin: 0; font-size: 26px; font-weight: 400; line-height: 1; }
 #q::placeholder { color: var(--soft); opacity: 1; }
 #q:placeholder-shown { text-overflow: ellipsis; }
 #q::-webkit-search-cancel-button { display: none; }
+#note { position: absolute; inset-inline: 0; top: 100%; margin: 6px 0 0; padding: 10px 16px; background: var(--tile); border-radius: 4px; } #note:empty { display: none; } #note.quiet { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+#there:focus { outline: none; }
 #hits { position: absolute; inset-inline: 0; top: 100%; list-style: none; margin: 6px 0 0; padding: 6px 0; background: var(--tile); border-radius: 4px; max-height: 62vh; overflow: auto; box-shadow: 0 18px 50px #0a123888; }
 #hits:empty { display: none; }
 #hits li { padding: 9px 16px; cursor: pointer; display: grid; line-height: 1.25; font-size: 19px; }
@@ -130,7 +132,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 400; line-height: 1; }
   .figures { gap: 24px; } .figures dd { font-size: 19px; } .figures dt { font-size: 13px; }
   #home .figures div, #counts div { flex-direction: row; align-items: baseline; gap: 6px; }
   #tools { padding-block: 0 max(6px, env(safe-area-inset-bottom)); font-size: 15px; } .chosen #tools { display: none; }
-  #there { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; } .own { margin-bottom: 2px; } .own b { font-size: 30px; display: inline; margin-inline-end: 10px; } .own:nth-of-type(n+2) b { font-size: 21px; } .own small { display: inline; font-size: 15px; }
+  #there { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; } .own { margin-bottom: 2px; } .own b { font-size: 30px; display: inline; margin-inline-end: 10px; } .own:nth-of-type(n+2) b { font-size: 21px; } .own small { display: inline; font-size: 15px; word-break: keep-all; }
   #counts { margin-top: 4px; } #pager { margin-top: 6px; }
   #show { margin: 0; font-size: 15px; } #filter { white-space: nowrap; } #unfilter { width: 32px; }
   #picker { position: absolute; background: var(--page); inset: 60px 0 0; padding: 6px var(--edge) 0; z-index: 2; } #languages button { min-height: 40px; }
@@ -141,5 +143,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 400; line-height: 1; }
   /* opened up, for every language of each name */
   .tall #panel { height: 78vh; } .tall #names { display: block; } .tall #about { display: block; padding-bottom: 16px; }
 }
+/* a phone on its side */
+@media (max-width: 900px) and (max-height: 480px) { #panel { height: 108px; padding-top: 8px; } #counts, #world, #home #tries { display: none; } #home { gap: 4px; } #ask { font-size: 19px; } #tools { padding-top: 0; } .own b { font-size: 26px; } #pager { margin-top: 0; } }
 @media (max-width: 900px) and (min-width: 560px) { .tall #names { columns: 1; } }
 @media (prefers-reduced-motion: reduce) { canvas { transition: none; } }

@@ -49,7 +49,7 @@ Capitals, regional seats and every place over 100,000 people, in the same column
 
 ### `find/N.json`: search
 
-Every key a place can be found by, in order (by UTF-16 code unit): `k`, one to a line; `r`, its row; `h`, its heft; `g`, its region; and `o`, a digit: 0 for a name used there or in English, 1 for one in another language, 2 for one no longer used.
+Every key a place can be found by, in order (by UTF-16 code unit): `k`, one to a line; `r`, its row; `h`, its heft; `g`, its region; and `o`, a digit: 0 for a name used there or in English, 1 for one in another language, 2 for one no longer used, 3 for an alias somebody noted (big places only).
 
 A key is a name folded by `fold` in [`lib/text.js`](../lib/text.js): no case, accents or punctuation, and a good deal more. **Fold queries with the same rules**, or port them exactly; `test/text.test.mjs` has cases to check a port with. `keysOf` adds a second key where letters can be written out (muenchen).
 
@@ -61,6 +61,8 @@ Only names that differ from what the reader would see anyway (see `fallback` in 
 
 - `core.json`: `r` Δ and `n`, the rows and names of the big places; `regions` with `i` Δ and `n`, those of regions; `names` Δ, the first row in each file that follows.
 - `names-N.json`: `r` Δ and `n`, for the other places.
+
+A variety of another language, as `pt-PT` is of `pt`, has only a `core.json`, with that language's tag in `of` and the names, of big places and small, that are not the same in both. Read the other language, and lay these over it.
 
 ### `all/N.json`: everything a place is called
 

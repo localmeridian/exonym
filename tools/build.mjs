@@ -2,6 +2,7 @@
 // Build the data: raw/ + data/corrections.json → out/. See docs/FORMAT.md for the files it writes.
 //
 //   node --max-old-space-size=8192 tools/build.mjs [--date=2026-12-21] [--dump] [--no-all]
+import { strangers } from './strangers.mjs';
 import { createHash } from 'node:crypto';
 import { createWriteStream, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { finished } from 'node:stream/promises';
@@ -36,6 +37,11 @@ const PLAIN = new Set(['HK', 'MO', 'PS', 'MM']); // as in lib/exonym.js: where t
 function nameEverything(p) {
   p.names = new Map();
   for (const l of LANGUAGES) {
+    if (l.of) { // a variety: only what differs
+      const base = p.names.get(l.of)?.name, name = p.iso ? LAND_NAMES.get(l.tag)?.[PLAIN.has(p.cc) ? 1 : 0].of(p.cc) : null, c = name ? { name, src: 'cldr', others: [] } : p.fix?.[l.tag] ? { name: p.fix[l.tag], src: 'exonym', others: [] } : choose(p, { ...l, tag: l.of });
+      if (base && c && c.name !== base && p.cc !== 'BR') p.names.set(l.tag, c); // Brazil's towns are spelt its way
+      continue;
+    }
     const land = p.iso && LAND_NAMES.get(l.tag)?.[PLAIN.has(p.cc) ? 1 : 0].of(p.cc);
     if (land) { p.names.set(l.tag, { name: land, src: 'cldr', others: [] }); continue; }
     // nothing recorded in it, as for most languages here: no need to look further
@@ -89,6 +95,7 @@ function nameLocally(p) {
 function overlay(p, tag) {
   const c = p.names.get(tag);
   if (!c) return null;
+  if (byTag.get(tag).of) return c.name;
   const else_ = fallback(p.shown, tag);
   if (c.name === else_) return null;
   // the same letters without their accents ("Lodz") are a loss, not a translation, unless the language is known to write it so
@@ -100,7 +107,11 @@ const everything = [...countries.values(), ...regions.values(), ...places.values
 for (const p of everything) nameEverything(p);
 log('names chosen');
 for (const p of everything) nameLocally(p);
-log('local names chosen');
+{
+  let n = 0;
+  for (const p of places.values()) for (const l of strangers(p)) { p.names.delete(l); n++; }
+  log(`local names chosen; ${n} names dropped that sound like nothing the place is called`);
+}
 
 // ── 2. One line through all the places
 // The same town entered twice: keep the bigger
@@ -195,9 +206,12 @@ for (const p of P) {
     for (const a of p.alts ?? []) if (a[0] === '') for (const k of keysOf(a[1])) if (k.length > 3) keys.add(k);
     for (const n of new Set([p.name, p.ascii, p.names.get('en')?.name])) if (n) for (const k of keysOf(n)) if (/^[a-z ]+$/.test(k)) keys.add(k.replaceAll(' ', ''));
   }
+  const thai = p.names.get('th')?.name.replace(/^(พระ)?นคร(ศรี)?(?=.{4})/u, ''); if (thai) keys.add(fold(thai)); // Ayutthaya, without its titles
   const now = keys.size;
   for (const [code, n] of p.old ?? []) if (code !== '') for (const k of keysOf(n)) if (k.length > 2) keys.add(k);
-  let i = 0; for (const k of keys) entries.push([k, p, i < home ? 0 : i < now ? 1 : 2]), i++;
+  const old = keys.size;
+  if (inCore(p)) for (const n of p.aliases ?? []) for (const k of keysOf(n)) if (k.length > (scriptOf(n) === 'Latn' ? 3 : 1)) keys.add(k);
+  let i = 0; for (const k of keys) entries.push([k, p, i < home ? 0 : i < now ? 1 : i < old ? 2 : 3]), i++; // the last, names merely noted somewhere: Copenhagen is Höfn in Icelandic, but so is Höfn
 }
 entries.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : b[1].heft - a[1].heft || a[1].row - b[1].row));
 {
@@ -222,12 +236,13 @@ for (const p of P) for (const tag of p.names.keys()) {
   if (name) (inCore(p) ? s.big : s.small).push([p, name.replace(/\n/g, ' ')]);
 }
 for (const l of LANGUAGES) {
-  const { tag } = l, dir = `lang/${tag}/`, { big, small, n } = spoken.get(tag);
+  const { tag } = l, dir = `lang/${tag}/`, { n } = spoken.get(tag); let { big, small } = spoken.get(tag);
+  if (l.of) [big, small] = [[...big, ...small].sort((a, b) => a[0].row - b[0].row), []];
   const list = (a) => ({ r: deltas(a.map(([p]) => p.row)), n: a.map(([, n]) => n).join('\n') });
   const runs = small.length ? cut(small, 30000, ([, n]) => bytes(n) + 5) : [];
   runs.forEach((r, i) => write(`${dir}names-${i}.json`, list(r)));
   const areas = R.map(({ r }, i) => [i, r && overlay(r, tag)]).filter((x) => x[1]);
-  write(`${dir}core.json`, { ...list(big), regions: { i: deltas(areas.map((a) => a[0])), n: areas.map((a) => a[1]).join('\n') }, names: deltas(runs.map((r) => r[0][0].row)) });
+  write(`${dir}core.json`, { ...(l.of ? { of: l.of } : {}), ...list(big), regions: { i: deltas(areas.map((a) => a[0])), n: areas.map((a) => a[1]).join('\n') }, names: deltas(runs.map((r) => r[0][0].row)) });
   manifest.langs[tag] = n;
 }
 log('languages written');
@@ -248,7 +263,7 @@ const lands = LANDS.filter((c) => c.cc !== 'AQ'), landsOf = sorted(lands), allOf
 log('names sorted into families');
 const allRuns = cut(P, 120000, (p) => bytes(allOf[p.row]) + 1);
 manifest.all = deltas(allRuns.map((r) => r[0].row));
-manifest.names = P.reduce((n, p) => n + p.names.size, 0); manifest.tongues = new Set(P.flatMap((p) => [...p.names.keys()])).size;
+manifest.names = P.reduce((n, p) => n + p.names.size, 0); manifest.tongues = LANGUAGES.filter((l) => !l.of && manifest.langs[l.tag]).length;
 allRuns.forEach((r, i) => write(`all/${i}.json`, { local: r.map((p) => p.local.map((l) => l[1]).join(' ')).join('\n'), names: r.map((p) => JSON.parse(allOf[p.row])) }));
 const landNames = await landsOf;
 write('all/lands.json', { lands: lands.map((c, i) => ({ id: +c.id, cc: c.cc, iso: c.iso, pop: c.pop, local: c.local, names: JSON.parse(landNames[i]) })) });

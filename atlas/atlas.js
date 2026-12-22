@@ -11,7 +11,16 @@ const json = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), step = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 // The data was replaced while this page was open: start again with the new
-addEventListener('unhandledrejection', (e) => { if (e.reason?.code === 'stale') location.reload(); });
+// (but once, not for ever), or the network is gone: say so
+addEventListener('unhandledrejection', (e) => {
+  if (e.reason?.code === 'stale') {
+    let last = 0; try { last = +sessionStorage.getItem('exonym.fresh'); sessionStorage.setItem('exonym.fresh', Date.now()); } catch { return; }
+    if (Date.now() - last > 60000) location.reload();
+  } else if (!navigator.onLine || /fetch|load failed|network|HTTP 5/i.test(e.reason?.message)) note(w?.offline);
+});
+let noted = 0;
+/** A word to the reader, shown for a while; or only spoken, where the page already shows it. */
+function note(text, quietly = false) { const n = $('note'); n.textContent = text ?? ''; n.classList.toggle('quiet', quietly); clearTimeout(noted); if (text && !quietly) noted = setTimeout(() => note(''), 6000); }
 
 // ── Who is reading
 const params = new URLSearchParams(location.search);
@@ -226,7 +235,7 @@ function moved() {
 // ── Choosing a place, and letting it go
 // Which languages come first: how many people speak it, and how many of those would not as soon read English.
 // So Japanese stands above its numbers, and Dutch and Swedish below theirs.
-const ORDER = 'es zh-Hans pt ja ar ru hi fr ko id de tr bn vi fa it ur th uk pl en ta te mr gu pa kn ml sw am ha yo ig zu my km lo si ne ka hy el he uz kk az tg ky tk ug bo mn ps sd ku ckb ro hu cs sk bg sr hr be lt lv et ms jv tl zh-Hant yue ca eu gl sl mk sq bs so om ti rw ln wo xh af mg ht qu ay gn kab as or dv dz ga cy gd br is mt fo se fi da nb sv nl nn arz pnb bho su nan ary azb hak mai ceb za cdo sat ks bar nds lmo scn nap vec gsw glk mzn shn bm ak st min ban ace pam tly zza lrc new gom kaa yi pms sco li pcd wa zgh'.split(' ');
+const ORDER = 'es zh-Hans pt ja ar ru hi fr ko id de tr bn vi fa it ur th uk pl en ta te mr gu pa kn ml sw am ha yo ig zu my km lo si ne ka hy el pt-PT he uz kk az tg ky tk ug bo mn ps sd ku ckb ro hu cs sk bg sr hr be lt lv et ms jv tl zh-Hant yue ca eu gl sl mk sq bs so om ti rw ln wo xh af mg ht qu ay gn kab as or dv dz ga cy gd br is mt fo se fi da nb sv nl nn arz pnb bho su nan ary azb hak mai ceb za cdo sat ks bar nds lmo scn nap vec gsw glk mzn shn bm ak st min ban ace pam tly zza lrc new gom kaa yi pms sco li pcd wa zgh'.split(' ');
 const RANK = new Map(ORDER.map((t, i) => [t, i]));
 const rank = (t) => (t === chosen?.reader ? -1 : RANK.get(t) ?? 200);
 const byRank = (a, b) => rank(a) - rank(b) || (a < b ? -1 : 1);
@@ -244,11 +253,11 @@ function making(how = '') {
 async function choose(p, { push = true, centre = false } = {}) {
   spin = false; glide = null; tween = null; pull = null;
   const isLand = !!p.iso, all = isLand ? { local: p.local, families: p.families } : await x.allNames(p);
-  const at = isLand ? spots[p.iso] ?? [p.lat ?? 0, p.lon ?? 0] : [p.lat, p.lon];
+  const at = isLand ? spots[p.iso] ?? spots[p.cc] ?? [p.lat ?? 0, p.lon ?? 0] : [p.lat, p.lon];
   const local = all.local.length ? all.local : [[p.names?.[0] ?? p.name, null]], own = [...new Set(local.map((l) => l[0]))];
   // every spelling once, with the languages that use it
   const texts = all.families.flatMap((f) => f.map(([text, tags, how]) => ({ text, tags: [...tags], ...making(how), mine: own.includes(text) })));
-  chosen = { p, key: (isLand ? 'c' : 'p') + p.id, at: [at[0], at[1]], v: vec(...at), own, local, texts, page: 0, word: null, reader: matchLang(x.lang, x.languages), chinese: /^(CN|TW|HK|MO)$/.test(p.cc), fan: { w: 0, h: 0 } };
+  chosen = { p, key: (isLand ? 'c' : 'p') + p.id, at: [at[0], at[1]], v: vec(...at), own, local, texts, page: 0, word: null, reader: spokenBy(texts, matchLang(x.lang, x.languages)), chinese: /^(CN|TW|HK|MO)$/.test(p.cc), fan: { w: 0, h: 0 } };
   focus = null; hover = null; tip(); document.body.classList.add('chosen'); if (view.picking) picking(false);
   $('home').hidden = true; $('card').hidden = false;
   arrange(); card(); aim(centre); spread();
@@ -262,9 +271,11 @@ function release({ push = true } = {}) {
   if (push) history.pushState(null, '', location.pathname + location.search);
   document.title = 'Exonym'; dirty = true;
 }
+/** The language to look for among these names: a variety, such as pt-PT, is listed only where it differs. */
+const spokenBy = (texts, tag) => (!tag?.startsWith('pt-') || texts.some((t) => t.tags.includes(tag)) ? tag : 'pt');
 /** Which names to show, and in what order: the languages the reader asked for, or all, the most spoken first. */
 function arrange() {
-  const c = chosen, want = new Set(view.mine); for (const t of c.texts) t.tags.sort(byRank);
+  const c = chosen, want = new Set(view.mine.map((t) => spokenBy(c.texts, t))); for (const t of c.texts) t.tags.sort(byRank);
   c.rows = (want.size ? c.texts.map((t) => ({ ...t, tags: t.tags.filter((g) => want.has(g)) })).filter((t) => t.tags.length) : c.texts.filter((t) => !t.mine)).sort((a, b) => byRank(a.tags[0], b.tags[0]));
   c.page = 0; c.word = null; focus = null;
 }
@@ -396,7 +407,7 @@ function pager() {
   $('prev').hidden = $('next').hidden = c.pages < 2; $('prev').disabled = c.page === 0; $('next').disabled = c.page === c.pages - 1;
   $('names').replaceChildren(...c.rows.slice(from, from + c.per).map((r) => {
     const word = blooms.at(-1)?.words.find((v) => v.text === r.text), b = el('button', { type: 'button', className: r.other ? 'other' : '' }, el('b', { textContent: r.text, lang: r.tags[0], dir: 'auto' }), el('small', { textContent: (word?.heard ? `≈ ${word.heard} · ` : '') + listOf(r.tags.slice(0, 6)) + (r.tags.length > 6 ? ` +${n.format(r.tags.length - 6)}` : '') }));
-    b.onpointerenter = () => light(word); b.onpointerleave = () => light(null); b.onclick = () => open1(word);
+    b.onpointerenter = () => light(word); b.onpointerleave = () => light(null); b.onclick = () => { open1(word); $('shut').focus({ preventScroll: true }); };
     return el('li', {}, b);
   }));
   detail();
@@ -413,7 +424,7 @@ function detail() {
   $('how').replaceChildren(how, ...(r.pairs?.length ? [el('span', { dir: 'auto', textContent: r.pairs.map((p) => p.join(' → ')).join(', ') })] : [])); $('how').hidden = !how;
   $('who').textContent = listOf(all);
 }
-$('shut').onclick = () => open1(null);
+$('shut').onclick = () => { const was = chosen?.word?.text; open1(null); [...$('names').querySelectorAll('button')].find((b) => b.querySelector('b').textContent === was)?.focus({ preventScroll: true }); };
 
 // ── Hearing a name: the voices the reader's own device has. Nothing is sent anywhere, so voices that live elsewhere are left out
 const VOICE = { 'zh-Hans': 'zh-cn', 'zh-Hant': 'zh-tw', yue: 'zh-hk', nb: 'nb no', nn: 'nn nb no', tl: 'fil tl', he: 'he iw', id: 'id in', sr: 'sr', jv: 'jv jw' };
@@ -482,6 +493,7 @@ function zoomBy(f, X = g.x, Y = g.y, soft = false) {
   if (soft) pull = { to: clamp((pull?.to ?? zoom) * f, 0.85, nearest()), X, Y }; else { pull = null; zoomTo(zoom * f, X, Y); }
 }
 canvas.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
   canvas.setPointerCapture(e.pointerId); held.set(e.pointerId, point(e)); spin = false; glide = null; tween = null; pull = null; pinch = 0; $('q').blur();
   if (held.size === 1) { start = [...point(e), performance.now()]; trail = []; const inner = Math.hypot(e.clientX - g.x, e.clientY - g.y) < g.R * 0.9; grip = inner ? g.under(...point(e)) : null; } else start = null;
   canvas.classList.add('pressed');
@@ -550,7 +562,7 @@ canvas.addEventListener('keydown', (e) => {
   if (k) { e.preventDefault(); spin = false; glide = null; const b = tween?.to ?? g; fly({ lat: b.lat + k[0], lon: b.lon + k[1] }, 260); } else if (e.key === '+' || e.key === '=') zoomBy(1.4); else if (e.key === '-') zoomBy(1 / 1.4);
   else if (e.key === 'Enter' && !chosen) { let best = null, d0 = 1e9; for (const m of marks) { const d = Math.hypot(m.X - g.x, m.Y - g.y); if (d < d0) { d0 = d; best = m; } } if (best) choose(best.l.land ?? best.l.place); }
 });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('hits').childElementCount) { if (view.picking) picking(false); else if (chosen?.word) open1(null); else release(); } if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('hits').childElementCount) { if (view.picking) picking(false); else if (chosen?.word) open1(null); else release(); } if (e.key === '/' && !document.activeElement?.matches('input, select')) { e.preventDefault(); $('q').focus(); } });
 
 // ── Search
 let hits = [], at = -1, ask = 0;
@@ -563,11 +575,11 @@ function showHits(found, done) {
     li.onpointerdown = (e) => { e.preventDefault(); take(i); };
     return li;
   }));
-  if (!found.length && done) list.append(el('li', { className: 'none', textContent: w.none }));
+  if (!found.length && done) list.append(el('li', { className: 'none', textContent: w.none })), note(w.none, true); else if (done) note('');
   q.setAttribute('aria-expanded', String(!!found.length)); q.setAttribute('aria-activedescendant', at < 0 ? '' : 'hit' + at);
 }
 const clearHits = () => { ask++; hits = []; list.replaceChildren(); q.setAttribute('aria-expanded', 'false'); };
-function take(i) { const p = hits[i]; if (!p) return; clearHits(); q.value = ''; q.blur(); choose(p); }
+function take(i) { const p = hits[i]; if (!p) return; clearHits(); q.value = ''; q.blur(); choose(p).then(() => $('there').focus({ preventScroll: true })); }
 q.addEventListener('input', async () => {
   const mine = ++ask, text = q.value.trim(), key = fold(text);
   if (!key) return clearHits();
@@ -611,13 +623,13 @@ function languageList() {
   $('lang').replaceChildren(...x.languages.map((t) => [t, spoken.own[spoken.tags.indexOf(t)] ?? langName(t)]).sort((a, b) => sort.compare(a[1], b[1])).map(([t, n]) => el('option', { value: t, textContent: n[0].toLocaleUpperCase(t) + n.slice(1), lang: t })));
   $('lang').value = matchLang(x.lang, x.languages) ?? 'en';
 }
-$('lang').onchange = async (e) => { const t = e.target.value; try { localStorage.setItem('exonym.lang', t); } catch { /* private window */ } const u = new URL(location); u.searchParams.delete('lang'); history.replaceState(null, '', u); await speak(t); };
+$('lang').onchange = async (e) => { const t = e.target.value; try { await speak(t); } catch (e) { $('lang').value = matchLang(x.lang, x.languages) ?? 'en'; throw e; } try { localStorage.setItem('exonym.lang', t); } catch { /* private window */ } const u = new URL(location); u.searchParams.delete('lang'); history.replaceState(null, '', u); };
 
 async function follow() { // the address names a place
   const id = +location.hash.slice(1);
   if (!id) return release({ push: false });
   const p = lands.find((c) => c.id === id) ?? await x.byId(id);
-  if (p) choose(p, { push: false });
+  if (p) choose(p, { push: false }); else release({ push: false });
 }
 addEventListener('popstate', follow);
 addEventListener('resize', resize);
@@ -631,7 +643,7 @@ const ready = Promise.all([json('map/lands.json').then((d) => { spots = d; }), j
 await shaped; requestAnimationFrame(frame);
 const known = (await ready).find(Array.isArray); // not drawn until each has its spot
 for (const c of known) {
-  const s = spots[c.iso], own = c.local.map((l) => l[0]); c.own1 = own[0] ?? c.families[0]?.[0][0]; c.own2 = own[1] && fold(own[1]) !== fold(own[0]) ? own.slice(0, 2).join(' · ') : null; c.own = c.own2 ?? c.own1;
+  const s = spots[c.iso] ?? spots[c.cc], own = c.local.map((l) => l[0]); c.own1 = own[0] ?? c.families[0]?.[0][0]; c.own2 = own[1] && fold(own[1]) !== fold(own[0]) ? own.slice(0, 2).join(' · ') : null; c.own = c.own2 ?? c.own1;
   if (s) { [c.lat, c.lon, c.size] = s; c.v = vec(c.lat, c.lon); }
   c.keys = [...new Set(c.families.flat().flatMap((e) => keysOf(e[0])))];
 }

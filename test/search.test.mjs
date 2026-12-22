@@ -12,10 +12,15 @@ const CASES = {
   'a name from another language': `londres en 2643743|nueva york en 5128581|parigi en 2988507|monaco di baviera it 2867714|varsovie fr 756135|warschau de 756135|den haag en 2747373|la haye fr 2747373|geneve en 2660646|genf de 2660646|ginevra it 2660646|kopenhagen de 2618425|kobenhavn en 2618425|wien en 2761369|vindobona la 2761369|praha en 3067696|firenze en 3176959|bombay en 1275339|calcutta en 1275004|saigon en 1566083|peking de 1816670|kiev en 703448|kyiv en 703448`,
   'other scripts, on an English page': `東京 en 1850147|とうきょう en 1850147|トウキョウ en 1850147|ロンドン en 2643743|ろんどん en 2643743|札幌市 en 2128295|札幌 en 2128295|北京 en 1816670|倫敦 en 2643743|伦敦 en 2643743|上海 en 1796236|서울 en 1835848|서우 en 1835848|부산 en 1838524|Москва en 524901|москва en 524901|санкт-петербург en 498817|Київ en 703448|Αθήνα en 264371|ΑΘΗΝΑ en 264371|αθηνα en 264371|القاهرة en 360630|القاهره en 360630|قاهرة en 360630|تهران en 112931|דמשק en 170654|ירושלים en 281184|กรุงเทพ en 1609350|दिल्ली en 1273294|मुंबई en 1275339|ঢাকা en 1185241|சென்னை en 1264527|თბილისი en 611717|Երևան en 616052|አዲስ አበባ en 344979`,
   'on pages in other languages': `ろんどん ja 2643743|tokyo ja 1850147|こぺんはーげん ja 2618425|コペンハゲン ja 2618425|かるいざわ ja 1860026|ลอนดอน th 2643743|london th 2643743|лондон ru 2643743|لندن ar 2643743|لندن fa 2643743|런던 ko 2643743|नई दिल्ली hi 1261481|Λονδίνο el 2643743`,
-  'names no longer used': `saigon en 1566083|constantinople en 745044|leningrad en 498817|konigsberg en 554234|danzig en 3099434|stalingrad en 472757|batavia ru 1642911|bombay ja 1275339`,
+  'names no longer used': `saigon en 1566083|constantinople en 745044|leningrad en 498817|konigsberg en 554234|danzig en 3099434|stalingrad en 472757|batavia ru 1642911|bombay ja 1275339|キエフ ja 703448|höfn en 2630299`,
   'narrowed by region or country': `paris, texas en 4717560|springfield, il en 4250542|springfield, missouri en 4409896|birmingham, alabama en 4049979|london, ontario en 6058560|london, canada en 6058560|san jose, costa rica en 3621849|valencia, venezuela en 3625549|cordoba, argentina en 3860259|cordoba, spain en 2519240|vancouver, washington en 5814616`,
   'half typed': `lond en 2643743|pari en 2988507|new y en 5128581|los an en 5368361|san fr en 5391959|rio de en 3451190|копенг ru 2618425|とうき ja 1850147|ny en 5128581`,
   'a slip of the finger': `reykjavk en 3413829|cincinatti en 4508722|barcleona en 3128760|copenhagn en 2618425|edinburhg en 2650225`,
+  'a country by another of its names': `istanbul turkey en 745044|istanbul, turkey en 745044|prague, czech republic en 3067696|abidjan, ivory coast en 2293538|kinshasa drc en 2314302|hong kong china en 1819729`,
+  'the country or region first': `法国巴黎 zh-Hans 2988507|中国北京 zh-Hans 1816670|日本 东京 zh-Hans 1850147|江苏苏州 zh-Hans 1886760|フランス・パリ ja 2988507|北海道札幌市 ja 2128295|영국 런던 ko 2643743`,
+  'the letters of a state': `san jose ca en 5392171|san francisco ca en 5391959|santa cruz ca en 5393052|porto al en 3452925`,
+  'with a word for town': `서울시 ko 1835848|부산시 ko 1838524|г. москва ru 524901|м. київ uk 703448|thành phố đà nẵng vi 1583992|ciudad de nueva york es 5128581`,
+  'written another way': `ベネチア ja 3164603|ヴェネツィア ja 3164603|龍ヶ崎 ja 2111258|鎌ヶ谷 ja 11611942|อยุธยา th 1607532|โฮจิมินห์ th 1566083|זכרון־יעקב he 293067|استانبول fa 745044|kejptaun sr-Latn 3369157`,
 };
 
 const langs = new Map(), page = (l) => langs.get(l) ?? langs.set(l, open({ base: DATA, lang: l, fetch: disk().get })).get(l);
@@ -28,3 +33,10 @@ for (const [what, cases] of Object.entries(CASES)) for (const c of cases.split('
 }
 test('a short beginning brings well-known places', async () => { assert.ok((await (await page('en')).search('san')).slice(0, 6).some((p) => p.id === 5391959)); });
 test('nothing is made up', async () => { assert.deepEqual(await (await page('en')).search('qqqzzz'), []); assert.deepEqual(await (await page('en')).search('  ,'), []); });
+test('what is printed can be typed back', async () => {
+  for (const lang of ['en', 'fr', 'ja', 'zh-Hans', 'ko', 'ar', 'th', 'sr-Latn']) {
+    const x = await page(lang);
+    for (const p of (await x.cities()).slice(0, 25)) for (const k of ['name', 'label', 'full']) assert.ok((await x.search(p[k])).some((r) => r.id === p.id), `${lang}: ${p[k]}`);
+  }
+});
+test('a slip of the finger still finds the big place, after small ones that are called that', async () => { for (const [typed, id] of [['vinna', 2761369], ['indianopolis', 4259418]]) assert.ok((await (await page('en')).search(typed)).slice(0, 5).some((p) => p.id === id), typed); });

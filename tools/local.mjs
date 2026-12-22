@@ -37,11 +37,14 @@ const ALSO = {
 const FIX = { no: 'nb', zh: 'zh-Hans', cmn: 'zh-Hans', 'zh-tw': 'zh-Hant', 'zh-hk': 'zh-Hant', 'zh-cn': 'zh-Hans', 'fa-af': 'fa', prs: 'fa', fil: 'tl', 'ca-valencia': 'ca', 'de-ch': 'de', ber: 'kab' };
 export const tidy = (l) => FIX[l.toLowerCase()] ?? (l.startsWith('zh-') ? l : l.split('-')[0]);
 
+// Cities where most people speak another language than the province around them, by the census: Karachi, and Xinjiang's northern and railway cities
+const CITY = { 1174872: 'ur', ...Object.fromEntries([1529102, 1529195, 1529401, 1529085, 1529569, 1529376, 1529484, 8521718].map((id) => [id, 'zh-Hans'])) };
+
 /** The languages of a place, its main one first. `official` is what Wikidata lists for its region. */
 export function languagesOf(p, a1, countryLangs, official = []) {
   const { cc } = p;
-  const main = MAIN[`${cc}.${a1}`] ?? MAIN[cc] ?? tidy(countryLangs[0] || 'en');
-  const rest = [...(ALSO[`${cc}.${a1}`] ?? ALSO[cc] ?? []), ...REGIONAL.filter((l) => atHome(l, { cc, a1, lat: p.lat, lon: p.lon })).map((l) => l.tag)];
+  const main = CITY[p.id] ?? MAIN[`${cc}.${a1}`] ?? MAIN[cc] ?? tidy(countryLangs[0] || 'en');
+  const rest = [...(CITY[p.id] ? [MAIN[`${cc}.${a1}`]] : []), ...(ALSO[`${cc}.${a1}`] ?? ALSO[cc] ?? []), ...REGIONAL.filter((l) => atHome(l, { cc, a1, lat: p.lat, lon: p.lon })).map((l) => l.tag)];
   // a long list for a region is a census, not its road signs
   const off = official.length <= 4 && cc !== 'IN' ? official.map(tidy) : [];
   return { main, all: [...new Set([main, ...off, ...rest])], known: new Set([main, ...off, ...rest, ...countryLangs.map(tidy)]) };

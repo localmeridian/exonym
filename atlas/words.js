@@ -65,4 +65,9 @@ const HOW = {
   'zh-Hans': H('音译', '意译', '部分意译', '汉字相同，读音不同', '另一个名称', '收听', '清除', '这些语言中没有名称'),
   'zh-Hant': H('音譯', '意譯', '部分意譯', '漢字相同，讀音不同', '另一個名稱', '收聽', '清除', '這些語言中沒有名稱'),
 };
-for (const k in WORDS) Object.assign(WORDS[k], MORE[k], HOW[k]);
+// When a name can't be fetched
+const OFFLINE = {
+  en: 'No connection just now', es: 'Sin conexión en este momento', fr: 'Pas de connexion pour le moment', de: 'Gerade keine Verbindung', it: 'Nessuna connessione al momento', pt: 'Sem ligação de momento', nl: 'Even geen verbinding', sv: 'Ingen anslutning just nu', pl: 'Brak połączenia', ru: 'Нет соединения', uk: 'Немає з’єднання', tr: 'Şu anda bağlantı yok', el: 'Δεν υπάρχει σύνδεση',
+  ar: 'لا يوجد اتصال الآن', fa: 'اتصال برقرار نیست', he: 'אין חיבור כרגע', ur: 'اس وقت رابطہ نہیں ہے', hi: 'अभी कनेक्शन नहीं है', bn: 'এখন সংযোগ নেই', id: 'Tidak ada koneksi saat ini', vi: 'Hiện không có kết nối', th: 'ไม่มีการเชื่อมต่อในขณะนี้', sw: 'Hakuna muunganisho kwa sasa', ja: '現在接続できません', ko: '지금은 연결할 수 없습니다', 'zh-Hans': '目前无法连接', 'zh-Hant': '目前無法連線',
+};
+for (const k in WORDS) Object.assign(WORDS[k], MORE[k], HOW[k], { offline: OFFLINE[k] ?? OFFLINE.en });

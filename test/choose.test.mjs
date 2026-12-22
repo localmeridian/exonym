@@ -33,3 +33,21 @@ test('a word without a capital is not a name', () => {
   assert.equal(at('it', 'momax', 'Momax'), 'Momax'); assert.equal(at('ca', 'districte de Búzi', 'Búzi'), 'Búzi'); assert.equal(at('it', 'Dipartimento di Tengréla', 'Tengréla'), 'Tengréla');
   assert.equal(at('es', 'el Puerto de Santa María', 'El Puerto de Santa María'), 'el Puerto de Santa María'); assert.equal(at('nb', '5. arrondissement', 'Paris 05'), '5. arrondissement');
 });
+test('what is not a name is left out', () => {
+  for (const [tag, label] of [['uz', 'Andoza:Morogoro tumanlari'], ['ko', '초안:멘타갑'], ['gd', 'BR-RS'], ['br', 'village in Břeclav District of Czech Republic'], ['es', 'provincia en Indonesia']]) assert.equal(say(tag, label), null, label);
+  assert.equal(say('fa', 'پترا|پترا'), 'پترا'); assert.equal(say('en', 'Village of Oak Creek'), 'Village of Oak Creek');
+  assert.equal(say('id', 'Tоshkеnt', 'Tashkent', 'UZ'), 'Toshkent'); assert.equal(say('os', 'Даккæ', 'Dhaka', 'BD'), 'Даккæ'); // Cyrillic letters in a Latin name, but not the other way round
+  assert.equal(say('ky', 'Кepeтapo'), 'Керетаро'); assert.equal(say('cv', 'Сарăту'), 'Сарӑту'); assert.equal(say('kk', 'Регенсбург*'), 'Регенсбург'); assert.equal(say('ja', 'エイガ―'), 'エイガー');
+  assert.equal(say('fa', 'استانبول', 'Istanbul', 'TR'), 'استانبول'); assert.equal(say('fa', 'استان کرمان', 'Kerman', 'IR'), null);
+  assert.equal(say('ar', 'عَمَّان', 'Amman', 'JO'), 'عمّان');
+});
+test('each kind of Chinese has its own words', () => {
+  const dubai = { name: 'Dubai', cc: 'AE', links: 200, labels: { 'zh-cn': '迪拜', 'zh-tw': '杜拜' }, titles: { zh: '杜拜' }, alts: [] };
+  assert.equal(choose(dubai, { tag: 'zh-Hans', from: ['zh-cn', 'zh-hans', 'zh'], gn: ['zh'] }).name, '迪拜'); assert.equal(choose(dubai, { tag: 'zh-Hant', from: ['zh-tw', 'zh-hant', 'zh'], gn: ['zh'] }).name, '杜拜');
+});
+test('where there is only a municipality, the town is what it is called for', () => {
+  const of = (tag, label, name) => choose({ name, cc: 'XX', links: 20, labels: { [tag]: label }, alts: [] }, { tag, from: [tag], gn: [tag] })?.name ?? null;
+  assert.equal(of('ar', 'بلدية سولنا', 'Solna'), 'سولنا'); assert.equal(of('fa', 'دهستان اورنسه', 'Ourense'), 'اورنسه'); assert.equal(of('pl', 'Powiat gdański', 'Gdańsk'), null); assert.equal(of('ar', 'بلدية ستوكهولم', 'Solna'), null);
+  assert.equal(say('ru', 'Пиу XII', 'Pio XII'), 'Пиу XII'); assert.equal(say('kk', 'Елaztіг', 'Elazığ'), null);
+  assert.equal(of('ja', 'ビール/ビエンヌ', 'Biel/Bienne'), 'ビール/ビエンヌ');
+});

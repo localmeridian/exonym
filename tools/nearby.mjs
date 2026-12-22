@@ -2,6 +2,7 @@
 // same English name, a few kilometres away. (GeoNames often has two entries, the town and its district;
 // Wikidata knows only one of them.)
 import { fold } from '../lib/text.js';
+import { apart } from './families.mjs';
 
 const plain = (s) => fold(s.replace(/\s*[(,].*$/, '').replace(/ (District|City|County|Municipality|Town|Subdistrict|Township|Banner)$/i, '').replace(/^(City|Town|Municipality) of /, ''));
 
@@ -9,8 +10,17 @@ const plain = (s) => fold(s.replace(/\s*[(,].*$/, '').replace(/ (District|City|C
 const loose = (s) => plain(s).replace(/ (shi|si|gun|ku|gu|qu|xian|city)$/, '').replaceAll(' ', '');
 const latin = /\p{Script=Latin}/u;
 
+// Spelt otherwise but said the same (Alampālaiyam, Alampalayam; Thívai, Thiva), without the words for what kind of place it is
+const KIND = /\b(district|city|county|municipality|town|village|subdistrict|township|banner|shi|si|gun|ku|gu|qu|xian|dong|ri|ni|eup|up|myeon|zhen|xiang|ban|phumi|khum|amphoe|tambon|al|el|ad|ar|as|at|az|ash|an)\b/g;
+const heard = (s) => { const f = fold(s.replace(/\s*[(,].*$/, '')); return f.replace(KIND, ' ').replace(/\s+/g, ' ').trim() || f; };
+const digits = (s) => (s.match(/\d+/g) ?? []).join(); // Sector 12 and Sector 21 sound alike once their numbers are gone
+const letters = (s) => s.replace(/[^a-z\d]/g, '');
+// where everyone spells sounds out by one rule, another letter is another place: Yamada and Yamato, Dengzhou and Tengzhou
+const ROMANISED = (p) => p.cc === 'JP' || (p.cc === 'CN' && !['13', '14', '20'].includes(p.a1));
+const NEAR = 3, SAME = 0.1, AHEAD = 0.1; // of 860 known places tried in Asia and Africa, this found 95%; most of the rest have two items
+
 /**
- * places: { id, name, ascii, also, lat, lon }, `also` being its other names, separated by commas
+ * places: { id, name, ascii, also, lat, lon, cc, a1 }, `also` being its other names, separated by commas
  * (for sizeable towns only: a hamlet's other names are often its neighbour's).
  * rows: [item, English label, lat, lon, how many wikis].
  * → Map(id → [item, exact]): the best known, closest and most exactly so called. `exact` is false for one found by a
@@ -20,6 +30,19 @@ export function nearby(places, rows) {
   const exact = new Map(), about = new Map(), found = new Map();
   const add = (m, k, r) => { const a = m.get(k); if (a) a.push(r); else m.set(k, [r]); };
   for (const r of rows) { add(exact, plain(r[1]), r); if (r[4] >= 4) { const k = loose(r[1]); if (k.length > 2) add(about, k, r); } }
+  const grid = new Map(), cell = (lat, lon) => Math.floor(lat * 20) + ',' + Math.floor(lon * 20); // a twentieth of a degree, 5.5 km
+  for (const r of rows) add(grid, cell(r[2], r[3]), r);
+  const alike = (p, cos) => {
+    const name = heard(p.name), wide = Math.ceil(NEAR / 5.5 / Math.max(0.1, cos)), by = [];
+    if (name.replace(/\W/g, '').length < 4 || /[(/]/.test(p.name)) return null;
+    for (let i = -1; i <= 1; i++) for (let j = -wide; j <= wide; j++) for (const r of grid.get(cell(p.lat + i / 20, p.lon + j / 20)) ?? []) {
+      const km = 111 * Math.hypot(r[2] - p.lat, (r[3] - p.lon) * cos), other = heard(r[1]);
+      if (km <= NEAR && other && digits(name) === digits(other) && !(ROMANISED(p) && letters(name) !== letters(other))) by.push([apart(name, 'en', other, 'en'), km, r[0]]);
+    }
+    by.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const [first, second] = by, close = name.length < 6 ? 0.03 : SAME; // Kami is not Kama
+    return first && first[0] <= close && (!second || second[0] - first[0] >= AHEAD) ? [first[2], false] : null;
+  };
   for (const p of places) {
     let best = null, most = 0;
     const cos = Math.cos(p.lat * Math.PI / 180), look = (list, km, weight, sure) => {
@@ -32,9 +55,35 @@ export function nearby(places, rows) {
     for (const k of new Set(own.map(plain))) look(exact.get(k), 15, 1, true);
     for (const k of new Set(own.map(loose))) look(about.get(k), 8, 0.4, false);
     for (const k of new Set((p.also ?? '').split(',').filter((s) => latin.test(s)).map(loose))) look(about.get(k), 5, 0.2, false);
+    best ??= alike(p, cos);
     if (best) found.set(p.id, best);
   }
   return found;
 }
 /** The rows, from the table fetch.mjs downloads: ?i ?n ?c ?l */
 export const readRows = (lines) => lines.map(([i, n, c, l]) => { const m = /POINT\(([-\d.]+) ([-\d.]+)\)/i.exec(c); return m && [i.slice(i.lastIndexOf('/') + 1, -1), l.slice(1, l.lastIndexOf('"')), +m[2], +m[1], parseInt(n.replace(/\D/g, ''), 10) || 0]; }).filter(Boolean);
+
+// A town and the district around it often share a name, and GeoNames' or Wikidata's link may lead to the wider one:
+// Neuquén to its province, Savar to its upazila.
+const AREA = / (Province|County|Prefecture|District|Region|Governorate|Department|Municipality|Partido|Canton|Subdistrict|Township|Division|Regency|Commune|Upazila|Tehsil|Taluka?|Raion|State|Parish)$/i;
+/**
+ * places: { id, name, lat, lon, cc, a1 }; itemsOf(id): the items it may be joined to; rows as above.
+ * → Map(id → item): the town's own entry, for a place that may be joined to an area of the same name.
+ */
+export function townsOf(places, itemsOf, rows) {
+  const label = new Map(rows.map((r) => [r[0], r[1]])), grid = new Map(), cell = (lat, lon) => Math.floor(lat * 20) + ',' + Math.floor(lon * 20), found = new Map();
+  for (const r of rows) if (r[4] >= 3 && !AREA.test(r[1])) { const k = cell(r[2], r[3]), a = grid.get(k); if (a) a.push(r); else grid.set(k, [r]); }
+  for (const p of places) {
+    if (AREA.test(p.name)) continue;
+    const mine = [...itemsOf(p.id) ?? []]; if (!mine.some((q) => AREA.test(label.get(q) ?? ''))) continue;
+    const cos = Math.cos(p.lat * Math.PI / 180), wide = Math.ceil(NEAR / 5.5 / Math.max(0.1, cos)); let best = null, most = 0;
+    for (let i = -1; i <= 1; i++) for (let j = -wide; j <= wide; j++) for (const r of grid.get(cell(p.lat + i / 20, p.lon + j / 20)) ?? []) {
+      const same = letters(heard(p.name)) === letters(heard(r[1])), weight = r[4] + (same ? 1000 : 0); // Tromsø before Troms
+      if (weight <= most || (ROMANISED(p) && !same) || 111 * Math.hypot(r[2] - p.lat, (r[3] - p.lon) * cos) > NEAR || /constituency|-\d+$/i.test(r[1]) || digits(p.name) !== digits(r[1])) continue;
+      if (apart(heard(p.name), 'en', heard(r[1]), 'en') <= SAME) { best = r[0]; most = weight; }
+    }
+    if (best) found.set(p.id, best);
+  }
+  return found;
+}
+export const isArea = (label) => AREA.test(label ?? '');
