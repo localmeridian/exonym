@@ -112,3 +112,15 @@ test('A name keeps the parts that are its own', () => {
   const terra = { name: 'Terra Nova', cc: 'BR', links: 20, labels: { ur: 'تیرا نووا' }, titles: { ur: 'تیرا نووا باہیا' } };
   assert.equal(choose(terra, { tag: 'ur', from: ['ur'], gn: ['ur'] }).name, 'تیرا نووا'); assert.equal(of('fa', 'شهر کاکبرن', 'City of Cockburn', 'AU'), 'کاکبرن');
 });
+
+test("A word for the kind of place, in another language or another's, is not part of the name", () => {
+  for (const [tag, label, want, name, cc] of [
+    ['nl', 'Budaka District', 'Budaka', 'Budaka', 'UG'], ['id', 'Subdistrik Yutan', 'Yutan', 'Yutan', 'CN'], ['id', 'Kangbao County', 'Kangbao', 'Kangbao', 'CN'], ['nl', 'Ruoqiang Town', 'Ruoqiang', 'Ruoqiang', 'CN'],
+    ['sv', 'Licha Zhen', 'Licha', 'Licha', 'CN'], ['ca', 'Comtat de Kilju', 'Kilju', 'Kilju', 'KP'], ['es', 'Çubuklu Mahallesi', 'Çubuklu', 'Çubuklu', 'TR'], ['et', 'OBEC SMIDARY', 'Smidary', 'Smidary', 'CZ'],
+    ['hi', 'ओर्डोस सिटी', 'ओर्डोस', 'Ordos', 'CN'], ['bn', 'কিরা টাউন', 'কিরা', 'Kira', 'UG'], ['he', 'מחוז גדאג', 'גדאג', 'Gadag', 'IN'], ['ko', '펀다운 타운', '펀다운', 'Ferndown', 'GB'], ['tt', 'Нионо каласы', 'Нионо', 'Niono', 'ML'],
+    ['lv', 'Ota īpašais rajons', 'Ota', 'Ōta', 'JP'], ['sc', 'distretto de Natore', 'Natore', 'Natore', 'BD'], ['mt', "Distrett ta' Hulan", 'Hulan', 'Hulan', 'CN'],
+    ['tr', "Le'an County", null, 'Aoxi', 'CN'], ['nl', 'Wanli District', null, 'Zhaoxian', 'CN'], // the county a town is in
+    ['fr', 'Fan Xian', 'Fan Xian', 'Fan Xian', 'CN'], ['fr', 'Xia Zhen', 'Xia Zhen', 'Xiazhen', 'CN'], ['nl', 'Carson City', 'Carson City', 'Carson City', 'US'], ['de', 'Orange Walk Town', 'Orange Walk Town', 'Orange Walk', 'BZ'],
+    ['bn', 'জর্জ টাউন', 'জর্জ টাউন', 'Georgetown', 'GY'], ['ps', 'د شمالي ھيل کلي', 'د شمالي ھيل کلي', 'North Hill Village', 'AI'],
+  ]) assert.equal(say(tag, label, name, cc), want, `${tag} ${label}`);
+});

@@ -65,6 +65,23 @@ const AREA_WORDS = {
   // Persian and Urdu have such words before and behind; a Paris arrondissement keeps its number
   ur: /^(?:رورل میونسپلٹی آف|رورل میونسپلیٹی آف|بلدیہ) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:ذیلی|ریجنسی|(?:چارٹر )?ٹاؤن شپ|گاؤں|بلدیہ|میونسپلیٹی|میونسپیلیٹی|تعقلہ|تعلقہ|منڈل|ڈسٹرکٹ|کینٹن|ڈویژن|صوبہ|\S+ (?:اور \S+ )?خود مختار)|ضلع)$/u, pa: /^(ਜ਼ਿਲ੍ਹਾ|ਜਿਲ਼੍ਹਾ|ਗ੍ਰਾਮ ਪੰਚਾਇਤ) (.{2,})$/u, si: /^(.{2,}) (නගර සභාව|මුනිසිපලිටි)$/u, te: /^(.{2,}) (ప్రావిన్స్|నగరం)$/u, ar: /^(ولسوالی|مقاطعة|مجلس|منطقة)[ _]+([^_]+)_*$/u, fa: /^(?:ولسوالی|ناحیهٔ?|ناحیۀ|منطقهٔ?|روستای|تحصیل) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:مونیکیپلیتی|تاونشیپ|کانتی)|[ -]آنهالت)$/u, ps: /^(.{2,}) (ولسوالۍ)$/u, bn: /^(.{2,}) (প্রদেশ|পৌর ইউনিট)$/u,
 };
+// And words that came along from another language, or that say district and county: "Budaka District" in Dutch, "Subdistrik Yutan"
+const LATIN_KIND = /^(?<a>.{2,}) (?:Sub-?[Cc]ounty|Subdistrict|District|County|Department|Governorate|Prefecture|Community|Nahiyesi|Mahallesi|[Kk]ommune|īpašais rajons)$|^(?:Subdistrik|Sottodistretto|Mukim|Districte|Comtat|Distrito(?: electoral)?|[Dd]istrikto|[Kk]vartalo|[Dd]istretto|[Tt]zitade|Distrett|Ceantar|[Kk]antono|Okrožje|Distrikt|Poddistrikt|Regenca|Dimos|Občina|OBEC|Nagari|Desa|Bezirk|Contae|dystrykt|Jednostka regionalna) (?:(?:de|di|del) |d['’]|ta['’] )?(?<b>\p{Lu}.+)$/u;
+const LATIN_TOWN = /^(?<a>.{2,}) (?:City|Town|town|Village)$/u, PINYIN = /^(?<a>.{2,}?) (?:Chengguanzhen|Zhen|Xiang|zhen|xiang|shi)$/u, ENGLISH = /^(US|CA|GB|IE|AU|NZ|JM|BZ|BS|AG|MU|ZA|GH|NG|PH)$/;
+const OTHER_KIND = {
+  he: /^(?:מחוז|נפת) (?<b>.{2,})$/u, hi: /^(?<a>.{2,}?) (?:सिटी|टाउन|टाउनशिप|नगर पालिका)$/u, bn: /^(?<a>.{2,}?) (?:কাউন্টি|শহর|টাউন|নগরী)$/u, si: /^(?<a>.{2,}?) (?:දිස්ත්‍?රික්කය|සිටි)$/u,
+  tt: /^(?<a>.{2,}?)(?: борынгы)? (?:каласы|авылы|бистәсе|муниципалитеты)$/u, ko: /^(?<a>.{2,}?) (?:타운|디스트릭트?)$/u,
+};
+const COUNTY = /District|County|Distri[ck]t|Comtat|Contae|Okrožje|Subdistrik|Sottodistretto|^(מחוז|נפת)|কাউন্টি|දිස්ත්/u;
+/** A name without a word for what the place is, where the rest sounds nearer to what it is called; null for a county's name on a town. */
+function unkind(s, tag, place) {
+  const latin = tag !== 'en' && scriptsFor(tag)[0] === 'Latn', en = place.labels?.en ?? '';
+  const m = latin ? LATIN_KIND.exec(s) ?? (place.cc === 'CN' ? PINYIN.exec(s) : null) ?? (ENGLISH.test(place.cc) || / (City|Town|Village)$/.test(en) && place.cc !== 'CN' ? null : LATIN_TOWN.exec(s)) : OTHER_KIND[tag]?.exec(s);
+  if (!m || (!latin && !COUNTY.test(s) && place.cc !== 'CN' && / (City|Town|Village)$/.test(en))) return s;
+  const bare = m.groups.a ?? m.groups.b, far = (x) => apart(x, tag, place.name, 'en');
+  if (far(bare) < 0.5 && far(bare) <= far(s)) return bare === bare.toUpperCase() && latin ? place.name : bare;
+  return COUNTY.test(s) && far(bare) >= 0.6 && !(en && !COUNTY.test(en) && apart(bare, tag, en, 'en') < 0.5) ? null : s;
+}
 const OWN_WORD = /\b(city|town|village|district|ward|county|province|department|region|new|bandar|pekan|daerah|distrikt|distrito|provincia|departamento|partido)\b/i;
 // 木中县, プラプラデーン郡, 투득군: a town abroad under the name of its district. In China, Japan and Taiwan it is how the name is said
 const EAST = /^(.{2,}?)(?:教区|教區|郡区|镇区|鎮區|行政区|行政區|自治区|自治區|自治市|市鎮|市镇|街道|(?<![新老])[县縣区區镇鎮郡県])$/u, KOREAN = /^(.{2,}?)[군현구]$/u;
@@ -142,6 +159,8 @@ export function clean(raw, tag, code, place, loose = false) {
     const w = AREA_WORDS[tag]?.exec(s);
     const bare = w && (/^(en|nl|uz|si|te|ps|bn)$/.test(tag) ? w[1] : /^(fa|ur)$/.test(tag) ? w[1] ?? w[2] : w[2]);
     if (bare && !(tag === 'ur' && / گاؤں$/u.test(s) && /ga+(on|m|w)|gao$/i.test(plainOf(place.name))) && apart(bare, tag, place.name, 'en') < 0.6) s = bare; // but Muar is Bandar Maharani, and Chalisgaon ends in the word for a village
+    s = unkind(s, tag, place);
+    if (!s) return null;
     if (tag === 'th') s = s.replace(/^(?:แขวง|จังหวัด)(?=.{3})/u, '');
     if (tag === 'bo') s = s.replace(/(?<=.{3})་ས་ཁུལ$/u, '');
     // "Sumner, State of Washington", the Japanese way round
