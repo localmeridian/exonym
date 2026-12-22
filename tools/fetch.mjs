@@ -170,7 +170,8 @@ extra.push('settlements');
     extra.push(f); for (const [i] of table(f)) items.add(idOf(i));
   }
   // and the items our own corrections name
-  for (const q of Object.values(JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8')).item)) if (/^Q\d+$/.test(q)) items.add(q);
+  const ours = JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8'));
+  for (const q of [...Object.values(ours.item), ...Object.values(ours.former ?? {}).flat()]) if (/^Q\d+$/.test(q)) items.add(q);
   await details(items);
 
   // GeoNames' links to Wikipedia go astray by name (Mer to the sea). Where is each of these, if it is anywhere?

@@ -208,9 +208,13 @@ for (const p of P) {
   }
   const thai = p.names.get('th')?.name.replace(/^(พระ)?นคร(ศรี)?(?=.{4})/u, ''); if (thai) keys.add(fold(thai)); // Ayutthaya, without its titles
   const now = keys.size;
-  for (const [code, n] of p.old ?? []) if (code !== '') for (const k of keysOf(n)) if (k.length > 2) keys.add(k);
+  for (const [code, n] of p.old ?? []) if (code !== '' || inCore(p)) for (const k of keysOf(n)) if (k.length > 2) keys.add(k);
+  for (const n of p.once ?? []) for (const k of keysOf(n)) if (k.length > 1) keys.add(k); // what the city that stood here was called: Constantinople
+  const noted = new Map(); // alias → the languages it is noted in; in more than one, it is no slip of somebody's (漢城)
+  if (inCore(p)) for (const [n, t] of p.aliases ?? []) for (const s of [n, n.replace(/^(ciudad de|cidade de|ville de|city of|città di) /iu, '')]) for (const k of keysOf(s)) if (k.length > (scriptOf(s) === 'Latn' ? 3 : 1)) noted.set(k, (noted.get(k) ?? new Set()).add(t));
+  for (const [k, t] of noted) if (t.size > 1) keys.add(k);
   const old = keys.size;
-  if (inCore(p)) for (const n of p.aliases ?? []) for (const k of keysOf(n)) if (k.length > (scriptOf(n) === 'Latn' ? 3 : 1)) keys.add(k);
+  for (const k of noted.keys()) keys.add(k);
   let i = 0; for (const k of keys) entries.push([k, p, i < home ? 0 : i < now ? 1 : i < old ? 2 : 3]), i++; // the last, names merely noted somewhere: Copenhagen is Höfn in Icelandic, but so is Höfn
 }
 entries.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : b[1].heft - a[1].heft || a[1].row - b[1].row));
@@ -265,6 +269,11 @@ const allRuns = cut(P, 120000, (p) => bytes(allOf[p.row]) + 1);
 manifest.all = deltas(allRuns.map((r) => r[0].row));
 manifest.names = P.reduce((n, p) => n + p.names.size, 0); manifest.tongues = LANGUAGES.filter((l) => !l.of && manifest.langs[l.tag]).length;
 allRuns.forEach((r, i) => write(`all/${i}.json`, { local: r.map((p) => p.local.map((l) => l[1]).join(' ')).join('\n'), names: r.map((p) => JSON.parse(allOf[p.row])) }));
+// what each country is called, folded, by alphabet: a search reads one of these when a name is followed by a word it doesn't know (munchen allemagne)
+const called = {};
+for (const c of lands) for (const n of [...c.names.values()].flatMap((x) => [x.name, ...(x.others ?? [])]).concat(c.local.map((l) => l[0]), (c.old ?? []).map((o) => o[1]))) { const f = n && fold(n); if (f?.length > 1) ((called[scriptOf(n)] ??= {})[c.cc] ??= new Set()).add(f); }
+manifest.lands = Object.keys(called).filter(Boolean).sort();
+for (const s of manifest.lands) write(`lands/${s}.json`, { n: Object.fromEntries(Object.entries(called[s]).map(([cc, n]) => [cc, [...n].sort().join('|')])) });
 const landNames = await landsOf;
 write('all/lands.json', { lands: lands.map((c, i) => ({ id: +c.id, cc: c.cc, iso: c.iso, pop: c.pop, local: c.local, names: JSON.parse(landNames[i]) })) });
 }

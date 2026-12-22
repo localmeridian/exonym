@@ -1368,5 +1368,13 @@
       "why": "Kōtō ward, Tokyo, with its population, placed near Kumamoto. Position from Wikidata Q215175."
     },
     "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions."
+  },
+  "former": {
+    "745044": [
+      "Q16869"
+    ],
+    "554234": [
+      "Q4120832"
+    ]
   }
 }

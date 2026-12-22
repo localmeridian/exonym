@@ -51,22 +51,23 @@ There is nothing to install and nothing to build, and it runs in any browser fro
 | `とうきょう`, `ﾄｳｷｮｳ`, `東京` | Tokyo | any way of writing it |
 | `서우` | Seoul | half a syllable typed |
 | `saigon`, `leningrad` | Ho Chi Minh City, Saint Petersburg | names no longer used: found, never shown |
-| `paris, texas`, `rome, ga`, `tokyo japan`, `法国巴黎` | Paris, Rome, Tokyo, Paris | narrowed by region or country |
+| `paris, texas`, `rome, ga`, `tokyo japan` | Paris, Rome, Tokyo | narrowed by region or country |
+| `munchen allemagne`, `法国巴黎`, `London, Kanada` | Munich, Paris, London in Ontario | the country as any language names it, on any page |
 | `reykjavk`, `cincinatti` | Reykjavík, Cincinnati | a slip of the finger, in a big place's name; small places really called that come first |
 
-About 200 such cases, in 15 scripts, are [checked at every change](test/search.test.mjs). In a [random sample](tools/recall.mjs) of 2,700 names from every language, typed without their accents on an English page, 97 in 100 were in the first eight answers. The rest were villages that share a name with bigger places, which a region or country sorts out.
+About 250 such cases, in 15 scripts, are [checked at every change](test/search.test.mjs). In a [random sample](tools/recall.mjs) of 2,700 names from every language, typed without their accents on an English page, 97 in 100 were in the first eight answers. The rest were villages that share a name with bigger places, which a region or country sorts out.
 
 **Names a point**, down to towns of 500 people: `Höfn, Iceland`, `near El Calafate, Argentina`.
 
-**Loads little.** The world is 48 MB (gzipped), and a visitor reads a sliver of it:
+**Loads little.** The world is 49 MB (gzipped), and a visitor reads a sliver of it:
 
 | | gzipped |
 |---|---|
-| the library | 14 KB |
+| the library | 16 KB |
 | opening it, in one language | 65–135 KB |
 | naming a point | about 40 KB more |
 | the first search | 255–400 KB more |
-| each search after that | 0–40 KB more |
+| each search after that | 0–40 KB more; once, up to 62 KB for the names of countries in other languages |
 
 **Keeps to itself.** Your visitor's search and whereabouts are never sent anywhere. All your own server could tell is which piece of the map or the alphabet was read.
 

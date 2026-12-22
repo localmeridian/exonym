@@ -80,7 +80,7 @@ export async function load(languages, corrections, log = () => {}) {
   const titles = new Map(); // item → language code → the title of its article
   for (const f of files.filter((f) => /^titles-/.test(f))) for (const [i, a] of tsv(f)) { const t = a && article(a); if (!t) continue; let m = titles.get(qid(i)); if (!m) titles.set(qid(i), (m = {})); m[t[0]] = t[1]; }
   const aliases = new Map(); // item → what else it is called, in the national languages
-  for (const f of files.filter((f) => /^aliases-/.test(f))) for (const [i, l] of tsv(f)) { const [text, code] = l ? literal(l) : []; if (text && national.has(code) && text.length < 60) push(aliases, qid(i), text); }
+  for (const f of files.filter((f) => /^aliases-/.test(f))) for (const [i, l] of tsv(f)) { const [text, code] = l ? literal(l) : []; if (text && national.has(code) && text.length < 60) push(aliases, qid(i), [text, code.split('-')[0]]); }
   const about = new Map(); // an article's address → the item it is about
   for (const f of files.filter((f) => /^articles-/.test(f))) for (const [i, a] of tsv(f)) if (a) about.set(sameAddress(a), qid(i));
   const kana = new Map(), official = new Map();
@@ -110,7 +110,7 @@ export async function load(languages, corrections, log = () => {}) {
   let astray = 0; const vague = (p) => town.size > 0 && (p.pages ?? []).some((a) => about.has(a) && !town.has(about.get(a))); // to a county, a station or a people of that name
   const close = settled.length ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop) || strange(p) || vague(p)), settled) : new Map();
   const take = (p, q, own) => {
-    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.regionalLabels = regionally.get(q); p.official = official.get(p.id); p.aliases = aliases.get(q);
+    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.regionalLabels = regionally.get(q); p.official = official.get(p.id); p.aliases = aliases.get(q); p.once = Object.values(Object.assign({}, ...(corrections.former?.[p.id] ?? []).map((q) => items.get(q) ?? {})));
     p.native = own ? native.get(p.id) ?? nativeItem.get(q) : nativeItem.get(q);
     if (own) p.kana = kana.get(p.id);
   };

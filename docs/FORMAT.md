@@ -71,3 +71,7 @@ A variety of another language, as `pt-PT` is of `pt`, has only a `core.json`, wi
 A spelling may have a third part, how it was made: `~` another name, `#` the same Chinese characters read another way, `=` translated whole, `?` not clear, or the words that were translated, as `New>Nueva`, with `+` in front where the rest goes by the sound. Without it, the name goes by the sound. `allNames()` and `lands()` give it as the third element, `''` when there is none.
 
 `all/lands.json` has the same for countries and territories, in `lands`.
+
+### `lands/Latn.json`: what every language calls the countries
+
+For a search that says `munchen allemagne` on an English page. One file for each alphabet, listed under `lands` in the manifest. `n` has for each country code its names in that alphabet, folded and with `|` between them.

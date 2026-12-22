@@ -31,3 +31,8 @@ test('languages whose tags Intl turns into another are still found', () => {
   for (const tag of ['pnb', 'mhr', 'bxr', 'gom']) for (const want of [tag, new Intl.Locale(tag).toString()]) assert.equal(matchLang(want, ['en', tag]), tag);
 });
 test('Portuguese, as Brazil writes it and as Portugal does', () => { for (const [want, got] of [['pt', 'pt'], ['pt-BR', 'pt'], ['pt-PT', 'pt-PT'], ['pt-AO', 'pt-PT']]) assert.equal(matchLang(want, ['pt', 'pt-PT']), got); assert.equal(matchLang('pt-PT', ['pt']), 'pt'); });
+
+test('a nasal in Hindi and its neighbours is written two ways', () => {
+  for (const [a, b] of [['बम्बई', 'बंबई'], ['हिन्दी', 'हिंदी'], ['ಬೆಙ್ಗಳೂರು', 'ಬೆಂಗಳೂರು']]) assert.equal(fold(a), fold(b));
+  assert.notEqual(fold('पन्ना'), fold('पंना'));
+});

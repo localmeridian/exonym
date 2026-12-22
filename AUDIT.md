@@ -66,6 +66,8 @@ One of the first kind is enough, or two independent ones of the others. For a mi
 
 If the same fault turns up three times, fix the rule rather than the names: type words and clean-up are in [`tools/choose.mjs`](tools/choose.mjs), languages by country and region in [`tools/local.mjs`](tools/local.mjs), and the matching of GeoNames to Wikidata in [`tools/sources.mjs`](tools/sources.mjs). The first round's gain came mostly from this: one rule about "sous-district de" corrected 6,000 names.
 
+If Wikidata has an entry of its own for a city that used to stand there (Constantinople), name it under `former`: its names find the place, and are never shown.
+
 If a place is joined to the wrong Wikidata item, all its names will be off. Name the right one under `item` in `data/corrections.json`, run `npm run fetch` and rebuild.
 
 And fix it at the source when you can: Wikidata and GeoNames both take corrections from anyone, and the next snapshot then no longer needs ours.
