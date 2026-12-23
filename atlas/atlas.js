@@ -266,7 +266,7 @@ async function choose(p, { push = true, centre = false } = {}) {
   // every spelling once, with the languages that use it
   const texts = all.families.flatMap((f) => f.map(([text, tags, how]) => ({ text, tags: [...tags], ...making(how), mine: own.includes(text) })));
   chosen = { p, key: (isLand ? 'c' : 'p') + p.id, at: [at[0], at[1]], v: vec(...at), own, local, texts, page: 0, word: null, reader: spokenBy(texts, matchLang(x.lang, x.languages)), chinese: /^(CN|TW|HK|MO)$/.test(p.cc), fan: { w: 0, h: 0 } };
-  focus = null; hover = null; tip(); document.body.classList.add('chosen'); if (view.picking) picking(false);
+  focus = null; hover = null; tip(); document.body.classList.add('chosen'); if (view.picking) picking(false); if (view.telling) telling(false);
   $('home').hidden = true; $('card').hidden = false;
   arrange(); card(); aim(centre); spread();
   if (push) history.pushState(null, '', '#' + p.id);
@@ -406,7 +406,7 @@ function card() {
   const c = chosen, tongues = new Set(c.texts.flatMap((t) => t.tags));
   $('there').replaceChildren(...c.own.map((n) => { const tags = own(n), heard = readingOf(n, tags[0] ?? ''); return el('p', { className: 'own' }, el('b', { textContent: n, dir: 'auto', lang: tags[0] ?? '' }), el('small', { textContent: (heard ? `≈ ${heard} · ` : '') + listOf(tags) })); }));
   $('counts').replaceChildren(figure(c.own.length, w.endonym), figure(c.texts.filter((t) => !t.mine).length, w.exonym), figure(tongues.size, [w.languages, w.languages]));
-  $('about').textContent = w.about; pager();
+  pager();
 }
 function pager() {
   const c = chosen; if (!c?.per) return; const n = new Intl.NumberFormat(x.lang), from = c.page * c.per;
@@ -445,7 +445,7 @@ function picker() {
   $('languages').replaceChildren(...x.languages.map((t) => [langName(t), t]).sort((a, b) => a[0].localeCompare(b[0], x.lang)).map(([, t]) => { const b = el('button', { type: 'button', textContent: langName(t), value: t }); b.onclick = () => mineNow(view.mine.includes(t) ? view.mine.filter((v) => v !== t) : [...view.mine, t]); return b; }));
   filter();
 }
-function picking(on) { view.picking = on; document.body.classList.toggle('picking', on); $('picker').hidden = !on; $('filter').setAttribute('aria-expanded', String(on)); $('sift').value = ''; sift(); }
+function picking(on) { if (on && view.telling) telling(false); view.picking = on; document.body.classList.toggle('picking', on); $('picker').hidden = !on; $('filter').setAttribute('aria-expanded', String(on)); $('sift').value = ''; sift(); }
 /** Only the languages called something like what is typed, in the reader's language or their own. */
 function sift() {
   const want = fold($('sift').value), start = (s) => { s = fold(s ?? ''); return want.length > 2 || scriptOf(want) !== 'Latn' ? s.includes(want) : s.split(/[\s-]+/).some((v) => v.startsWith(want)); };
@@ -453,6 +453,21 @@ function sift() {
 }
 $('sift').oninput = sift; $('sift').onkeydown = (e) => { if (e.key === 'Enter') [...$('languages').children].find((b) => !b.hidden && $('sift').value)?.click(); };
 $('filter').onclick = () => picking(!view.picking); $('done').onclick = () => picking(false); $('clear').onclick = $('unfilter').onclick = () => mineNow([]);
+
+// ── About: where the names come from. Read only when somebody asks
+const HOME = 'https://github.com/localmeridian/exonym', SOURCES = [['geonames', 'GeoNames', 'https://www.geonames.org/', 'CC BY 4.0'], ['wikidata', 'Wikidata', 'https://www.wikidata.org/', 'CC0'], ['cldr', 'Unicode CLDR', 'https://cldr.unicode.org/'], ['earth', 'Natural Earth', 'https://www.naturalearthdata.com/']];
+async function tell() {
+  const told = w, { ABOUT } = await import('./about.js'), t = ABOUT[matchLang(document.documentElement.lang, Object.keys(ABOUT)) ?? 'en'], link = (textContent, href) => el('a', { textContent, href });
+  if (told !== w) return; // another language was chosen meanwhile
+  $('tale').replaceChildren(el('h2', { textContent: t.from }), el('dl', {}, ...SOURCES.flatMap(([k, name, href, terms]) => [el('dt', {}, link(name, href), ...(terms ? [el('small', { textContent: terms })] : [])), el('dd', { textContent: t[k] })])),
+    el('h2', { textContent: t.how }), ...[t.chosen, t.checked, t.measured, t.note].map((textContent) => el('p', { textContent })), el('p', { className: 'links' }, link(t.wrong, HOME + '/issues'), link('GitHub', HOME)));
+}
+function telling(on) {
+  if (on && view.picking) picking(false);
+  view.telling = on; document.body.classList.toggle('telling', on); $('story').hidden = !on; $('about').setAttribute('aria-expanded', String(on));
+  if (on) tell().then(() => { $('tale').scrollTop = 0; $('tale').focus({ preventScroll: true }); }, () => { telling(false); note(w.offline); });
+}
+$('about').onclick = () => telling(true); $('told').onclick = () => { telling(false); $('about').focus({ preventScroll: true }); };
 const turn = (d) => () => { chosen.page += d; chosen.word = null; focus = null; tip(); spread(); };
 $('prev').onclick = turn(-1); $('next').onclick = turn(1);
 function tall(on) { document.body.classList.toggle('tall', on); $('tall').setAttribute('aria-expanded', String(on)); }
@@ -520,6 +535,7 @@ canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; light
 /** With a place chosen, a touch on one of its words opens it, a touch on another place turns to that, and a touch anywhere else lets go. */
 async function tap(e) {
   const [X, Y] = point(e), slack = e.pointerType === 'mouse' ? 3 : 10, word = wordAt(X, Y);
+  if (view.telling) { telling(false); if (!word && !markAt(X, Y, slack)) return; }
   if (word) { if (word.own) { open1(null); tip(word); } else open1(chosen.word === word ? null : word); return; }
   const m = markAt(X, Y, slack);
   if (m) return choose(m.l.land ?? m.l.place);
@@ -552,7 +568,7 @@ canvas.addEventListener('keydown', (e) => {
   if (k) { e.preventDefault(); spin = false; glide = null; const b = tween?.to ?? g; fly({ lat: b.lat + k[0], lon: b.lon + k[1] }, 260); } else if (e.key === '+' || e.key === '=') zoomBy(1.4); else if (e.key === '-') zoomBy(1 / 1.4);
   else if (e.key === 'Enter' && !chosen) { let best = null, d0 = 1e9; for (const m of marks) { const d = Math.hypot(m.X - g.x, m.Y - g.y); if (d < d0) { d0 = d; best = m; } } if (best) choose(best.l.land ?? best.l.place); }
 });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('hits').childElementCount) { if (view.picking) picking(false); else if (chosen?.word) open1(null); else release(); } if (e.key === '/' && !document.activeElement?.matches('input, select')) { e.preventDefault(); $('q').focus(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('hits').childElementCount) { if (view.telling) $('told').click(); else if (view.picking) picking(false); else if (chosen?.word) open1(null); else release(); } if (e.key === '/' && !document.activeElement?.matches('input, select')) { e.preventDefault(); $('q').focus(); } });
 
 // ── Search
 let hits = [], at = -1, ask = 0;
@@ -602,7 +618,7 @@ async function speak(tag) {
   langName = (t) => (tag === mine ? null : names.of(t)) ?? spoken[mine][spoken.tags.indexOf(t)] ?? t;
   document.documentElement.lang = mine; document.dir = ['Arab', 'Hebr', 'Thaa'].includes(scriptsFor(mine)[0]) ? 'rtl' : 'ltr';
   $('ask').textContent = w.ask; $('sift').placeholder = w.pick; $('sift').setAttribute('aria-label', w.pick); $('shut').setAttribute('aria-label', w.back); q.placeholder = w.find; q.setAttribute('aria-label', w.find); canvas.setAttribute('aria-label', 'Exonym');
-  $('here').textContent = w.here; $('lang').setAttribute('aria-label', w.reading); $('back').setAttribute('aria-label', w.back); $('back').title = w.back;
+  $('here').textContent = w.here; $('about').textContent = w.about; $('told').setAttribute('aria-label', w.back); $('lang').setAttribute('aria-label', w.reading); $('back').setAttribute('aria-label', w.back); $('back').title = w.back;
   cities = (await x.cities()).sort((a, b) => b.pop * (b.rank === 2 ? 3 : 1) - a.pop * (a.rank === 2 ? 3 : 1)); towns = []; townsAt = null; edition++;
   if (lands.length) plainLands();
   home(); picker(); if (chosen) { widths.clear(); arrange(); card(); }
