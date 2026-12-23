@@ -23,7 +23,8 @@
     },
     "59611": {
       "bn": "গালকায়ো",
-      "why": "bn: less like the name than the other source"
+      "mr": null,
+      "why": "bn: less like the name than the other source · mr: has a consonant that no other name of the place has: misread, or another place"
     },
     "70676": {
       "tt": null,
@@ -35,7 +36,16 @@
     },
     "77662": {
       "fa": null,
-      "why": "fa: Not this place's name, and none is recorded"
+      "he": null,
+      "why": "fa: Not this place's name, and none is recorded · he: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "77809": {
+      "fa": "السوادیه",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
+    "78428": {
+      "ko": "암란",
+      "why": "ko: without the word that says what or where it is, or the one slip mended"
     },
     "78909": {
       "fa": "المراوعة",
@@ -65,6 +75,10 @@
       "vi": null,
       "why": "vi: names something else (another place, a building, a person, an event), not this town · vi: English, and the governorate"
     },
+    "102318": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "102527": {
       "nl": null,
       "why": "nl: The name of Al Jawf Region around it, not of the town"
@@ -77,9 +91,21 @@
       "hi": "हैल",
       "why": "hi: The other source has the right name; the one given is \"Hail City\""
     },
+    "108927": {
+      "sd": "القطيف",
+      "why": "sd: without the word that says what or where it is, or the one slip mended"
+    },
+    "109953": {
+      "pa": null,
+      "why": "pa: has a consonant that no other name of the place has: misread, or another place"
+    },
     "110060": {
       "fa": "العقیق",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "111192": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "113090": {
       "ur": "آبادہ طشک",
@@ -104,6 +130,10 @@
     "116667": {
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "116996": {
+      "kn": "ಸಾರಿ",
+      "why": "kn: without the word that says what or where it is, or the one slip mended"
     },
     "117116": {
       "ps": null,
@@ -136,6 +166,14 @@
       "ur": "موسی آباد",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
+    "128008": {
+      "si": "ඛල්ඛල්",
+      "why": "si: without the word that says what or where it is, or the one slip mended"
+    },
+    "128226": {
+      "new": "केर्मानशाह",
+      "why": "new: without the word that says what or where it is, or the one slip mended"
+    },
     "131691": {
       "fa": "هشتگرد",
       "why": "fa: The name given is that of Mehestan; هشتگرد is in the other source"
@@ -143,6 +181,10 @@
     "133051": {
       "ur": "گلمکان",
       "why": "ur: The same without the words for what or where it is"
+    },
+    "133819": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "134714": {
       "fa": "فشند",
@@ -169,6 +211,10 @@
       "en": "Cham Golak",
       "why": "en: ran words together, or had a capital in the middle; the place's own spelling"
     },
+    "140951": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "142623": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -180,6 +226,10 @@
     "146958": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "146961": {
+      "kn": null,
+      "why": "kn: letters that no other name of the place has: misread"
     },
     "147610": {
       "gu": null,
@@ -196,6 +246,10 @@
     "149155": {
       "ar": null,
       "why": "ar: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "149658": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "149703": {
       "zh-Hant": "松巴萬加",
@@ -221,6 +275,10 @@
       "el": null,
       "why": "el: names something else (another place, a building, a person, an event), not this town"
     },
+    "160961": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "161597": {
       "fa": "اکرم",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
@@ -228,6 +286,14 @@
     "161957": {
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "162099": {
+      "hi": "अबादान",
+      "why": "hi: without the word that says what or where it is, or the one slip mended"
+    },
+    "163808": {
+      "mai": null,
+      "why": "mai: has a consonant that no other name of the place has: misread, or another place"
     },
     "166141": {
       "fa": "قنوات",
@@ -271,6 +337,14 @@
       "fa": null,
       "why": "ar: This is the Kikuyu people · fa: This is the Kikuyu people"
     },
+    "196231": {
+      "hy": "Իսիոլո",
+      "why": "hy: without the word that says what or where it is, or the one slip mended"
+    },
+    "199209": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "201521": {
       "rw": "Musanze",
       "why": "rw: Renamed in the reform of 2006; GeoNames' own name for it."
@@ -293,13 +367,18 @@
       "why": "hi: GeoNames has this; the label on Wikidata is Byumba Hospital"
     },
     "204405": {
+      "th": null,
       "ur": null,
-      "why": "ur: Misspelt past recognising, and no better one is recorded"
+      "why": "ur: Misspelt past recognising, and no better one is recorded · th: has a consonant that no other name of the place has: misread, or another place"
     },
     "209228": {
       "hi": null,
       "ky": "Мбужи-Майи",
       "why": "hi: The name given is that of Gandajika, another town · ky: GeoNames has this; the label on Wikidata is its name before 1966, Bakwanga"
+    },
+    "211734": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "214481": {
       "hi": "कनांगा",
@@ -317,25 +396,62 @@
       "hi": null,
       "why": "hi: This is Ilebo, another town"
     },
+    "217745": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "217831": {
       "fa": "بوکاوو",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
+    "219414": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "220223": {
       "fa": "آرو",
       "why": "fa: The same without the words for what or where it is"
     },
+    "224906": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "225037": {
       "th": null,
       "why": "th: names something else (another place, a building, a person, an event), not this town"
+    },
+    "225964": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "226676": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "227680": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
     },
+    "229059": {
+      "hi": "मोयो",
+      "ur": "مویو",
+      "why": "hi: without the word that says what or where it is, or the one slip mended · ur: without the word that says what or where it is, or the one slip mended"
+    },
     "230331": {
       "fa": "کیگگوا",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "233093": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "235039": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "241395": {
+      "th": "แคสเคด",
+      "why": "th: without the word that says what or where it is, or the one slip mended · th: the other recorded name of the place"
     },
     "241450": {
       "th": null,
@@ -404,7 +520,8 @@
       "mr": null,
       "si": null,
       "ta": null,
-      "why": "mr: a capital I read as an L · ta: a capital I read as an L · si: a capital I read as an L"
+      "te": null,
+      "why": "mr: a capital I read as an L · ta: a capital I read as an L · si: a capital I read as an L · te: has a consonant that no other name of the place has: misread, or another place"
     },
     "261814": {
       "hu": null,
@@ -425,6 +542,10 @@
     "263173": {
       "en": "Derviziana",
       "why": "en: The municipal unit around it"
+    },
+    "263219": {
+      "sd": "ڊيلفي",
+      "why": "sd: without the word that says what or where it is, or the one slip mended"
     },
     "263809": {
       "sv": null,
@@ -464,11 +585,23 @@
       "th": null,
       "why": "th: A misspelling with a Latin letter in it · nn: names something else (another place, a building, a person, an event), not this town · hu: names something else (another place, a building, a person, an event), not this town"
     },
+    "286245": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "286282": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "289317": {
       "az": "Buraymi",
       "hu": null,
       "ur": "البریمی",
       "why": "ur: The same without the words for what or where it is · az: The name of the region or state, not of the town: Buraimi · hu: names something else (another place, a building, a person, an event), not this town"
+    },
+    "289847": {
+      "ur": "الضعاین",
+      "why": "ur: without the word that says what or where it is, or the one slip mended"
     },
     "290187": {
       "ar": "مدينة عيسى",
@@ -478,6 +611,10 @@
     "292239": {
       "ca": null,
       "why": "ca: names something else (another place, a building, a person, an event), not this town"
+    },
+    "292799": {
+      "ta": "மனாமா",
+      "why": "ta: without the word that says what or where it is, or the one slip mended"
     },
     "293057": {
       "da": null,
@@ -516,6 +653,10 @@
       "ro": null,
       "yo": null,
       "why": "es: vandalism: an actor, not a village · ro: vandalism: an actor, not a village · yo: vandalism: an actor, not a village"
+    },
+    "296562": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "296783": {
       "ur": null,
@@ -568,6 +709,10 @@
       "ne": null,
       "why": "ka: names something else (another place, a building, a person, an event), not this town · ne: names something else (another place, a building, a person, an event), not this town"
     },
+    "314812": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
     "315985": {
       "zh-Hans": "埃德雷米特",
       "why": "zh-Hans: Names something else: the people of ancient Adramyttium; GeoNames has the right one"
@@ -576,6 +721,10 @@
       "la": null,
       "why": "la: Hierapolis is Pamukkale"
     },
+    "318137": {
+      "hy": "Հաքքյարի",
+      "why": "hy: letters that no other name of the place has: misread · hy: the other recorded name of the place"
+    },
     "319977": {
       "nl": "Menteşe",
       "why": "nl: The name of Muğla around it, not of the town"
@@ -583,6 +732,10 @@
     "321121": {
       "vi": null,
       "why": "vi: the name of another place in the same country; sounds nothing like this one"
+    },
+    "321572": {
+      "hy": "Բեյլան",
+      "why": "hy: without the word that says what or where it is, or the one slip mended"
     },
     "323828": {
       "zh-Hans": "阿纳穆尔",
@@ -612,6 +765,10 @@
     "338998": {
       "si": "ඩිලා",
       "why": "si: The same without the words for what or where it is"
+    },
+    "343386": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "353802": {
       "he": null,
@@ -654,6 +811,10 @@
       "bn": "আওয়েইল",
       "why": "bn: less like the name than the other source"
     },
+    "367644": {
+      "hi": null,
+      "why": "hi: letters that no other name of the place has: misread"
+    },
     "372801": {
       "th": null,
       "why": "th: names something else (another place, a building, a person, an event), not this town"
@@ -673,6 +834,18 @@
     "399518": {
       "fa": "المجارده",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "401208": {
+      "hy": null,
+      "why": "hy: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "406635": {
+      "fa": "الحشوة",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
+    "407049": {
+      "fa": "الغیل",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
     },
     "407096": {
       "fa": "ظلیمه حبور",
@@ -719,8 +892,9 @@
     "459624": {
       "bn": null,
       "hi": null,
+      "ja": null,
       "te": null,
-      "why": "hi: a capital I read as an L · bn: a capital I read as an L · te: a capital I read as an L"
+      "why": "hi: a capital I read as an L · bn: a capital I read as an L · te: a capital I read as an L · ja: has a consonant that no other name of the place has: misread, or another place"
     },
     "459668": {
       "la": null,
@@ -760,6 +934,10 @@
       "fa": "وشچوو",
       "why": "fa: The same without the words for what or where it is"
     },
+    "490737": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
     "493316": {
       "ja": null,
       "why": "ja: This is the name of Saint Petersburg, a different place nearby"
@@ -779,6 +957,10 @@
     "516215": {
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "517269": {
+      "ka": null,
+      "why": "ka: has a consonant that no other name of the place has: misread, or another place"
     },
     "517836": {
       "la": null,
@@ -812,6 +994,10 @@
       "ja": null,
       "why": "ja: This is the name of the province around it, Nizhny Novgorod"
     },
+    "582182": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "582926": {
       "tt": null,
       "why": "tt: not a name: a sentence, a heading or a broken label"
@@ -828,13 +1014,26 @@
       "ky": null,
       "why": "ky: This is the name of Khachmaz, another place"
     },
+    "585909": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "588780": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "589223": {
+      "ur": "راسیکو",
+      "why": "ur: without the word that says what or where it is, or the one slip mended"
+    },
     "589580": {
       "si": null,
       "why": "si: rn read as m"
     },
     "590888": {
       "eu": null,
-      "why": "eu: names something else (another place, a building, a person, an event), not this town"
+      "ur": "کوسالو",
+      "why": "eu: names something else (another place, a building, a person, an event), not this town · ur: without the word that says what or where it is, or the one slip mended"
     },
     "594739": {
       "bn": null,
@@ -843,6 +1042,14 @@
     "595842": {
       "ur": null,
       "why": "ur: Not this place's name, and none is recorded"
+    },
+    "610529": {
+      "gu": "એટીરાઉ",
+      "why": "gu: without the word that says what or where it is, or the one slip mended"
+    },
+    "610611": {
+      "mr": null,
+      "why": "mr: letters that no other name of the place has: misread"
     },
     "612890": {
       "kn": null,
@@ -862,10 +1069,18 @@
     },
     "617026": {
       "bn": null,
+      "gu": null,
+      "hi": null,
       "kn": null,
+      "mr": null,
+      "si": null,
       "ta": null,
       "te": null,
-      "why": "bn: Abovyan with an Armenian greeting run into it · te: Abovyan with an Armenian greeting run into it · kn: Abovyan with an Armenian greeting run into it · ta: Abovyan with an Armenian greeting run into it"
+      "why": "bn: Abovyan with an Armenian greeting run into it · te: Abovyan with an Armenian greeting run into it · kn: Abovyan with an Armenian greeting run into it · ta: Abovyan with an Armenian greeting run into it · si: has a consonant that no other name of the place has: misread, or another place · gu: has a consonant that no other name of the place has: misread, or another place · mr: has a consonant that no other name of the place has: misread, or another place · hi: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "617702": {
+      "si": null,
+      "why": "si: has a consonant that no other name of the place has: misread, or another place"
     },
     "617788": {
       "ka": null,
@@ -883,6 +1098,10 @@
       "fa": "اولی‌ویئسکا",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "635815": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "636345": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -891,9 +1110,21 @@
       "en": "Sahalahti",
       "why": "en: The same without words for what or where it is"
     },
+    "643640": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "646511": {
       "da": null,
       "why": "da: Only the first letter of \"S:t Mårtens\""
+    },
+    "650395": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "651986": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "654533": {
       "en": "Kälviä",
@@ -930,6 +1161,10 @@
     "665469": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "665845": {
+      "he": "סוצ'ביצה",
+      "why": "he: without the word that says what or where it is, or the one slip mended"
     },
     "665875": {
       "tr": null,
@@ -1032,6 +1267,14 @@
       "fa": "زولوچیف",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt"
     },
+    "687700": {
+      "pnb": null,
+      "why": "pnb: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "687933": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "687997": {
       "zh-Hans": "皮夫登内",
       "why": "zh-Hans: the Russian name"
@@ -1112,6 +1355,10 @@
       "zh-Hans": "沃兹内森尼夫卡",
       "why": "zh-Hans: the former name, Chervonopartyzansk"
     },
+    "710791": {
+      "si": null,
+      "why": "si: letters that no other name of the place has: misread"
+    },
     "711134": {
       "ko": null,
       "why": "ko: The word amber: the town is named for it, but not called it"
@@ -1127,6 +1374,10 @@
     "713181": {
       "uz": null,
       "why": "uz: The name of Donetsk around it, not of the town"
+    },
+    "716317": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "720330": {
       "ja": null,
@@ -1147,6 +1398,10 @@
     "725993": {
       "hi": "वेलिको टर्नोवो",
       "why": "hi: GeoNames has this; the label on Wikidata is garbled"
+    },
+    "733905": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "733941": {
       "bg": null,
@@ -1186,6 +1441,10 @@
       "el": null,
       "te": null,
       "why": "te: The English word \"of\" translated · el: names something else (another place, a building, a person, an event), not this town"
+    },
+    "741850": {
+      "hy": null,
+      "why": "hy: has a consonant that no other name of the place has: misread, or another place"
     },
     "743165": {
       "th": null,
@@ -1263,14 +1522,30 @@
       "tr": "Mały Płock",
       "why": "tr: ran words together, or had a capital in the middle; the place's own spelling"
     },
+    "765804": {
+      "ur": "لودوین",
+      "why": "ur: without the word that says what or where it is, or the one slip mended"
+    },
     "770751": {
       "zh-Hans": null,
       "zh-Hant": null,
       "why": "zh: the label is a camp"
     },
+    "771348": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "775210": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "781443": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "782658": {
+      "as": null,
+      "why": "as: has a consonant that no other name of the place has: misread, or another place"
     },
     "783156": {
       "ar": null,
@@ -1280,9 +1555,17 @@
       "es": "Elbasan",
       "why": "es: The other source has the right name; the one given is \"District of Elbasan\""
     },
+    "784027": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
+    },
     "784795": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "786234": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "787306": {
       "fa": null,
@@ -1292,6 +1575,10 @@
       "hy": null,
       "why": "hy: the municipality of Belgrade"
     },
+    "789721": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "790354": {
       "nn": "Strellc i Epërm",
       "why": "nn: leaves out the North, South, East or West that tells it from its neighbour"
@@ -1299,6 +1586,10 @@
     "790776": {
       "he": null,
       "why": "he: the palace of Galerius there, not the village"
+    },
+    "791363": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "792227": {
       "de": "Brvenica",
@@ -1352,13 +1643,25 @@
       "en": "Binga",
       "why": "en: The same without words for what or where it is"
     },
+    "915883": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "921956": {
       "fa": "بونی",
       "why": "fa: The same without the words for what or where it is"
     },
+    "923058": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "932698": {
       "fr": "Hlotse",
       "why": "fr: The name of Leribe around it, not of the town"
+    },
+    "932987": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "933044": {
       "tg": null,
@@ -1376,6 +1679,10 @@
       "uk": null,
       "why": "uk: names something else (another place, a building, a person, an event), not this town"
     },
+    "956767": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "981827": {
       "si": null,
       "why": "si: Only its first word"
@@ -1391,6 +1698,26 @@
     "994860": {
       "ta": null,
       "why": "ta: names something else (another place, a building, a person, an event), not this town"
+    },
+    "1039536": {
+      "bn": "ম্যাসিসে",
+      "why": "bn: without the word that says what or where it is, or the one slip mended"
+    },
+    "1040950": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1049261": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1106542": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1109262": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "1120501": {
       "fa": "آق قپرق",
@@ -1416,6 +1743,14 @@
       "zh-Hans": "苏梅岛",
       "why": "zh-Hans: The title of the Chinese article, and the same name as the traditional label; the label is a rare spelling"
     },
+    "1160571": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1165221": {
+      "si": null,
+      "why": "si: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1168700": {
       "da": null,
       "why": "da: names something else (another place, a building, a person, an event), not this town"
@@ -1424,9 +1759,21 @@
       "si": "ඔකාරා",
       "why": "si: The same without the words for what or where it is"
     },
+    "1169372": {
+      "ko": null,
+      "why": "ko: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1170706": {
+      "bn": "মাসতুং",
+      "why": "bn: without the word that says what or where it is, or the one slip mended"
+    },
     "1171965": {
       "ur": "لودھراں",
       "why": "ur: dh is one letter with its own h in Urdu"
+    },
+    "1177098": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "1177169": {
       "tt": null,
@@ -1449,6 +1796,10 @@
     "1185056": {
       "ur": "ایبٹ آباد",
       "why": "ur: The name given is that of Mansehra, another town"
+    },
+    "1185236": {
+      "fa": "رایپور",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
     },
     "1193745": {
       "bn": "নগর নলুয়াকোট",
@@ -1482,6 +1833,14 @@
       "tt": null,
       "why": "tt: names something else (another place, a building, a person, an event), not this town"
     },
+    "1244596": {
+      "th": "แฮตตัน",
+      "why": "th: without the word that says what or where it is, or the one slip mended"
+    },
+    "1246007": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1249978": {
       "bn": null,
       "why": "bn: This is the name of České Budějovice"
@@ -1489,6 +1848,10 @@
     "1252479": {
       "bo": null,
       "why": "bo: names something else (another place, a building, a person, an event), not this town"
+    },
+    "1252490": {
+      "hi": "पारो",
+      "why": "hi: without the word that says what or where it is, or the one slip mended"
     },
     "1252608": {
       "bo": null,
@@ -1527,6 +1890,10 @@
       "uz": null,
       "why": "uz: Arimpur is a village nearby"
     },
+    "1254304": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1254709": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -1534,6 +1901,10 @@
     "1255630": {
       "pt": null,
       "why": "pt: This is the name of Darwha, another place"
+    },
+    "1256608": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
     },
     "1257479": {
       "en": "Sanchi",
@@ -1547,15 +1918,28 @@
       "mr": "सांची",
       "ne": null,
       "sa": null,
-      "why": "the labels are the stupa's; these are from the town's own entry, Q16899727"
+      "th": "สาญจี",
+      "why": "the labels are the stupa's; these are from the town's own entry, Q16899727 · th: without the word that says what or where it is, or the one slip mended"
+    },
+    "1258178": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1258278": {
       "uz": null,
       "why": "uz: names something else (another place, a building, a person, an event), not this town"
     },
+    "1259251": {
+      "kn": "ಪುಲ್ವಾಮಾ",
+      "why": "kn: without the word that says what or where it is, or the one slip mended"
+    },
     "1259395": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1259709": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "1259896": {
       "kn": null,
@@ -1564,6 +1948,14 @@
     "1260482": {
       "fa": null,
       "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "1260527": {
+      "pa": "ਪਾਂਡੁਆ",
+      "why": "pa: without the word that says what or where it is, or the one slip mended"
+    },
+    "1260637": {
+      "pa": "ਪਲਵਲ",
+      "why": "pa: without the word that says what or where it is, or the one slip mended"
     },
     "1260707": {
       "fa": null,
@@ -1587,26 +1979,54 @@
       "fr": null,
       "why": "fr: the label is the power plant"
     },
+    "1261910": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1261971": {
       "ur": "ناندگاؤں",
       "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "1262302": {
+      "kn": "ನಾದಾಪುರಂ",
+      "why": "kn: without the word that says what or where it is, or the one slip mended"
     },
     "1263101": {
       "ur": "میتتور",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "1263103": {
+      "te": "మెట్టుపాలయం",
+      "why": "te: without the word that says what or where it is, or the one slip mended"
+    },
+    "1263965": {
+      "ml": null,
+      "why": "ml: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1263968": {
       "pa": "ਮਨਾਲੀ",
       "why": "pa: The same without the words for what or where it is"
+    },
+    "1264473": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "1264627": {
       "zh-Hant": "麥克羅干吉",
       "why": "zh-Hant: Upper Dharamsala"
     },
+    "1265403": {
+      "mr": "कुत्रालम",
+      "why": "mr: without the word that says what or where it is, or the one slip mended"
+    },
     "1266220": {
       "zh-Hans": "科纳尔克",
       "zh-Hant": "科納爾克",
       "why": "zh-Hans: Names something else: the Sun Temple; GeoNames has the right one · zh-Hant: Names something else: the Sun Temple; GeoNames has the right one"
+    },
+    "1267517": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "1267819": {
       "pt": null,
@@ -1628,6 +2048,10 @@
       "en": "Jamnagar",
       "why": "en: The other source has the right name; the one given is that of Navanagar in Bagalkot, Karnataka"
     },
+    "1269805": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1269810": {
       "te": null,
       "why": "te: a capital I read as an L"
@@ -1636,9 +2060,17 @@
       "bn": null,
       "why": "bn: names something else (another place, a building, a person, an event), not this town"
     },
+    "1270059": {
+      "gu": "હીરાકુડ",
+      "why": "gu: without the word that says what or where it is, or the one slip mended"
+    },
     "1270216": {
       "ce": null,
       "why": "ce: the district's former name, Mahamaya Nagar"
+    },
+    "1270455": {
+      "ne": "हमीरपुर",
+      "why": "ne: without the word that says what or where it is, or the one slip mended"
     },
     "1270484": {
       "ur": "ہالی شہر",
@@ -1661,6 +2093,14 @@
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
     },
+    "1271717": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1271839": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1272013": {
       "ur": "ایروڈ",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
@@ -1670,17 +2110,37 @@
       "fa": "الورا",
       "why": "en: the label is the caves · fa: The same without the words for what or where it is"
     },
+    "1272768": {
+      "ne": "धिङ्ग",
+      "why": "ne: without the word that says what or where it is, or the one slip mended"
+    },
     "1273687": {
       "ur": "داہود",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
+    "1273724": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "1274987": {
       "ko": null,
       "why": "ko: the name of another place in the same country; sounds nothing like this one"
     },
+    "1275637": {
+      "si": "බිලස්පුර්",
+      "why": "si: without the word that says what or where it is, or the one slip mended"
+    },
     "1275716": {
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "1275849": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1275899": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1275971": {
       "ur": "بھلائی",
@@ -1690,6 +2150,10 @@
       "ur": "بیاوار",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
     },
+    "1276895": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1277235": {
       "ur": "بانس گاؤں",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
@@ -1698,17 +2162,30 @@
       "gom": null,
       "why": "Regional check 2026-12-21, gom: Ajanta."
     },
+    "1278483": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1278553": {
       "he": null,
       "why": "he: Like none of its names"
     },
+    "1278667": {
+      "ko": null,
+      "why": "ko: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1278708": {
       "ce": null,
-      "why": "ce: the district's former name, Jyotiba Phule Nagar"
+      "th": null,
+      "why": "ce: the district's former name, Jyotiba Phule Nagar · th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1278994": {
       "arz": null,
       "why": "arz: the city of Allahabad: its former name"
+    },
+    "1279003": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "1279396": {
       "en": "Mount Abu",
@@ -1723,6 +2200,10 @@
       "te": null,
       "why": "te: the county, in English words · ja: the town, without the word for the county around it"
     },
+    "1280317": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1280574": {
       "ja": null,
       "zh-Hant": "勐朗",
@@ -1736,6 +2217,10 @@
       "si": "යුෂු",
       "why": "si: The same without \"city, Qinghai\""
     },
+    "1281493": {
+      "si": "කොකා",
+      "why": "si: without the word that says what or where it is, or the one slip mended"
+    },
     "1281985": {
       "gu": null,
       "why": "gu: This is the name of Abkhazia"
@@ -1743,6 +2228,10 @@
     "1283022": {
       "ur": "لومانتھانگ",
       "why": "ur: The same without the words for what or where it is"
+    },
+    "1283339": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
     },
     "1283401": {
       "hi": null,
@@ -1755,6 +2244,10 @@
     "1292507": {
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "1294547": {
+      "te": "తాగ్యాన్",
+      "why": "te: without the word that says what or where it is, or the one slip mended"
     },
     "1295765": {
       "ur": null,
@@ -1786,6 +2279,10 @@
       "en": "Gornyy Shchit",
       "why": "en: Translated word for word; the name in use is recorded beside it"
     },
+    "1507116": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1508517": {
       "zh-Hans": null,
       "zh-Hant": null,
@@ -1794,6 +2291,11 @@
     "1512351": {
       "uz": null,
       "why": "uz: the name of another place in the same country; sounds nothing like this one"
+    },
+    "1513889": {
+      "ar": null,
+      "fa": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place · fa: has a consonant that no other name of the place has: misread, or another place"
     },
     "1514027": {
       "uz": "Amir Temur",
@@ -1810,6 +2312,10 @@
     "1516125": {
       "ru": null,
       "why": "ru: the name of another place in the same country; sounds nothing like this one"
+    },
+    "1516393": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1516438": {
       "zh-Hant": "阿爾泰",
@@ -1888,6 +2394,10 @@
       "ms": null,
       "why": "ms: the name of another place in the same country; sounds nothing like this one"
     },
+    "1562820": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1563683": {
       "ar": null,
       "why": "ar: Urdu, and the district"
@@ -1905,45 +2415,115 @@
       "bg": null,
       "why": "bg: This is the name of Vinh, another place"
     },
+    "1567069": {
+      "km": "កំពង់គោ",
+      "why": "km: without the word that says what or where it is, or the one slip mended"
+    },
     "1567681": {
       "th": null,
       "why": "th: This is the name of Lạng Sơn"
     },
     "1568510": {
       "ja": "ラックザー",
-      "why": "ja: The other source has the right name; the one given is that of a ward, Vĩnh Bảo"
+      "km": "ក្រមួនស",
+      "why": "ja: The other source has the right name; the one given is that of a ward, Vĩnh Bảo · km: without the word that says what or where it is, or the one slip mended"
+    },
+    "1568574": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
     },
     "1570357": {
       "ur": "فؤ مئی",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
+    "1572565": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1574023": {
+      "km": "មេ-ស",
+      "why": "km: without the word that says what or where it is, or the one slip mended"
+    },
+    "1580240": {
+      "mr": null,
+      "si": null,
+      "why": "si: has a consonant that no other name of the place has: misread, or another place · mr: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1580541": {
       "pt": "Hoi An",
       "why": "pt: The label is that of the old town, a World Heritage site; the city is Hoi An."
+    },
+    "1581052": {
+      "km": "ពាម",
+      "why": "km: without the word that says what or where it is, or the one slip mended"
+    },
+    "1581326": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1581834": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1586443": {
+      "km": "ទឹកខៅ្ម",
+      "why": "km: without the word that says what or where it is, or the one slip mended"
     },
     "1605221": {
       "uk": null,
       "why": "uk: names something else (another place, a building, a person, an event), not this town"
     },
+    "1605245": {
+      "ckb": null,
+      "why": "ckb: says Udon Ratchathani"
+    },
     "1607000": {
       "km": null,
       "why": "km: Two names of another province"
+    },
+    "1607001": {
+      "ne": "रोइएत",
+      "why": "ne: without the word that says what or where it is, or the one slip mended"
     },
     "1607716": {
       "fa": "فیمای",
       "why": "fa: The same without the words for what or where it is"
     },
+    "1621035": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1621867": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1623834": {
       "dz": null,
       "why": "dz: names something else (another place, a building, a person, an event), not this town"
+    },
+    "1624238": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1624494": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
     },
     "1626703": {
       "fr": "Soe",
       "why": "fr: ran words together, or had a capital in the middle; the place's own spelling"
     },
+    "1627184": {
+      "ar": "سيكا",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
     "1628926": {
       "th": null,
       "why": "th: This is the name of Ko Samet, Thailand, another place"
+    },
+    "1629131": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
     },
     "1630281": {
       "ms": null,
@@ -1957,6 +2537,14 @@
       "ar": null,
       "why": "ar: names something else (another place, a building, a person, an event), not this town"
     },
+    "1636806": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1637730": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1638562": {
       "ur": "لامونگان",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was another place's"
@@ -1967,7 +2555,8 @@
     },
     "1643776": {
       "fa": "گرسیک",
-      "why": "fa: The same without the words for what or where it is"
+      "ml": "ഗ്രെസിക്",
+      "why": "fa: The same without the words for what or where it is · ml: without the word that says what or where it is, or the one slip mended"
     },
     "1649378": {
       "chr": null,
@@ -1981,6 +2570,10 @@
       "ru": null,
       "why": "ru: the first syllable alone"
     },
+    "1651489": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1651531": {
       "ar": "أمبون",
       "why": "ar: The other source has the right name; the one given is \"Ambon Island\""
@@ -1988,6 +2581,10 @@
     "1671566": {
       "ur": "نانتو",
       "why": "ur: The same without the words for what or where it is"
+    },
+    "1673816": {
+      "hy": "Ֆանգշան",
+      "why": "hy: without the word that says what or where it is, or the one slip mended"
     },
     "1688789": {
       "ru": null,
@@ -2002,6 +2599,10 @@
       "ms": null,
       "why": "id: This is the name of Jordan, a different place nearby · ms: This is the name of Jordan, a different place nearby"
     },
+    "1697846": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1702953": {
       "zh-Hant": "馬來",
       "why": "zh-Hant: Caticlan, a village in it"
@@ -2014,6 +2615,10 @@
       "kn": null,
       "why": "kn: names something else (another place, a building, a person, an event), not this town"
     },
+    "1708226": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1710286": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -2021,6 +2626,10 @@
     "1713022": {
       "bn": null,
       "why": "bn: This is Mabalacat, another city"
+    },
+    "1713917": {
+      "km": "អែល នីដូ",
+      "why": "km: without the word that says what or where it is, or the one slip mended"
     },
     "1716771": {
       "id": "Cotabato",
@@ -2042,6 +2651,18 @@
       "id": null,
       "why": "id: Not a name in use for it"
     },
+    "1721720": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1721906": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1724435": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1732857": {
       "sv": null,
       "vi": null,
@@ -2051,13 +2672,18 @@
       "ms": "Muar",
       "why": "Bandar Maharani is its formal name; Malay usage, like every other language, is Muar."
     },
+    "1734052": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1734464": {
       "fa": "جلی",
       "why": "fa: The same without the words for what or where it is"
     },
     "1734539": {
       "fa": "باو",
-      "why": "fa: The same without the words for what or where it is"
+      "th": null,
+      "why": "fa: The same without the words for what or where it is · th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1734639": {
       "fi": null,
@@ -2083,9 +2709,17 @@
       "fa": "تاناه مراه",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "1735681": {
+      "he": "סימונג'אן",
+      "why": "he: without the word that says what or where it is, or the one slip mended"
+    },
     "1735902": {
       "bn": null,
       "why": "bn: Not a name of Sibu"
+    },
+    "1736902": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
     },
     "1767492": {
       "et": null,
@@ -2096,6 +2730,10 @@
     "1771304": {
       "ko": null,
       "why": "ko: This is the name of Cheras"
+    },
+    "1783699": {
+      "ckb": null,
+      "why": "ckb: has a consonant that no other name of the place has: misread, or another place"
     },
     "1783731": {
       "ur": null,
@@ -2118,6 +2756,10 @@
       "zh-Hant": null,
       "why": "zh-Hant: the name of another place or an earlier one; shares nothing with the name in use"
     },
+    "1786060": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1786244": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -2134,6 +2776,10 @@
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
     },
+    "1787351": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1787824": {
       "et": null,
       "id": null,
@@ -2146,8 +2792,17 @@
       "id": null,
       "kn": null,
       "ms": null,
+      "si": null,
       "te": null,
-      "why": "ms: Qin'an County, whose seat is Xingguo · id: Qin'an County, whose seat is Xingguo · te: Qin'an County, whose seat is Xingguo · kn: Qin'an County, whose seat is Xingguo · bn: Qin'an County, whose seat is Xingguo"
+      "why": "ms: Qin'an County, whose seat is Xingguo · id: Qin'an County, whose seat is Xingguo · te: Qin'an County, whose seat is Xingguo · kn: Qin'an County, whose seat is Xingguo · bn: Qin'an County, whose seat is Xingguo · si: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1790254": {
+      "gu": "ઝિયાઓગન",
+      "hi": null,
+      "mr": null,
+      "ta": "சியாவோகன்",
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place · mr: has a consonant that no other name of the place has: misread, or another place · hi: has a consonant that no other name of the place has: misread, or another place · ta: without the word that says what or where it is, or the one slip mended · gu: without the word that says what or where it is, or the one slip mended"
     },
     "1790442": {
       "ar": null,
@@ -2161,6 +2816,10 @@
     "1790645": {
       "ha": null,
       "why": "ha: Åmøy is an island in Norway"
+    },
+    "1791348": {
+      "ko": null,
+      "why": "ko: has a consonant that no other name of the place has: misread, or another place"
     },
     "1791636": {
       "ar": null,
@@ -2189,7 +2848,8 @@
     },
     "1793478": {
       "kn": null,
-      "why": "kn: the county, in English words"
+      "si": null,
+      "why": "kn: the county, in English words · si: has a consonant that no other name of the place has: misread, or another place"
     },
     "1793910": {
       "id": null,
@@ -2203,17 +2863,34 @@
       "ur": "ایسہان",
       "why": "ur: The same without the words for what or where it is"
     },
+    "1794806": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1794925": {
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
+    },
+    "1796493": {
+      "bn": null,
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place · bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "1796543": {
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
     },
+    "1796776": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1797039": {
       "fr": null,
       "why": "fr: the name of another place in the same country; sounds nothing like this one"
+    },
+    "1797551": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "1797632": {
       "ja": "宜州",
@@ -2223,8 +2900,13 @@
       "why": "the labels add 区, district · ur: Misspelt past recognising, and no better one is recorded"
     },
     "1798636": {
+      "kn": "ಪಿಂಗ್‌ಯಾವೊ",
       "pt": null,
-      "why": "pt: The label is that of the ancient city of Pingyao, a World Heritage site."
+      "why": "pt: The label is that of the ancient city of Pingyao, a World Heritage site. · kn: without the word that says what or where it is, or the one slip mended"
+    },
+    "1798972": {
+      "ckb": null,
+      "why": "ckb: has a consonant that no other name of the place has: misread, or another place"
     },
     "1798998": {
       "ru": null,
@@ -2248,7 +2930,8 @@
     },
     "1800453": {
       "kn": null,
-      "why": "kn: the county, in English words"
+      "si": null,
+      "why": "kn: the county, in English words · si: has a consonant that no other name of the place has: misread, or another place"
     },
     "1800817": {
       "sv": null,
@@ -2257,6 +2940,10 @@
     "1801180": {
       "pt": null,
       "why": "pt: Chaozhou is another city of Guangdong"
+    },
+    "1801615": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1801799": {
       "sv": null,
@@ -2288,9 +2975,17 @@
       "da": null,
       "why": "da: The name of the prefecture"
     },
+    "1803438": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1803829": {
       "ur": "سونگتاو",
       "why": "ur: The same without the words for what or where it is"
+    },
+    "1804578": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1804646": {
       "gu": null,
@@ -2304,7 +2999,8 @@
     },
     "1804979": {
       "kn": null,
-      "why": "kn: the county, in English words"
+      "si": null,
+      "why": "kn: the county, in English words · si: has a consonant that no other name of the place has: misread, or another place"
     },
     "1805708": {
       "fa": null,
@@ -2339,8 +3035,9 @@
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
     },
     "1809481": {
+      "th": null,
       "ur": "شنپنگ",
-      "why": "ur: The same without the words for what or where it is"
+      "why": "ur: The same without the words for what or where it is · th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1809706": {
       "fa": null,
@@ -2376,7 +3073,8 @@
     },
     "1813875": {
       "kn": null,
-      "why": "kn: the county, in English words"
+      "si": null,
+      "why": "kn: the county, in English words · si: has a consonant that no other name of the place has: misread, or another place"
     },
     "1814082": {
       "de": null,
@@ -2385,7 +3083,8 @@
     },
     "1815188": {
       "kn": null,
-      "why": "kn: the county, in English words"
+      "si": null,
+      "why": "kn: the county, in English words · si: has a consonant that no other name of the place has: misread, or another place"
     },
     "1816373": {
       "ko": "비제",
@@ -2406,11 +3105,17 @@
     },
     "1817881": {
       "kn": null,
-      "why": "kn: the county, in English words"
+      "si": null,
+      "why": "kn: the county, in English words · si: has a consonant that no other name of the place has: misread, or another place"
     },
     "1817884": {
       "kn": null,
-      "why": "kn: the county, in English words"
+      "si": null,
+      "why": "kn: the county, in English words · si: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1820363": {
+      "hi": "मुआरा",
+      "why": "hi: without the word that says what or where it is, or the one slip mended"
     },
     "1821940": {
       "lt": null,
@@ -2424,9 +3129,17 @@
       "ru": null,
       "why": "ru: the name of another place in the same country; sounds nothing like this one"
     },
+    "1830221": {
+      "he": "או ריאנג",
+      "why": "he: without the word that says what or where it is, or the one slip mended"
+    },
     "1830454": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1833105": {
+      "te": "వోంజు",
+      "why": "te: without the word that says what or where it is, or the one slip mended"
     },
     "1838524": {
       "ary": null,
@@ -2448,6 +3161,10 @@
       "bg": null,
       "why": "bg: A part of the town, Yunoshima"
     },
+    "1848087": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
+    },
     "1848254": {
       "ur": null,
       "why": "ur: Not this place's name, and none is recorded"
@@ -2455,6 +3172,10 @@
     "1848776": {
       "lt": null,
       "why": "lt: the name of another place in the same country; sounds nothing like this one"
+    },
+    "1849857": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1850147": {
       "ja": "東京",
@@ -2469,8 +3190,13 @@
       "why": "bn: one letter wrong"
     },
     "1851169": {
+      "ko": null,
       "uk": null,
-      "why": "uk: another district (Yoro)"
+      "why": "uk: another district (Yoro) · ko: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1851230": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "1853483": {
       "ur": "اویاما",
@@ -2483,6 +3209,14 @@
     "1856881": {
       "ja": "水海道",
       "why": "ja: 常総 is the city made in 2006 when 水海道 joined 石下; this place is 水海道"
+    },
+    "1861464": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1861641": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "1861835": {
       "ar": null,
@@ -2498,6 +3232,18 @@
     "1861864": {
       "si": null,
       "why": "si: a capital I read as an L"
+    },
+    "1863985": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "1863997": {
+      "he": "פוקואה",
+      "why": "he: without the word that says what or where it is, or the one slip mended"
+    },
+    "1865412": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "1865694": {
       "ne": null,
@@ -2534,6 +3280,10 @@
     "1894385": {
       "pt": null,
       "why": "pt: Misread: Le for Ie"
+    },
+    "1902387": {
+      "bn": "সানুর",
+      "why": "bn: without the word that says what or where it is, or the one slip mended"
     },
     "1912784": {
       "fa": null,
@@ -2580,6 +3330,10 @@
       "si": null,
       "why": "si: This is the name of Ufa, Russia, another place"
     },
+    "2028606": {
+      "gu": null,
+      "why": "gu: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2032050": {
       "bn": "চয়র",
       "why": "bn: less like the name than the other source"
@@ -2588,9 +3342,17 @@
       "ur": "اونگنیود",
       "why": "ur: The same without the words for what or where it is"
     },
+    "2034451": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2034600": {
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "2035754": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "2037658": {
       "ja": "東豊",
@@ -2599,6 +3361,10 @@
     "2037715": {
       "de": null,
       "why": "de: a machine translation of the whole township"
+    },
+    "2037823": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
     },
     "2038118": {
       "de": null,
@@ -2610,6 +3376,14 @@
     "2038577": {
       "fr": null,
       "why": "fr: the name of another place in the same country; sounds nothing like this one"
+    },
+    "2040893": {
+      "ps": null,
+      "why": "ps: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2043484": {
+      "he": "קילג'ו",
+      "why": "he: without the word that says what or where it is, or the one slip mended"
     },
     "2058430": {
       "hi": "व्हायल्ला",
@@ -2628,9 +3402,17 @@
       "zh-Hant": "滕南特克里克",
       "why": "zh-Hant: \"station\""
     },
+    "2060497": {
+      "ur": "ٹی ٹری گلی",
+      "why": "ur: without the word that says what or where it is, or the one slip mended"
+    },
     "2062151": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2062391": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
     },
     "2063042": {
       "zh-Hant": "黑德蘭港",
@@ -2639,6 +3421,10 @@
     "2075056": {
       "it": null,
       "why": "it: This is the name of Rostrevor, another place"
+    },
+    "2109528": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2110437": {
       "pt": null,
@@ -2660,9 +3446,25 @@
       "ar": "إيواكي",
       "why": "ar: Misspelt"
     },
+    "2112923": {
+      "ml": "ഫുക്കുഷിമ",
+      "why": "ml: without the word that says what or where it is, or the one slip mended"
+    },
     "2129211": {
       "he": null,
       "why": "he: This is the name of its air base"
+    },
+    "2129376": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2129395": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2130332": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "2135948": {
       "ur": "میلی",
@@ -2716,9 +3518,14 @@
       "ky": null,
       "why": "ky: This is the name of Eastern"
     },
+    "2212771": {
+      "si": null,
+      "why": "si: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2212775": {
+      "th": null,
       "zh-Hant": "塞卜哈",
-      "why": "zh-Hant: the Arabic name of Libya's Sabha, not of Sabah in Malaysia"
+      "why": "zh-Hant: the Arabic name of Libya's Sabha, not of Sabah in Malaysia · th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2216645": {
       "th": null,
@@ -2740,6 +3547,10 @@
       "hi": "नगाउंडेरे",
       "why": "hi: The other source has the right name; the one given is that of Gondia in India"
     },
+    "2233805": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2236568": {
       "th": null,
       "why": "th: garbled"
@@ -2752,9 +3563,25 @@
       "ur": "مبانزا کانگو",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt"
     },
+    "2241371": {
+      "ar": "دوندو",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
+    "2248752": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2253354": {
       "rue": null,
       "why": "Regional check 2026-12-21, rue: Senegal."
+    },
+    "2255542": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2255564": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2262744": {
       "kk": null,
@@ -2780,7 +3607,8 @@
     },
     "2284647": {
       "bn": "ম্যান",
-      "why": "bn: The other source has the right name; the one given is that of Slavonski Brod"
+      "th": null,
+      "why": "bn: The other source has the right name; the one given is that of Slavonski Brod · th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2289887": {
       "si": "ඩිවෝ",
@@ -2790,9 +3618,22 @@
       "bn": "দালোয়া",
       "why": "bn: The other source has the right name; the one given is that of another place"
     },
+    "2298453": {
+      "ka": null,
+      "why": "ka: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2309332": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2311127": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2313002": {
       "bn": "মাতাদি",
-      "why": "bn: The other source has the right name; the one given is that of Caripito in Venezuela"
+      "th": null,
+      "why": "bn: The other source has the right name; the one given is that of Caripito in Venezuela · th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2316702": {
       "kn": null,
@@ -2804,6 +3645,10 @@
       "ig": null,
       "tr": null,
       "why": "en: not Otor-Udu: another name written over the label · tr: not Otor-Udu: another name written over the label · ha: not Otor-Udu: another name written over the label · ig: not Otor-Udu: another name written over the label"
+    },
+    "2325590": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2326171": {
       "ur": "اونڈو",
@@ -2830,9 +3675,26 @@
       "ig": null,
       "why": "ig: the name of another place in the same country; sounds nothing like this one"
     },
+    "2338400": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2341656": {
+      "th": null,
       "ur": null,
-      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+      "why": "ur: Misspelt or cut short past recognising, and no better one is recorded · th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2346995": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2347209": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2351740": {
+      "ckb": "ئاگولو",
+      "why": "ckb: without the word that says what or where it is, or the one slip mended"
     },
     "2352776": {
       "th": null,
@@ -2854,6 +3716,10 @@
       "hi": "दापाओंग",
       "why": "hi: GeoNames has this; the label on Wikidata is something else (Durham Town)"
     },
+    "2371467": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2374218": {
       "sv": null,
       "why": "sv: names something else (another place, a building, a person, an event), not this town"
@@ -2870,9 +3736,17 @@
       "gl": null,
       "why": "gl: names something else (another place, a building, a person, an event), not this town"
     },
+    "2383523": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2386012": {
       "bn": "কাগা-বান্ডোরো",
       "why": "bn: GeoNames has this; the label on Wikidata is Mysore, India"
+    },
+    "2387546": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2392595": {
       "fa": null,
@@ -2890,13 +3764,38 @@
       "th": null,
       "why": "th: The name of Sierra Leone around it, not of the town"
     },
+    "2408088": {
+      "si": "කැම්බියා",
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place · si: without the word that says what or where it is, or the one slip mended"
+    },
     "2409306": {
       "chr": null,
       "why": "chr: \"free town\", word for word"
     },
+    "2415703": {
+      "si": null,
+      "why": "si: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2417988": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2418362": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2427697": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2437732": {
       "el": "Μπίρνι Νκόνι",
       "why": "el: rn read as m"
+    },
+    "2448024": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2454530": {
       "ha": null,
@@ -2904,11 +3803,16 @@
     },
     "2455216": {
       "ta": null,
-      "why": "ta: A description, with a stray letter"
+      "th": null,
+      "why": "ta: A description, with a stray letter · th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2455290": {
       "bn": "কিডাল",
       "why": "bn: GeoNames has this; the label on Wikidata is Maydanshahr, Afghanistan"
+    },
+    "2458589": {
+      "hi": "जेने",
+      "why": "hi: the recorded name; the other is a page about its old town"
     },
     "2458747": {
       "fa": "دیولا",
@@ -2938,17 +3842,35 @@
       "he": null,
       "why": "he: Its French name before 1962"
     },
+    "2483668": {
+      "th": null,
+      "why": "th: letters that no other name of the place has: misread"
+    },
     "2485618": {
       "he": null,
       "why": "he: This is the name of Algeria"
     },
     "2485801": {
       "bn": "ওয়ার্গলা",
-      "why": "bn: less like the name than the other source"
+      "si": null,
+      "why": "bn: less like the name than the other source · si: letters that no other name of the place has: misread"
     },
     "2486177": {
       "ha": null,
       "why": "ha: not a name: a sentence, a heading or a broken label"
+    },
+    "2487772": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2490584": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2491191": {
+      "mr": null,
+      "si": null,
+      "why": "si: has a consonant that no other name of the place has: misread, or another place · mr: has a consonant that no other name of the place has: misread, or another place"
     },
     "2497411": {
       "la": null,
@@ -2978,6 +3900,10 @@
       "la": "Santa Úrsula",
       "why": "la: Güímar is another town; Santa Úrsula is recorded beside it"
     },
+    "2511700": {
+      "fa": "روتا",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
     "2512250": {
       "fa": null,
       "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
@@ -3005,6 +3931,10 @@
     "2513874": {
       "fa": "مییارس",
       "why": "fa: A list slipped by a row: this name stood at Meliana"
+    },
+    "2513947": {
+      "oc": "Melilla",
+      "why": "oc: letters that no other name of the place has: misread · oc: the other recorded name of the place"
     },
     "2513949": {
       "fa": null,
@@ -3049,6 +3979,10 @@
     "2514887": {
       "fa": "لریگییا",
       "why": "fa: A list slipped by a row: this name stood at Llíria"
+    },
+    "2514989": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
     },
     "2514994": {
       "fa": "یمبای",
@@ -3266,6 +4200,10 @@
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
     },
+    "2520751": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2520968": {
       "fa": null,
       "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
@@ -3306,6 +4244,11 @@
       "hy": null,
       "why": "hy: the name of another place in the same country; sounds nothing like this one"
     },
+    "2537406": {
+      "gu": null,
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place · gu: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2541479": {
       "ha": null,
       "why": "ha: a dictionary word: the English or local word of the name was translated, and the town is not called that"
@@ -3313,6 +4256,10 @@
     "2542997": {
       "mai": null,
       "why": "Regional check 2026-12-21, mai: the medina only."
+    },
+    "2548851": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "2548885": {
       "ne": "फेस",
@@ -3327,14 +4274,40 @@
       "fr": null,
       "why": "en: Ajdir is another place · fr: Ajdir is another place"
     },
+    "2562247": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2562280": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2562320": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2562504": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2562698": {
       "bn": "ইমসিদা",
       "why": "bn: less like the name than the other source"
     },
+    "2562704": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2562998": {
       "bn": "হামরুন",
       "nb": null,
-      "why": "nb: The name of Gżira, the next town, not of this place · bn: Misspelt"
+      "si": null,
+      "ta": null,
+      "why": "nb: The name of Gżira, the next town, not of this place · bn: Misspelt · ta: has a consonant that no other name of the place has: misread, or another place · si: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2563115": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
     },
     "2563140": {
       "th": null,
@@ -3377,6 +4350,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "2622002": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2622888": {
       "tr": null,
       "why": "tr: the name of another place in the same country; sounds nothing like this one"
@@ -3393,13 +4370,26 @@
       "ar": null,
       "why": "ar: the name of the place next to it"
     },
+    "2633997": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2634014": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
     },
+    "2634018": {
+      "fa": "وایتینگهام",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
     "2634294": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "2634387": {
+      "gu": null,
+      "ko": null,
+      "why": "gu: has a consonant that no other name of the place has: misread, or another place · ko: has a consonant that no other name of the place has: misread, or another place"
     },
     "2634467": {
       "ta": null,
@@ -3411,8 +4401,9 @@
       "why": "zh-Hans: The state or county is in front of it · zh-Hant: The state or county is in front of it"
     },
     "2634550": {
+      "bn": null,
       "lt": null,
-      "why": "lt: not a name: a sentence, a heading or a broken label"
+      "why": "lt: not a name: a sentence, a heading or a broken label · bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "2634590": {
       "fa": "ولفورد",
@@ -3421,6 +4412,10 @@
     "2634822": {
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "2636215": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "2636276": {
       "ta": null,
@@ -3451,6 +4446,18 @@
       "ta": null,
       "why": "ta: names something else (another place, a building, a person, an event), not this town"
     },
+    "2637935": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2638822": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2638926": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2639123": {
       "fa": "رزت",
       "why": "fa: The same without the words for what or where it is"
@@ -3472,9 +4479,17 @@
       "ta": null,
       "why": "ta: names something else (another place, a building, a person, an event), not this town"
     },
+    "2639941": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2640118": {
       "zh-Hans": null,
       "why": "zh-Hans: The name of Wales around it, not of the town"
+    },
+    "2640192": {
+      "ko": null,
+      "why": "ko: has a consonant that no other name of the place has: misread, or another place"
     },
     "2640651": {
       "tr": null,
@@ -3519,6 +4534,10 @@
       "vi": "Thành phố Luân Đôn",
       "why": "ar: The name given is that of London; مدينة لندن is in the other source · ur: The name given is that of London; لندن شہر is in the other source · vi: The name given is that of London; Thành phố Luân Đôn is in the other source"
     },
+    "2644053": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2644081": {
       "fa": "لنفیرفچان",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
@@ -3526,6 +4545,10 @@
     "2644100": {
       "fa": "لنلی",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2644660": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
     },
     "2644684": {
       "ta": null,
@@ -3551,9 +4574,29 @@
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
     },
+    "2646316": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2646658": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2647022": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2647027": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2647227": {
       "fa": "هینور",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "2647246": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "2647297": {
       "zh-Hans": "霍伊克",
@@ -3564,6 +4607,14 @@
       "he": null,
       "why": "he: This is the name of London, a different place nearby"
     },
+    "2647599": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2647643": {
+      "ar": "هال",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
     "2647878": {
       "zh-Hans": "格里姆斯比",
       "why": "zh-Hans: The other source has the right name; the one given is that of Sheffield"
@@ -3573,9 +4624,17 @@
       "zh-Hant": "格雷斯托克",
       "why": "zh-Hans: The state or county is in front of it · zh-Hant: The state or county is in front of it"
     },
+    "2648675": {
+      "ko": null,
+      "why": "ko: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2648828": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2649269": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "2649665": {
       "hy": null,
@@ -3606,14 +4665,23 @@
       "gu": null,
       "why": "gu: says another point of the compass than the place"
     },
+    "2650613": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2650776": {
       "zh-Hans": "邓巴",
       "zh-Hant": "鄧巴",
       "why": "zh-Hans: Names something else: Scotland; GeoNames has the right one · zh-Hant: Names something else: Scotland; GeoNames has the right one"
     },
+    "2650839": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2650918": {
       "lt": null,
-      "why": "lt: This is the name of Airdrie, another place"
+      "ta": null,
+      "why": "lt: This is the name of Airdrie, another place · ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "2651852": {
       "ta": null,
@@ -3622,6 +4690,14 @@
     "2652000": {
       "ur": "کریوکیرنی",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was another place's"
+    },
+    "2652181": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2652653": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
     },
     "2652857": {
       "ja": null,
@@ -3635,6 +4711,14 @@
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
     },
+    "2653673": {
+      "ar": "كارينجتون",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
+    "2653813": {
+      "fa": "کاردینگتون",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
     "2654389": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
@@ -3647,6 +4731,14 @@
       "bn": null,
       "lt": null,
       "why": "lt: names something else (another place, a building, a person, an event), not this town · bn: names something else (another place, a building, a person, an event), not this town"
+    },
+    "2655232": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2655570": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
     },
     "2655699": {
       "zh-Hans": null,
@@ -3688,6 +4780,10 @@
       "fa": "ویلنوو",
       "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
     },
+    "2659113": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2660281": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -3699,6 +4795,10 @@
     "2660594": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2661613": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "2667094": {
       "ig": null,
@@ -3727,6 +4827,10 @@
     "2697065": {
       "fi": null,
       "why": "fi: names something else (another place, a building, a person, an event), not this town"
+    },
+    "2702979": {
+      "hi": null,
+      "why": "hi: letters that no other name of the place has: misread"
     },
     "2711444": {
       "pl": null,
@@ -3828,9 +4932,17 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "2756800": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2757379": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2758166": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
     },
     "2758245": {
       "fa": null,
@@ -3860,6 +4972,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "2761870": {
+      "fa": "وارت",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
     "2763199": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -3888,6 +5004,10 @@
       "fa": "رایدینگ",
       "why": "fa: The same without the words for what or where it is"
     },
+    "2768472": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2768746": {
       "kk": null,
       "why": "kk: This is the name of Inzenhof, another place"
@@ -3895,6 +5015,10 @@
     "2768905": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2770780": {
+      "fa": "نویهوس",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
     },
     "2771998": {
       "fa": "مانینگ",
@@ -3940,6 +5064,10 @@
       "fa": "گناس",
       "why": "fa: The same without the words for what or where it is"
     },
+    "2779545": {
+      "fa": "فیشباخ",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
     "2780579": {
       "ha": null,
       "why": "ha: a dictionary word: the English or local word of the name was translated, and the town is not called that"
@@ -3952,6 +5080,10 @@
       "sv": null,
       "why": "sv: the name of another place in the same country; sounds nothing like this one"
     },
+    "2782259": {
+      "fa": "او",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
     "2782528": {
       "fa": "آنگر",
       "why": "fa: The same without the words for what or where it is"
@@ -3959,6 +5091,10 @@
     "2783087": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2783197": {
+      "ja": "ゾルダー",
+      "why": "ja: without the word that says what or where it is, or the one slip mended"
     },
     "2786283": {
       "be": null,
@@ -3972,6 +5108,10 @@
       "fa": null,
       "ja": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded · ja: the name of another place in the same country; sounds nothing like this one"
+    },
+    "2791653": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
     },
     "2792413": {
       "scn": null,
@@ -4061,6 +5201,14 @@
       "el": null,
       "why": "el: names something else (another place, a building, a person, an event), not this town"
     },
+    "2808810": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2809718": {
+      "ps": null,
+      "why": "ps: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2811236": {
       "vi": null,
       "why": "vi: the name of another place in the same country; sounds nothing like this one"
@@ -4069,9 +5217,17 @@
       "fa": "وایسنزی",
       "why": "fa: The same without the words for what or where it is"
     },
+    "2814065": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2815487": {
       "ja": null,
       "why": "ja: the name of another place in the same country; sounds nothing like this one"
+    },
+    "2817599": {
+      "ar": "فردن",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
     },
     "2820256": {
       "si": null,
@@ -4085,17 +5241,54 @@
       "ms": null,
       "why": "ms: the name of another place in the same country; sounds nothing like this one"
     },
+    "2831924": {
+      "ps": "زینګین",
+      "why": "ps: without the word that says what or where it is, or the one slip mended"
+    },
     "2835421": {
       "ru": "Швайг",
       "why": "ru: The same without words for what or where it is"
+    },
+    "2843682": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2843804": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2844262": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2844265": {
+      "ar": null,
+      "fa": "روت",
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place · fa: without the word that says what or where it is, or the one slip mended"
+    },
+    "2844616": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "2845503": {
       "ba": null,
       "why": "ba: the name of another place in the same country; sounds nothing like this one"
     },
+    "2850141": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "2850808": {
       "ml": null,
       "why": "ml: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "2851567": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2852772": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "2858249": {
       "nds": null,
@@ -4141,6 +5334,10 @@
       "fa": "گفل",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "2923315": {
+      "ps": "ګایلینګن",
+      "why": "ps: without the word that says what or where it is, or the one slip mended"
+    },
     "2924585": {
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
@@ -4169,6 +5366,10 @@
     "2936787": {
       "fa": "دیسن",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "2943074": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "2943425": {
       "de": "Bruck in der Oberpfalz",
@@ -4296,6 +5497,10 @@
       "he": null,
       "why": "he: names something else (another place, a building, a person, an event), not this town"
     },
+    "2997620": {
+      "ar": "لوس",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
     "2997875": {
       "vi": null,
       "why": "vi: the name of another place in the same country; sounds nothing like this one"
@@ -4332,6 +5537,10 @@
       "ha": null,
       "why": "ha: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "3016702": {
+      "arz": "جب",
+      "why": "arz: without the word that says what or where it is, or the one slip mended"
+    },
     "3016828": {
       "nb": null,
       "why": "nb: not a name: a sentence, a heading or a broken label"
@@ -4348,6 +5557,10 @@
       "vi": null,
       "why": "vi: names something else (another place, a building, a person, an event), not this town · vi: Bermerain is another commune in Nord"
     },
+    "3019626": {
+      "ar": "إسي",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
     "3020021": {
       "zh-Hans": "奥尔日河畔埃皮奈",
       "zh-Hant": "奧爾日河畔埃皮奈",
@@ -4361,9 +5574,17 @@
       "zh-Hant": "迪默納克",
       "why": "zh-Hant: cut short"
     },
+    "3021435": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3021889": {
       "fa": "دامباچ",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "3023534": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "3024440": {
       "sr": "Коњак",
@@ -4381,9 +5602,17 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3028512": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3028774": {
       "ms": null,
       "why": "ms: names something else (another place, a building, a person, an event), not this town"
+    },
+    "3029374": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "3030257": {
       "zh-Hans": "奥尔日河畔布雷蒂尼",
@@ -4413,6 +5642,10 @@
     "3034515": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3034691": {
+      "ar": "باسنز",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
     },
     "3035092": {
       "ru": null,
@@ -4489,9 +5722,17 @@
       "te": null,
       "why": "hi: The English word \"dad\" translated · te: The English word \"dad\" translated"
     },
+    "3053938": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3062342": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3063294": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "3063548": {
       "bn": "উস্তী নাদ লাবেম",
@@ -4509,6 +5750,10 @@
       "en": "Staré Město",
       "yo": null,
       "why": "en: a translation; English writes Staré Město · yo: English"
+    },
+    "3066636": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "3067580": {
       "hr": null,
@@ -4547,6 +5792,15 @@
       "cs": null,
       "why": "cs: the name of another place in the same country; sounds nothing like this one"
     },
+    "3085450": {
+      "ta": null,
+      "te": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place · te: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3085970": {
+      "ur": "شیراکووویتسے",
+      "why": "ur: without the word that says what or where it is, or the one slip mended"
+    },
     "3086541": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -4555,13 +5809,25 @@
       "es": null,
       "why": "es: \"Municipalities of Silesia\""
     },
+    "3088171": {
+      "si": null,
+      "why": "si: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3088972": {
       "bn": null,
       "why": "bn: garbled: nothing like Piotrków Trybunalski"
     },
+    "3089340": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3089823": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3090048": {
+      "ur": "اوپولے",
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place · ur: the other recorded name of the place"
     },
     "3090452": {
       "vi": "Nowy Tomyśl",
@@ -4594,6 +5860,10 @@
     "3100342": {
       "lv": null,
       "why": "lv: This is the name of Gogolin, a different place nearby"
+    },
+    "3100946": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "3102046": {
       "fa": null,
@@ -4642,6 +5912,10 @@
     "3107607": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3107784": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "3108950": {
       "ga": null,
@@ -4784,6 +6058,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3119204": {
+      "ko": "라 포베다",
+      "why": "ko: without the word that says what or where it is, or the one slip mended"
+    },
     "3121519": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -4836,6 +6114,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3143628": {
+      "ur": "اولن",
+      "why": "ur: without the word that says what or where it is, or the one slip mended"
+    },
     "3153890": {
       "ur": null,
       "why": "ur: Reads as another word, and no better one is recorded"
@@ -4856,9 +6138,17 @@
       "lmo": null,
       "why": "lmo: the name of another place in the same country; sounds nothing like this one"
     },
+    "3165201": {
+      "hi": null,
+      "why": "hi: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3165314": {
       "fa": "تراساکو",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "3165327": {
+      "ar": "ترامونتي",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
     },
     "3165771": {
       "kn": null,
@@ -4902,6 +6192,10 @@
       "kn": null,
       "why": "kn: rn read as m"
     },
+    "3169612": {
+      "ar": "رانكو",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
     "3170717": {
       "zh-Hant": "皮尼奧拉",
       "why": "zh-Hant: first character missing"
@@ -4917,6 +6211,10 @@
     "3172107": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3174051": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "3174253": {
       "fa": null,
@@ -4939,6 +6237,14 @@
       "tt": null,
       "why": "ce: This is the name of Gragnano, a different place nearby · tt: This is the name of Gragnano, a different place nearby"
     },
+    "3175986": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3176486": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3177028": {
       "it": "Fiè allo Sciliar",
       "why": "it: The capital in \"Allo\" is GeoNames' own."
@@ -4947,6 +6253,14 @@
       "fa": null,
       "vi": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded · vi: names something else (another place, a building, a person, an event), not this town"
+    },
+    "3178662": {
+      "ar": "سينزانو",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
+    "3179099": {
+      "ar": "سيريس",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
     },
     "3179338": {
       "fa": null,
@@ -5005,6 +6319,14 @@
       "it": "Bagno di Bua",
       "why": "it: Names something else: Arona; GeoNames has the right one"
     },
+    "3191990": {
+      "hy": null,
+      "why": "hy: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3195410": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3196834": {
       "he": null,
       "why": "he: The name of Croatia around it, not of the town"
@@ -5032,6 +6354,10 @@
     "3230000": {
       "fr": null,
       "why": "fr: This is Bosnia, the whole of it"
+    },
+    "3339120": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "3344934": {
       "bn": null,
@@ -5095,6 +6421,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3389321": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3396601": {
       "ca": "Lago da Pedra",
       "why": "ca: ran words together, or had a capital in the middle; the place's own spelling"
@@ -5104,6 +6434,10 @@
       "zh-Hant": null,
       "why": "zh: the label is the name of another town, São Bento do Sul"
     },
+    "3398331": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3401845": {
       "he": null,
       "why": "he: This is the name of Río Cuarto"
@@ -5111,6 +6445,10 @@
     "3402655": {
       "fa": null,
       "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "3403697": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "3426691": {
       "la": null,
@@ -5121,8 +6459,9 @@
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "3428023": {
+      "fa": "سس",
       "ja": null,
-      "why": "ja: says Suase, not Sauce"
+      "why": "ja: says Suase, not Sauce · fa: without the word that says what or where it is, or the one slip mended"
     },
     "3428776": {
       "nl": null,
@@ -5134,7 +6473,8 @@
     },
     "3430029": {
       "en": "Perugorría",
-      "why": "en: Wikidata's label is a funeral home in another country"
+      "hi": null,
+      "why": "en: Wikidata's label is a funeral home in another country · hi: has a consonant that no other name of the place has: misread, or another place"
     },
     "3430760": {
       "hi": "म्बुरुकुया",
@@ -5173,6 +6513,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3435810": {
+      "hy": "Կամպանա",
+      "why": "hy: without the word that says what or where it is, or the one slip mended"
+    },
     "3435910": {
       "chr": null,
       "why": "chr: word for word; no Cherokee article"
@@ -5180,6 +6524,15 @@
     "3438872": {
       "ur": "یگازو",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "3439214": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3439317": {
+      "fa": null,
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place · fa: has a consonant that no other name of the place has: misread, or another place"
     },
     "3439389": {
       "ms": "Asunción",
@@ -5192,6 +6545,14 @@
     "3440379": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3440705": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3442727": {
+      "si": "දුරස්නෝ",
+      "why": "si: letters that no other name of the place has: misread · si: the other recorded name of the place"
     },
     "3443676": {
       "sv": null,
@@ -5209,6 +6570,10 @@
       "ur": "اوراندی",
       "why": "ur: The same without the words for what or where it is"
     },
+    "3445818": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3445824": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -5219,8 +6584,9 @@
     },
     "3448136": {
       "mr": "साओ व्हिसेंटे",
+      "si": "සාඕ විසේන්ටේ",
       "th": null,
-      "why": "mr: The name given is that of São Paulo; साओ व्हिसेंटे is in the other source · th: This is the name of Diadema, a different place nearby"
+      "why": "mr: The name given is that of São Paulo; साओ व्हिसेंटे is in the other source · th: This is the name of Diadema, a different place nearby · si: without the word that says what or where it is, or the one slip mended"
     },
     "3448906": {
       "zh-Hant": null,
@@ -5241,6 +6607,10 @@
     "3455195": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3456223": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "3456290": {
       "zh-Hant": "尼洛波利斯",
@@ -5280,9 +6650,14 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3463605": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3464739": {
+      "ta": null,
       "th": null,
-      "why": "th: This is São Paulo"
+      "why": "th: This is São Paulo · ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "3465671": {
       "hu": null,
@@ -5290,13 +6665,14 @@
     },
     "3466779": {
       "fa": null,
+      "he": null,
       "id": null,
       "ko": null,
       "la": null,
       "ml": null,
       "nv": null,
       "th": null,
-      "why": "fa: The word for a rattlesnake, which is what cascavel means · ko: The word for a rattlesnake, which is what cascavel means · th: The word for a rattlesnake, which is what cascavel means · la: a dictionary word: the English or local word of the name was translated, and the town is not called that · ml: a dictionary word: the English or local word of the name was translated, and the town is not called that · id: a dictionary word: the English or local word of the name was translated, and the town is not called that · nv: a dictionary word: the English or local word of the name was translated, and the town is not called that · la: \"rattlesnakes\" · nv: \"rattlesnake\""
+      "why": "fa: The word for a rattlesnake, which is what cascavel means · ko: The word for a rattlesnake, which is what cascavel means · th: The word for a rattlesnake, which is what cascavel means · la: a dictionary word: the English or local word of the name was translated, and the town is not called that · ml: a dictionary word: the English or local word of the name was translated, and the town is not called that · id: a dictionary word: the English or local word of the name was translated, and the town is not called that · nv: a dictionary word: the English or local word of the name was translated, and the town is not called that · la: \"rattlesnakes\" · nv: \"rattlesnake\" · he: has a consonant that no other name of the place has: misread, or another place"
     },
     "3467747": {
       "chr": null,
@@ -5308,17 +6684,37 @@
       "zh-Hans": null,
       "why": "fa: Misspelt past recognising, and no better one is recorded · zh-Hans: Chinese, not Japanese · ja: Chinese, not Japanese"
     },
+    "3467978": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3468879": {
       "bn": "ব্রুস্কে",
       "why": "bn: The same without the words for what or where it is"
+    },
+    "3469425": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3469984": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
     },
     "3470034": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3470117": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3470127": {
       "zh-Hant": "貝洛奧里藏特",
       "why": "zh-Hant: Translated word for word; the name in use is recorded beside it"
+    },
+    "3471715": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "3472164": {
       "ur": null,
@@ -5331,6 +6727,10 @@
     "3483009": {
       "vi": null,
       "why": "vi: the name of another place in the same country; sounds nothing like this one"
+    },
+    "3489460": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "3492520": {
       "ru": null,
@@ -5397,9 +6797,18 @@
       "fa": "رینوسا",
       "why": "fa: The same without the words for what or where it is"
     },
+    "3521108": {
+      "hi": "प्रोग्रेसो",
+      "si": "ප්‍රෝග්‍රෙසෝ",
+      "why": "si: without the word that says what or where it is, or the one slip mended · hi: without the word that says what or where it is, or the one slip mended"
+    },
     "3522164": {
       "tt": null,
       "why": "tt: names something else (another place, a building, a person, an event), not this town"
+    },
+    "3522307": {
+      "gu": null,
+      "why": "gu: has a consonant that no other name of the place has: misread, or another place"
     },
     "3522350": {
       "ur": null,
@@ -5435,6 +6844,10 @@
     "3526279": {
       "ur": "کوچول",
       "why": "ur: The same without the words for what or where it is"
+    },
+    "3526323": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "3526657": {
       "zh-Hans": "伊苏卡尔-德马塔莫罗斯",
@@ -5476,10 +6889,22 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3533079": {
+      "ur": "الداما",
+      "why": "ur: without the word that says what or where it is, or the one slip mended"
+    },
+    "3546791": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3567869": {
       "cy": null,
       "da": null,
       "why": "cy: This is the name of Holguín, a different place nearby · da: This is the name of Holguín, a different place nearby"
+    },
+    "3572165": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "3573364": {
       "fa": "وست اند",
@@ -5493,7 +6918,8 @@
     "3573385": {
       "ar": "ساوث هيل",
       "fa": "ساوث هیل",
-      "why": "fa: The same without the words for what or where it is · ar: less like the name than the other source"
+      "si": "දකුණු කඳුකරය",
+      "why": "fa: The same without the words for what or where it is · ar: less like the name than the other source · si: without the word that says what or where it is, or the one slip mended"
     },
     "3573420": {
       "fa": "نورث هیل",
@@ -5525,15 +6951,36 @@
     },
     "3583334": {
       "ar": "سانتا آنا",
-      "why": "ar: The other source has the right name; the one given is \"Santa Ana municipality\""
+      "te": "శాంటా అణా",
+      "why": "ar: The other source has the right name; the one given is \"Santa Ana municipality\" · te: without the word that says what or where it is, or the one slip mended"
+    },
+    "3587018": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3587345": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "3587498": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3588698": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3590858": {
+      "ar": "ريتالهوليو",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
     "3591062": {
       "gu": null,
       "why": "gu: This is the name of Guatemala City"
+    },
+    "3598465": {
+      "mr": null,
+      "why": "mr: letters that no other name of the place has: misread"
     },
     "3598529": {
       "ur": null,
@@ -5542,6 +6989,14 @@
     "3599912": {
       "hu": null,
       "why": "hu: The name of Guatemala around it, not of the town"
+    },
+    "3600704": {
+      "si": null,
+      "why": "si: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3601782": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "3609672": {
       "nah": null,
@@ -5552,16 +7007,35 @@
       "why": "ps: This is not El Paraíso"
     },
     "3612907": {
+      "ar": "دانلي",
       "ca": null,
-      "why": "ca: names something else (another place, a building, a person, an event), not this town"
+      "fa": "دانلی",
+      "th": "แดนลิ",
+      "why": "ca: names something else (another place, a building, a person, an event), not this town · th: without the word that says what or where it is, or the one slip mended · ar: without the word that says what or where it is, or the one slip mended · fa: without the word that says what or where it is, or the one slip mended"
+    },
+    "3613533": {
+      "si": null,
+      "why": "si: has a consonant that no other name of the place has: misread, or another place"
     },
     "3614970": {
       "ru": "Асакуальпа",
       "why": "ru: the same label with its capital"
     },
+    "3620994": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3624524": {
       "he": null,
       "why": "he: names something else (another place, a building, a person, an event), not this town"
+    },
+    "3625979": {
+      "ps": "تروخیو",
+      "why": "ps: without the word that says what or where it is, or the one slip mended"
+    },
+    "3626402": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "3627683": {
       "ur": "سان رافائل دے کارواخال",
@@ -5575,13 +7049,33 @@
       "ja": null,
       "why": "ja: This is Margarita Island"
     },
+    "3634922": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3639747": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3644767": {
       "vi": "Cumanacoa",
       "why": "vi: ran words together, or had a capital in the middle; the place's own spelling"
     },
+    "3644918": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3646190": {
       "nb": null,
       "why": "nb: Las Mercedes is not this town"
+    },
+    "3646534": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3648546": {
+      "ml": "ബരീനാസ്",
+      "why": "ml: without the word that says what or where it is, or the one slip mended"
     },
     "3652325": {
       "fa": "ریوبرده",
@@ -5595,6 +7089,10 @@
       "si": null,
       "why": "si: names something else (another place, a building, a person, an event), not this town"
     },
+    "3654667": {
+      "tr": null,
+      "why": "tr: letters that no other name of the place has: misread"
+    },
     "3662252": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -5606,6 +7104,10 @@
     "3665900": {
       "fa": "ویلاویسنسیو",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt"
+    },
+    "3668219": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "3668332": {
       "ar": null,
@@ -5640,6 +7142,10 @@
       "ga": null,
       "why": "ga: names something else (another place, a building, a person, an event), not this town"
     },
+    "3689026": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3689228": {
       "ms": null,
       "why": "ms: names something else (another place, a building, a person, an event), not this town"
@@ -5655,6 +7161,15 @@
     "3691161": {
       "de": null,
       "why": "de: names something else (another place, a building, a person, an event), not this town"
+    },
+    "3696847": {
+      "ja": null,
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place · ja: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "3698540": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "3699095": {
       "vi": null,
@@ -5754,6 +7269,10 @@
       "fa": "لیبرتادور جنرال سان مارتین",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "3848343": {
+      "hi": null,
+      "why": "hi: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3849375": {
       "ja": null,
       "why": "ja: says Polma, not Poma"
@@ -5783,6 +7302,10 @@
       "tr": "Casilda",
       "why": "tr: The name given is that of Rosario; Casilda is in the other source"
     },
+    "3863379": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3872257": {
       "el": null,
       "he": null,
@@ -5809,6 +7332,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3928993": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "3931470": {
       "bn": "পুয়ের্তো মালদোনাদো",
       "why": "bn: GeoNames has this; the label on Wikidata is only the word for port"
@@ -5823,7 +7350,8 @@
     },
     "3943397": {
       "es": "Chucatamani",
-      "why": "es: The town; what was shown is the district around it."
+      "ur": null,
+      "why": "es: The town; what was shown is the district around it. · ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "3946084": {
       "ur": null,
@@ -5858,6 +7386,10 @@
       "nl": "Sinaloa de Leyva",
       "pt": null,
       "why": "pt: The name of Sinaloa around it, not of the town · nl: The name of Sinaloa around it, not of the town"
+    },
+    "3988430": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "3988901": {
       "sv": null,
@@ -5953,6 +7485,10 @@
       "ru": null,
       "why": "ru: the name of another place in the same country; sounds nothing like this one · es: the name of another place in the same country; sounds nothing like this one"
     },
+    "4030723": {
+      "ps": "آدامستون",
+      "why": "ps: without the word that says what or where it is, or the one slip mended"
+    },
     "4031110": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -5972,6 +7508,18 @@
     "4039539": {
       "en": "Taroa",
       "why": "en: The same without words for what or where it is"
+    },
+    "4051581": {
+      "he": "בראנטלי",
+      "why": "he: without the word that says what or where it is, or the one slip mended"
+    },
+    "4055650": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "4055684": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "4085659": {
       "id": null,
@@ -6006,6 +7554,10 @@
       "vi": "Lake City",
       "why": "vi: Half the name: \"City\" was taken off"
     },
+    "4118687": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
     "4119512": {
       "ar": null,
       "why": "ar: the name of another place in the same country; sounds nothing like this one"
@@ -6036,6 +7588,14 @@
     "4148399": {
       "sr": "Бока Дел Мар",
       "why": "sr: one letter wrong"
+    },
+    "4148776": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "4148912": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "4148957": {
       "ar": null,
@@ -6092,9 +7652,17 @@
       "ga": null,
       "why": "ga: English, and the historic district"
     },
+    "4206502": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
     "4216423": {
       "hi": null,
       "why": "hi: Not a name but an obscenity: vandalism in the source"
+    },
+    "4241302": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "4245302": {
       "fa": null,
@@ -6220,6 +7788,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "4381104": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
     "4388159": {
       "eo": null,
       "why": "eo: a dictionary word: the English or local word of the name was translated, and the town is not called that"
@@ -6231,6 +7803,10 @@
     "4391029": {
       "ha": null,
       "why": "ha: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "4394870": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
     },
     "4398103": {
       "he": "מקסיקו",
@@ -6330,6 +7906,10 @@
       "ar": null,
       "why": "ar: names something else (another place, a building, a person, an event), not this town"
     },
+    "4563008": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "4565718": {
       "uz": "Juncos",
       "why": "uz: The same without words for what or where it is"
@@ -6337,6 +7917,10 @@
     "4583114": {
       "ar": null,
       "why": "ar: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "4586266": {
+      "he": "מריון",
+      "why": "he: without the word that says what or where it is, or the one slip mended"
     },
     "4588682": {
       "ar": null,
@@ -6367,6 +7951,11 @@
       "eo": null,
       "why": "eo: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "4680740": {
+      "ar": null,
+      "fa": "چیلیکوت",
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place · fa: has a consonant that no other name of the place has: misread, or another place · fa: the other recorded name of the place"
+    },
     "4693325": {
       "zh-Hans": "西乔治",
       "zh-Hant": "西喬治",
@@ -6387,6 +7976,10 @@
     "4705692": {
       "vi": "League City",
       "why": "vi: Half the name: \"City\" was taken off"
+    },
+    "4714257": {
+      "ml": null,
+      "why": "ml: has a consonant that no other name of the place has: misread, or another place"
     },
     "4716833": {
       "vi": "Ore City",
@@ -6413,6 +8006,18 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "4728653": {
+      "he": "סילסבי",
+      "why": "he: without the word that says what or where it is, or the one slip mended"
+    },
+    "4734041": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "4734587": {
+      "fa": "استون‌وال",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
     "4742800": {
       "vi": "Wolfe City",
       "why": "vi: Half the name: \"City\" was taken off"
@@ -6433,6 +8038,10 @@
       "vi": null,
       "why": "vi: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "4790025": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "4798308": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -6444,6 +8053,10 @@
     "4821087": {
       "fa": "سنت ماریز",
       "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "4828890": {
+      "fa": "شیلیکوت",
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place · fa: the other recorded name of the place"
     },
     "4832272": {
       "fa": null,
@@ -6488,7 +8101,8 @@
     "4862034": {
       "kn": null,
       "ky": null,
-      "why": "kn: The name of Iowa around it, not of the town · ky: a capital I read as an L"
+      "te": null,
+      "why": "kn: The name of Iowa around it, not of the town · ky: a capital I read as an L · te: has a consonant that no other name of the place has: misread, or another place"
     },
     "4862069": {
       "kk": null,
@@ -6504,9 +8118,17 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "4882839": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
     "4884121": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
+    },
+    "4887574": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
     },
     "4889229": {
       "zh-Hant": "克里斯托爾湖",
@@ -6545,6 +8167,10 @@
       "zh-Hant": null,
       "why": "zh-Hant: This is the name of the state of Massachusetts · zh-Hans: The name of the state of Massachusetts, not of this place"
     },
+    "4936159": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "4937230": {
       "zh-Hans": "弗雷明汉",
       "zh-Hant": "弗雷明漢",
@@ -6558,6 +8184,10 @@
       "zh-Hans": "哈佛",
       "zh-Hant": "哈佛",
       "why": "zh-Hans: The state or county is in front of it · zh-Hant: The state or county is in front of it"
+    },
+    "4939647": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "4940157": {
       "ur": "ہنٹنگٹن",
@@ -6591,9 +8221,17 @@
       "ur": "مونٹیسیلو",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
+    "4979158": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "4987154": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4996274": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "4997191": {
       "kk": null,
@@ -6610,7 +8248,12 @@
     },
     "5009586": {
       "cy": null,
-      "why": "cy: names something else (another place, a building, a person, an event), not this town"
+      "he": "שלבי",
+      "why": "cy: names something else (another place, a building, a person, an event), not this town · he: without the word that says what or where it is, or the one slip mended"
+    },
+    "5011428": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "5011908": {
       "zh-Hans": "泰勒",
@@ -6675,6 +8318,10 @@
       "he": null,
       "why": "he: The name of New Jersey around it, not of the town"
     },
+    "5101701": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "5102339": {
       "ur": "اوکسفرڈ",
       "why": "ur: The same without the words for what or where it is"
@@ -6686,6 +8333,14 @@
     "5106399": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "5107346": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "5107505": {
+      "ml": "ആബൺ",
+      "why": "ml: without the word that says what or where it is, or the one slip mended"
     },
     "5107528": {
       "zh-Hant": "奧羅拉",
@@ -6702,6 +8357,18 @@
     "5108707": {
       "ja": "ベルモア",
       "why": "ja: The same without \"in the same state\"; GeoNames has the right one"
+    },
+    "5110077": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "5112460": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "5115107": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
     },
     "5115960": {
       "ja": null,
@@ -6735,11 +8402,16 @@
     },
     "5125771": {
       "ce": null,
-      "why": "ce: The name of New York around it, not of the town"
+      "ug": "مانخاتتان",
+      "why": "ce: The name of New York around it, not of the town · ug: without the word that says what or where it is, or the one slip mended"
     },
     "5127744": {
       "hy": null,
       "why": "hy: \"Mount\" turned into the word for a mountain"
+    },
+    "5129852": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "5131692": {
       "th": null,
@@ -6766,6 +8438,10 @@
       "fa": "کورتلند",
       "why": "fa: one letter wrong"
     },
+    "5161624": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "5164653": {
       "hy": null,
       "why": "hy: says another point of the compass than the place"
@@ -6778,9 +8454,25 @@
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
     },
+    "5179605": {
+      "ar": "بيفيرتاون",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
+    "5180013": {
+      "ar": "بينتون",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
+    "5180449": {
+      "ar": "بيغ رن",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
     "5180934": {
       "zh-Hans": "布卢姆斯堡",
       "why": "zh-Hans: a person, Tim Leavitt"
+    },
+    "5181938": {
+      "ar": "براونزتاون",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
     },
     "5185237": {
       "ur": null,
@@ -6798,13 +8490,33 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "5197140": {
+      "ur": "لانگ ہورن",
+      "why": "ur: without the word that says what or where it is, or the one slip mended"
+    },
+    "5201996": {
+      "ar": "موريسفيل",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
     "5204278": {
       "eo": null,
       "why": "eo: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "5206397": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
     "5207728": {
       "ig": null,
       "why": "ig: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "5214543": {
+      "he": null,
+      "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "5218853": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "5220401": {
       "ur": "ینگس ویل",
@@ -6830,6 +8542,10 @@
       "zh-Hans": null,
       "zh-Hant": null,
       "why": "zh-Hans: the name of another place in the same country; sounds nothing like this one · zh-Hant: the name of another place in the same country; sounds nothing like this one"
+    },
+    "5278120": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "5279715": {
       "ur": "ووڈ ویل",
@@ -6899,6 +8615,10 @@
       "fr": "Home Garden",
       "why": "fr: ran words together, or had a capital in the middle; the place's own spelling"
     },
+    "5374322": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "5375938": {
       "ja": null,
       "why": "ja: This is the name of San Bernardino, a different place nearby"
@@ -6931,6 +8651,10 @@
       "eo": null,
       "why": "eo: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "5461240": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "5468133": {
       "nv": null,
       "why": "nv: the name of another place in the same country; sounds nothing like this one"
@@ -6938,6 +8662,14 @@
     "5491487": {
       "eo": null,
       "why": "eo: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "5511977": {
+      "ko": null,
+      "why": "ko: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "5526337": {
+      "th": "มิดแลนด์",
+      "why": "th: without the word that says what or where it is, or the one slip mended"
     },
     "5531968": {
       "he": null,
@@ -6980,9 +8712,17 @@
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
     },
+    "5686290": {
+      "ko": "위보",
+      "why": "ko: without the word that says what or where it is, or the one slip mended"
+    },
     "5688025": {
       "pnb": null,
       "why": "pnb: names something else (another place, a building, a person, an event), not this town"
+    },
+    "5693294": {
+      "ko": "아서",
+      "why": "ko: without the word that says what or where it is, or the one slip mended"
     },
     "5720575": {
       "hi": null,
@@ -6991,6 +8731,10 @@
     "5721551": {
       "fa": "کرسول",
       "why": "fa: A list slipped by a row: this name stood at Warrenton"
+    },
+    "5722088": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "5733154": {
       "eo": null,
@@ -7007,6 +8751,10 @@
     "5735537": {
       "he": null,
       "why": "he: The name of Oregon around it, not of the town"
+    },
+    "5735724": {
+      "ko": null,
+      "why": "ko: has a consonant that no other name of the place has: misread, or another place"
     },
     "5741646": {
       "fa": null,
@@ -7053,6 +8801,10 @@
       "pt": null,
       "why": "pt: names something else (another place, a building, a person, an event), not this town"
     },
+    "5803622": {
+      "fa": null,
+      "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
     "5848308": {
       "ur": "کا پاؤ",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
@@ -7065,6 +8817,10 @@
       "zh-Hans": "乌特恰维克",
       "why": "zh-Hans: the former name, Barrow"
     },
+    "5880737": {
+      "fa": "یوتولی",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
     "5881401": {
       "es": null,
       "why": "es: names something else (another place, a building, a person, an event), not this town"
@@ -7072,6 +8828,10 @@
     "5881576": {
       "sm": "Pago Pago",
       "why": "sm: ran words together, or had a capital in the middle; the place's own spelling"
+    },
+    "5882799": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "5883074": {
       "ur": null,
@@ -7081,9 +8841,17 @@
       "zh-Hant": "金蓋特",
       "why": "zh-Hant: the former name, Cape Dorset"
     },
+    "5918118": {
+      "bn": "কাস্টলেগার",
+      "why": "bn: without the word that says what or where it is, or the one slip mended"
+    },
     "5921356": {
       "ku": null,
       "why": "ku: names something else (another place, a building, a person, an event), not this town · ku: Clarence-Rockland is a city in Ontario"
+    },
+    "5930890": {
+      "si": "කොර්ටෙනේ",
+      "why": "si: without the word that says what or where it is, or the one slip mended"
     },
     "5942798": {
       "lt": null,
@@ -7100,6 +8868,10 @@
     "5969475": {
       "zh-Hans": "萨尼拉亚克",
       "why": "zh-Hans: the former name, Hall Beach"
+    },
+    "5994330": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
     "6049429": {
       "th": null,
@@ -7121,6 +8893,10 @@
       "zh-Hant": null,
       "why": "zh-Hant: The name of Quebec around it, not of the town"
     },
+    "6137633": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
     "6137764": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -7129,6 +8905,14 @@
       "zh-Hans": null,
       "zh-Hant": null,
       "why": "zh-Hans: the name of the place next to it · zh-Hant: the name of the place next to it"
+    },
+    "6156102": {
+      "ko": null,
+      "why": "ko: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "6158357": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "6160603": {
       "zh-Hant": "斯威夫特卡倫特",
@@ -7150,6 +8934,10 @@
       "ig": null,
       "why": "ig: A description"
     },
+    "6269202": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "6310357": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -7162,9 +8950,17 @@
       "sv": "Canabrava do Norte",
       "why": "sv: ran words together, or had a capital in the middle; the place's own spelling"
     },
+    "6317818": {
+      "ar": "أونسا دي بيتانغي",
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place · ar: the other recorded name of the place"
+    },
     "6318662": {
       "es": null,
       "why": "es: names something else (another place, a building, a person, an event), not this town"
+    },
+    "6325479": {
+      "ur": null,
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place"
     },
     "6395804": {
       "he": "סינאן",
@@ -7191,6 +8987,14 @@
       "sk": null,
       "sl": null,
       "why": "nn: the name of another place in the same country; sounds nothing like this one · da: the name of another place in the same country; sounds nothing like this one · fi: the name of another place in the same country; sounds nothing like this one · cs: the name of another place in the same country; sounds nothing like this one · sk: the name of another place in the same country; sounds nothing like this one · sl: the name of another place in the same country; sounds nothing like this one · id: the name of another place in the same country; sounds nothing like this one"
+    },
+    "6534578": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "6535045": {
+      "ar": "جيني",
+      "why": "ar: without the word that says what or where it is, or the one slip mended"
     },
     "6535206": {
       "ha": null,
@@ -7236,9 +9040,21 @@
       "zh-Hans": "苏布鲁萨兰",
       "why": "zh-Hans: sounds nothing like it"
     },
+    "6805124": {
+      "fa": "سیک",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
+    "6822140": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
+    },
     "6822176": {
       "lt": null,
       "why": "lt: This is the name of Mooka, a different place nearby"
+    },
+    "6822182": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
     },
     "6825407": {
       "fa": null,
@@ -7289,6 +9105,10 @@
       "en": "Penanae",
       "id": "Penanae",
       "why": "en: ran words together, or had a capital in the middle; the place's own spelling · id: ran words together, or had a capital in the middle; the place's own spelling"
+    },
+    "7117281": {
+      "fa": "لوی",
+      "why": "fa: without the word that says what or where it is, or the one slip mended"
     },
     "7257640": {
       "ky": null,
@@ -7470,9 +9290,14 @@
       "bn": null,
       "why": "bn: This is the name of Denton"
     },
+    "8131591": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "8199378": {
       "gl": null,
-      "why": "gl: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+      "hi": null,
+      "why": "gl: a dictionary word: the English or local word of the name was translated, and the town is not called that · hi: has a consonant that no other name of the place has: misread, or another place"
     },
     "8199394": {
       "nn": null,
@@ -7481,6 +9306,10 @@
     "8199422": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "8299617": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
     },
     "8299699": {
       "de": null,
@@ -7507,9 +9336,21 @@
       "az": null,
       "why": "az: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "8337342": {
+      "ar": null,
+      "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
     "8341919": {
       "ja": "ヴァラシュ",
       "why": "ja: GeoNames has this; the label on Wikidata is its name before 2016, Kuznetsovsk"
+    },
+    "8358544": {
+      "te": null,
+      "why": "te: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "8358616": {
+      "hi": "एम्पेलोकिपोई",
+      "why": "hi: without the word that says what or where it is, or the one slip mended"
     },
     "8389511": {
       "ur": "چاووائی",
@@ -7519,6 +9360,10 @@
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
     },
+    "8400694": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "8401341": {
       "zh-Hant": null,
       "why": "zh-Hant: the name of another place or an earlier one; shares nothing with the name in use"
@@ -7526,6 +9371,10 @@
     "8403882": {
       "en": "Ganning",
       "why": "en: ran words together, or had a capital in the middle; the place's own spelling"
+    },
+    "8410807": {
+      "te": "త్రియుగ",
+      "why": "te: without the word that says what or where it is, or the one slip mended"
     },
     "8413208": {
       "fa": null,
@@ -7548,9 +9397,14 @@
       "ru": null,
       "why": "pl: The estate's name; Południe is the older, larger part of Wrocław. · ru: The name of Południe, another part of Wrocław."
     },
+    "8439888": {
+      "or": null,
+      "why": "or: has a consonant that no other name of the place has: misread, or another place"
+    },
     "8441383": {
+      "bn": null,
       "es": null,
-      "why": "es: the name of the place next to it"
+      "why": "es: the name of the place next to it · bn: has a consonant that no other name of the place has: misread, or another place"
     },
     "8480031": {
       "pt": null,
@@ -7559,6 +9413,10 @@
     "8513071": {
       "ja": null,
       "why": "ja: Chinese, not Japanese"
+    },
+    "8521963": {
+      "he": "יילדירים",
+      "why": "he: without the word that says what or where it is, or the one slip mended"
     },
     "8558710": {
       "ar": "مدينة الحق",
@@ -7593,6 +9451,10 @@
       "tt": null,
       "why": "tt: the name of another place in the same country; sounds nothing like this one · sr: the name of another place in the same country; sounds nothing like this one"
     },
+    "8860747": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "8861706": {
       "bn": null,
       "why": "bn: a dictionary word: the English or local word of the name was translated, and the town is not called that"
@@ -7604,6 +9466,14 @@
     "8862362": {
       "bn": null,
       "why": "bn: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "8862625": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "8948694": {
+      "hi": "वि.एस.के.वलसै",
+      "why": "hi: without the word that says what or where it is, or the one slip mended"
     },
     "8949003": {
       "it": null,
@@ -7655,8 +9525,17 @@
       "why": "nn: the name of another place in the same country; sounds nothing like this one"
     },
     "9188982": {
+      "ko": null,
       "uk": null,
-      "why": "uk: another district (Ora)"
+      "why": "uk: another district (Ora) · ko: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "9408449": {
+      "gu": "શ્રીકાળહસ્તી",
+      "why": "gu: without the word that says what or where it is, or the one slip mended"
+    },
+    "9633186": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "10172104": {
       "zh-Hans": null,
@@ -7666,6 +9545,14 @@
     "10244618": {
       "ur": "وشرام پور",
       "why": "ur: The same without the words for what or where it is"
+    },
+    "10300676": {
+      "ml": null,
+      "why": "ml: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "10310759": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "10345315": {
       "fa": "پاموک‌کاله",
@@ -7684,6 +9571,10 @@
       "te": "నార్సింగి",
       "why": "te: GeoNames' name; only the entry it was joined to was another Narsingi's."
     },
+    "10630003": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "10674758": {
       "it": null,
       "why": "it: names something else (another place, a building, a person, an event), not this town"
@@ -7691,6 +9582,10 @@
     "10792304": {
       "th": null,
       "why": "th: names something else (another place, a building, a person, an event), not this town"
+    },
+    "10793687": {
+      "ur": "پوائنٹ لا روی",
+      "why": "ur: has a consonant that no other name of the place has: misread, or another place · ur: the other recorded name of the place"
     },
     "10929715": {
       "ur": null,
@@ -7745,13 +9640,37 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "11593974": {
+      "th": "โซวา",
+      "why": "th: without the word that says what or where it is, or the one slip mended"
+    },
+    "11611487": {
+      "am": "ታቺካዋ",
+      "why": "am: without the word that says what or where it is, or the one slip mended"
+    },
+    "11611936": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "11611938": {
+      "mr": null,
+      "why": "mr: has a consonant that no other name of the place has: misread, or another place"
+    },
     "11612342": {
       "ta": null,
       "why": "ta: Like none of its names"
     },
+    "11612588": {
+      "ta": null,
+      "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
     "11695309": {
       "kn": null,
       "why": "kn: names something else (another place, a building, a person, an event), not this town"
+    },
+    "11875588": {
+      "kn": null,
+      "why": "kn: has a consonant that no other name of the place has: misread, or another place"
     },
     "12032137": {
       "bo": null,
@@ -7781,6 +9700,10 @@
       "ur": "اگیتی",
       "why": "ur: The same without the words for what or where it is"
     },
+    "12432979": {
+      "th": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
     "12446699": {
       "fa": "خینگان بزرگ",
       "ur": "داشینگآنلینگ",
@@ -7808,6 +9731,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "13118277": {
+      "ja": null,
+      "why": "ja: has a consonant that no other name of the place has: misread, or another place"
+    },
     "13132711": {
       "fa": "دوار هیشر",
       "why": "fa: The same without the words for what or where it is"
@@ -7817,9 +9744,17 @@
       "ne": null,
       "why": "hi: This is the name of Tinsukia, a different place nearby · ne: This is the name of Tinsukia, a different place nearby"
     },
+    "13157012": {
+      "bn": null,
+      "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
     "13157041": {
       "hi": null,
       "why": "hi: names something else (another place, a building, a person, an event), not this town"
+    },
+    "13157126": {
+      "hi": "अम्बाजी",
+      "why": "hi: without the word that says what or where it is, or the one slip mended"
     },
     "13237018": {
       "fa": null,
@@ -7846,13 +9781,16 @@
       "pt": null,
       "why": "pt: The name of the administration, not the place"
     },
+    "13732115": {
+      "sd": "ڪبل",
+      "why": "sd: without the word that says what or where it is, or the one slip mended"
+    },
     "13732303": {
       "ur": "سینٹ کروکس",
       "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
     }
   },
   "item": {
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's.",
     "39271": "Q16902056",
     "58831": "Q5515405",
     "77529": "none",
@@ -8871,7 +10809,8 @@
     "13589383": "Q10330273",
     "13608002": "Q662694",
     "13608003": "Q788812",
-    "13631407": "Q2618523"
+    "13631407": "Q2618523",
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
   },
   "add": {
     "1851454": {
@@ -11939,6 +13878,10 @@
     "AF.39": {
       "en": "Uruzgan"
     },
+    "AI.11205438": {
+      "ko": null,
+      "si": null
+    },
     "AL.42": {
       "th": null
     },
@@ -12085,6 +14028,9 @@
     },
     "AZ.63": {
       "en": "Khizi"
+    },
+    "AZ.66": {
+      "kn": null
     },
     "AZ.67": {
       "en": "Yevlakh"
@@ -12263,6 +14209,9 @@
       "te": null,
       "ur": null
     },
+    "CL.07": {
+      "mr": null
+    },
     "CL.12": {
       "gu": null
     },
@@ -12280,6 +14229,9 @@
     },
     "CO.08": {
       "ta": null
+    },
+    "CO.19": {
+      "ur": null
     },
     "CO.25": {
       "en": "San Andrés and Providencia",
@@ -12490,6 +14442,9 @@
     "HU.06": {
       "en": "Csongrád-Csanád County"
     },
+    "ID.10": {
+      "mr": null
+    },
     "ID.36": {
       "tpi": null
     },
@@ -12554,6 +14509,9 @@
     "KH.10": {
       "en": "Mondulkiri"
     },
+    "KH.19": {
+      "te": null
+    },
     "KH.27": {
       "en": "Oddar Meanchey"
     },
@@ -12614,6 +14572,9 @@
     "KW.09": {
       "en": "Mubarak Al-Kabeer"
     },
+    "KY.10375968": {
+      "si": null
+    },
     "KZ.03": {
       "en": "Akmola"
     },
@@ -12669,6 +14630,9 @@
     },
     "LA.26": {
       "en": "Sekong"
+    },
+    "LC.08": {
+      "hi": null
     },
     "LI.04": {
       "fa": "ماورن"
@@ -12864,7 +14828,8 @@
       "en": "Skopje"
     },
     "ML.08": {
-      "en": "Timbuktu"
+      "en": "Timbuktu",
+      "ta": null
     },
     "MM": {
       "ha": "Miyamar"
@@ -12967,7 +14932,8 @@
       "th": null
     },
     "NE.06": {
-      "si": null
+      "si": null,
+      "ta": null
     },
     "NE.07": {
       "th": null
@@ -13090,6 +15056,7 @@
       "te": null
     },
     "RO.23": {
+      "mr": null,
       "ta": null
     },
     "RU.01": {
@@ -13213,6 +15180,9 @@
     "SN.03": {
       "th": null
     },
+    "SN.10": {
+      "mr": null
+    },
     "SN.15": {
       "th": null
     },
@@ -13294,8 +15264,24 @@
     "TR.48": {
       "th": null
     },
+    "TR.52": {
+      "ta": null
+    },
+    "TR.74": {
+      "kn": null
+    },
+    "TR.80": {
+      "si": null,
+      "ta": null
+    },
     "TR.88": {
       "hi": "इग्दीर"
+    },
+    "TR.91": {
+      "bn": null
+    },
+    "TR.93": {
+      "si": null
     },
     "TT.PED": {
       "th": null
@@ -13317,6 +15303,9 @@
     },
     "TZ.22": {
       "ha": null
+    },
+    "UA.26": {
+      "ta": null
     },
     "UY.02": {
       "mr": null
