@@ -70,7 +70,7 @@ test('the town, not its office', () => {
 test('names lent by the commune or province of the same name', () => {
   const p = { name: 'Bursa', ascii: 'Bursa', cc: 'TR', links: 90, labels: { cv: 'Бурса', tl: 'Lalawigan ng Bursa', ml: 'ബർസ ജില്ല', zh: '布尔萨乡', yue: '布爾沙省' }, lent: new Set(['cv', 'tl', 'ml', 'zh', 'yue']) };
   const get = (tag, from = [tag]) => choose(p, { tag, from, gn: [tag] })?.name ?? null;
-  assert.equal(get('cv'), 'Бурса'); assert.equal(get('tl'), null); assert.equal(get('ml'), null); assert.equal(get('yue'), null);
+  assert.equal(get('cv'), 'Бурса'); assert.equal(get('tl'), null); assert.equal(get('ml'), 'ബർസ'); assert.equal(get('yue'), null);
   assert.equal(get('zh-Hans', ['zh']), '布尔萨');
 });
 
@@ -120,10 +120,21 @@ test("A word for the kind of place, in another language or another's, is not par
     ['hi', 'ओर्डोस सिटी', 'ओर्डोस', 'Ordos', 'CN'], ['bn', 'কিরা টাউন', 'কিরা', 'Kira', 'UG'], ['he', 'מחוז גדאג', 'גדאג', 'Gadag', 'IN'], ['ko', '펀다운 타운', '펀다운', 'Ferndown', 'GB'], ['tt', 'Нионо каласы', 'Нионо', 'Niono', 'ML'],
     ['lv', 'Ota īpašais rajons', 'Ota', 'Ōta', 'JP'], ['sc', 'distretto de Natore', 'Natore', 'Natore', 'BD'], ['mt', "Distrett ta' Hulan", 'Hulan', 'Hulan', 'CN'],
     ['zh-Hans', '奥孔加特区', '奥孔加特', 'Ocongate', 'PE'], ['zh-Hans', '富贵特区', '富贵', 'Phú Quý', 'VN'], ['ja', 'シャラク地区', 'シャラク', 'Shahrak', 'AF'], ['my', 'ခရမ်းမြို့နယ်', 'ခရမ်း', 'Kayan', 'MM'],
+    ['nn', 'Sundbybergs kommun', 'Sundbyberg', 'Sundbyberg', 'SE'], ['nl', 'Opština Prijepolje', 'Prijepolje', 'Prijepolje', 'RS'], ['es', 'Municipio Tovar', 'Tovar', 'Tovar', 'VE'], ['it', 'Contea autonoma manciù e mongola di Weichang', 'Weichang', 'Weichang', 'CN'],
+    ['ja', 'セントラル・コースト・カウンシル', 'セントラル・コースト', 'Central Coast', 'AU'], ['he', 'מועצת סנטרל קוסט', 'סנטרל קוסט', 'Central Coast', 'AU'], ['th', 'เทศบาลเรเซน', 'เรเซน', 'Resen', 'MK'], ['ml', 'മഗുര ജില്ല', 'മഗുര', 'Magura', 'BD'],
+    ['vi', 'Quận Budaka', 'Budaka', 'Budaka', 'UG'], ['be', 'абшчына Долевац', 'Долевац', 'Doljevac', 'RS'], ['uk', 'станиця Казанська', 'Казанська', 'Kazanskaya', 'RU'], ['el', 'δήμος της Δανδερυδς', null, 'Danderyd', 'SE'],
+    ['de', 'City of London', 'City of London', 'City of London', 'GB'], ['en', 'Council', 'Council', 'Council', 'US'], ['ru', 'имени Оразова', 'имени Оразова', 'Orazow', 'TM'], ['nl', 'villa Paula de Sarmiento', 'Villa Paula de Sarmiento', 'Villa Paula de Sarmiento', 'AR'],
     ['tr', "Le'an County", null, 'Aoxi', 'CN'], ['nl', 'Wanli District', null, 'Zhaoxian', 'CN'], // the county a town is in
     ['fr', 'Fan Xian', 'Fan Xian', 'Fan Xian', 'CN'], ['fr', 'Xia Zhen', 'Xia Zhen', 'Xiazhen', 'CN'], ['nl', 'Carson City', 'Carson City', 'Carson City', 'US'], ['de', 'Orange Walk Town', 'Orange Walk Town', 'Orange Walk', 'BZ'],
     ['bn', 'জর্জ টাউন', 'জর্জ টাউন', 'Georgetown', 'GY'], ['ps', 'د شمالي ھيل کلي', 'د شمالي ھيل کلي', 'North Hill Village', 'AI'],
   ]) assert.equal(say(tag, label, name, cc), want, `${tag} ${label}`);
+});
+
+test('Greek letters that only look right are put right, and what is cut short is no name', () => {
+  assert.equal(say('ru', 'Карοти', 'Karotí', 'GR'), 'Кароти'); assert.equal(say('ru', 'Нэοс Скοпοс', 'Néos Skopós', 'GR'), null);
+  assert.equal(say('en', 'Monastιraki', 'Monastiráki', 'GR'), 'Monastiraki'); assert.equal(say('ak', 'Kalgεri', 'Calgary', 'CA'), 'Kalgεri');
+  assert.notEqual(say('ku', 'parêzgeha Matanzasê', 'Matanzas', 'CU'), 'Matanzasê');
+  assert.equal(say('nb', 'M`Sila', "M'Sila", 'DZ'), "M'Sila"); assert.equal(say('ku', 'Sant&', "Sant'Omobono Terme", 'IT'), null); assert.equal(say('tk', 'Har\u00adkiw', 'Kharkiv', 'UA'), 'Harkiw');
 });
 
 test('A state, a station or a battle is not the town', () => {

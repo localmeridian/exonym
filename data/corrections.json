@@ -87,6 +87,11 @@
       "ja": null,
       "why": "ja: This is Tehran Province"
     },
+    "122397": {
+      "ba": null,
+      "tt": null,
+      "why": "tt: not a word · ba: not a word"
+    },
     "122989": {
       "ur": "موسی آباد",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
@@ -122,6 +127,10 @@
     "147610": {
       "gu": null,
       "why": "gu: This is the name of Odisha, India"
+    },
+    "148842": {
+      "am": null,
+      "why": "am: has an exclamation mark in it"
     },
     "149703": {
       "zh-Hant": "松巴萬加",
@@ -384,12 +393,17 @@
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was another place's"
     },
     "456185": {
+      "th": null,
       "ur": null,
-      "why": "ur: Another place's name, and no better one is recorded"
+      "why": "ur: Another place's name, and no better one is recorded · th: does not say the name; for Riebiņi it is Rimini"
     },
     "460285": {
       "ru": "Драбеши",
       "why": "ru: The parish around it"
+    },
+    "461602": {
+      "th": null,
+      "why": "th: does not say the name; for Riebiņi it is Rimini"
     },
     "463829": {
       "fr": "Zelenograd",
@@ -1097,6 +1111,10 @@
       "si": null,
       "why": "si: The name with \"Xinjiang\" run on"
     },
+    "1563683": {
+      "ar": null,
+      "why": "ar: Urdu, and the district"
+    },
     "1563704": {
       "fa": "ترانگ خان",
       "why": "fa: The same without the words for what or where it is"
@@ -1286,6 +1304,10 @@
       "fa": null,
       "why": "fa: Misspelt past recognising, and no better one is recorded"
     },
+    "1794067": {
+      "ro": null,
+      "why": "ro: the forestry district it is in"
+    },
     "1794688": {
       "ur": "ایسہان",
       "why": "ur: The same without the words for what or where it is"
@@ -1360,6 +1382,10 @@
     "1813658": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1813812": {
+      "ro": null,
+      "why": "ro: the district it is in"
     },
     "1816373": {
       "ko": "비제",
@@ -1502,6 +1528,10 @@
     "2034600": {
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "2037715": {
+      "de": null,
+      "why": "de: a machine translation of the whole township"
     },
     "2058430": {
       "hi": "व्हायल्ला",
@@ -2233,6 +2263,10 @@
       "ja": null,
       "why": "ja: This is the name of the county, Lancashire"
     },
+    "2653229": {
+      "it": null,
+      "why": "it: a football club"
+    },
     "2653601": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
@@ -2301,6 +2335,10 @@
     "2744885": {
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "2745997": {
+      "uk": null,
+      "why": "uk: a description, \"village in the Netherlands\""
     },
     "2747231": {
       "fa": "سینت نیکولاس‌خا",
@@ -2398,6 +2436,10 @@
     "2775327": {
       "de": "Illmitz",
       "why": "de: The other source, and the municipality, write it with two l"
+    },
+    "2775848": {
+      "eo": null,
+      "why": "eo: mistyped"
     },
     "2777185": {
       "fa": "گوتنباخ",
@@ -2691,6 +2733,10 @@
       "fa": "دامباچ",
       "why": "fa: The same without the words for what or where it is"
     },
+    "3024440": {
+      "sr": "Коњак",
+      "why": "sr: the same label with its capital; in lower case it is the drink"
+    },
     "3026603": {
       "zh-Hans": "马恩河畔沙尔利",
       "why": "zh-Hans: Said \"the river Marne at Charly\"; GeoNames has the right one"
@@ -2826,6 +2872,10 @@
     "3086541": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3087743": {
+      "es": null,
+      "why": "es: \"Municipalities of Silesia\""
     },
     "3089823": {
       "ur": null,
@@ -3424,6 +3474,14 @@
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
     },
+    "3527880": {
+      "nl": null,
+      "why": "nl: Spanish for the head of the council"
+    },
+    "3528569": {
+      "ca": null,
+      "why": "ca: a joke, \"where God never passed\""
+    },
     "3529663": {
       "ur": "سیبیکاک",
       "why": "ur: The same without the words for what or where it is"
@@ -3505,6 +3563,10 @@
     "3610942": {
       "ps": null,
       "why": "ps: This is not El Paraíso"
+    },
+    "3614970": {
+      "ru": "Асакуальпа",
+      "why": "ru: the same label with its capital"
     },
     "3627683": {
       "ur": "سان رافائل دے کارواخال",
@@ -3611,6 +3673,10 @@
       "fa": "پیدرا دل آگیلا",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "3843123": {
+      "la": null,
+      "why": "la: the province"
+    },
     "3846915": {
       "fa": "لیبرتادور جنرال سان مارتین",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
@@ -3668,6 +3734,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3971904": {
+      "ca": null,
+      "why": "ca: the municipality it is in"
+    },
     "3979673": {
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
@@ -3708,6 +3778,10 @@
     "4011743": {
       "ur": "دورانگو",
       "why": "ur: The same without the words for what or where it is"
+    },
+    "4012712": {
+      "en": null,
+      "why": "en: two places in one label; its own name serves"
     },
     "4013708": {
       "fr": "Ciudad Juárez",
@@ -3795,6 +3869,10 @@
       "zh-Hans": "海滨",
       "zh-Hant": "海濱",
       "why": "zh-Hans: The state or county is in front of it · zh-Hant: The state or county is in front of it"
+    },
+    "4177887": {
+      "eo": null,
+      "why": "eo: only its first word translated, and without a capital"
     },
     "4180114": {
       "ur": null,
@@ -4790,6 +4868,10 @@
       "ja": "世宗",
       "why": "ja: 世宗特別自治市 is the full title of the city; 特別自治 alone is half of it"
     },
+    "11550772": {
+      "ru": null,
+      "why": "ru: words turned round and in lower case"
+    },
     "11593182": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -4905,6 +4987,10 @@
     "1841246": "Q495387",
     "1848445": "Q734479",
     "1850034": "Q490928",
+    "1851454": "Q235135",
+    "1851510": "Q232631",
+    "1855502": "Q232655",
+    "1861321": "Q232635",
     "1867429": "Q196258",
     "1876124": "Q501999",
     "1880574": "Q4259440",
@@ -4937,22 +5023,34 @@
     "4949152": "none",
     "5793348": "Q1515877",
     "7289746": "none",
+    "7475133": "Q212713",
     "7481843": "none",
     "7483743": "Q4384409",
     "7506720": "none",
     "7845495": "Q10932208",
     "8299875": "Q13423629",
+    "8310663": "Q2944411",
     "8335333": "Q298273",
     "8441115": "Q941901",
     "8563527": "none",
+    "8572994": "Q236680",
     "8949344": "Q528312",
     "8949986": "none",
     "10020191": "Q1200315",
     "10263066": "Q1708326",
     "10263097": "Q2452681",
     "10375207": "Q542826",
+    "10968247": "Q232624",
+    "10987897": "Q213464",
+    "11071717": "Q214056",
     "11664565": "Q585528",
     "11670045": "Q12215319",
+    "11749713": "Q214051",
+    "11790342": "Q231645",
+    "11790353": "Q179645",
+    "11790369": "Q232641",
+    "11790374": "Q233903",
+    "11808021": "Q193638",
     "11876505": "Q3347768",
     "12157007": "Q3322693",
     "12157013": "Q2566267",
@@ -4970,140 +5068,14 @@
     "13608002": "Q662694",
     "13608003": "Q788812",
     "13631407": "Q2618523",
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's.",
-    "11749713": "Q214051",
-    "11790353": "Q179645",
-    "11790369": "Q232641",
-    "1851454": "Q235135",
-    "11790374": "Q233903",
-    "11790342": "Q231645",
-    "11808021": "Q193638",
-    "8572994": "Q236680",
-    "10968247": "Q232624",
-    "1861321": "Q232635",
-    "10987897": "Q213464",
-    "11071717": "Q214056",
-    "1851510": "Q232631",
-    "1855502": "Q232655",
-    "7475133": "Q212713"
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
   },
   "add": {
-    "about": "Towns GeoNames has only as a quarter of another or as an area. Tokyo's 23 wards are municipalities of their own; eight were here, and these fifteen were not. At their ward offices, by Wikidata; people for three from there too, 2021.",
-    "11749713": {
-      "name": "Chiyoda",
-      "at": [
-        35.693945,
-        139.753611
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "11790353": {
-      "name": "Shinjuku",
-      "at": [
-        35.693889,
-        139.703417
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "11790369": {
-      "name": "Taito",
-      "at": [
-        35.7125,
-        139.78
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
     "1851454": {
       "name": "Sumida",
       "at": [
         35.710694,
         139.8015
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "11790374": {
-      "name": "Meguro",
-      "at": [
-        35.6415,
-        139.698278
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "11790342": {
-      "name": "Setagaya",
-      "at": [
-        35.646556,
-        139.653222
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "11808021": {
-      "name": "Shibuya",
-      "at": [
-        35.663667,
-        139.697722
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "8572994": {
-      "name": "Toshima",
-      "at": [
-        35.726111,
-        139.716667
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "10968247": {
-      "name": "Arakawa",
-      "at": [
-        35.736111,
-        139.783389
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "1861321": {
-      "name": "Itabashi",
-      "at": [
-        35.751194,
-        139.709278
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "10987897": {
-      "name": "Adachi",
-      "at": [
-        35.775,
-        139.804444
-      ],
-      "cc": "JP",
-      "a1": "40",
-      "tz": "Asia/Tokyo"
-    },
-    "11071717": {
-      "name": "Edogawa",
-      "at": [
-        35.706639,
-        139.868278
       ],
       "cc": "JP",
       "a1": "40",
@@ -5131,6 +5103,16 @@
       "tz": "Asia/Tokyo",
       "pop": 742463
     },
+    "1861321": {
+      "name": "Itabashi",
+      "at": [
+        35.751194,
+        139.709278
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
     "7475133": {
       "name": "Bunkyō",
       "at": [
@@ -5141,7 +5123,108 @@
       "a1": "40",
       "tz": "Asia/Tokyo",
       "pop": 235981
-    }
+    },
+    "8572994": {
+      "name": "Toshima",
+      "at": [
+        35.726111,
+        139.716667
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "10968247": {
+      "name": "Arakawa",
+      "at": [
+        35.736111,
+        139.783389
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "10987897": {
+      "name": "Adachi",
+      "at": [
+        35.775,
+        139.804444
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11071717": {
+      "name": "Edogawa",
+      "at": [
+        35.706639,
+        139.868278
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11749713": {
+      "name": "Chiyoda",
+      "at": [
+        35.693945,
+        139.753611
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11790342": {
+      "name": "Setagaya",
+      "at": [
+        35.646556,
+        139.653222
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11790353": {
+      "name": "Shinjuku",
+      "at": [
+        35.693889,
+        139.703417
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11790369": {
+      "name": "Taito",
+      "at": [
+        35.7125,
+        139.78
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11790374": {
+      "name": "Meguro",
+      "at": [
+        35.6415,
+        139.698278
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11808021": {
+      "name": "Shibuya",
+      "at": [
+        35.663667,
+        139.697722
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "about": "Towns GeoNames has only as a quarter of another or as an area. Tokyo's 23 wards are municipalities of their own; eight were here, and these fifteen were not. At their ward offices, by Wikidata; people for three from there too, 2021."
   },
   "drop": {
     "101313": "Turaif (101312) a second time, spelt another way.",
@@ -5158,17 +5241,17 @@
     "13631665": "Solnechnogorsk (490996) a second time, spelt another way."
   },
   "twin": {
-    "about": "Towns GeoNames has twice, which the rule in tools/nearby.mjs does not catch: the entry to drop, and the one to keep.",
-    "3688452": 3688451,
-    "1711082": 1711084,
+    "250624": 6946409,
     "510225": 510291,
-    "1842754": 11101805,
-    "1795196": 7064006,
+    "1278026": 7279597,
     "1285693": 1303361,
     "1694826": 1713018,
+    "1711082": 1711084,
+    "1795196": 7064006,
+    "1842754": 11101805,
+    "3688452": 3688451,
     "8858105": 3994469,
-    "250624": 6946409,
-    "1278026": 7279597
+    "about": "Towns GeoNames has twice, which the rule in tools/nearby.mjs does not catch: the entry to drop, and the one to keep."
   },
   "noCountry": {
     "about": "Places whose country is disputed. Labels give the region alone, as the big map services do for readers elsewhere. This takes no side and is not a list of claims; a site can override it.",
@@ -6321,42 +6404,41 @@
     }
   },
   "find": {
-    "about": "What else a place is looked for by, and never shown as: islands, by the town on them.",
-    "1861416": [
-      "石垣島"
-    ],
-    "7303145": [
-      "奄美大島"
-    ],
-    "6825492": [
-      "佐渡島"
-    ],
-    "10630007": [
-      "対馬島"
-    ],
-    "11612327": [
-      "壱岐島"
-    ],
-    "11612338": [
-      "淡路島"
-    ],
-    "1851426": [
-      "淡路島"
-    ],
-    "11612479": [
-      "淡路島"
+    "1848988": [
+      "沖永良部島"
     ],
     "1850004": [
       "小豆島"
     ],
+    "1851426": [
+      "淡路島"
+    ],
     "1855203": [
       "種子島"
+    ],
+    "1861416": [
+      "石垣島"
+    ],
+    "1864655": [
+      "与論島"
+    ],
+    "1894385": [
+      "伊江島"
     ],
     "6822157": [
       "久米島"
     ],
+    "6825492": [
+      "佐渡島"
+    ],
+    "7303145": [
+      "奄美大島"
+    ],
     "7303387": [
       "利尻島"
+    ],
+    "10630007": [
+      "対馬島"
     ],
     "11611619": [
       "八丈島"
@@ -6364,15 +6446,16 @@
     "11611620": [
       "伊豆大島"
     ],
-    "1848988": [
-      "沖永良部島"
+    "11612327": [
+      "壱岐島"
     ],
-    "1864655": [
-      "与論島"
+    "11612338": [
+      "淡路島"
     ],
-    "1894385": [
-      "伊江島"
-    ]
+    "11612479": [
+      "淡路島"
+    ],
+    "about": "What else a place is looked for by, and never shown as: islands, by the town on them."
   },
   "pop": {
     "193627": {
@@ -6383,9 +6466,33 @@
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
     },
+    "615912": {
+      "is": 0,
+      "why": "a railway station; the town beside it has 1,518"
+    },
+    "1168394": {
+      "is": 0,
+      "why": "not known; the figure on Wikidata is for the Kurram district"
+    },
     "1230089": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1283150": {
+      "is": 0,
+      "why": "not known; the figure on Wikidata is for the Lamjung district"
+    },
+    "1283268": {
+      "is": 0,
+      "why": "not known; the figure on Wikidata is for the Kalikot district"
+    },
+    "1283662": {
+      "is": 0,
+      "why": "not known; the figure on Wikidata is for the Bardiya district"
+    },
+    "1283742": {
+      "is": 0,
+      "why": "not known; the figure on Wikidata is for the Achham district"
     },
     "1586357": {
       "is": 0,
@@ -6447,6 +6554,14 @@
       "is": 0,
       "why": "a village; the figure is that of a city near by"
     },
+    "1848382": {
+      "is": 0,
+      "why": "the population of a former city, now part of Higashiōmi (11611947)"
+    },
+    "1850152": {
+      "is": 0,
+      "why": "the population of a former city, now part of Shūnan (11612583)"
+    },
     "1852383": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
@@ -6454,6 +6569,22 @@
     "1857144": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "1857470": {
+      "is": 0,
+      "why": "the population of a former city, now part of Hakusan (11612706)"
+    },
+    "1857737": {
+      "is": 43061,
+      "why": "GeoNames has none; Q850527 on Wikidata, 2021-03"
+    },
+    "1861164": {
+      "is": 0,
+      "why": "the population of a former city, now part of Saitama"
+    },
+    "1862569": {
+      "is": 46671,
+      "why": "GeoNames has none; Q15716 on Wikidata, 2021-03"
     },
     "1865689": {
       "is": 0,
@@ -6467,158 +6598,21 @@
       "is": 0,
       "why": "a barangay; the largest in the country has about 260,000 people"
     },
-    "2422488": {
-      "is": 0,
-      "why": "a quarter or suburb with nearly the whole city's population"
-    },
-    "3448742": {
-      "is": 0,
-      "why": "a hamlet; São José the city is 85 km away"
-    },
-    "6138671": {
-      "is": 0,
-      "why": "a quarter or suburb with nearly the whole city's population"
-    },
-    "11947989": {
-      "is": 0,
-      "why": "a village in the small commune of Quilleco"
-    },
-    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known.",
-    "11611947": {
-      "is": 112459,
-      "why": "GeoNames has none; Q240891 on Wikidata, 2021-03"
-    },
-    "1857737": {
-      "is": 43061,
-      "why": "GeoNames has none; Q850527 on Wikidata, 2021-03"
-    },
-    "6822183": {
-      "is": 49470,
-      "why": "GeoNames has none; Q692857 on Wikidata, 2021-03"
-    },
-    "11611630": {
-      "is": 641499,
-      "why": "GeoNames has none; Q271417 on Wikidata, 2021-03"
-    },
-    "11790343": {
-      "is": 194460,
-      "why": "GeoNames has none; Q242885 on Wikidata, 2021-03"
-    },
-    "11611635": {
-      "is": 111858,
-      "why": "GeoNames has none; Q495809 on Wikidata, 2021-03"
-    },
-    "11611661": {
-      "is": 140930,
-      "why": "GeoNames has none; Q734532 on Wikidata, 2021-03"
-    },
-    "11612706": {
-      "is": 110135,
-      "why": "GeoNames has none; Q696407 on Wikidata, 2020-12"
-    },
-    "11612477": {
-      "is": 28802,
-      "why": "GeoNames has none; Q720402 on Wikidata, 2021-03"
-    },
-    "11611616": {
-      "is": 25497,
-      "why": "GeoNames has none; Q861279 on Wikidata, 2021-03"
-    },
-    "11612575": {
-      "is": 23500,
-      "why": "GeoNames has none; Q990371 on Wikidata, 2020-09"
-    },
-    "11611934": {
-      "is": 56639,
-      "why": "GeoNames has none; Q861270 on Wikidata, 2020-09"
-    },
-    "11611641": {
-      "is": 46723,
-      "why": "GeoNames has none; Q857202 on Wikidata, 2020-09"
-    },
-    "1862569": {
-      "is": 46671,
-      "why": "GeoNames has none; Q15716 on Wikidata, 2021-03"
-    },
-    "11612703": {
-      "is": 23973,
-      "why": "GeoNames has none; Q877232 on Wikidata, 2021-03"
-    },
-    "11612458": {
-      "is": 35208,
-      "why": "GeoNames has none; Q376901 on Wikidata, 2020-09"
-    },
-    "11611949": {
-      "is": 52767,
-      "why": "GeoNames has none; Q114147 on Wikidata, 2021-03"
-    },
-    "11611484": {
-      "is": 19688,
-      "why": "GeoNames has none; Q850508 on Wikidata, 2021-03"
-    },
-    "11612319": {
-      "is": 32551,
-      "why": "GeoNames has none; Q166946 on Wikidata, 2021-03"
-    },
-    "11612332": {
-      "is": 34898,
-      "why": "GeoNames has none; Q819620 on Wikidata, 2021-03"
-    },
-    "11612551": {
-      "is": 11543,
-      "why": "GeoNames has none; Q431889 on Wikidata, 2021-03"
-    },
-    "11612549": {
-      "is": 26376,
-      "why": "GeoNames has none; Q877689 on Wikidata, 2021-03"
-    },
-    "11612550": {
-      "is": 32123,
-      "why": "GeoNames has none; Q877209 on Wikidata, 2021-03"
-    },
-    "1850152": {
-      "is": 0,
-      "why": "the population of a former city, now part of Shūnan (11612583)"
-    },
-    "1857470": {
-      "is": 0,
-      "why": "the population of a former city, now part of Hakusan (11612706)"
-    },
-    "1848382": {
-      "is": 0,
-      "why": "the population of a former city, now part of Higashiōmi (11611947)"
-    },
-    "1861164": {
-      "is": 0,
-      "why": "the population of a former city, now part of Saitama"
-    },
     "2112312": {
       "is": 0,
       "why": "the population of a former city, now part of Hitachi-Naka (6822096)"
     },
-    "1168394": {
+    "2422488": {
       "is": 0,
-      "why": "not known; the figure on Wikidata is for the Kurram district"
+      "why": "a quarter or suburb with nearly the whole city's population"
     },
-    "1283662": {
+    "2828287": {
       "is": 0,
-      "why": "not known; the figure on Wikidata is for the Bardiya district"
+      "why": "not known; the figure on Wikidata is for the Steinburg district"
     },
-    "7649119": {
+    "3448742": {
       "is": 0,
-      "why": "not known; the figure on Wikidata is for the Surkhet district"
-    },
-    "1283742": {
-      "is": 0,
-      "why": "not known; the figure on Wikidata is for the Achham district"
-    },
-    "1283150": {
-      "is": 0,
-      "why": "not known; the figure on Wikidata is for the Lamjung district"
-    },
-    "1283268": {
-      "is": 0,
-      "why": "not known; the figure on Wikidata is for the Kalikot district"
+      "why": "a hamlet; São José the city is 85 km away"
     },
     "4752250": {
       "is": 0,
@@ -6628,17 +6622,106 @@
       "is": 0,
       "why": "not known; the figure on Wikidata is for Spotsylvania County"
     },
-    "2828287": {
+    "6138671": {
       "is": 0,
-      "why": "not known; the figure on Wikidata is for the Steinburg district"
+      "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "6822183": {
+      "is": 49470,
+      "why": "GeoNames has none; Q692857 on Wikidata, 2021-03"
+    },
+    "7649119": {
+      "is": 0,
+      "why": "not known; the figure on Wikidata is for the Surkhet district"
+    },
+    "11611484": {
+      "is": 19688,
+      "why": "GeoNames has none; Q850508 on Wikidata, 2021-03"
+    },
+    "11611616": {
+      "is": 25497,
+      "why": "GeoNames has none; Q861279 on Wikidata, 2021-03"
+    },
+    "11611630": {
+      "is": 641499,
+      "why": "GeoNames has none; Q271417 on Wikidata, 2021-03"
+    },
+    "11611635": {
+      "is": 111858,
+      "why": "GeoNames has none; Q495809 on Wikidata, 2021-03"
+    },
+    "11611641": {
+      "is": 46723,
+      "why": "GeoNames has none; Q857202 on Wikidata, 2020-09"
+    },
+    "11611661": {
+      "is": 140930,
+      "why": "GeoNames has none; Q734532 on Wikidata, 2021-03"
+    },
+    "11611934": {
+      "is": 56639,
+      "why": "GeoNames has none; Q861270 on Wikidata, 2020-09"
+    },
+    "11611947": {
+      "is": 112459,
+      "why": "GeoNames has none; Q240891 on Wikidata, 2021-03"
+    },
+    "11611949": {
+      "is": 52767,
+      "why": "GeoNames has none; Q114147 on Wikidata, 2021-03"
+    },
+    "11612319": {
+      "is": 32551,
+      "why": "GeoNames has none; Q166946 on Wikidata, 2021-03"
+    },
+    "11612332": {
+      "is": 34898,
+      "why": "GeoNames has none; Q819620 on Wikidata, 2021-03"
+    },
+    "11612458": {
+      "is": 35208,
+      "why": "GeoNames has none; Q376901 on Wikidata, 2020-09"
+    },
+    "11612477": {
+      "is": 28802,
+      "why": "GeoNames has none; Q720402 on Wikidata, 2021-03"
+    },
+    "11612549": {
+      "is": 26376,
+      "why": "GeoNames has none; Q877689 on Wikidata, 2021-03"
+    },
+    "11612550": {
+      "is": 32123,
+      "why": "GeoNames has none; Q877209 on Wikidata, 2021-03"
+    },
+    "11612551": {
+      "is": 11543,
+      "why": "GeoNames has none; Q431889 on Wikidata, 2021-03"
+    },
+    "11612575": {
+      "is": 23500,
+      "why": "GeoNames has none; Q990371 on Wikidata, 2020-09"
+    },
+    "11612703": {
+      "is": 23973,
+      "why": "GeoNames has none; Q877232 on Wikidata, 2021-03"
+    },
+    "11612706": {
+      "is": 110135,
+      "why": "GeoNames has none; Q696407 on Wikidata, 2020-12"
+    },
+    "11790343": {
+      "is": 194460,
+      "why": "GeoNames has none; Q242885 on Wikidata, 2021-03"
+    },
+    "11947989": {
+      "is": 0,
+      "why": "a village in the small commune of Quilleco"
     },
     "12165956": {
       "is": 52507,
       "why": "the town in the 2011 census; GeoNames has the whole district"
     },
-    "615912": {
-      "is": 0,
-      "why": "a railway station; the town beside it has 1,518"
-    }
+    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known."
   }
 }

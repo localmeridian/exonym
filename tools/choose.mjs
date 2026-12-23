@@ -66,11 +66,14 @@ const AREA_WORDS = {
   ur: /^(?:رورل میونسپلٹی آف|رورل میونسپلیٹی آف|بلدیہ) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:ذیلی|ریجنسی|(?:چارٹر )?ٹاؤن شپ|گاؤں|بلدیہ|میونسپلیٹی|میونسپیلیٹی|تعقلہ|تعلقہ|منڈل|ڈسٹرکٹ|کینٹن|ڈویژن|صوبہ|\S+ (?:اور \S+ )?خود مختار)|ضلع)$/u, pa: /^(ਜ਼ਿਲ੍ਹਾ|ਜਿਲ਼੍ਹਾ|ਗ੍ਰਾਮ ਪੰਚਾਇਤ) (.{2,})$/u, si: /^(.{2,}) (නගර සභාව|මුනිසිපලිටි)$/u, te: /^(.{2,}) (ప్రావిన్స్|నగరం)$/u, ar: /^(ولسوالی|مقاطعة|مجلس|منطقة)[ _]+([^_]+)_*$/u, fa: /^(?:ولسوالی|ناحیهٔ?|ناحیۀ|منطقهٔ?|روستای|تحصیل) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:مونیکیپلیتی|تاونشیپ|کانتی)|[ -]آنهالت)$/u, ps: /^(.{2,}) (ولسوالۍ)$/u, bn: /^(.{2,}) (প্রদেশ|পৌর ইউনিট)$/u,
 };
 // And words that came along from another language, or that say district and county: "Budaka District" in Dutch, "Subdistrik Yutan"
-const LATIN_KIND = /^(?<a>.{2,}) (?:Sub-?[Cc]ounty|Subdistrict|District|County|Department|Governorate|Prefecture|Community|Nahiyesi|Mahallesi|[Kk]ommune|īpašais rajons)$|^(?:Subdistrik|Sottodistretto|Mukim|Districte|Comtat|Distrito(?: electoral)?|[Dd]istrikto|[Kk]vartalo|[Dd]istretto|[Tt]zitade|Distrett|Ceantar|[Kk]antono|Okrožje|Distrikt|Poddistrikt|Regenca|Dimos|Občina|OBEC|Nagari|Desa|Bezirk|Contae|dystrykt|Jednostka regionalna) (?:(?:de|di|del) |d['’]|ta['’] )?(?<b>\p{Lu}.+)$/u;
+const LATIN_KIND = /^(?<a>.{2,}) (?:Sub-?[Cc]ounty|Subdistrict|District|County|Department|Governorate|Prefecture|Community|Nahiyesi|Mahallesi|[Kk]ommune?|vald|[Mm]unicipality|īpašais rajons)$|^(?:Subdistrik|City|Town|Shire|Borough|Municipality|[Cc]ommune|Comune|Municipi[oi]?|municipi|Municipalitatea|Municipalità locale|Consiglio|Gemeente|Op[šs]tina|Općina|Contea(?: autonoma)?(?: [\p{Ll}\p{Lu}]+(?: e [\p{Ll}]+)?)?|Condado(?: Autónomo)?|Distretto (?:rurale|speciale)|Distriktet|[Dd]istri[ck]t(?:ul)?|Mukim|Comuna|Districte|Comtat|Distrito(?: electoral)?|[Dd]istrikto|[Kk]vartalo|[Dd]istretto|[Tt]zitade|Distrett|Ceantar|[Kk]antono|Okrožje|Distrikt|Poddistrikt|Regenca|Dimos|Občina|OBEC|Nagari|Desa|Bezirk|Contae|dystrykt|Jednostka regionalna) (?:(?:de|di|del|of) |d['’]|ta['’] )?(?<b>\p{Lu}.+)$/u;
+const ABROAD = { vi: ['VN', /^(?:Quận|Huyện) (?<b>\p{Lu}.+)$/u], th: ['TH', /^(?:เทศบาล|อำเภอ|เขต)(?<b>.{2,})$/u] }; // there, it is how the place is said
 const LATIN_TOWN = /^(?<a>.{2,}) (?:City|Town|town|Village)$/u, PINYIN = /^(?<a>.{2,}?) (?:Chengguanzhen|Zhen|Xiang|zhen|xiang|shi)$/u, ENGLISH = /^(US|CA|GB|IE|AU|NZ|JM|BZ|BS|AG|MU|ZA|GH|NG|PH)$/;
 const OTHER_KIND = {
-  he: /^(?:מחוז|נפת) (?<b>.{2,})$/u, hi: /^(?<a>.{2,}?) (?:सिटी|टाउन|टाउनशिप|नगर पालिका)$/u, bn: /^(?<a>.{2,}?) (?:কাউন্টি|শহর|টাউন|নগরী)$/u, si: /^(?<a>.{2,}?) (?:දිස්ත්‍?රික්කය|සිටි)$/u,
-  tt: /^(?<a>.{2,}?)(?: борынгы)? (?:каласы|авылы|бистәсе|муниципалитеты)$/u, ko: /^(?<a>.{2,}?) (?:타운|디스트릭트?)$/u,
+  he: /^(?:מחוז|נפת|מועצת|עיריית|בלדיית) (?<b>.{2,})$/u, hi: /^(?<a>.{2,}?) (?:तहसील|ज़िला|जिला|सिटी|टाउन|टाउनशिप|नगर पालिका)$/u, bn: /^(?<a>.{2,}?) (?:কাউন্টি|শহর|টাউন|নগরী)$/u, si: /^(?<a>.{2,}?) (?:දිස්ත්‍?රික්කය|සිටි)$/u,
+  mr: /^(?<a>.{2,}?) (?:तहसील|जिल्हा)$/u, ml: /^(?<a>.{2,}?) (?:ജില്ല|മുനിസിപ്പാലിറ്റി)$/u, te: /^(?<a>.{2,}?) (?:ఉపజిల్లా|జిల్లా)$/u, ta: /^(?<a>.{2,}?) (?:வட்டம்|மாவட்டம்)$/u,
+  ur: /^(?<a>.{2,}?) کونسل$/u, pnb: /^ضلع (?<b>.{2,})$/u, ru: /^(?:район|округ) (?<b>\p{Lu}.+)$/u, ja: /^(?<a>.{3,}?)・?(?:カウンシル|コムーネ)$/u,
+  tt: /^(?<a>.{2,}?)(?: борынгы)? (?:районы|каласы|авылы|бистәсе|муниципалитеты)$/u, ko: /^(?<a>.{2,}?) (?:타운|디스트릭트?)$/u,
 };
 const COUNTY = /District|County|Distri[ck]t|Comtat|Contae|Okrožje|Subdistrik|Sottodistretto|^(מחוז|נפת)|কাউন্টি|දිස්ත්/u;
 // In Chinese and Japanese: 堪萨斯州 (Kansas) for Burlingame, 罗德岛州纳拉甘西特, コシュタ駅 (its station), 泰勒凯比尔之战 (its battle)
@@ -84,12 +87,21 @@ function notTheTown(s, tag, place) {
   const thing = /station|battle|ruin|temple/.test(said) ? null : THING.exec(s) ?? (/castle|schloss|slot|hrad|zamek/.test(said) ? null : KATAKANA_CASTLE.exec(s));
   return thing ? (far(thing[1]) < 0.6 ? thing[1] : null) : s;
 }
+// A common noun, and then the name: станиця Казанська, kvartalo Minato. "Имени Оразова" is a name
+const COMMON = /^(?!имени |imeni |villa |urbs |δ|ε|î)(?:\p{Ll}{4,}|с\.)(?: (?:\p{Ll}{5,}|de|of|di|ka))? (?<b>\p{Lu}.+)$/u;
 /** A name without a word for what the place is, where the rest sounds nearer to what it is called; null for a county's name on a town. */
 function unkind(s, tag, place) {
   const latin = tag !== 'en' && scriptsFor(tag)[0] === 'Latn', en = place.labels?.en ?? '';
-  const m = latin ? LATIN_KIND.exec(s) ?? (place.cc === 'CN' ? PINYIN.exec(s) : null) ?? (ENGLISH.test(place.cc) || / (City|Town|Village)$/.test(en) && place.cc !== 'CN' ? null : LATIN_TOWN.exec(s)) : OTHER_KIND[tag]?.exec(s);
-  if (!m || (!latin && !COUNTY.test(s) && place.cc !== 'CN' && / (City|Town|Village)$/.test(en))) return s;
-  const bare = m.groups.a ?? m.groups.b, far = (x) => apart(x, tag, place.name, 'en');
+  const abroad = ABROAD[tag] && ABROAD[tag][0] !== place.cc ? ABROAD[tag][1].exec(s) : null;
+  const m = abroad ?? (latin ? LATIN_KIND.exec(s) ?? (place.cc === 'CN' ? PINYIN.exec(s) : null) ?? (ENGLISH.test(place.cc) || / (City|Town|Village)$/.test(en) && place.cc !== 'CN' ? null : LATIN_TOWN.exec(s)) : OTHER_KIND[tag]?.exec(s));
+  if (!m) {
+    const low = tag === 'ku' ? null : COMMON.exec(s), b = low?.groups.b; // Kurdish: parêzgeha Matanzasê, Matanzas with an ending
+    if (!b) return tag === 'el' && /^(δήμος|δημοτική ενότητα|κοινότητα|επαρχίας) /u.test(s) ? null : s; // the rest is in the genitive
+    return apart(b, tag, place.name, 'en') < 0.35 && apart(b, tag, place.name, 'en') <= apart(s, tag, place.name, 'en') ? b : s;
+  }
+  if ((!latin && !COUNTY.test(s) && place.cc !== 'CN' && / (City|Town|Village)$/.test(en))) return s;
+  let bare = m.groups.a ?? m.groups.b; if (/ [Kk]ommun$/.test(s) && bare === place.name + 's') bare = place.name; // Danderyds kommun
+  const far = (x) => apart(x, tag, place.name, 'en');
   if (far(bare) < 0.5 && far(bare) <= far(s)) return bare === bare.toUpperCase() && latin ? place.name : bare;
   return COUNTY.test(s) && far(bare) >= 0.6 && !(en && !COUNTY.test(en) && apart(bare, tag, en, 'en') < 0.5) ? null : s;
 }
@@ -140,7 +152,12 @@ export function clean(raw, tag, code, place, loose = false) {
   // "Fort, Wright", as a program wrote it: one name, where the two together are what the place is called
   const halves = /^(fa|ur)$/.test(tag) && /[\s–-]/.test(place.name) && /^([^,،]+?)\s*[,،]\s*([^,،(]+?)\s*$/u.exec(raw), whole = halves && `${halves[1]} ${halves[2]}`;
   if (whole && allItsOwn(halves[2], tag, place) && words(whole).length <= words(place.name).length && apart(whole, tag, place.name, 'en') < Math.min(0.4, apart(halves[1], tag, place.name, 'en') - 0.1)) raw = whole;
-  let s = raw.normalize('NFC').replace(/([\u200c\u200d])+/gu, '$1').replace(/^[\u200b-\u200f]+|[\u200b\u200c\u200e\u200f]+$/gu, '').replace(/\s*[(（[].*?[)）\]]/gu, '').replace(/\s*[(（[].*$/u, '').replace(/^([^(（[]*?)[)）\]]+$/u, '$1').replace(/([\p{L}\p{N}]\p{M}*['’׳.\u200e\u200f]*)\s*[,،٬、，;፥፣၊].*$/u, '$1').replace(/^[\s,،]+/u, '').replace(/\s+/g, ' ').trim();
+  let s = raw.normalize('NFC').replace(/([\u200c\u200d])+/gu, '$1').replace(/^[\u200b-\u200f]+|[\u200b\u200c\u200e\u200f]+$/gu, '').replace(/\s*[(（[].*?[)）\]]/gu, '').replace(/\s*[(（[].*$/u, '').replace(/^([^(（[]*?)[)）\]]+$/u, '$1').replace(/([\p{L}\p{N}]\p{M}*['’׳.\u200e\u200f]*)\s*[,،٬、，;፥፣၊].*$/u, '$1').replace(/^[\s,،]+/u, '').replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim().replace(/(?<=\p{Script=Latin})`|`(?=\p{Script=Latin})/gu, "'").replace(/(?<=.{2}\p{L}\p{M}*)-$/u, '');
+  if (/&$/.test(s)) return null; // cut short
+  if (/\p{Script=Cyrillic}/u.test(s) && /\p{Script=Greek}/u.test(s)) { // Карοти, typed with a Greek o; Нэοс Скοпοс is spelled as nobody spells it
+    s = s.replace(/ο/g, 'о').replace(/Ο/g, 'О'); if (/\p{Script=Greek}|[эЭѳѲ]|^КС/u.test(s)) return null;
+  }
+  if (tag !== 'ak' && /\p{Script=Latin}[οιν]|[οιν]\p{Script=Latin}/u.test(s)) s = s.replace(/ο/g, 'o').replace(/ι/g, 'i').replace(/ν/g, 'v');
   if (s.includes('/')) s = oneOf(s, tag, place) || (place.name.includes('/') ? s : '');
   if (!s || s.length > 70 || /^Q\d+$/.test(s)) return null;
   if (tag === 'zh-Hans') s = simplify(s);
