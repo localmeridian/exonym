@@ -42,7 +42,7 @@ export async function load(languages, corrections, log = () => {}) {
     const add = corrections.add?.[f[0]]; if (add) add.pop ??= +f[14] || 0;
     if (NOT_TOWNS.has(f[7]) || add || corrections.drop[f[0]] || /duplicate|https?:/i.test(f[1])) continue; // GeoNames' editors leave notes in names
     places.set(f[0], { id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '',  lat: +f[4], lon: +f[5], type: f[7], cc: f[8], a1: f[10], pop: +f[14] || 0, tz: f[17], fix: corrections.names[f[0]], was: corrections.renamed?.[f[0]] });
-    const move = corrections.move?.[f[0]]; if (move) Object.assign(places.get(f[0]), { lat: move.at[0], lon: move.at[1], a1: move.a1 });
+    const move = corrections.move?.[f[0]]; if (move) Object.assign(places.get(f[0]), { lat: move.at[0], lon: move.at[1], a1: move.a1, ...(move.cc && { cc: move.cc }) });
   }
   for (const [id, p] of Object.entries(corrections.add ?? {})) if (Array.isArray(p.at)) places.set(id, { id, name: p.name, ascii: fold(p.name), also: '', lat: p.at[0], lon: p.at[1], type: 'PPLA2', cc: p.cc, a1: p.a1, pop: p.pop ?? 0, tz: p.tz, fix: corrections.names[id] });
   for (const m of [countries, regions, places]) for (const p of m.values()) if (p.id) all.set(p.id, p);

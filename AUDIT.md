@@ -84,6 +84,10 @@ If the same fault turns up three times, fix the rule rather than the names: type
 
 **Names read letter by letter.** A program gave some 2,300 towns in English-speaking countries a Bulgarian name that is the English one letter for letter: Лакехилс for Lakehills, Кервиле for Kerrville. Tamil, Gujarati, Urdu and others have a few. `spelt` in [`tools/strangers.mjs`](tools/strangers.mjs) drops those that cannot be right and keeps the ones where letters and sounds agree, like Брандон. To look for more, see what a language makes of a town in "-dale" or "-borough".
 
+**One name in a handful of languages, unlike all the rest.** A village in Turkey was called Lily Collins in three languages, and Bragança had the name of its cathedral parish in twelve. `node tools/minority.mjs` lists such names in two seconds. Many are right (Nyslott for Savonlinna, Prome for Pyay), so read them; remove what belongs to a parish, a commune since dissolved, or nobody.
+
+**A German town linked to an association of municipalities.** Its own name then reads "Amt Itzstedt" or "Verbandsgemeinde Hamm". Give it the municipality's entry under `item`.
+
 **A town listed twice, under two names.** GeoNames often has an Italian commune and the village it is named after on the same spot, as Paderno del Grappa and Paderno. Name the one to drop under `twin`; its people and its name pass to the other.
 
 **A name copied to every namesake.** A Turkish name belongs to one village in Dobruja, and fourteen villages called Fântânele had it. Look for one odd name shared by places of the same name far apart; the rule is `NOT_THERE` in [`tools/choose.mjs`](tools/choose.mjs). Populations are copied in the same way: the same figure on two places of one name is usually right for only one of them.

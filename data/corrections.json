@@ -251,7 +251,8 @@
     },
     "188080": {
       "la": null,
-      "why": "la: Makueni County"
+      "zu": null,
+      "why": "la: Makueni County · zu: English, and the county"
     },
     "192126": {
       "ar": null,
@@ -478,6 +479,12 @@
       "sv": null,
       "why": "sv: names something else (another place, a building, a person, an event), not this town"
     },
+    "296178": {
+      "es": null,
+      "ro": null,
+      "yo": null,
+      "why": "es: vandalism: an actor, not a village · ro: vandalism: an actor, not a village · yo: vandalism: an actor, not a village"
+    },
     "296783": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -670,8 +677,14 @@
       "why": "th: does not say the name; for Riebiņi it is Rimini"
     },
     "463829": {
+      "bn": null,
       "fr": "Zelenograd",
-      "why": "fr: The other source has the right name; the one given is \"administrative district of Zelenograd\""
+      "hu": null,
+      "id": null,
+      "kn": null,
+      "ta": null,
+      "te": null,
+      "why": "fr: The other source has the right name; the one given is \"administrative district of Zelenograd\" · hu: the administrative okrug, not the town · bn: the administrative okrug, not the town · kn: the administrative okrug, not the town · ta: the administrative okrug, not the town · id: the administrative okrug, not the town · te: the administrative okrug, not the town"
     },
     "468991": {
       "uk": null,
@@ -781,6 +794,13 @@
       "tt": null,
       "why": "tt: names something else (another place, a building, a person, an event), not this town"
     },
+    "617026": {
+      "bn": null,
+      "kn": null,
+      "ta": null,
+      "te": null,
+      "why": "bn: Abovyan with an Armenian greeting run into it · te: Abovyan with an Armenian greeting run into it · kn: Abovyan with an Armenian greeting run into it · ta: Abovyan with an Armenian greeting run into it"
+    },
     "617788": {
       "ka": null,
       "why": "ka: names something else (another place, a building, a person, an event), not this town"
@@ -856,6 +876,12 @@
     "667757": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "669654": {
+      "fr": null,
+      "nl": null,
+      "sl": null,
+      "why": "fr: Sămăila is another village of the commune · nl: Sămăila is another village of the commune · sl: Sămăila is another village of the commune"
     },
     "672142": {
       "fa": null,
@@ -1541,9 +1567,15 @@
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
     },
+    "1280249": {
+      "ja": "チャルチャン",
+      "te": null,
+      "why": "te: the county, in English words · ja: the town, without the word for the county around it"
+    },
     "1280574": {
+      "ja": null,
       "zh-Hant": "勐朗",
-      "why": "zh-Hant: The name of the region or state, not of the town: Lancang county"
+      "why": "zh-Hant: The name of the region or state, not of the town: Lancang county · ja: the county, whose seat is Menglang"
     },
     "1280829": {
       "fa": "قزل‌سو",
@@ -1640,9 +1672,24 @@
       "uz": null,
       "why": "uz: names something else (another place, a building, a person, an event), not this town"
     },
+    "1529084": {
+      "ja": "ウシュトゥルファン",
+      "why": "ja: the town, without the word for the county around it"
+    },
+    "1529088": {
+      "ja": "オンスー",
+      "why": "ja: the town, without the word for the county around it"
+    },
     "1529103": {
       "fa": "اورقو",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "1529279": {
+      "kn": null,
+      "mr": null,
+      "ta": null,
+      "te": null,
+      "why": "ta: the autonomous county, in English words · te: the autonomous county, in English words · mr: the autonomous county, in English words · kn: the autonomous county, in English words"
     },
     "1529484": {
       "cy": null,
@@ -1653,9 +1700,21 @@
       "fa": "مایتاغ",
       "why": "fa: The same without the words for what or where it is"
     },
+    "1529574": {
+      "ja": "ブルチン",
+      "why": "ja: the town, without the word for the county around it"
+    },
+    "1529584": {
+      "ja": "バグラシュ",
+      "why": "ja: the town, without the word for the county around it"
+    },
     "1529626": {
       "fa": "جرن‌بلاغ",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "1529629": {
+      "ja": "拝城",
+      "why": "ja: the town, without the word for the county around it"
     },
     "1529641": {
       "si": null,
@@ -1664,6 +1723,11 @@
     "1538635": {
       "la": null,
       "why": "la: word for word; no Latin article"
+    },
+    "1560038": {
+      "ja": null,
+      "zh-Hans": null,
+      "why": "zh-Hans: Chinese, not Japanese · ja: Chinese, not Japanese"
     },
     "1562548": {
       "ms": null,
@@ -1741,6 +1805,10 @@
     "1649378": {
       "chr": null,
       "why": "Regional check 2026-12-21, chr: not a form of Bekasi."
+    },
+    "1650815": {
+      "ru": null,
+      "why": "ru: the first syllable alone"
     },
     "1651531": {
       "ar": "أمبون",
@@ -1897,6 +1965,14 @@
       "pt": null,
       "why": "id: This is the name of Xuzhou, the city around it, another place · pl: This is the name of Xuzhou, the city around it, another place · pt: This is the name of Xuzhou, the city around it, another place · et: the name of another place in the same country; sounds nothing like this one"
     },
+    "1789030": {
+      "bn": null,
+      "id": null,
+      "kn": null,
+      "ms": null,
+      "te": null,
+      "why": "ms: Qin'an County, whose seat is Xingguo · id: Qin'an County, whose seat is Xingguo · te: Qin'an County, whose seat is Xingguo · kn: Qin'an County, whose seat is Xingguo · bn: Qin'an County, whose seat is Xingguo"
+    },
     "1790442": {
       "ar": null,
       "ur": null,
@@ -1923,6 +1999,10 @@
       "pl": null,
       "why": "fr: the name of another place in the same country; sounds nothing like this one · de: the name of another place in the same country; sounds nothing like this one · it: the name of another place in the same country; sounds nothing like this one · nl: the name of another place in the same country; sounds nothing like this one · nb: the name of another place in the same country; sounds nothing like this one · pl: the name of another place in the same country; sounds nothing like this one"
     },
+    "1792113": {
+      "bn": null,
+      "why": "bn: the county, in English words"
+    },
     "1792283": {
       "ur": "اوتوگ",
       "why": "ur: The same without the words for what or where it is"
@@ -1930,6 +2010,14 @@
     "1793424": {
       "fa": null,
       "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "1793478": {
+      "kn": null,
+      "why": "kn: the county, in English words"
+    },
+    "1793910": {
+      "id": null,
+      "why": "id: English, and the county"
     },
     "1794067": {
       "ro": null,
@@ -1962,6 +2050,13 @@
       "ru": null,
       "why": "ru: the name of another place in the same country; sounds nothing like this one"
     },
+    "1799389": {
+      "kn": null,
+      "mr": null,
+      "ta": null,
+      "te": null,
+      "why": "ta: the autonomous county, in English words · te: the autonomous county, in English words · mr: the autonomous county, in English words · kn: the autonomous county, in English words"
+    },
     "1799946": {
       "fr": null,
       "sv": null,
@@ -1970,6 +2065,10 @@
     "1799986": {
       "ko": null,
       "why": "ko: the name of another place in the same country; sounds nothing like this one"
+    },
+    "1800453": {
+      "kn": null,
+      "why": "kn: the county, in English words"
     },
     "1800817": {
       "sv": null,
@@ -2008,9 +2107,19 @@
       "ur": "سونگتاو",
       "why": "ur: The same without the words for what or where it is"
     },
+    "1804646": {
+      "gu": null,
+      "mr": null,
+      "ta": null,
+      "why": "ta: a description: the subdistrict · mr: a description: the subdistrict · gu: a description: the subdistrict"
+    },
     "1804651": {
       "la": "Kunming",
       "why": "la: The name of Yunnan around it, not of the town"
+    },
+    "1804979": {
+      "kn": null,
+      "why": "kn: the county, in English words"
     },
     "1805708": {
       "fa": null,
@@ -2076,10 +2185,18 @@
       "ro": null,
       "why": "ro: the district it is in"
     },
+    "1813875": {
+      "kn": null,
+      "why": "kn: the county, in English words"
+    },
     "1814082": {
       "de": null,
       "nl": null,
       "why": "de: the name of another place in the same country; sounds nothing like this one · nl: the name of another place in the same country; sounds nothing like this one"
+    },
+    "1815188": {
+      "kn": null,
+      "why": "kn: the county, in English words"
     },
     "1816373": {
       "ko": "비제",
@@ -2096,6 +2213,14 @@
     "1817848": {
       "fa": "تونگلیانگ",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "1817881": {
+      "kn": null,
+      "why": "kn: the county, in English words"
+    },
+    "1817884": {
+      "kn": null,
+      "why": "kn: the county, in English words"
     },
     "1821940": {
       "lt": null,
@@ -2255,6 +2380,10 @@
     "2034600": {
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "2037658": {
+      "ja": "東豊",
+      "why": "ja: the town, without the word for the county around it"
     },
     "2037715": {
       "de": null,
@@ -2441,6 +2570,13 @@
     "2316702": {
       "kn": null,
       "why": "kn: This is the name of Bolobo"
+    },
+    "2325442": {
+      "en": null,
+      "ha": null,
+      "ig": null,
+      "tr": null,
+      "why": "en: not Otor-Udu: another name written over the label · tr: not Otor-Udu: another name written over the label · ha: not Otor-Udu: another name written over the label · ig: not Otor-Udu: another name written over the label"
     },
     "2326171": {
       "ur": "اونڈو",
@@ -2943,6 +3079,11 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "2558633": {
+      "en": null,
+      "fr": null,
+      "why": "en: Ajdir is another place · fr: Ajdir is another place"
+    },
     "2562698": {
       "bn": "ইমসিদা",
       "why": "bn: less like the name than the other source"
@@ -3143,6 +3284,10 @@
       "la": null,
       "why": "la: Etocetum is Wall in Staffordshire"
     },
+    "2645831": {
+      "ta": null,
+      "why": "ta: County Durham; Kempston is in Bedfordshire"
+    },
     "2646263": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
@@ -3334,6 +3479,20 @@
     "2740034": {
       "ms": null,
       "why": "ms: names something else (another place, a building, a person, an event), not this town"
+    },
+    "2742027": {
+      "af": null,
+      "bs": null,
+      "co": null,
+      "gd": null,
+      "hr": null,
+      "is": null,
+      "kk": null,
+      "nn": null,
+      "rm": null,
+      "sc": null,
+      "sq": null,
+      "why": "gd: Sé is the cathedral parish in Bragança, not the town · nn: Sé is the cathedral parish in Bragança, not the town · is: Sé is the cathedral parish in Bragança, not the town · hr: Sé is the cathedral parish in Bragança, not the town · bs: Sé is the cathedral parish in Bragança, not the town · sq: Sé is the cathedral parish in Bragança, not the town · rm: Sé is the cathedral parish in Bragança, not the town · co: Sé is the cathedral parish in Bragança, not the town · sc: Sé is the cathedral parish in Bragança, not the town · af: Sé is the cathedral parish in Bragança, not the town · kk: Sé is the cathedral parish in Bragança, not the town"
     },
     "2743477": {
       "bn": "জভোল",
@@ -3804,6 +3963,17 @@
       "ja": null,
       "why": "ja: Only its first word"
     },
+    "2986803": {
+      "ce": null,
+      "rm": null,
+      "sc": null,
+      "sk": null,
+      "sw": null,
+      "tr": null,
+      "wo": null,
+      "zu": null,
+      "why": "sk: the short-lived commune Les Moulins, of which Plémet was part · rm: the short-lived commune Les Moulins, of which Plémet was part · sc: the short-lived commune Les Moulins, of which Plémet was part · tr: the short-lived commune Les Moulins, of which Plémet was part · sw: the short-lived commune Les Moulins, of which Plémet was part · wo: the short-lived commune Les Moulins, of which Plémet was part · zu: the short-lived commune Les Moulins, of which Plémet was part · ce: the short-lived commune Les Moulins, of which Plémet was part"
+    },
     "2988358": {
       "mzn": null,
       "why": "mzn: names something else (another place, a building, a person, an event), not this town"
@@ -4044,7 +4214,8 @@
     },
     "3065328": {
       "en": "Staré Město",
-      "why": "en: a translation; English writes Staré Město"
+      "yo": null,
+      "why": "en: a translation; English writes Staré Město · yo: English"
     },
     "3067580": {
       "hr": null,
@@ -4090,6 +4261,10 @@
     "3087743": {
       "es": null,
       "why": "es: \"Municipalities of Silesia\""
+    },
+    "3088972": {
+      "bn": null,
+      "why": "bn: garbled: nothing like Piotrków Trybunalski"
     },
     "3089823": {
       "ur": null,
@@ -4469,6 +4644,13 @@
       "zh-Hant": "卡尼諾",
       "why": "zh-Hans: The label is of the princes of Canino · zh-Hant: The prince of Canino and Musignano"
     },
+    "3180864": {
+      "de": null,
+      "eo": null,
+      "pl": null,
+      "pt": null,
+      "why": "de: the commune; the village is Candide · pt: the commune; the village is Candide · pl: the commune; the village is Candide · eo: the commune; the village is Candide"
+    },
     "3181361": {
       "tr": null,
       "why": "tr: the name of another place in the same country; sounds nothing like this one"
@@ -4775,7 +4957,9 @@
     },
     "3467968": {
       "fa": null,
-      "why": "fa: Misspelt past recognising, and no better one is recorded"
+      "ja": null,
+      "zh-Hans": null,
+      "why": "fa: Misspelt past recognising, and no better one is recorded · zh-Hans: Chinese, not Japanese · ja: Chinese, not Japanese"
     },
     "3468879": {
       "bn": "ব্রুস্কে",
@@ -5112,6 +5296,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3717617": {
+      "ar": null,
+      "why": "ar: says north; du Sud is south"
+    },
     "3718426": {
       "chr": null,
       "why": "chr: word for word; no Cherokee article"
@@ -5320,6 +5508,10 @@
       "es": null,
       "why": "es: the name of another place in the same country; sounds nothing like this one"
     },
+    "4002902": {
+      "ru": null,
+      "why": "ru: the article alone"
+    },
     "4004618": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -5502,6 +5694,10 @@
     "4180386": {
       "new": null,
       "why": "Regional check 2026-12-21, new: the county."
+    },
+    "4182753": {
+      "ga": null,
+      "why": "ga: English, and the historic district"
     },
     "4216423": {
       "hi": null,
@@ -5907,6 +6103,10 @@
     "4922548": {
       "ar": null,
       "why": "ar: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "4926563": {
+      "ta": null,
+      "why": "ta: says West Bend"
     },
     "4931353": {
       "zh-Hans": null,
@@ -6582,6 +6782,10 @@
       "ky": null,
       "why": "ky: names something else (another place, a building, a person, an event), not this town"
     },
+    "7257737": {
+      "de": null,
+      "why": "de: West Harwich is the place to the south of it"
+    },
     "7258581": {
       "ig": null,
       "why": "ig: a dictionary word: the English or local word of the name was translated, and the town is not called that"
@@ -6597,6 +6801,10 @@
     "7258897": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "7260219": {
+      "nb": null,
+      "why": "nb: a description"
     },
     "7261437": {
       "fa": null,
@@ -6703,8 +6911,10 @@
       "why": "vi: \"Cavey\", for Canvey"
     },
     "7931312": {
+      "ko": null,
+      "th": null,
       "ur": "گولوگ",
-      "why": "ur: The same without the words for what or where it is"
+      "why": "ur: The same without the words for what or where it is · ko: Golog prefecture, not Maqin · th: Golog prefecture, not Maqin"
     },
     "8020297": {
       "sv": null,
@@ -6796,6 +7006,10 @@
       "pt": null,
       "why": "pt: the name of another place in the same country; sounds nothing like this one"
     },
+    "8513071": {
+      "ja": null,
+      "why": "ja: Chinese, not Japanese"
+    },
     "8558710": {
       "ar": "مدينة الحق",
       "why": "ar: The word for city is part of the name; label and title agree."
@@ -6844,6 +7058,12 @@
     "8949003": {
       "it": null,
       "why": "it: the name of another place in the same country; sounds nothing like this one"
+    },
+    "8949611": {
+      "fr": null,
+      "nl": null,
+      "tr": null,
+      "why": "fr: a monastery in Modena, not the village · nl: a monastery in Modena, not the village · tr: a monastery in Modena, not the village"
     },
     "8950250": {
       "tl": null,
@@ -7010,6 +7230,10 @@
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
     },
+    "12719078": {
+      "te": null,
+      "why": "te: says East Horndon, the next village"
+    },
     "12750575": {
       "de": null,
       "why": "de: names something else (another place, a building, a person, an event), not this town"
@@ -7046,6 +7270,11 @@
     "13512576": {
       "sk": null,
       "why": "sk: The name of Brazil around it, not of the town"
+    },
+    "13546318": {
+      "hy": null,
+      "sr": null,
+      "why": "sr: says southeast; the borough is southwest · hy: says southeast; the borough is southwest"
     },
     "13607978": {
       "pt": null,
@@ -7454,6 +7683,7 @@
     "2828443": "Q569561",
     "2828737": "Q622573",
     "2831685": "Q93295",
+    "2831802": "Q515822",
     "2833264": "Q640399",
     "2833492": "Q657336",
     "2835512": "Q678348",
@@ -7467,6 +7697,7 @@
     "2842047": "Q31787",
     "2842728": "Q503854",
     "2842854": "Q546612",
+    "2843396": "Q644801",
     "2843729": "Q7078",
     "2844148": "Q537429",
     "2845750": "Q529002",
@@ -7538,6 +7769,7 @@
     "2891355": "Q569300",
     "2893622": "Q562985",
     "2894581": "Q656255",
+    "2895552": "Q544037",
     "2895638": "Q513446",
     "2896600": "Q567725",
     "2896906": "Q163065",
@@ -7553,6 +7785,7 @@
     "2909226": "Q633555",
     "2910047": "Q684829",
     "2910108": "Q165607",
+    "2911242": "Q656322",
     "2911794": "Q612331",
     "2912417": "Q539889",
     "2913711": "Q509648",
@@ -8413,6 +8646,42 @@
       ],
       "a1": "40",
       "why": "Kōtō ward, Tokyo, with its population, placed near Kumamoto. Position from Wikidata Q215175."
+    },
+    "13527308": {
+      "at": [
+        22.20769,
+        113.54831
+      ],
+      "cc": "MO",
+      "a1": "",
+      "why": "A parish of Macau, which GeoNames files under Guangdong."
+    },
+    "13527315": {
+      "at": [
+        22.20208,
+        113.54394
+      ],
+      "cc": "MO",
+      "a1": "",
+      "why": "A parish of Macau, which GeoNames files under Guangdong."
+    },
+    "13527316": {
+      "at": [
+        22.1999,
+        113.54895
+      ],
+      "cc": "MO",
+      "a1": "",
+      "why": "A parish of Macau, which GeoNames files under Guangdong."
+    },
+    "13527318": {
+      "at": [
+        22.18851,
+        113.53488
+      ],
+      "cc": "MO",
+      "a1": "",
+      "why": "A parish of Macau, which GeoNames files under Guangdong."
     },
     "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions."
   },
@@ -10363,6 +10632,10 @@
     "200755": {
       "is": 0,
       "why": "the population of the Awendo 47 km away (11003038)"
+    },
+    "324859": {
+      "is": 0,
+      "why": "a village; 84366 is the whole province of Tunceli"
     },
     "379302": {
       "is": 0,

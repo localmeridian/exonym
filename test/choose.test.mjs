@@ -224,3 +224,13 @@ test('a Greek town without the island it is on', () => {
   assert.equal(el('Αμπελάκια Σαλαμίνας', 'Ampelákia'), 'Αμπελάκια'); assert.equal(el('Άγιος Κήρυκος Ικαρίας', 'Agios Kirykos'), 'Άγιος Κήρυκος');
   assert.equal(el('Χώρα Αμοργού', 'Amorgós'), 'Χώρα Αμοργού'); assert.equal(el('Μακρύ Γιαλός', 'Makry-Gialos'), 'Μακρύ Γιαλός');
 });
+test('letters that cannot follow each other are a slip: one doubled is mended, the rest is no name', () => {
+  assert.equal(say('bn', 'ইজুু', 'Izu', 'JP'), 'ইজু'); assert.equal(say('hi', 'काापुकू', 'Caapucú', 'PY'), 'कापुकू'); assert.equal(say('hi', 'नेपीडा\u0945', 'Nay Pyi Taw', 'MM'), 'नेपीड\u0949');
+  for (const [l, s, name] of [['bn', 'জারাগোুয়া ডো সোল', 'Jaraguá do Sul'], ['kn', 'ಅರ್ಮವಿ್', 'Armavir'], ['hi', 'ुंगुटुरु', 'Unguturu'], ['bn', 'লা্ভাল', 'Laval']]) assert.equal(say(l, s, name), null, s);
+  for (const [l, s, name] of [['bn', 'অ্যান্টওয়ার্প', 'Antwerp'], ['hi', 'पश्चिम', 'Pashchim'], ['ml', 'പാലക്കാട്', 'Palakkad'], ['ml', 'തൃശ്ശൂരു്', 'Thrissur'], ['si', 'ශ්‍රී ජයවර්ධනපුර', 'Sri Jayawardenepura'], ['ta', 'சென்னை', 'Chennai']]) assert.equal(say(l, s, name), s, s);
+});
+test('a ward of Tokyo, a street office in China and an alias in a census', () => {
+  assert.equal(say('te', 'అడాచి-కు', 'Adachi', 'JP'), 'అడాచి'); assert.equal(say('ar', 'كاميغيو-كو', 'Kamigyō-ku', 'JP'), 'كاميغيو-كو');
+  assert.equal(say('ja', '東海街道', 'Donghai', 'CN'), '東海'); assert.equal(say('ja', '盛家壩鄉', 'Shengjiaba', 'CN'), '盛家壩郷'); assert.equal(say('ja', '洛門鎮', 'Luomen', 'CN'), '洛門鎮');
+  assert.equal(say('vi', 'Roshan Pura alias Dichaon Khurd', 'Roshanpura', 'IN'), 'Roshan Pura');
+});

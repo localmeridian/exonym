@@ -224,6 +224,10 @@ export function clean(raw, tag, code, place, loose = false) {
   if (tag === 'os') raw = raw.replace(/æ/g, 'ӕ').replace(/Æ/g, 'Ӕ'); // the same letter, typed on a Latin keyboard
   if (scriptsFor(tag)[0] === 'Cyrl' && /\p{Script=Cyrillic}/u.test(raw) && /\p{Script=Latin}/u.test(raw)) raw = raw.normalize('NFC').replace(/(?<![\p{L}\p{M}])[IVX]+(?![\p{L}\p{M}])|\p{Script=Latin}/gu, (c) => (tag === 'cv' && CHUVASH[c]) || (ALIKE_CYRL[c] ?? c));
   if (tag === 'ja') raw = raw.replace(/(?<=[\u30a1-\u30fa])[―—]/gu, 'ー');
+  if (INDIC.test(tag)) { raw = raw.normalize('NFC').replace(/(\p{Mc}|\p{Mn})\1+/gu, '$1').replace(/\u093e([\u0945\u0947\u0948])/gu, (_, c) => ({ '\u0945': '\u0949', '\u0947': '\u094b', '\u0948': '\u094c' })[c]) /* नेपीडाॅ: two signs that look like the one meant */; if (UNSAYABLE.test(raw)) return null; }
+  if (tag === 'ja' && place.cc === 'CN') raw = raw.replace(/[鄉乡]/gu, '郷').replace(/镇/gu, '鎮'); // the Japanese characters, not the Chinese
+  if (place.cc === 'JP' && !/[ -]ku$/i.test(place.name)) raw = raw.replace(WARD, '$1');
+  if (place.cc === 'IN' && !/ alias /i.test(place.name)) raw = raw.replace(/^(.{2,}?) alias .+$/iu, '$1');
   raw = raw.replace(/#.*$/u, '').replace(/[*+\\…`]+$/u, '').replace(/^["“«](.*)["”»]$/u, '$1');
   if (/^(ar|fa|ur)$/.test(tag)) raw = raw.replace(/[\u064b-\u0650\u0652]/g, ''); // vowel marks, which other names go without
   raw = persian(raw, tag);
@@ -250,7 +254,7 @@ export function clean(raw, tag, code, place, loose = false) {
     if (tag === 'my') s = s.replace(/(?<=.{3})\s*မြို့(နယ်)?$/u, '');
     if (tag === 'lo' && place.cc !== 'LA') s = s.replace(/^ເມືອງ(?=.{3})/u, ''); // in Laos, muang begins many names
     if (tag === 'bo' || tag === 'dz') s = s.replace(/(?<=.{2})།\s.+$/u, '').replace(/^གྲོང་ཁྱེར[་།]?\s*(?=.{3})/u, '').replace(/(?<=.{2})(?<!འི་)(?<!འི)[་།]*\s*གྲོང་(ཁྱེར|རྡལ)[་།]*$/u, '').replace(/[་།\s]+$/u, '');
-    if (/^(zh|yue)/.test(tag) && place.cc === 'CN') s = s.replace(/^(.{2,})街道$/u, '$1');
+    if (/^(zh|yue|ja)/.test(tag) && place.cc === 'CN') s = s.replace(tag === 'ja' ? /^(.{2,})(?:街道|(?<!民族)地区)$/u : /^(.{2,})街道$/u, '$1');
     if (tag !== 'cs' && COPIED.test(s)) s = s.replace(COPIED, '');
     if (tag === 'el' && place.cc === 'GR' && PREFECTURE.test(s) && s.split(' ').length > place.name.split(/[ -]/).length) s = s.replace(PREFECTURE, '');
     if (/prefe[ck]t|префект|(^|\s)(توابع|استان)(?=\s|$)/iu.test(s)) return null; // a label for the region around it
@@ -297,6 +301,11 @@ export function clean(raw, tag, code, place, loose = false) {
 
 const OFFICE = /^(?:amphoe|king amphoe|tambon|thesaban(?: (?:tambon|mueang|nakhon))?|desa|kelurahan|kecamatan|kabupaten|reggenza di|prefettura di|nj[eë]sia administrative|municipio de|agb[eè]gb[eè] [iì]j[oọ]ba [iì]b[iíì]l[eẹ]̀?) (\p{Lu}.+)$|^(\p{Lu}.+)-distriktet$/iu;
 // What is not a name at all: a page of another kind ("Andoza:", "Category:"), a description, a province "en Indonesia"
+// Signs that cannot follow each other, by a slip of the hand: two vowels on one letter, a vowel on none (বাোডিং). Malayalam does write ു്
+const INDIC = /^(?:hi|mr|ne|bn|as|pa|gu|or|ta|te|kn|ml|si)$/, VOWEL = '\\u093e-\\u094c\\u09be-\\u09cc\\u0a3e-\\u0a4c\\u0abe-\\u0acc\\u0b3e-\\u0b4c\\u0bbe-\\u0bcc\\u0c3e-\\u0c4c\\u0cbe-\\u0ccc\\u0d3e-\\u0d4c\\u0dcf-\\u0ddf', MUTED = '\\u094d\\u09cd\\u0a4d\\u0acd\\u0b4d\\u0bcd\\u0c4d\\u0ccd\\u0dca';
+const UNSAYABLE = new RegExp(`[${VOWEL}][${VOWEL}${MUTED}]|(?:^|[\\s-])[${VOWEL}${MUTED}]`, 'u');
+// अदाची-कू, Adachi and the Japanese word for a ward
+const WARD = /^(.{2,}?)\s*-\s*(?:కు|கு|ಕು|कु|कू|কু|කු|ку|კუ|կու|קו|κου|كو)$/u;
 const NOT_A_NAME = /^[\p{L}\p{M} ]{2,}\d*(:|\.\.)|^zz|^[A-Z]{2}-[A-Z0-9]{1,3}$|^(village|town|city|commune|municipality|settlement) (in|of) |^(provincia|província|province|provinz|provincie) (en|in) \p{Lu}\p{L}+$|^இந்தோனேசியாவில் /u;
 // Cyrillic letters that look like Latin ones, typed into a Latin name (Tоshkеnt)
 const ALIKE = { а: 'a', е: 'e', о: 'o', р: 'p', с: 'c', х: 'x', у: 'y', і: 'i', А: 'A', В: 'B', Е: 'E', К: 'K', М: 'M', Н: 'H', О: 'O', Р: 'P', С: 'C', Т: 'T', Х: 'X', І: 'I', ї: 'i' };
