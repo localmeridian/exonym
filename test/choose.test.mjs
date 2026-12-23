@@ -298,6 +298,10 @@ test('stray signs in a name', () => {
 test('French saints a program spelled in Urdu', () => {
   assert.equal(say('ur', 'سینٹ-نظارے', 'Saint-Nazaire', 'FR'), null);
   assert.equal(say('ur', 'سینٹ لوئس', 'Saint-Louis', 'FR'), 'سینٹ لوئس');
+  assert.equal(say('ur', 'لا باففی', 'La Baffe', 'FR'), null); // a silent e written as an i
+  assert.equal(say('ur', 'لا روشیل', 'La Rochelle', 'FR'), 'لا روشیل');
+  assert.equal(say('ur', 'وال-ڈی-ریول', 'Val-de-Reuil', 'FR'), 'وال-ڈی-ریول');
+  assert.equal(say('ur', 'مارسیل کاپہلا اراؤنڈڈسمنٹ', 'Marseille 01', 'FR'), 'مارسیل کا پہلا اراؤنڈڈسمنٹ');
 });
 
 test('the word for a town that its own name does not have', () => {

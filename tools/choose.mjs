@@ -47,6 +47,8 @@ const PREFECTURE = / (Αττικής|Θεσσαλονίκης|Μαγνησίας
 // Eskişehir, Shahrisabz, Sadr City: the word is part of the name
 const words = (s) => s.split(/[\s–-]+/).filter(Boolean);
 /** Is every word of a name like some word of what the place is called? "Terra Nova Bahia" is not all Terra Nova. */
+// does a French word with a silent e at its end have an i there in Urdu? Not -gne and -lle, which may sound so
+const spelledOut = (s, name) => { const ur = words(s), fr = words(name); return ur.length === fr.length && fr.some((w, i) => w.length > 2 && /[^aeiouyéèêë]e$/iu.test(w) && !/gne$/i.test(w) && /[^یئےاو]ی$/u.test(ur[i]) || /qu?e?$/i.test(w) && /قوی$/u.test(ur[i])); };
 const allItsOwn = (s, tag, place) => words(s).every((w) => (CITY_WORD.test(plainOf(place.name)) && /^شهرک?$/u.test(w)) || words(place.name).some((x) => apart(w, tag, x, 'en') < 0.45));
 const plainOf = (s) => s.normalize('NFD').replace(/\p{M}/gu, ''); // Bānsgāon
 const CITY_WORD = /sha?k?hr|sahar$|[sş]eh[ie]r|town$|\b(city(?! of)|town|gorodok|madinat)\b/i;
@@ -337,6 +339,9 @@ export function clean(raw, tag, code, place, loose = false) {
     if (tag === 'ko' && place.cityWord) s = s.replace(/^(.{2,}?)(특별자치시|특별시|광역시|시)$/u, '$1');
     // a program spelled 1,600 French towns letter by letter: سینٹ-نظارے for Saint-Nazaire
     if (tag === 'ur' && place.cc === 'FR' && /^سینٹ?-/u.test(s)) return null;
+    // another wrote every silent e as an i: لا باففی, "la baffi", for La Baffe
+    if (tag === 'ur' && place.cc === 'FR' && spelledOut(s, place.name)) return null;
+    if (tag === 'ur' && place.cc === 'FR') s = s.replace(/^(پیرس|مارسیل) کا(?=\S)/u, '$1 کا ');
     // "city" is kept where it tells a city from its country (Kuwait City, Mexico City), or is part of the name (Carson City)
     if (tag === 'th' && place.cc !== 'TH') s = s.replace(/^เขต(?=.{2})/u, '');
     const m = CITY[tag]?.exec(s) ?? (/^(ciudad|cidade|condado)| town$/i.test(place.name) ? null : KIND[tag]?.exec(s)), own = m && place.landLabels?.[code ?? tag];
