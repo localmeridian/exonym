@@ -3,6 +3,7 @@
 //
 //   node --max-old-space-size=8192 tools/build.mjs [--date=2026-12-21] [--dump] [--no-all]
 import { strangers } from './strangers.mjs';
+import { namesakes } from './namesake.mjs';
 import { createHash } from 'node:crypto';
 import { createWriteStream, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { finished } from 'node:stream/promises';
@@ -111,6 +112,8 @@ for (const p of everything) nameLocally(p);
   let n = 0;
   for (const p of places.values()) for (const l of strangers(p)) { p.names.delete(l); n++; }
   log(`local names chosen; ${n} names dropped that sound like nothing the place is called`);
+  const { taken, dropped } = namesakes([...places.values()]);
+  log(`${taken.length} Russian names spelt as for a namesake, ${dropped.length} dropped that were spelt letter by letter`);
 }
 
 // ── 2. One line through all the places
@@ -294,6 +297,7 @@ writeFileSync(ROOT + 'data/report.json', JSON.stringify({ version: DATE, places:
 
 // For tools that look closer (the audit, the tests): the whole choice, unpacked
 if (process.argv.includes('--dump')) {
+  writeFileSync(ROOT + 'raw/areas.ndjson', [...countries.values(), ...regions].map((r) => (Array.isArray(r) ? { code: r[0], ...r[1] } : { code: r.cc, ...r })).map((r) => JSON.stringify({ code: r.code, id: r.id, name: r.name, names: Object.fromEntries([...(r.names ?? [])].map(([t, c]) => [t, c.name])) })).join('\n') + '\n');
   const file = createWriteStream(ROOT + 'raw/chosen.ndjson');
   for (let i = 0; i < P.length; i += 4000) file.write(P.slice(i, i + 4000).map((p) => JSON.stringify({ id: +p.id, name: p.name, cc: p.cc, a1: p.a1, lat: p.lat, lon: p.lon, pop: p.pop, type: p.type, q: p.q, odd: p.odd, links: p.links, local: p.local, shown: p.shown, names: Object.fromEntries([...p.names].map(([t, c]) => [t, [c.name, c.src, c.others, c.rival, c.sure ? 1 : 0]])) }) + '\n').join(''));
   file.end(); await finished(file);

@@ -119,8 +119,25 @@ test("A word for the kind of place, in another language or another's, is not par
     ['sv', 'Licha Zhen', 'Licha', 'Licha', 'CN'], ['ca', 'Comtat de Kilju', 'Kilju', 'Kilju', 'KP'], ['es', 'Çubuklu Mahallesi', 'Çubuklu', 'Çubuklu', 'TR'], ['et', 'OBEC SMIDARY', 'Smidary', 'Smidary', 'CZ'],
     ['hi', 'ओर्डोस सिटी', 'ओर्डोस', 'Ordos', 'CN'], ['bn', 'কিরা টাউন', 'কিরা', 'Kira', 'UG'], ['he', 'מחוז גדאג', 'גדאג', 'Gadag', 'IN'], ['ko', '펀다운 타운', '펀다운', 'Ferndown', 'GB'], ['tt', 'Нионо каласы', 'Нионо', 'Niono', 'ML'],
     ['lv', 'Ota īpašais rajons', 'Ota', 'Ōta', 'JP'], ['sc', 'distretto de Natore', 'Natore', 'Natore', 'BD'], ['mt', "Distrett ta' Hulan", 'Hulan', 'Hulan', 'CN'],
+    ['zh-Hans', '奥孔加特区', '奥孔加特', 'Ocongate', 'PE'], ['zh-Hans', '富贵特区', '富贵', 'Phú Quý', 'VN'], ['ja', 'シャラク地区', 'シャラク', 'Shahrak', 'AF'], ['my', 'ခရမ်းမြို့နယ်', 'ခရမ်း', 'Kayan', 'MM'],
     ['tr', "Le'an County", null, 'Aoxi', 'CN'], ['nl', 'Wanli District', null, 'Zhaoxian', 'CN'], // the county a town is in
     ['fr', 'Fan Xian', 'Fan Xian', 'Fan Xian', 'CN'], ['fr', 'Xia Zhen', 'Xia Zhen', 'Xiazhen', 'CN'], ['nl', 'Carson City', 'Carson City', 'Carson City', 'US'], ['de', 'Orange Walk Town', 'Orange Walk Town', 'Orange Walk', 'BZ'],
     ['bn', 'জর্জ টাউন', 'জর্জ টাউন', 'Georgetown', 'GY'], ['ps', 'د شمالي ھيل کلي', 'د شمالي ھيل کلي', 'North Hill Village', 'AI'],
   ]) assert.equal(say(tag, label, name, cc), want, `${tag} ${label}`);
+});
+
+test('A state, a station or a battle is not the town', () => {
+  for (const [tag, label, want, name, cc] of [
+    ['zh-Hans', '堪萨斯州', null, 'Burlingame', 'US'], ['zh-Hans', '罗德岛州纳拉甘西特', '纳拉甘西特', 'Narragansett', 'US'], ['zh-Hans', '马里兰州奥尔尼', '奥尔尼', 'Olney', 'US'], ['ja', 'オハイオ州ニューフィラデルフィア', 'ニューフィラデルフィア', 'New Philadelphia', 'US'],
+    ['ja', 'コシュタ駅', 'コシュタ', 'Kårsta', 'SE'], ['zh-Hans', '泰勒凯比尔之战', '泰勒凯比尔', 'Tell el Kebir', 'EG'], ['zh-Hans', '马达加斯加之战', null, 'Roscommon', 'IE'],
+    ['zh-Hans', '皮奥伊州圣若昂', '皮奥伊州圣若昂', 'São João do Piauí', 'BR'], ['zh-Hans', '瓦拉达里斯州长', '瓦拉达里斯州长', 'Governador Valadares', 'BR'], ['zh-Hans', '科罗尔州', '科罗尔州', 'Koror', 'PW'], ['zh-Hans', '皮奥伊州卡雅泽拉斯', '皮奥伊州卡雅泽拉斯', 'Cajazeiras do Piauí', 'BR'], ['zh-Hans', '戈亚斯州弗洛里斯', '戈亚斯州弗洛里斯', 'Flores de Goiás', 'BR'], ['zh-Hans', '大学站', '大学站', 'College Station', 'US'], ['zh-Hans', '广州', '广州', 'Guangzhou', 'CN'],
+  ]) assert.equal(say(tag, label, name, cc), want, label);
+});
+
+test('Kansas City is not Kansas', () => {
+  const p = { name: 'Kansas City', cc: 'US', links: 30, labels: { en: 'Kansas City', id: 'Kota Kansas' } }, id = { tag: 'id', from: ['id'], gn: ['id'] };
+  assert.equal(say('vi', 'Thành phố Pearl', 'Pearl City', 'US'), null); assert.equal(say('vi', 'Thành phố Huế', 'Huế', 'VN'), 'Huế');
+  assert.equal(say('tl', 'Lungsod ng Kansas', 'Kansas City', 'US'), 'Lungsod ng Kansas'); assert.equal(say('tl', 'Lungsod ng Cebu', 'Cebu City', 'PH'), 'Cebu'); assert.equal(say('id', 'Kota Paris', 'Paris', 'FR'), 'Paris');
+  assert.equal(choose({ ...p, titles: { id: 'Kansas City' } }, id).name, 'Kansas City');
+  assert.equal(choose({ ...p, name: 'Johnson City', labels: { id: 'Johnson' }, titles: { id: 'Johnson City, Tennessee' } }, id).name, 'Johnson City');
 });

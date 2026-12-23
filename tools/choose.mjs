@@ -73,6 +73,17 @@ const OTHER_KIND = {
   tt: /^(?<a>.{2,}?)(?: борынгы)? (?:каласы|авылы|бистәсе|муниципалитеты)$/u, ko: /^(?<a>.{2,}?) (?:타운|디스트릭트?)$/u,
 };
 const COUNTY = /District|County|Distri[ck]t|Comtat|Contae|Okrožje|Subdistrik|Sottodistretto|^(מחוז|נפת)|কাউন্টি|දිස්ත්/u;
+// In Chinese and Japanese: 堪萨斯州 (Kansas) for Burlingame, 罗德岛州纳拉甘西特, コシュタ駅 (its station), 泰勒凯比尔之战 (its battle)
+const THING = /^(.{2,}?)(?:之战|之戰|の戦い|(?<!大)[车車]站|駅|(?:考古)?[遗遺]址|遺跡|神殿)$/u, KATAKANA_CASTLE = /^([ァ-ヺー・＝]{3,})城$/u;
+function notTheTown(s, tag, place) {
+  const far = (x) => apart(x, tag, place.name, 'en'), said = place.name.toLowerCase();
+  const state = /^(.{2,7}[州県縣])[の・]?(.{2,})$/u.exec(s);
+  const itsOwn = state && place.name.split(/[\s-]+/).some((w) => w.length > 3 && apart(state[1].slice(0, -1), tag, w, 'en') < 0.5); // Cajazeiras do Piauí
+  if (state && !itsOwn && !/[长長]/u.test(state[2][0]) && far(state[2]) < 0.6 && far(state[2]) < far(s)) return state[2];
+  if (/^.{2,}州$/u.test(s) && far(s) > 0.6 && far(s.slice(0, -1)) > 0.6) return null;
+  const thing = /station|battle|ruin|temple/.test(said) ? null : THING.exec(s) ?? (/castle|schloss|slot|hrad|zamek/.test(said) ? null : KATAKANA_CASTLE.exec(s));
+  return thing ? (far(thing[1]) < 0.6 ? thing[1] : null) : s;
+}
 /** A name without a word for what the place is, where the rest sounds nearer to what it is called; null for a county's name on a town. */
 function unkind(s, tag, place) {
   const latin = tag !== 'en' && scriptsFor(tag)[0] === 'Latn', en = place.labels?.en ?? '';
@@ -84,7 +95,8 @@ function unkind(s, tag, place) {
 }
 const OWN_WORD = /\b(city|town|village|district|ward|county|province|department|region|new|bandar|pekan|daerah|distrikt|distrito|provincia|departamento|partido)\b/i;
 // 木中县, プラプラデーン郡, 투득군: a town abroad under the name of its district. In China, Japan and Taiwan it is how the name is said
-const EAST = /^(.{2,}?)(?:教区|教區|郡区|镇区|鎮區|行政区|行政區|自治区|自治區|自治市|市鎮|市镇|街道|(?<![新老])[县縣区區镇鎮郡県])$/u, KOREAN = /^(.{2,}?)[군현구]$/u;
+// 地区 goes whole, and so does 特区, unless its 特 is the t of the name (奥孔加特区, Ocongate)
+const EAST = /^(.{2,}?)(?:地区|地區|(?:经济|經濟)?特[区區]|教区|教區|郡区|镇区|鎮區|行政区|行政區|自治区|自治區|自治市|市鎮|市镇|街道|(?<![新老])[县縣区區镇鎮郡県])$/u, KOREAN = /^(.{2,}?)[군현구]$/u;
 
 const SCRIPT = {};
 const fits = (name, tag) => {
@@ -134,10 +146,13 @@ export function clean(raw, tag, code, place, loose = false) {
   if (tag === 'zh-Hans') s = simplify(s);
   // "zh" may hold either kind of characters: if simplifying changes it, it was already traditional
   else if (tag === 'zh-Hant' || tag === 'yue') s = hant(s, code, place.cc);
-  for (const [re, to] of TYPE_WORDS[tag] ?? []) if (re.test(s) && !(tag === 'id' && /^Kota/.test(place.name)) && !(tag === 'fa' && to === '' && CITY_WORD.test(plainOf(place.name)))) { if (to === null && !(loose && re.source[0] === '^')) return null; if (s.replace(re, to) === place.landLabels?.[tag]) break; s = s.replace(re, to ?? ''); if (to === null && /^\p{Ll}/u.test(s)) return null; s = s[0].toUpperCase() + s.slice(1); break; }
+  // Kansas City is not "Kansas": there "Kota Kansas" is no name to cut down, and Tagalog's Lungsod ng Kansas is its whole name
+  const cityToo = / City$/.test(place.name) && place.cc !== 'PH' && ENGLISH.test(place.cc);
+  if (cityToo && (/^(id|jv)$/.test(tag) ? /^(Kota|Kutha) / : tag === 'vi' ? /^Thành phố /i : tag === 'ms' ? /^Bandar(aya| Raya) / : /^$/).test(s)) return null;
+  for (const [re, to] of TYPE_WORDS[tag] ?? []) if (re.test(s) && !(cityToo && tag === 'tl') && !(tag === 'id' && /^Kota/.test(place.name)) && !(tag === 'fa' && to === '' && CITY_WORD.test(plainOf(place.name)))) { if (to === null && !(loose && re.source[0] === '^')) return null; if (s.replace(re, to) === place.landLabels?.[tag]) break; s = s.replace(re, to ?? ''); if (to === null && /^\p{Ll}/u.test(s)) return null; s = s[0].toUpperCase() + s.slice(1); break; }
   if (!place.area) {
     if (tag === 'km') s = s.replace(/^(ទី)?ក្រុង(?!ទេព)\s*(?=.{3})/u, '').replace(/\s+រដ្ឋ.*$/u, ''); // Krung Thep is a name
-    if (tag === 'my') s = s.replace(/(?<=.{3})\s*မြို့$/u, '');
+    if (tag === 'my') s = s.replace(/(?<=.{3})\s*မြို့(နယ်)?$/u, '');
     if (tag === 'lo' && place.cc !== 'LA') s = s.replace(/^ເມືອງ(?=.{3})/u, ''); // in Laos, muang begins many names
     if (tag === 'bo' || tag === 'dz') s = s.replace(/(?<=.{2})།\s.+$/u, '').replace(/^གྲོང་ཁྱེར[་།]?\s*(?=.{3})/u, '').replace(/(?<=.{2})(?<!འི་)(?<!འི)[་།]*\s*གྲོང་(ཁྱེར|རྡལ)[་།]*$/u, '').replace(/[་།\s]+$/u, '');
     if (/^(zh|yue)/.test(tag) && place.cc === 'CN') s = s.replace(/^(.{2,})街道$/u, '$1');
@@ -153,6 +168,7 @@ export function clean(raw, tag, code, place, loose = false) {
     const m = CITY[tag]?.exec(s) ?? (/^(ciudad|cidade|condado)| town$/i.test(place.name) ? null : KIND[tag]?.exec(s)), own = m && place.landLabels?.[code ?? tag];
     if (m && !(tag === 'ur' && CITY_WORD.test(plainOf(place.name))) && !/ City$/.test((place.cc === 'CN' ? null : place.labels?.en) ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
   }
+  if (!place.area && /^(zh|yue|ja)/.test(tag) && !/^(CN|TW|HK|MO|JP|KR|KP)$/.test(place.cc) && !(s = notTheTown(s, tag, place))) return null;
   if (!place.area && !OWN_WORD.test(place.name)) {
     const office = OFFICE.exec(s); // Amphoe Ko Pha-ngan: the office there, not the town
     if (office && !OFFICE.test(place.name) && apart(office[1] ?? office[2], tag, place.name, 'en') < 0.6) s = office[1] ?? office[2];
@@ -167,7 +183,7 @@ export function clean(raw, tag, code, place, loose = false) {
     if (tag === 'ja' && place.cc !== 'JP') { const t = /^.{2,}(?:州|県)[・ ]?の?([ァ-ヺー・]{2,})$/u.exec(s); if (t && apart(t[1], tag, place.name, 'en') < 0.6) s = t[1]; }
     if (/^K[RP]$/.test(place.cc)) s = s.replace(/^(\p{Lu}[\p{Script=Latin}'’]+)-(eup|ŭp|myeon|si|gun)$/u, '$1');
     if (place.cc === 'CN' && tag === 'en') s = s.replace(/^(.{2,}) City$/u, '$1');
-    const e = !/^(CN|TW|HK|MO|JP)$/.test(place.cc) && (/^(ja|zh|yue)/.test(tag) ? EAST : tag === 'ko' && !/^K[RP]$/.test(place.cc) ? KOREAN : null)?.exec(s);
+    const e = !/^(CN|TW|HK|MO|JP)$/.test(place.cc) && (/^(ja|zh|yue)/.test(tag) ? EAST : tag === 'ko' && !/^K[RP]$/.test(place.cc) ? KOREAN : null)?.exec(/特[区區]$/.test(s) && /t\w{0,2}$/i.test(plainOf(place.name)) ? s.slice(0, -1) + '縣' : s);
     if (e && apart(e[1], tag, place.name, 'en') < apart(s, tag, place.name, 'en')) s = e[1];
   }
   if (tag === 'ro' || tag === 'mo') s = s.replace(/ş/g, 'ș').replace(/ţ/g, 'ț').replace(/Ş/g, 'Ș').replace(/Ţ/g, 'Ț');
@@ -218,7 +234,7 @@ export function choose(place, lang) {
   const called = title; // even where the label is preferred, the title finds the place
   // but in Persian and Urdu "Boyne City" where the label is only "Boyne", if every word of it is the place's own
   const fuller = title && wd && /^(fa|ur)$/.test(tag) && words(title).length <= words(place.name).length && title.replace(/[\s-]/g, '') !== wd.replace(/[\s-]/g, '') && allItsOwn(title, tag, place);
-  if (title && wd && title.split(/[\s-]+/).length > wd.split(/[\s-]+/).length && !fuller) title = null;
+  if (title && wd && title.split(/[\s-]+/).length > wd.split(/[\s-]+/).length && !fuller && !(/ (City|Town|Village)$/.test(place.name) && fold(title) === fold(place.name))) title = null;
   // the Chinese encyclopedia is one for all, with Dubai under its name in Taiwan; a label is for one kind of reader
   if (wd && /^zh/.test(tag) && from.slice(0, 2).some((c) => labels[c] === wdRaw)) title = null;
   // Moscou in Brazil, Moscovo in Portugal: the article has one title for both, the labels one for each
