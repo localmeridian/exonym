@@ -1,7 +1,7 @@
 // Cleaning a source's label down to the name: what goes, and what only looks as if it should.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { choose, clean, hant } from '../tools/choose.mjs';
+import { asSaid, choose, clean, hant, formerly } from '../tools/choose.mjs';
 
 const say = (tag, label, name = 'X', cc = 'XX', more = {}) => clean(label, tag, tag, { name, cc, labels: { en: name }, ...more });
 
@@ -180,4 +180,24 @@ test('an Arabic name for a town leaves off the word for its district', () => {
 test('in Japanese the article says how a name is divided', () => {
   const p = { name: 'San Diego', cc: 'US', links: 164, labels: { ja: 'サン・ディエゴ' }, titles: { ja: 'サンディエゴ' } }, ja = { tag: 'ja', from: ['ja'], gn: ['ja'] };
   assert.equal(choose(p, ja).name, 'サンディエゴ'); assert.equal(choose({ ...p, name: 'The Hague', cc: 'NL', labels: { ja: 'デン・ハーグ' }, titles: { ja: 'デン・ハーグ' } }, ja).name, 'デン・ハーグ');
+});
+
+test('a place that was renamed is not shown under its old name, in any spelling', () => {
+  const p = { name: 'Sheptytskyi', cc: 'UA', links: 52, was: ['Червоноград'], labels: { ca: 'Txervonohrad', ja: 'チェルヴォノフラード', fr: 'Tchervonohrad', uk: 'Шептицький' }, titles: { fr: 'Cheptytsky (ville)' }, alts: [['de', 'Tscherwonohrad', true], ['de', 'Scheptyzkyj', false]] };
+  const of = (tag, q = p) => choose(q, { tag, from: [tag], gn: [tag] })?.name;
+  assert.equal(of('ca'), undefined); assert.equal(of('ja'), undefined); assert.equal(of('fr'), 'Cheptytsky'); assert.equal(of('de'), 'Scheptyzkyj'); assert.equal(of('uk'), 'Шептицький');
+  assert.equal(of('ca', { ...p, was: undefined }), 'Txervonohrad'); assert.equal(of('ca', { ...p, fix: { ca: 'Xeptitski' } }), 'Xeptitski');
+  assert.ok(formerly('Червоноград', 'ru', p) && !formerly('Шептицкий', 'ru', p) && !formerly('Червоноград', 'ru', { ...p, was: undefined }));
+});
+
+test('a village is not called a village, nor a town by its council', () => {
+  const at = (name, cc) => ({ name, cc });
+  assert.equal(asSaid('ភូមិ កោះសំរោង', 'km', at('Kaoh Samraong', 'KH')), 'កោះសំរោង'); assert.equal(asSaid('घोराही उपमहानगरपालिका', 'ne', at('Ghorahi', 'NP')), 'घोराही');
+  assert.equal(asSaid('അഴിയൂർ ഗ്രാമപഞ്ചായത്ത്', 'ml', at('Azhiyūr', 'IN')), 'അഴിയൂർ'); assert.equal(asSaid('ແຂວງອັດຕະປື', 'lo', at('Attapeu', 'LA')), 'ອັດຕະປື'); assert.equal(asSaid('Ҷамоати Ванҷ', 'tg', at('Vanj', 'TJ')), 'Ванҷ');
+  assert.equal(asSaid('علائين', 'fa', at('Shahrak-e ‘Alā’īn', 'IR')), 'علائین');
+});
+test('a Greek town without the island it is on', () => {
+  const el = (s, name) => asSaid(s, 'el', { name, cc: 'GR' });
+  assert.equal(el('Αμπελάκια Σαλαμίνας', 'Ampelákia'), 'Αμπελάκια'); assert.equal(el('Άγιος Κήρυκος Ικαρίας', 'Agios Kirykos'), 'Άγιος Κήρυκος');
+  assert.equal(el('Χώρα Αμοργού', 'Amorgós'), 'Χώρα Αμοργού'); assert.equal(el('Μακρύ Γιαλός', 'Makry-Gialos'), 'Μακρύ Γιαλός');
 });

@@ -9,7 +9,7 @@ import { createWriteStream, mkdirSync, readFileSync, readdirSync, rmSync, writeF
 import { finished } from 'node:stream/promises';
 import { gzipSync } from 'node:zlib';
 import { fallback, fold, keysOf as spell, scriptOf, scriptsFor } from '../lib/text.js';
-import { choose, kanaOf } from './choose.mjs';
+import { asSaid, choose, formerly, kanaOf } from './choose.mjs';
 import { roman } from './families.mjs';
 import { LANGUAGES } from './languages.mjs';
 import { languagesOf, tidy } from './local.mjs';
@@ -36,6 +36,8 @@ for (const { tag } of LANGUAGES) if (Intl.DisplayNames.supportedLocalesOf(tag).l
 const PLAIN = new Set(['HK', 'MO', 'PS', 'MM']); // as in lib/exonym.js: where the long name is a title
 
 function nameEverything(p) {
+  // renamed: the old name finds it, in every language that has it, and is shown in none
+  if (p.was) p.once = [...new Set([...(p.once ?? []), ...p.was, ...[p.labels, p.titles, p.regionalLabels].flatMap((o) => Object.entries(o ?? {})).concat(p.alts ?? [], p.regionalAlts ?? []).filter(([l, n]) => formerly(n, l.split('-')[0], p)).map(([, n]) => n.replace(/ ?[(（].*$/u, ''))])];
   p.names = new Map();
   for (const l of LANGUAGES) {
     if (l.of) { // a variety: only what differs
@@ -59,7 +61,7 @@ function nameLocally(p) {
   const land = countries.get(p.cc), region = p.iso ? null : regions.get(p.iso || p.code ? p.code : `${p.cc}.${p.a1}`);
   const { main, all, known } = languagesOf(p, p.a1 ?? p.code?.slice(3), land?.langs ?? [], [...new Set([...(region?.official ?? []), ...(p.official ?? [])])]);
   const native = new Map();
-  for (const [name, code] of p.native ?? []) { const t = tidy(code); if (known.has(t) && !native.has(t) && name.length < 60) native.set(t, name.replace(/\s*\(.*\)$/, '').replace(/་$/, '')); }
+  for (const [name, code] of p.native ?? []) { const t = tidy(code); if (known.has(t) && !native.has(t) && name.length < 60 && !formerly(name, t, p)) native.set(t, asSaid(name, t, p).replace(/་$/, '')); }
   const say = (t) => p.names.get(t)?.name ?? (p.iso && t === 'sr-Latn' ? new Intl.DisplayNames(t, { type: 'region' }).of(p.cc) : undefined) ?? (byTag.has(t) && scriptOf(native.get(t) ?? '') !== scriptsFor(t)[0] ? undefined : native.get(t));
   const local = [];
   const add = (name, tag) => { if (name && !local.some(([n]) => n === name || (scriptOf(n) === scriptOf(name) && fold(n) === fold(name)))) local.push([name, tag]); };

@@ -115,10 +115,13 @@ function whereTail(s, tag, place) {
 const SURELY = {
   kk: /^(?<a>.{2,}?) (?:сум|кенті|ауылы|ауданы)$|^Вилладж оф (?<b>.{2,})$/u, ky: /^(?<a>.{2,}?) (?:айылы|району|аймагы)$|^Вилладж оф (?<b>.{2,})$/u, tt: /^(?<a>.{2,}?) (?:муниципалитеты|кенте|авылы|районы)$/u,
   az: /^(?<a>.{2,}?)(?<!sk) (?:rayonu|dehistanı|qəsəbəsi)$/u, tk: /^(?<a>.{2,}?) (?:etraby|welaýaty)$/u, uz: /^(?<a>.{2,}?)(?: qishloq)? (?:okrugi|qishlog['ʻ‘’]i)$/u, mn: /^(?<a>(?!.*гарын).{2,}?) хошуу$/u, zu: /^(?<a>.{2,}?) (?:Constituency|Territory)$/u,
-  rw: /^Umurenge wa (?<b>.{2,})$/u, tg: /^Деҳоти (?<b>.{2,})$/u, sd: /^(?<a>.{2,}?) ضلعو$/u, gu: /^(?<a>.{2,}?) (?:કાઉન્ટી|તહેસીલ)$/u, mr: /^(?<a>(?!.*ऑटोनोमस).{2,}?) काउंटी$/u, ps: /^(?<a>.{2,}?) ولسوالي$/u, myv: /^(?<a>.{2,}?)(?<!нь) веле$/u, mdf: /^(?<a>.{2,}?)(?<!нь) веле$/u, ce: /^(?<a>.{2,}?) ДжумхӀурийет$/u,
-  th: /^(?<a>.{2,}?) (?:คันทรี่|ซิตี้|ทาวส์|ทาวน์)$/u, te: /^(?<a>.{2,}?) (?:కంట్రీ|పట్టణం|సిటీ)$/u, ta: /^(?<a>(?!.*ஆடோனோமோஸ்).{2,}?) (?:கவுண்டி|பிரிட்டிஷ் கொலம்பியா)$/u, el: /^(?<a>.{2,}?) Σίτι$/u,
+  rw: /^Umurenge wa (?<b>.{2,})$/u, tg: /^(?:Деҳоти|Ҷамоати(?: деҳоти)?) (?<b>.{2,})$/u, sd: /^(?<a>.{2,}?) ضلعو$/u, gu: /^(?<a>.{2,}?) (?:કાઉન્ટી|તહેસીલ)$/u, mr: /^(?<a>(?!.*ऑटोनोमस).{2,}?) काउंटी$/u, ps: /^(?<a>.{2,}?) ولسوالي$/u, myv: /^(?<a>.{2,}?)(?<!нь) веле$/u, mdf: /^(?<a>.{2,}?)(?<!нь) веле$/u, ce: /^(?<a>.{2,}?) ДжумхӀурийет$/u,
+  th: /^(?<a>.{2,}?) (?:คันทรี่|ซิตี้|ทาวส์|ทาวน์)$/u, te: /^(?<a>.{2,}?) (?:కంట్రీ|పట్టణం|సిటీ)$/u, ta: /^(?<a>(?!.*ஆடோனோமோஸ்).{2,}?) (?:கவுண்டி|ஊராட்சி|பிரிட்டிஷ் கொலம்பியா)$/u, el: /^(?<a>.{2,}?) Σίτι$/u,
   ko: /^(?<a>.{2,}?)(?:(?: \S+족)+ (?:향|진|자치현)| 테실| 향| 진| 현|(?: \S+)? 자치현)$/u, sv: /^(?:Srŏk|Desa) (?<b>\p{Lu}.+)$|^(?<a>.{2,}?) Stad$/u, nb: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, nn: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, eu: /^(?<a>.{2,}?) city$/u,
   hr: /^(?<a>.{2,}?) village\. Utah$/u, fr: /^Xian autonome .*?(?:de |d['’])(?<b>\p{Lu}.+)$|^(?:de |d['’])(?<c>\p{Lu}.+)$/u, tr: /^(?<a>.{2,}?)(?: \S+ Özerk)? İlçesi$/u,
+  mg: /^Distrikan['’]i (?<b>.{2,})$/u,
+  km: /^(?:ភូមិ|ស្រុក|សង្កាត់|ឃុំ|ខណ្ឌ|ខេត្ត)\s*(?<b>.{3,})$/u, lo: /^ແຂວງ\s*(?<b>.{3,})$/u, ne: /^(?<a>.{2,}?) (?:उप)?महानगरपालिका$/u, dz: /^(?<a>.{3,}?)་?རྫོང་ཁག$/u, ml: /^(?<a>.{2,}?) (?:ഗ്രാമ ?പഞ്ചായത്ത്|പഞ്ചായത്ത്|നഗരസഭ)$/u, bn: /^(?<a>.{2,}?) (?:সমষ্টি উন্নয়ন|সমষ্টি উন্নয়ন) ব্লক$/u,
+  hi: /^(?<a>.{2,}?) (?:विधानसभा निर्वाचन क्षेत्र|उर्फ .+)$/u, as: /^(?<a>.{2,}?) (?:মহকুমা|জিলা)$/u, pa: /^(?<a>.{2,}?) (?:ਜ਼ਿਲ੍ਹਾ|ਜ਼ਿਲ੍ਹਾ)$/u, ur: /^تحصیل (?<b>.{2,})$/u, am: /^(?<a>.{2,}?) ዞን$/u,
   uk: /^(?:Повіт|Округ) (?<b>\p{Lu}.+)$|^(?<a>\p{Lu}[^\s-]+)-\S+ський автономний повіт$/u, ru: /^(?<a>\p{Lu}[^\s-]+)-\S+ский автономный уезд$/u,
 };
 const IN_CHINA = /^(?<a>.{2,}?)(?: \p{Lu}\p{L}+(?: and \p{Lu}\p{L}+)?)?(?: Ethnic| Autonomous) ?(?:Town|Township|County)?$|^(?<b>.{2,}?) (?:City|Town|Township|Village|Şehri)$|^Kota (?<c>\p{Lu}.+)$/u; // Jili Town
@@ -134,6 +137,10 @@ function surely(s, tag, place) {
   if (tag === 'ha' && place.cc === 'US') s = s.replace(/ Il$/u, ''); // Gardner, Illinois
   if (tag === 'ms' && place.cc === 'ID' && /^Kota \p{Lu}/u.test(s) && (!/^Kota/i.test(place.name) || /^Kota Kota/.test(s))) return s.slice(5);
   const none = NO_NAME[tag]?.exec(s); if (none && !(tag === 'sq' && /^E /.test(place.name)) && !(tag === 'az' && /s['’]?k$/.test(place.name))) return none.groups?.b && far(none.groups.b) < 0.6 ? none.groups.b : null;
+  if (tag === 'el' && place.cc === 'GR') { // Αμπελάκια Σαλαμίνας: the Ampelakia of Salamis. Not where the island is what we know it by (Χώρα Αμοργού)
+    const w = s.split(' '), own = words(place.name);
+    if (w.length === own.length + 1 && /(?:[αάηήοόυύ]ς|ου|ού|ων|ών|ούς)$/u.test(w.at(-1)) && own.every((x, i) => apart(w[i], 'el', x, 'en') < 0.35)) return w.slice(0, -1).join(' ');
+  }
   const m = SURELY[tag]?.exec(s) ?? (place.cc === 'CN' && scriptsFor(tag)[0] === 'Latn' ? IN_CHINA.exec(s) : null), bare = m && (m.groups.a ?? m.groups.b ?? m.groups.c);
   return !bare || (tag === 'uk' && place.cc === 'JP' && far(bare) > 0.6) ? s : bare;
 }
@@ -200,6 +207,11 @@ function halfOf(s, tag, place) {
   return b && far(b, place.name) < far(a, place.name) - 0.1 ? b : a;
 }
 
+/** Persian and Urdu typed with the Arabic yeh and kaf, which look the same in the middle of a word and are other letters. */
+const persian = (s, tag) => (/^(fa|ur)$/.test(tag) ? s.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک') : s);
+/** A name as GeoNames has it in a language of the place, which no label or title goes with. */
+export const asSaid = (name, tag, place) => surely(persian(name.replace(/\s*\(.*\)$/, ''), tag), tag, place) ?? name;
+
 /** A label as a name: without "(Spain)" or ", Illinois", in the right script and Chinese in the right characters; or null. */
 export function clean(raw, tag, code, place, loose = false) {
   if (NOT_A_NAME.test(raw)) return null;
@@ -212,6 +224,7 @@ export function clean(raw, tag, code, place, loose = false) {
   if (tag === 'ja') raw = raw.replace(/(?<=[\u30a1-\u30fa])[―—]/gu, 'ー');
   raw = raw.replace(/#.*$/u, '').replace(/[*+\\…`]+$/u, '').replace(/^["“«](.*)["”»]$/u, '$1');
   if (/^(ar|fa|ur)$/.test(tag)) raw = raw.replace(/[\u064b-\u0650\u0652]/g, ''); // vowel marks, which other names go without
+  raw = persian(raw, tag);
   // "Fort, Wright", as a program wrote it: one name, where the two together are what the place is called
   const halves = /^(fa|ur)$/.test(tag) && /[\s–-]/.test(place.name) && /^([^,،]+?)\s*[,،]\s*([^,،(]+?)\s*$/u.exec(raw), whole = halves && `${halves[1]} ${halves[2]}`;
   if (whole && allItsOwn(halves[2], tag, place) && words(whole).length <= words(place.name).length && apart(whole, tag, place.name, 'en') < Math.min(0.4, apart(halves[1], tag, place.name, 'en') - 0.1)) raw = whole;
@@ -304,15 +317,19 @@ const ABBREVIATION = /^[\p{Lu}. ]{1,5}$/u, KANA = /^[\p{Script=Hiragana}\p{Scrip
  * Order: our corrections; the Wikidata label, when the place is well known or GeoNames agrees; GeoNames'
  * preferred name; the Wikidata label anyway; GeoNames' other names. Historic and colloquial names never.
  */
+/** Whether this is what the place was called before it was renamed (`renamed` in data/corrections.json), however the language spells it. */
+export const formerly = (name, tag, place) => !!name && !!place.was && place.was.some((old) => apart(name, tag, old, scriptOf(old) === 'Cyrl' ? 'uk' : 'en') < 0.3);
+
 export function choose(place, lang) {
   const { tag, from, gn } = lang;
   const fixed = place.fix?.[tag];
   const labels = lang.regional ? place.regionalLabels : place.labels, names = lang.regional ? place.regionalAlts : place.alts;
   let wd = null, wdRaw = null;
-  if (labels) for (const c of from) { const r = labels[c]; if (r && (wd = lent(clean(r, tag, c, place), tag, place, c))) { wdRaw = r; break; } }
+  const read = (r, c) => { const n = formerly(r, tag, place) ? null : lent(clean(r, tag, c, place), tag, place, c); return formerly(n, tag, place) ? null : n; };
+  if (labels) for (const c of from) { const r = labels[c]; if (r && (wd = read(r, c))) { wdRaw = r; break; } }
   // the title of its article; not where that says more than the label does ("municipality of", "and suburbs")
   let title = null, titleRaw = null;
-  if (place.titles && !place.code) for (const c of from) { const r = place.titles[c]; if (r && (title = lent(clean(r, tag, c, place), tag, place, c))) { titleRaw = r; break; } }
+  if (place.titles && !place.code) for (const c of from) { const r = place.titles[c]; if (r && (title = read(r, c))) { titleRaw = r; break; } }
   const called = title; // even where the label is preferred, the title finds the place
   // one that had a word for the district taken off it (Kabupatèn Sidaarja, Canar Province) gives way to one that is the name as it stands
   const worn = (raw) => { const plain = raw?.replace(/\s*[(,،].*$/u, ''); return !!plain && !place.area && unkind(plain, tag, place) !== plain; }, wdWorn = worn(wdRaw), titleWorn = worn(titleRaw);
@@ -328,7 +345,7 @@ export function choose(place, lang) {
     if (mine && theirs && mine !== theirs && plain.test(mine) && plain.test(theirs) && (title === mine || title === theirs) && apart(mine, 'pt', theirs, 'pt') < 0.7) title = null;
   }
   let alts = [];
-  if (names) for (const c of gn) for (const a of names) if (a[0] === c) { const n = clean(a[1], tag, c, place); if (n && (!ABBREVIATION.test(n) || scriptOf(n) !== 'Latn')) alts.push([n, a[2], a[3]]); }
+  if (names) for (const c of gn) for (const a of names) if (a[0] === c) { const n = clean(a[1], tag, c, place); if (n && !formerly(n, tag, place) && (!ABBREVIATION.test(n) || scriptOf(n) !== 'Latn')) alts.push([n, a[2], a[3]]); }
   // Lake City for a small town that somebody knows so, not "Thành phố Lake"
   if (wd && !title && place.links < 60 && / City$/.test(place.name) && /^(Thành phố|Kota|Kutha|Bandar\S*( Raya)?) /i.test(wd)) wd = alts.find((a) => fold(a[0]) === fold(place.name))?.[0] ?? wd;
   let kana = [];
@@ -349,7 +366,7 @@ export function choose(place, lang) {
   else if (preferred) [name, src] = [preferred, 'geonames'];
   else { const a = alts.find((x) => !x[2]) ?? alts[0]; if (a) [name, src] = [a[0], 'geonames']; }
   // nothing better than "Municipality of Solna": then what it is the municipality of, if that is this town
-  if (!name && labels && !place.area && !place.iso) for (const c of from) { const n = labels[c] && !place.lent?.has(c) && clean(labels[c], tag, c, place, true); if (n && apart(n, tag, place.name, 'en') < 0.45) { [name, src] = [n, 'wikidata']; break; } }
+  if (!name && labels && !place.area && !place.iso) for (const c of from) { const n = labels[c] && !place.lent?.has(c) && clean(labels[c], tag, c, place, true); if (n && !formerly(n, tag, place) && apart(n, tag, place.name, 'en') < 0.45) { [name, src] = [n, 'wikidata']; break; } }
   if (!name) return null;
   // names are written with a capital in every language here with Latin letters: "trueno" is a word, "districte de Búzi" says what it is
   if (!fixed && !/\p{Lu}|\d/u.test(name) && scriptOf(name) === 'Latn') { if (fold(name) !== fold(place.name)) return null; name = place.name; }

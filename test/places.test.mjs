@@ -72,3 +72,7 @@ test("Tokyo's 23 wards, all of them", async () => {
   assert.equal((await x.search('新宿', { lang: 'ja' }))[0].id, 11790353); assert.equal((await x.search('世田谷', { lang: 'ja' }))[0].id, 11790342); assert.equal((await x.search('Tokyo'))[0].id, 1850147);
   assert.equal((await x.at(35.6895, 139.6917)).place.id, 1850147);
 });
+
+test('a town is not the ancient city under it, nor the place beside it', async () => {
+  for (const [id, lang, name] of [[2479215, 'ar', 'سوق أهراس'], [2479215, 'fr', 'Souk Ahras'], [745026, 'tr', 'İznik'], [3190103, 'sr', 'Сремска Митровица'], [321426, 'tr', 'Bergama'], [5373492, 'en', 'Jurupa Valley']]) assert.equal((await x.byId(id, { lang })).name, name, `${id} ${lang}`);
+});

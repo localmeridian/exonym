@@ -74,6 +74,10 @@ If the same fault turns up three times, fix the rule rather than the names: type
 
 **A measurement** compares the names with lists kept by national naming bodies, and gives a score with its margin, beside GeoNames' and Wikidata's own. [docs/ACCURACY.md](docs/ACCURACY.md) has the results and the commands. Look for faults in one half of the places and keep the other for the score. The names on those lists are not ours to copy.
 
+**A place that was renamed** goes on being called by its old name in languages whose encyclopedia nobody has touched since: Sheptytskyi was Chervonohrad until 2024, and stayed so in Catalan, Croatian and Japanese. Write the old name once under `renamed`, in the local spelling or the usual Latin one. No language shows it any more, however it spells it, and it goes on finding the place. Wikidata often gives the day a name ended (official name, P1448, with an end time, P582). Leave out names a language has of its own, such as Bombay in French, and places where both names are in use.
+
+**A town and the ancient city under it.** GeoNames' links to Wikipedia often lead from a town to the ruins it stands on: Souk Ahras to Thagaste, İznik to Nicaea. Where another entry close by bears the town's own name, that one is taken; the ancient names go under `former`, so that they still find the place. To look for more: local names that sound like nothing else the place is called, and entries more than some 20 km from their place.
+
 **Names no longer used** find a place and are never shown. If Wikidata has an entry of its own for the city that used to stand there (Constantinople, Edo), name it under `former`, and run `npm run fetch`: it brings that city's name in every language. For the rest, write down the ones you know as leads, a line for each city, and let `node tools/former.mjs leads.txt --write` check them:
 
 ```

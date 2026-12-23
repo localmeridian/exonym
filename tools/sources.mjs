@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { gunzipSync } from 'node:zlib';
 import { fold } from '../lib/text.js';
+import { apart } from './families.mjs';
 import { addresses, article, sameAddress } from './titles.mjs';
 import { besideSite, betterKnown, borrowed, isArea, isIsle, namesakes, nearby, readRows, sameName, sharing, townsOf } from './nearby.mjs';
 
@@ -36,7 +37,7 @@ export async function load(languages, corrections, log = () => {}) {
   for (const f of rows('cities500.txt')) {
     const add = corrections.add?.[f[0]]; if (add) add.pop ??= +f[14] || 0;
     if (NOT_TOWNS.has(f[7]) || add || corrections.drop[f[0]] || /duplicate|https?:/i.test(f[1])) continue; // GeoNames' editors leave notes in names
-    places.set(f[0], { id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '',  lat: +f[4], lon: +f[5], type: f[7], cc: f[8], a1: f[10], pop: +f[14] || 0, tz: f[17], fix: corrections.names[f[0]] });
+    places.set(f[0], { id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '',  lat: +f[4], lon: +f[5], type: f[7], cc: f[8], a1: f[10], pop: +f[14] || 0, tz: f[17], fix: corrections.names[f[0]], was: corrections.renamed?.[f[0]] });
     const move = corrections.move?.[f[0]]; if (move) Object.assign(places.get(f[0]), { lat: move.at[0], lon: move.at[1], a1: move.a1 });
   }
   for (const [id, p] of Object.entries(corrections.add ?? {})) if (Array.isArray(p.at)) places.set(id, { id, name: p.name, ascii: fold(p.name), also: '', lat: p.at[0], lon: p.at[1], type: 'PPLA2', cc: p.cc, a1: p.a1, pop: p.pop ?? 0, tz: p.tz, fix: corrections.names[id] });
@@ -96,7 +97,7 @@ export async function load(languages, corrections, log = () => {}) {
 
   // One item per place. Either side can point at the wrong thing (Geneva's id led to an office in Geneva),
   // so an item must be called what GeoNames calls the place, or at least be widely written about.
-  let linked = 0, refused = 0, repaired = 0;
+  let linked = 0, refused = 0, repaired = 0, lending = 0;
   // where neither side links to the other, or a sizeable town leads to something hardly anyone writes about: an item of the same name close by
   const obscure = (id, pop) => { const o = [...(offered.get(id) ?? []), said.get(id)].filter((q) => items.has(q)), n = Math.max(-1, ...o.map((q) => links.get(q) ?? 0)); return n < 0 || (pop >= 15000 && n < 10) || (pop >= 1000 && n < 2); }; // Isny's leads to an entry with nothing in it; Isny im Allgäu's is beside it
   // or it leads to something never called that, in any language: Santos to its whole metropolitan area
@@ -140,16 +141,30 @@ export async function load(languages, corrections, log = () => {}) {
     for (const q of pages) cand.add(q);
     if (!cand.size) continue;
     const called = namesOf(p);
-    let best = null, score = -1;
+    let best = null, score = -1, passed = null, most = -1;
+    // GeoNames' links also lead to the ancient city under a town: Souk Ahras to Thagaste, İznik to Nicaea. Not where another item bears the town's own name
+    const bears = (q) => items.has(q) && Object.values(items.get(q)).some((s) => { const f = fold(s.replace(/\s*[(,].*$/, '')); return f === fold(p.name) || (!!p.ascii && f === fold(p.ascii)); });
+    const known = Math.max(4, ...[...cand].map((q) => 0.3 * (links.get(q) ?? 0))), proper = !/^(CN|JP)$/.test(p.cc) && [...cand].some((q) => bears(q) && (links.get(q) ?? 0) >= known);
+    const other = (q) => { const n = items.get(q)?.en ?? items.get(q)?.mul; return proper && !bears(q) && !!n && apart(n, 'en', p.name, 'en') > 0.4; };
     for (const q of cand) {
       const n = links.get(q) ?? 0;
       if (!items.has(q)) continue;
-      const s = (agrees(q, called) || beside(p, q) ? 1000 : n >= 10 || pages.has(q) ? 0 : -1000) + n + (pages.has(q) && (!town.size || town.has(q)) ? 500 : 0) + (said.get(id) === q ? 0.5 : 0);
+      const plain = (agrees(q, called) || beside(p, q) ? 1000 : n >= 10 || pages.has(q) ? 0 : -1000) + n + (said.get(id) === q ? 0.5 : 0), linkedTo = pages.has(q) && (!town.size || town.has(q)) ? 500 : 0;
+      const s = plain + (!proper || bears(q) ? linkedTo : 0) - (other(q) ? 400 : 0);
       if (s > score) { score = s; best = q; }
+      if (plain + linkedTo > most) { most = plain + linkedTo; passed = q; } // the one GeoNames' link leads to
     }
     if (!best) { refused++; continue; }
     linked++; if (!own.has(best)) repaired++;
     take(p, best, own.has(best));
+    // Where the entry passed over is the municipality's, called nearly the same, it lends what the town's own hasn't got: Tapachula, for Tapachula de Córdova y Ordóñez. But not Phocaea, for Foça
+    if (passed !== best) {
+      const n = (items.get(passed)?.en ?? items.get(passed)?.mul)?.replace(/ (?:Municipality|District|Upazila)$/i, '');
+      if (n && (apart(n, 'en', p.name, 'en') < 0.12 || (p.cc === 'MX' && fold(p.name).startsWith(fold(n) + ' ')))) {
+        const labels = p.labels ?? {}, had = p.titles ?? {}, fill = (own, more) => ({ ...Object.fromEntries(Object.entries(more ?? {}).filter(([l]) => !labels[l] && !had[l])), ...own });
+        p.labels = fill(labels, items.get(passed)); p.titles = fill(had, titles.get(passed)); lending++;
+      }
+    }
     if (p.pop >= 15000 && !agrees(best, called) && !pages.has(best)) p.odd = p.labels.en ?? Object.values(p.labels)[0]; // for the audit to look at
   }
   const title = (q) => items.get(q)?.en ?? items.get(q)?.mul;
@@ -251,7 +266,7 @@ export async function load(languages, corrections, log = () => {}) {
     p.cityWord = p.cc === 'KR' || /市$/.test(L?.ja ?? '') || /市$/.test(L?.zh ?? '');
     p.landLabels = countries.get(p.cc)?.labels; p.regionLabels = regions.get(`${p.cc}.${p.a1}`)?.labels; p.regionKinds = regionKinds; p.langs = countries.get(p.cc)?.langs.map((l) => l.split('-')[0]);
   }
-  log(`${linked} linked to Wikidata; ${repaired} through GeoNames' own link or by name and nearness; ${refused} links refused, ${astray} astray`);
+  log(`${linked} linked to Wikidata; ${repaired} through GeoNames' own link or by name and nearness; ${refused} links refused, ${astray} astray; ${lending} towns lent names by the municipality passed over`);
   return { countries, regions, places };
 }
 export const snapshot = () => (existsSync(RAW + 'SNAPSHOT.json') ? JSON.parse(readFileSync(RAW + 'SNAPSHOT.json')) : {});

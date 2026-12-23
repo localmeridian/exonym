@@ -5,6 +5,14 @@
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
     },
+    "36299": {
+      "fa": "آزادی",
+      "why": "fa: The title of its article."
+    },
+    "56055": {
+      "so": "Kaambooni",
+      "why": "so: GeoNames' name for the town, in Somali spelling; Ras is the cape."
+    },
     "56335": {
       "bn": "জাওয়ার",
       "why": "bn: less like the name than the other source"
@@ -65,6 +73,14 @@
       "ur": "آبادہ طشک",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "114593": {
+      "en": "Shush",
+      "why": "en: Wikidata's label, GeoNames and the title of its article."
+    },
+    "115491": {
+      "fa": "میانرود",
+      "why": "fa: GeoNames' own name for it, in its Persian spelling."
+    },
     "116402": {
       "bn": null,
       "why": "bn: This is Sibu in Malaysia"
@@ -107,6 +123,10 @@
     "134714": {
       "fa": "فشند",
       "why": "fa: less like the name than the other source"
+    },
+    "136254": {
+      "fa": "دژکرد",
+      "why": "fa: GeoNames; what was shown is a village beside it."
     },
     "136983": {
       "ur": null,
@@ -160,6 +180,10 @@
       "bg": null,
       "why": "bg: This is the name of Quneitra"
     },
+    "172093": {
+      "ar": "أيوبية",
+      "why": "ar: GeoNames; what was shown is cut short."
+    },
     "172374": {
       "zh-Hans": "塔布卡",
       "why": "zh-Hans: another name altogether"
@@ -173,6 +197,10 @@
       "fa": null,
       "why": "ar: This is the Kikuyu people · fa: This is the Kikuyu people"
     },
+    "201521": {
+      "rw": "Musanze",
+      "why": "rw: Renamed in the reform of 2006; GeoNames' own name for it."
+    },
     "201830": {
       "zh-Hans": "穆汉加",
       "why": "zh-Hans: the town's former name, Gitarama"
@@ -183,7 +211,8 @@
     },
     "202905": {
       "fr": "Gisenyi",
-      "why": "fr: The other source has the right name; the one given is a description, \"the town of Rubavu\""
+      "rw": "Rubavu",
+      "why": "fr: The other source has the right name; the one given is a description, \"the town of Rubavu\" · rw: Umujyi wa is 'city of'."
     },
     "203104": {
       "hi": "ब्यूम्बा",
@@ -246,6 +275,14 @@
       "ur": "نیاپولی",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
+    "260895": {
+      "el": "Πηγάδια",
+      "why": "el: The town; Καρπάθου only says on which island."
+    },
+    "261708": {
+      "el": "Βαθύ",
+      "why": "el: The town; Ιθάκης only says on which island."
+    },
     "263173": {
       "en": "Derviziana",
       "why": "en: The municipal unit around it"
@@ -266,6 +303,11 @@
       "az": "Buraymi",
       "ur": "البریمی",
       "why": "ur: The same without the words for what or where it is · az: The name of the region or state, not of the town: Buraimi"
+    },
+    "290187": {
+      "ar": "مدينة عيسى",
+      "fa": "شهرک عیسی",
+      "why": "ar: Named after a person: without the word for city it is only Isa. Label, title and GeoNames agree. · fa: GeoNames."
     },
     "293057": {
       "da": null,
@@ -333,6 +375,10 @@
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
     },
+    "334152": {
+      "am": null,
+      "why": "am: Agew Midir, the district around it."
+    },
     "338998": {
       "si": "ඩිලා",
       "why": "si: The same without the words for what or where it is"
@@ -376,6 +422,10 @@
       "ur": "ہادیشہر",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "397513": {
+      "ar": "الفويلق",
+      "why": "ar: One dot too many: every Latin spelling of it has an f."
+    },
     "399518": {
       "fa": "المجارده",
       "why": "fa: The same without the words for what or where it is"
@@ -383,6 +433,10 @@
     "407096": {
       "fa": "ظلیمه حبور",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "418512": {
+      "fa": "بهاران شهر",
+      "why": "fa: GeoNames' own name for it, in its Persian spelling; the other is one of its quarters."
     },
     "423327": {
       "th": null,
@@ -615,6 +669,10 @@
       "ru": "Тёплое",
       "why": "de: The name given is that of Sorokyne; Teple is in the other source · ru: The name given is that of Sorokyne; Тёплое is in the other source"
     },
+    "705193": {
+      "hy": null,
+      "why": "hy: A machine translation: գերմաներեն is the German language."
+    },
     "708403": {
       "uz": null,
       "why": "uz: The name of Kherson around it, not of the town"
@@ -780,6 +838,10 @@
       "bg": null,
       "why": "bg: Not this municipality"
     },
+    "865238": {
+      "el": "Ειρηνούπολη",
+      "why": "el: The municipal unit's label, in the nominative."
+    },
     "877784": {
       "de": null,
       "why": "de: The name of Lindi around it, not of the town"
@@ -857,6 +919,10 @@
       "ur": "ایبٹ آباد",
       "why": "ur: The name given is that of Mansehra, another town"
     },
+    "1193745": {
+      "bn": "নগর নলুয়াকোট",
+      "why": "bn: GeoNames' own name for it, in Bengali."
+    },
     "1214369": {
       "ar": null,
       "why": "ar: This is Padang, another city"
@@ -868,6 +934,10 @@
     "1216187": {
       "ne": null,
       "why": "ne: \"Historic centre of Shahrisabz\", the World Heritage Site"
+    },
+    "1221091": {
+      "tg": "Муъминобод",
+      "why": "tg: Wikidata's label and GeoNames; the article is about another settlement."
     },
     "1249978": {
       "bn": null,
@@ -889,6 +959,10 @@
     "1253610": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1253676": {
+      "mr": "इस्लामपूर",
+      "why": "mr: Wikidata's label; Uran is another town."
     },
     "1253950": {
       "ur": null,
@@ -1257,6 +1331,10 @@
       "zh-Hans": null,
       "zh-Hant": null,
       "why": "zh-Hans: The seat in the state assembly, not the town · zh-Hant: The seat in the state assembly, not the town"
+    },
+    "1734759": {
+      "ms": "Melaka",
+      "why": "ms: Bandaraya is the word for city; GeoNames and the state itself have Melaka."
     },
     "1735553": {
       "fa": "تاناه مراه",
@@ -3649,6 +3727,10 @@
       "en": "Pedasí",
       "why": "en: The same without words for what or where it is"
     },
+    "3704612": {
+      "es": "Maraca",
+      "why": "es: GeoNames and the other languages have Maraca; the Spanish label is another word, in lower case."
+    },
     "3708911": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -3750,6 +3832,10 @@
     "3941584": {
       "sw": "Cusco",
       "why": "sw: The other source has the right name; the one given is \"World Heritage Site of Cusco\""
+    },
+    "3943397": {
+      "es": "Chucatamani",
+      "why": "es: The town; what was shown is the district around it."
     },
     "3946084": {
       "ur": null,
@@ -4656,6 +4742,10 @@
       "fa": null,
       "why": "fa: Not this place's name, and none is recorded"
     },
+    "6903078": {
+      "ko": "창녕",
+      "why": "ko: GeoNames; 읍 is the word for a town."
+    },
     "6929992": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -4811,6 +4901,15 @@
       "fa": null,
       "why": "fa: Not this place's name, and none is recorded"
     },
+    "8425974": {
+      "pl": "Powstańców Śląskich",
+      "ru": null,
+      "why": "pl: The estate's name; Południe is the older, larger part of Wrocław. · ru: The name of Południe, another part of Wrocław."
+    },
+    "8558710": {
+      "ar": "مدينة الحق",
+      "why": "ar: The word for city is part of the name; label and title agree."
+    },
     "8581480": {
       "ar": null,
       "why": "ar: Not this place; no other name or source like it"
@@ -4905,6 +5004,10 @@
       "ta": null,
       "why": "ta: Like none of its names"
     },
+    "12047417": {
+      "ar": "ريف الفجيرة",
+      "why": "ar: GeoNames; what was shown is the city of Fujairah."
+    },
     "12359321": {
       "pt": "Ilha de Lagos",
       "why": "pt: The name of Lagos around it, not of the town"
@@ -4965,51 +5068,86 @@
   "item": {
     "39271": "Q16902056",
     "58831": "Q5515405",
+    "81584": "Q3646460",
     "90532": "Q1724848",
     "91057": "Q4523051",
     "99106": "Q13141363",
     "107781": "Q3543321",
+    "114593": "Q4168823",
     "149581": "Q12741940",
+    "173927": "Q4120545",
     "193624": "Q6373732",
     "193627": "none",
     "232713": "Q6349017",
+    "284375": "Q152578",
+    "285111": "Q2181579",
     "289847": "Q310786",
+    "293019": "Q2777597",
+    "294532": "Q2916642",
+    "314033": "none",
+    "320211": "none",
+    "321426": "Q737822",
+    "355595": "Q123453271",
     "433774": "Q5352068",
     "445694": "Q421302",
     "527697": "Q19669370",
     "535885": "Q19638887",
     "557657": "Q221858",
+    "595842": "Q225581",
     "613964": "Q12871430",
     "656913": "Q207753",
+    "683770": "Q2718065",
     "686254": "Q173591",
     "703883": "Q7835",
+    "747471": "Q1012887",
     "932341": "none",
     "958273": "Q7594032",
+    "1106880": "none",
     "1180983": "Q4518335",
     "1192366": "Q4312927",
     "1195434": "Q4321798",
     "1199503": "Q6346241",
+    "1252610": "Q14237415",
+    "1253512": "Q2772307",
     "1254170": "Q2554855",
     "1255716": "Q12435629",
     "1259494": "Q87206525",
+    "1267154": "Q178948",
+    "1273415": "Q3016769",
     "1274613": "none",
     "1278697": "Q3429927",
+    "1280797": "Q607423",
     "1529435": "Q866021",
+    "1539153": "none",
     "1560565": "Q5258599",
+    "1568737": "Q83385",
+    "1576073": "none",
     "1590900": "Q10825426",
+    "1623890": "Q4196221",
     "1637823": "none",
+    "1687435": "none",
+    "1687442": "none",
+    "1687444": "none",
+    "1687445": "none",
+    "1687451": "none",
+    "1687486": "none",
     "1735799": "Q2181742",
     "1744763": "Q3524047",
     "1764160": "Q2330218",
     "1788396": "Q14419133",
     "1789703": "Q10932202",
+    "1796284": "none",
     "1797632": "Q1028080",
+    "1798480": "Q1355273",
     "1799389": "Q1339761",
     "1799823": "Q10908190",
+    "1803842": "Q1268277",
+    "1814093": "Q855228",
     "1814915": "Q10929953",
     "1815427": "Q855220",
     "1819729": "Q8646",
     "1841246": "Q495387",
+    "1848254": "Q1042174",
     "1848445": "Q734479",
     "1850034": "Q490928",
     "1851454": "Q235135",
@@ -5020,7 +5158,10 @@
     "1876124": "Q501999",
     "1880574": "Q4259440",
     "1882155": "Q8053845",
+    "1918568": "none",
+    "1920188": "none",
     "2033147": "Q197526",
+    "2036046": "none",
     "2219356": "Q3976467",
     "2238832": "Q10355488",
     "2294308": "Q7857921",
@@ -5028,6 +5169,10 @@
     "2315419": "Q3140976",
     "2325457": "Q3320817",
     "2473164": "Q3129751",
+    "2477528": "Q3516526",
+    "2562619": "Q752348",
+    "2629833": "Q219417",
+    "2638703": "Q7595373",
     "2704620": "Q492575",
     "2736791": "Q1024273",
     "3047896": "Q207406",
@@ -5046,6 +5191,8 @@
     "4945289": "Q12064016",
     "4946402": "none",
     "4949152": "none",
+    "5282868": "Q755250",
+    "5373492": "Q3736036",
     "5793348": "Q1515877",
     "7289746": "none",
     "7475133": "Q212713",
@@ -5254,10 +5401,12 @@
   "drop": {
     "101313": "Turaif (101312) a second time, spelt another way.",
     "166285": "Qabbāsīn (168061) a second time, spelt another way.",
+    "1465621": "Maduravoyal (9972727) a second time, spelt another way.",
     "1791748": "Wanxian, the older name of Wanzhou, which has an entry of its own; found by that name too.",
     "1815463": "A second Changzhi, 165 km from the city, with the population it had years ago; the city has an entry of its own.",
     "1850707": "Kyōtanabe (11612555) a second time, by the name it had before 1997.",
     "1859913": "A second Kashiwara, some way into Nara; the real one, with an entry of its own, is 20 km away in Osaka.",
+    "3145148": "The population is that of the other Myre (3232860), on the neighbouring island; this one is a hamlet by Dverberg.",
     "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso.",
     "11250625": "A second Arifwala, in Balochistan; the real one, with an entry of its own, is in Punjab, some 800 km away.",
     "11612482": "Tamba (13132799) a second time, spelt another way.",
@@ -5344,14 +5493,23 @@
     "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions."
   },
   "former": {
+    "81584": [
+      "Q45826"
+    ],
     "99072": [
       "Q5680"
     ],
     "109223": [
       "Q12251626"
     ],
+    "114593": [
+      "Q180773"
+    ],
     "132144": [
       "Q696193"
+    ],
+    "173927": [
+      "Q1092772"
     ],
     "276781": [
       "Q829310"
@@ -5362,14 +5520,35 @@
     "282615": [
       "Q7951237"
     ],
+    "285111": [
+      "Q831190"
+    ],
     "298333": [
       "Q1190403"
     ],
     "311046": [
       "Q1379299"
     ],
+    "314767": [
+      "Q555923"
+    ],
+    "321426": [
+      "Q18986"
+    ],
     "323779": [
       "Q200441"
+    ],
+    "323828": [
+      "Q529237"
+    ],
+    "355595": [
+      "Q249480"
+    ],
+    "359576": [
+      "Q1013648"
+    ],
+    "360526": [
+      "Q55608706"
     ],
     "360630": [
       "Q839456"
@@ -5380,10 +5559,16 @@
     "554234": [
       "Q4120832"
     ],
+    "745026": [
+      "Q739037"
+    ],
     "745044": [
       "Q16869",
       "Q23725",
       "Q3258133"
+    ],
+    "747471": [
+      "Q302511"
     ],
     "1260086": [
       "Q389755"
@@ -5423,6 +5608,12 @@
     ],
     "2267057": [
       "Q3781561"
+    ],
+    "2477528": [
+      "Q1309744"
+    ],
+    "2479215": [
+      "Q1324444"
     ],
     "2501152": [
       "Q1093156"
@@ -5465,6 +5656,9 @@
     ],
     "3133880": [
       "Q897446"
+    ],
+    "3190103": [
+      "Q833060"
     ],
     "3390760": [
       "Q2671184"
@@ -6428,6 +6622,523 @@
       ]
     }
   },
+  "renamed": {
+    "120351": [
+      "Deh Barez"
+    ],
+    "135423": [
+      "Emamshahr"
+    ],
+    "161931": [
+      "Serdar"
+    ],
+    "201830": [
+      "Gitarama"
+    ],
+    "339666": [
+      "Debre Zeyit",
+      "Debre Zeit"
+    ],
+    "349715": [
+      "Sebennytos",
+      "Djebnetjer"
+    ],
+    "515083": [
+      "Орджоникидзевская"
+    ],
+    "609915": [
+      "Фёдоровка"
+    ],
+    "616208": [
+      "Sovetakan"
+    ],
+    "616216": [
+      "Shorzha"
+    ],
+    "616328": [
+      "Hoktember"
+    ],
+    "616394": [
+      "Mulki"
+    ],
+    "616509": [
+      "Ghursal"
+    ],
+    "616827": [
+      "Norshen"
+    ],
+    "687064": [
+      "Жовтневе"
+    ],
+    "687065": [
+      "Жовтневе"
+    ],
+    "687069": [
+      "Жовтневе"
+    ],
+    "687075": [
+      "Жовтневе"
+    ],
+    "687080": [
+      "Жовтневе"
+    ],
+    "687234": [
+      "Жданівка"
+    ],
+    "687602": [
+      "Зоря"
+    ],
+    "687997": [
+      "Южне"
+    ],
+    "688191": [
+      "Єлизаветградка"
+    ],
+    "688907": [
+      "Комсомольське"
+    ],
+    "690312": [
+      "Ватутіне"
+    ],
+    "690702": [
+      "Улянівка"
+    ],
+    "691820": [
+      "Тарутине"
+    ],
+    "692138": [
+      "Суворове"
+    ],
+    "692963": [
+      "Жовтневе"
+    ],
+    "694001": [
+      "Улянівка"
+    ],
+    "694272": [
+      "Щорськ"
+    ],
+    "695421": [
+      "Росіянівка"
+    ],
+    "696168": [
+      "Пролетарське"
+    ],
+    "696695": [
+      "Полезне"
+    ],
+    "697078": [
+      "Плодородне"
+    ],
+    "697384": [
+      "Петрівка"
+    ],
+    "697558": [
+      "Первомайське"
+    ],
+    "697566": [
+      "Першотравневе"
+    ],
+    "697576": [
+      "Первомайський"
+    ],
+    "697608": [
+      "Першотравневе"
+    ],
+    "697614": [
+      "Першотравневе"
+    ],
+    "697616": [
+      "Першотравенськ"
+    ],
+    "697620": [
+      "Перше Травня"
+    ],
+    "698003": [
+      "Панютине"
+    ],
+    "698636": [
+      "Жовтневе",
+      "Октябрське"
+    ],
+    "699302": [
+      "Новоросійське"
+    ],
+    "699445": [
+      "Новомосковськ"
+    ],
+    "699553": [
+      "Новоград-Волинський"
+    ],
+    "699755": [
+      "Новгородківка"
+    ],
+    "699756": [
+      "Новгородка"
+    ],
+    "700347": [
+      "Некрасове"
+    ],
+    "700713": [
+      "Московка"
+    ],
+    "701910": [
+      "Красне Знамя",
+      "Червоний Прапор"
+    ],
+    "702049": [
+      "Малоярославець Другий"
+    ],
+    "702050": [
+      "Малоярославець Перший"
+    ],
+    "702149": [
+      "Жовтневе"
+    ],
+    "702834": [
+      "Лопухів"
+    ],
+    "703258": [
+      "Леніне"
+    ],
+    "703259": [
+      "Леніне"
+    ],
+    "703264": [
+      "Ленінка"
+    ],
+    "703491": [
+      "Куйбишеве"
+    ],
+    "703492": [
+      "Куйбишеве"
+    ],
+    "703494": [
+      "Більмак",
+      "Куйбишеве"
+    ],
+    "703495": [
+      "Куйбишеве"
+    ],
+    "703499": [
+      "Куйбишевка"
+    ],
+    "704247": [
+      "Краснознам'янка"
+    ],
+    "704388": [
+      "Красноград"
+    ],
+    "704919": [
+      "Кірове"
+    ],
+    "705088": [
+      "Кантакузівка"
+    ],
+    "705180": [
+      "Комсомольське"
+    ],
+    "705182": [
+      "Комсомольське"
+    ],
+    "705183": [
+      "Комсомольське"
+    ],
+    "705193": [
+      "Комсомольськ"
+    ],
+    "705465": [
+      "Болгарка",
+      "Коларівка"
+    ],
+    "705574": [
+      "Князе-Григорівка"
+    ],
+    "705796": [
+      "Кіровське"
+    ],
+    "705815": [
+      "Кірове"
+    ],
+    "706066": [
+      "Фрунзе"
+    ],
+    "706155": [
+      "Жовтневе"
+    ],
+    "706493": [
+      "Халтуріне"
+    ],
+    "707430": [
+      "Іллічівка"
+    ],
+    "707645": [
+      "Леніне"
+    ],
+    "707688": [
+      "Іллічівськ"
+    ],
+    "707689": [
+      "Іларіонове"
+    ],
+    "707775": [
+      "Гвардійське"
+    ],
+    "708416": [
+      "Максима Горького"
+    ],
+    "708639": [
+      "Надеждівка"
+    ],
+    "709073": [
+      "Фрунзівка"
+    ],
+    "709584": [
+      "Дружба"
+    ],
+    "709930": [
+      "Дніпропетровськ"
+    ],
+    "710429": [
+      "Чкаловське"
+    ],
+    "710434": [
+      "Чкалове"
+    ],
+    "710435": [
+      "Чкалове"
+    ],
+    "710514": [
+      "Червоний Оскіл"
+    ],
+    "710523": [
+      "Червоний Донець"
+    ],
+    "710534": [
+      "Червоне"
+    ],
+    "710536": [
+      "Червоне"
+    ],
+    "710539": [
+      "Червоне"
+    ],
+    "710554": [
+      "Червоноград"
+    ],
+    "710560": [
+      "Червоноармійське"
+    ],
+    "710583": [
+      "Червона Знам'янка"
+    ],
+    "710587": [
+      "Червона Слобода"
+    ],
+    "710940": [
+      "Чапаєве"
+    ],
+    "710946": [
+      "Чапаєвка"
+    ],
+    "711637": [
+      "Бородіно"
+    ],
+    "712212": [
+      "Чапаєвка"
+    ],
+    "712349": [
+      "Березине"
+    ],
+    "712808": [
+      "Бармашове"
+    ],
+    "712932": [
+      "Балахівка"
+    ],
+    "713183": [
+      "Артемівка"
+    ],
+    "809740": [
+      "Жовтневе"
+    ],
+    "812962": [
+      "Комуніст"
+    ],
+    "859981": [
+      "Чапаєвка"
+    ],
+    "1145904": [
+      "Chaghcharan"
+    ],
+    "1159306": [
+      "Zaboli"
+    ],
+    "1185106": [
+      "Senjagane"
+    ],
+    "1219002": [
+      "Atamyrat"
+    ],
+    "1220747": [
+      "Курган-Тюбе",
+      "Qurghonteppa"
+    ],
+    "1221136": [
+      "Kuybyshevsk",
+      "Куйбышевск"
+    ],
+    "1222175": [
+      "Kommunizm",
+      "Коммунизм"
+    ],
+    "1222662": [
+      "Исфана"
+    ],
+    "1273626": [
+      "Daltonganj"
+    ],
+    "1278994": [
+      "Allahabad"
+    ],
+    "1283095": [
+      "Mahendranagar"
+    ],
+    "1283392": [
+      "Tribhuvannagar"
+    ],
+    "1519948": [
+      "Капчагай",
+      "Қапшағай"
+    ],
+    "1522331": [
+      "Комсомольское"
+    ],
+    "1522605": [
+      "Киевка"
+    ],
+    "1526041": [
+      "Атасу"
+    ],
+    "1526273": [
+      "Nur-Sultan",
+      "Нұр-Сұлтан"
+    ],
+    "1528249": [
+      "Джалал-Абад",
+      "Жалал-Абад"
+    ],
+    "2498305": [
+      "El Goléa"
+    ],
+    "3347019": [
+      "Namibe"
+    ],
+    "3386961": [
+      "Campo de Santana"
+    ],
+    "3397635": [
+      "Januário Cicco"
+    ],
+    "3406958": [
+      "Augusto Severo"
+    ],
+    "3470386": [
+      "Governador Lomanto Júnior"
+    ],
+    "3620473": [
+      "Villa Carlos Fonseca"
+    ],
+    "5915732": [
+      "Cape Dorset"
+    ],
+    "5969475": [
+      "Hall Beach"
+    ],
+    "6115065": [
+      "Queen Charlotte"
+    ],
+    "6119528": [
+      "Repulse Bay"
+    ],
+    "6559559": [
+      "Комсомольськ"
+    ],
+    "8274140": [
+      "Пушкіно"
+    ],
+    "8281540": [
+      "Жовтневе"
+    ],
+    "8564530": [
+      "Василівка"
+    ],
+    "8630716": [
+      "Московське"
+    ],
+    "8675489": [
+      "Комунар"
+    ],
+    "8677641": [
+      "Комінтерн"
+    ],
+    "8722041": [
+      "Чапаєвка"
+    ],
+    "9533117": [
+      "Партизанське"
+    ],
+    "9533118": [
+      "Ювілейне"
+    ],
+    "9982450": [
+      "Першотравневе"
+    ],
+    "9983651": [
+      "Латівка",
+      "Котовка"
+    ],
+    "11078366": [
+      "Петровське"
+    ],
+    "11107440": [
+      "Dzerzhinski"
+    ],
+    "11120874": [
+      "Першотравневе"
+    ],
+    "11145117": [
+      "Радянське"
+    ],
+    "11183812": [
+      "Комінтерн"
+    ],
+    "11557350": [
+      "Червона Зірка"
+    ],
+    "11557352": [
+      "Суворовка"
+    ],
+    "11557916": [
+      "Червоний Промінь"
+    ],
+    "12156558": [
+      "Первомайське"
+    ],
+    "12156779": [
+      "Пам'ять Комунарів"
+    ],
+    "13063951": [
+      "Vila Alta"
+    ],
+    "13264542": [
+      "Першотравневе"
+    ],
+    "13631698": [
+      "Surian"
+    ],
+    "about": "Places that were renamed, with what they were called before, in the local spelling or the usual Latin one. That name finds the place in every language and is shown in none. Not for names a language has of its own (Bombay in French, Lemberg in Alemannic), nor where both names are in use."
+  },
   "find": {
     "1848988": [
       "沖永良部島"
@@ -6490,6 +7201,10 @@
     "379302": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "595842": {
+      "is": 0,
+      "why": "the population of Neringa, the municipality around it"
     },
     "615912": {
       "is": 0,
@@ -6630,6 +7345,10 @@
     "2422488": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "2638703": {
+      "is": 0,
+      "why": "the population of the district of Thanet around it"
     },
     "2828287": {
       "is": 0,
