@@ -1,6 +1,10 @@
 {
   "about": "Hand-kept changes laid over GeoNames and Wikidata, by GeoNames id. Each says why. Keep it short: fix the source when you can.",
   "names": {
+    "6236": {
+      "ce": null,
+      "why": "ce: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "32895": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
@@ -493,6 +497,10 @@
       "fa": "آرو",
       "why": "fa: The same without the words for what or where it is"
     },
+    "223817": {
+      "ky": "Жибути",
+      "why": "ky: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "223890": {
       "bn": null,
       "mr": null,
@@ -576,6 +584,14 @@
     "241450": {
       "th": null,
       "why": "th: This is the name of Porto-Novo, Benin"
+    },
+    "246330": {
+      "tt": "Умм-әр-Расас",
+      "why": "tt: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "246371": {
+      "tt": "Умм-әл-Җимал",
+      "why": "tt: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "246636": {
       "tt": null,
@@ -706,6 +722,10 @@
     "279997": {
       "hu": null,
       "why": "hu: names something else (another place, a building, a person, an event), not this town · hu: Pavia is a city in Italy"
+    },
+    "280328": {
+      "kk": null,
+      "why": "kk: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "284972": {
       "ro": null,
@@ -881,6 +901,10 @@
       "vi": null,
       "why": "vi: the name of another place in the same country; sounds nothing like this one"
     },
+    "321327": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
     "321572": {
       "hy": "Բեյլան",
       "why": "hy: without the word that says what or where it is, or the one slip mended"
@@ -909,6 +933,10 @@
     "334152": {
       "am": null,
       "why": "am: Agew Midir, the district around it."
+    },
+    "336931": {
+      "ru": null,
+      "why": "ru: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "338998": {
       "si": "ඩිලා",
@@ -1011,6 +1039,10 @@
     "399518": {
       "fa": "المجارده",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "401202": {
+      "tg": "Посоргод",
+      "why": "tg: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "401208": {
       "hy": null,
@@ -1123,6 +1155,14 @@
       "th": null,
       "why": "th: does not say the name; for Riebiņi it is Rimini"
     },
+    "461910": {
+      "ba": "Зверево",
+      "why": "ba: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "463655": {
+      "tt": "Зензел",
+      "why": "tt: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "463829": {
       "bn": null,
       "fr": "Zelenograd",
@@ -1131,7 +1171,12 @@
       "kn": null,
       "ta": null,
       "te": null,
-      "why": "fr: The other source has the right name; the one given is \"administrative district of Zelenograd\" · hu: the administrative okrug, not the town · bn: the administrative okrug, not the town · kn: the administrative okrug, not the town · ta: the administrative okrug, not the town · id: the administrative okrug, not the town · te: the administrative okrug, not the town"
+      "tt": "Зеленоград",
+      "why": "fr: The other source has the right name; the one given is \"administrative district of Zelenograd\" · hu: the administrative okrug, not the town · bn: the administrative okrug, not the town · kn: the administrative okrug, not the town · ta: the administrative okrug, not the town · id: the administrative okrug, not the town · te: the administrative okrug, not the town · tt: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "467235": {
+      "ru": "Ермолино",
+      "why": "ru: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "468991": {
       "uk": null,
@@ -1148,6 +1193,19 @@
     "474004": {
       "fa": "وشچوو",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "474059": {
+      "ba": "Весёлый",
+      "why": "ba: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "478699": {
+      "ba": "Урман",
+      "why": "ba: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "483379": {
+      "tg": null,
+      "tt": null,
+      "why": "tt: The name of another place: the sister languages have this name for a town elsewhere and another name here. · tg: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "485239": {
       "bn": null,
@@ -1201,6 +1259,10 @@
       "en": "Michurinskoye",
       "why": "en: The same without words for what or where it is"
     },
+    "529387": {
+      "sah": null,
+      "why": "sah: A translation of the words in the name, not a name the town is known by."
+    },
     "529610": {
       "nb": null,
       "why": "nb: the name of another place in the same country; sounds nothing like this one"
@@ -1212,6 +1274,22 @@
     "534841": {
       "hy": null,
       "why": "hy: a dictionary word: the English or local word of the name was translated, and the town is not called that · hy: \"fox's nose\""
+    },
+    "536625": {
+      "hi": "लाज़ारेव्स्कोये",
+      "why": "hi: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "542681": {
+      "sah": null,
+      "why": "sah: A translation of the words in the name, not a name the town is known by."
+    },
+    "545747": {
+      "ru": "Комсомолец",
+      "why": "ru: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "551891": {
+      "kk": null,
+      "why": "kk: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "565614": {
       "fa": null,
@@ -1261,6 +1339,10 @@
       "th": null,
       "why": "th: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "586845": {
+      "ru": "Чинарлы",
+      "why": "ru: As Russian spells the other Çinarlı of Azerbaijan; Ленин is its Soviet name."
+    },
     "587362": {
       "mr": null,
       "why": "mr: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -1301,6 +1383,10 @@
     "612890": {
       "kn": null,
       "why": "kn: names something else (another place, a building, a person, an event), not this town"
+    },
+    "613125": {
+      "ce": null,
+      "why": "ce: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "614890": {
       "ru": null,
@@ -1827,6 +1913,10 @@
       "fa": null,
       "why": "fa: cut short, as in a whole list of Romanian towns"
     },
+    "686523": {
+      "mk": null,
+      "why": "mk: The name of one of its villages or of a neighbour, not of the town."
+    },
     "686578": {
       "ta": null,
       "why": "ta: a capital I read as an L"
@@ -1851,6 +1941,10 @@
       "zh-Hans": "皮夫登内",
       "why": "zh-Hans: the Russian name"
     },
+    "688723": {
+      "cv": "Чӑваш-хула",
+      "why": "cv: The title of the town's article in the Chuvash Wikipedia."
+    },
     "689836": {
       "uz": null,
       "why": "uz: names something else (another place, a building, a person, an event), not this town"
@@ -1870,6 +1964,10 @@
     "695632": {
       "uk": "Бергталь",
       "why": "uk: less like the name than the other source"
+    },
+    "697817": {
+      "ba": "Павлыш",
+      "why": "ba: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "697974": {
       "zh-Hans": "马卡里夫亚尔",
@@ -1981,6 +2079,10 @@
       "uz": null,
       "why": "uz: The name of Donetsk around it, not of the town"
     },
+    "713440": {
+      "ce": null,
+      "why": "ce: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "715126": {
       "bn": null,
       "why": "bn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -2049,6 +2151,10 @@
       "la": null,
       "why": "la: Sarto is the next village"
     },
+    "735001": {
+      "ru": "Миханиона",
+      "why": "ru: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "735521": {
       "tr": null,
       "why": "tr: This is the name of Kozani, another place"
@@ -2057,9 +2163,25 @@
       "ar": null,
       "why": "ar: A translation, \"olive cape\", not a name in use"
     },
+    "737573": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
     "737611": {
       "ur": "ینی شہر",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "737854": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
+    "738356": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
+    "738583": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
     },
     "739438": {
       "ca": null,
@@ -2084,9 +2206,21 @@
       "th": null,
       "why": "th: This is the name of Manafwa, Uganda"
     },
+    "743223": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
+    "744767": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
     "745028": {
       "fur": null,
       "why": "Regional check 2026-12-21, fur: the province."
+    },
+    "746603": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
     },
     "746770": {
       "fr": null,
@@ -2098,6 +2232,10 @@
       "sw": null,
       "why": "fr: the name of another place in the same country; sounds nothing like this one · it: the name of another place in the same country; sounds nothing like this one · ga: the name of another place in the same country; sounds nothing like this one · nb: the name of another place in the same country; sounds nothing like this one · hi: the name of another place in the same country; sounds nothing like this one · ms: the name of another place in the same country; sounds nothing like this one · sw: the name of another place in the same country; sounds nothing like this one"
     },
+    "746806": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
     "747340": {
       "kk": "Есенлер",
       "ky": "Эсенлер",
@@ -2108,6 +2246,22 @@
       "ta": null,
       "why": "ta: garbled · ml: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "747842": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
+    "747986": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
+    "748364": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
+    "749215": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
     "749780": {
       "ps": "چناق قلعه",
       "why": "ps: GeoNames has this; the label on Wikidata is the Dardanelles strait"
@@ -2116,9 +2270,17 @@
       "hy": null,
       "why": "hy: Its former name, Şarlı"
     },
+    "751493": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
+    },
     "751922": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "752064": {
+      "ru": null,
+      "why": "ru: The village's name before it was renamed; every other language has today's. The old name still finds it."
     },
     "754331": {
       "ur": null,
@@ -2230,6 +2392,10 @@
       "te": null,
       "why": "mr: lacks a consonant that all other names of the place have: misread, cut short, or another place · te: lacks a consonant that all other names of the place have: misread, cut short, or another place · gu: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "784252": {
+      "sr": "Врачар",
+      "why": "sr: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "784795": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -2255,6 +2421,10 @@
       "ta": null,
       "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
+    "786500": {
+      "sr": "Раковица",
+      "why": "sr: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "787306": {
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
@@ -2271,9 +2441,17 @@
       "hy": null,
       "why": "hy: the municipality of Belgrade"
     },
+    "788584": {
+      "be": "Ліг",
+      "why": "be: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "789721": {
       "th": null,
       "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "790132": {
+      "be": "Гроцка",
+      "why": "be: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "790354": {
       "nn": "Strellc i Epërm",
@@ -2327,6 +2505,10 @@
     "865238": {
       "el": "Ειρηνούπολη",
       "why": "el: The municipal unit's label, in the nominative."
+    },
+    "865958": {
+      "sr": "Савски венац",
+      "why": "sr: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "874660": {
       "ab": null,
@@ -2400,13 +2582,25 @@
       "uk": null,
       "why": "uk: names something else (another place, a building, a person, an event), not this town"
     },
+    "939930": {
+      "uk": null,
+      "why": "uk: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "940186": {
       "he": null,
       "why": "he: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "956754": {
+      "uk": null,
+      "why": "uk: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "956767": {
       "ta": null,
       "why": "ta: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "961152": {
+      "uk": null,
+      "why": "uk: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "963241": {
       "th": null,
@@ -2471,6 +2665,10 @@
     "1147290": {
       "pt": null,
       "why": "pt: a name it no longer has"
+    },
+    "1151464": {
+      "uk": "Пхангнга",
+      "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "1152473": {
       "ar": null,
@@ -2611,6 +2809,10 @@
       "kn": null,
       "why": "kn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "1219811": {
+      "kk": "Бабадайхан",
+      "why": "kk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "1220253": {
       "th": null,
       "why": "th: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -2618,6 +2820,14 @@
     "1221091": {
       "tg": "Муъминобод",
       "why": "tg: Wikidata's label and GeoNames; the article is about another settlement."
+    },
+    "1221774": {
+      "tg": "Файзобод",
+      "why": "tg: The town's own name; the entry had that of the village community Dustmurod Aliev."
+    },
+    "1221997": {
+      "uk": null,
+      "why": "uk: Not a name: a formal title, or letters without sense."
     },
     "1228051": {
       "tt": null,
@@ -2889,6 +3099,10 @@
       "mr": "कुत्रालम",
       "why": "mr: without the word that says what or where it is, or the one slip mended"
     },
+    "1265830": {
+      "bg": null,
+      "why": "bg: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "1266220": {
       "zh-Hans": "科纳尔克",
       "zh-Hant": "科納爾克",
@@ -2978,6 +3192,10 @@
       "kn": null,
       "pl": null,
       "why": "pl: The name of Goa around it, not of the town · kn: names something else (another place, a building, a person, an event), not this town"
+    },
+    "1271308": {
+      "tg": null,
+      "why": "tg: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "1271543": {
       "gu": null,
@@ -3148,6 +3366,10 @@
       "fa": "قزل‌سو",
       "why": "fa: The same without the words for what or where it is"
     },
+    "1280849": {
+      "tg": "Кошғар",
+      "why": "tg: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "1281105": {
       "si": "යුෂු",
       "why": "si: The same without \"city, Qinghai\""
@@ -3260,6 +3482,10 @@
       "fa": "شوراب",
       "why": "fa: The same without the words for what or where it is"
     },
+    "1515579": {
+      "kk": "Бұлғын",
+      "why": "kk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "1516125": {
       "ru": null,
       "why": "ru: the name of another place in the same country; sounds nothing like this one"
@@ -3284,6 +3510,14 @@
       "uz": null,
       "why": "uz: names something else (another place, a building, a person, an event), not this town"
     },
+    "1527030": {
+      "ce": null,
+      "why": "ce: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
+    "1528992": {
+      "ky": "Моңгол-Күрө",
+      "why": "ky: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "1529084": {
       "ja": "ウシュトゥルファン",
       "why": "ja: the town, without the word for the county around it"
@@ -3304,10 +3538,19 @@
       "th": null,
       "why": "ta: the autonomous county, in English words · te: the autonomous county, in English words · mr: the autonomous county, in English words · kn: the autonomous county, in English words · th: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "1529420": {
+      "mn": "Хулж",
+      "why": "mn: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "1529451": {
+      "mn": "Хошууд",
+      "why": "mn: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "1529484": {
       "cy": null,
       "hy": null,
-      "why": "cy: the name of another place in the same country; sounds nothing like this one · hy: the name of another place in the same country; sounds nothing like this one"
+      "mn": "Хамил",
+      "why": "cy: the name of another place in the same country; sounds nothing like this one · hy: the name of another place in the same country; sounds nothing like this one · mn: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "1529528": {
       "fa": "مایتاغ",
@@ -3436,6 +3679,10 @@
       "hi": null,
       "why": "ckb: says Udon Ratchathani · bn: lacks a consonant that all other names of the place have: misread, cut short, or another place · hi: says Uppal Rajdhani, another name altogether"
     },
+    "1606270": {
+      "uk": "Сінгбурі",
+      "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "1606586": {
       "bn": null,
       "why": "bn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -3448,6 +3695,10 @@
       "ne": "रोइएत",
       "why": "ne: without the word that says what or where it is, or the one slip mended"
     },
+    "1607280": {
+      "uk": "Прачінбурі",
+      "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "1607716": {
       "fa": "فیمای",
       "why": "fa: The same without the words for what or where it is"
@@ -3455,6 +3706,18 @@
     "1607779": {
       "mr": null,
       "why": "mr: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "1608539": {
+      "uk": "Накхоннайок",
+      "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "1611416": {
+      "uk": "Чайнат",
+      "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "1611475": {
+      "uk": "Бунгкан",
+      "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "1621035": {
       "mr": null,
@@ -3727,7 +3990,8 @@
     },
     "1734759": {
       "ms": "Melaka",
-      "why": "ms: Bandaraya is the word for city; GeoNames and the state itself have Melaka."
+      "tt": "Малакка",
+      "why": "ms: Bandaraya is the word for city; GeoNames and the state itself have Melaka. · tt: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "1734769": {
       "ar": null,
@@ -3830,6 +4094,10 @@
       "pl": null,
       "pt": null,
       "why": "id: This is the name of Xuzhou, the city around it, another place · pl: This is the name of Xuzhou, the city around it, another place · pt: This is the name of Xuzhou, the city around it, another place · et: the name of another place in the same country; sounds nothing like this one"
+    },
+    "1788269": {
+      "sr": null,
+      "why": "sr: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "1788912": {
       "bn": null,
@@ -4001,6 +4269,10 @@
       "th": null,
       "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
+    "1801661": {
+      "be": "Луі",
+      "why": "be: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "1801799": {
       "sv": null,
       "zh-Hant": "羅陽",
@@ -4078,6 +4350,10 @@
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
     },
+    "1806656": {
+      "be": "Луцюань",
+      "why": "be: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "1807492": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -4106,6 +4382,10 @@
     "1809706": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1810846": {
+      "hi": "फुयांग",
+      "why": "hi: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "1811836": {
       "zh-Hant": null,
@@ -4440,6 +4720,14 @@
       "kn": null,
       "why": "kn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "2032960": {
+      "bg": "Алтанбулаг",
+      "why": "bg: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "2033149": {
+      "mn": "Жаоюань",
+      "why": "mn: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "2033225": {
       "bn": null,
       "why": "bn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -4463,6 +4751,10 @@
     "2035754": {
       "bn": null,
       "why": "bn: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2037334": {
+      "ky": "Фуйү",
+      "why": "ky: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "2037658": {
       "ja": "東豊",
@@ -4579,6 +4871,10 @@
     "2112923": {
       "ml": "ഫുക്കുഷിമ",
       "why": "ml: without the word that says what or where it is, or the one slip mended"
+    },
+    "2127047": {
+      "sah": "Аартык",
+      "why": "sah: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "2129211": {
       "he": null,
@@ -4760,7 +5056,12 @@
     },
     "2264427": {
       "hy": null,
-      "why": "hy: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+      "kk": null,
+      "why": "hy: lacks a consonant that all other names of the place have: misread, cut short, or another place · kk: The name of one of its villages or of a neighbour, not of the town."
+    },
+    "2264923": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
     },
     "2267827": {
       "kn": null,
@@ -4893,9 +5194,17 @@
       "th": null,
       "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
+    "2349656": {
+      "ru": null,
+      "why": "ru: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "2351740": {
       "ckb": "ئاگولو",
       "why": "ckb: without the word that says what or where it is, or the one slip mended"
+    },
+    "2352379": {
+      "hi": null,
+      "why": "hi: Not a name: a formal title, or letters without sense."
     },
     "2352776": {
       "th": null,
@@ -5058,8 +5367,9 @@
       "why": "th: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
     "2464470": {
+      "ky": "Тунис",
       "xal": null,
-      "why": "Regional check 2026-12-21, xal: Tunisia."
+      "why": "Regional check 2026-12-21, xal: Tunisia. · ky: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "2464704": {
       "ja": null,
@@ -5568,6 +5878,10 @@
       "ta": null,
       "why": "ta: has a consonant that no other name of the place has: misread, or another place"
     },
+    "2562250": {
+      "ce": null,
+      "why": "ce: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "2562266": {
       "mr": null,
       "why": "mr: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -5634,7 +5948,8 @@
     },
     "2609904": {
       "fa": "دانسکویی",
-      "why": "fa: The same without the words for what or where it is"
+      "tg": null,
+      "why": "fa: The same without the words for what or where it is · tg: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "2610020": {
       "fa": null,
@@ -6447,6 +6762,15 @@
       "chr": null,
       "why": "chr: word for word; no Cherokee article"
     },
+    "2732669": {
+      "bg": null,
+      "why": "bg: The name of one of its villages or of a neighbour, not of the town."
+    },
+    "2735172": {
+      "bg": null,
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town. · bg: The name of one of its villages or of a neighbour, not of the town."
+    },
     "2735418": {
       "bg": null,
       "why": "bg: names something else (another place, a building, a person, an event), not this town"
@@ -6574,17 +6898,34 @@
       "de": "Zwettl",
       "why": "de: What the town is called; Zwettl-Niederösterreich is the municipality."
     },
+    "2760430": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
     "2760485": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2761593": {
+      "kk": null,
+      "ky": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town. · ky: The name of one of its villages or of a neighbour, not of the town."
     },
     "2761870": {
       "fa": "وارت",
       "why": "fa: without the word that says what or where it is, or the one slip mended"
     },
+    "2762013": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
     "2763199": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2763410": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
     },
     "2764026": {
       "fa": "سولتس",
@@ -6594,9 +6935,21 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "2766357": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
+    "2766365": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
     "2766779": {
       "eo": null,
       "why": "eo: the name of another place in the same country; sounds nothing like this one"
+    },
+    "2767301": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
     },
     "2767471": {
       "ur": null,
@@ -6610,6 +6963,10 @@
       "fa": "رایدینگ",
       "why": "fa: The same without the words for what or where it is"
     },
+    "2768177": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
     "2768472": {
       "ja": null,
       "why": "ja: has a consonant that no other name of the place has: misread, or another place"
@@ -6621,6 +6978,10 @@
     "2768905": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2770725": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
     },
     "2770780": {
       "fa": "نویهوس",
@@ -6634,9 +6995,25 @@
       "fa": "لورتو",
       "why": "fa: The same without the words for what or where it is"
     },
+    "2772977": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
+    "2773032": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
     "2774295": {
       "fa": "کلوس",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "2774370": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
+    "2774704": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
     },
     "2774776": {
       "ur": null,
@@ -6654,6 +7031,10 @@
       "eo": null,
       "why": "eo: mistyped"
     },
+    "2776855": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
     "2776981": {
       "kk": null,
       "why": "kk: the name of another place in the same country; sounds nothing like this one"
@@ -6666,6 +7047,10 @@
       "fa": "گورک",
       "why": "fa: The same without the words for what or where it is"
     },
+    "2778252": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
     "2778355": {
       "fa": "گولز",
       "why": "fa: The same without the words for what or where it is"
@@ -6673,6 +7058,10 @@
     "2778427": {
       "fa": "گناس",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "2778455": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
     },
     "2779545": {
       "fa": "فیشباخ",
@@ -6682,6 +7071,10 @@
       "ha": null,
       "why": "ha: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "2780901": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
     "2781017": {
       "hy": null,
       "why": "hy: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -6689,6 +7082,10 @@
     "2781196": {
       "fa": "بورگو",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "2781612": {
+      "kk": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town."
     },
     "2781905": {
       "sv": null,
@@ -6810,6 +7207,10 @@
     "2800866": {
       "tr": "Brüksel",
       "why": "tr: The label is of the municipality; GeoNames has the city's name"
+    },
+    "2802816": {
+      "mn": null,
+      "why": "mn: Not a name: a formal title, or letters without sense."
     },
     "2802985": {
       "fa": null,
@@ -7004,6 +7405,10 @@
     "2913433": {
       "fa": null,
       "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "2920999": {
+      "uk": "Гернроде",
+      "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "2922085": {
       "da": null,
@@ -7243,6 +7648,10 @@
     "2968601": {
       "fa": "ویلنوو",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "2968748": {
+      "tt": null,
+      "why": "tt: The name of one of its villages or of a neighbour, not of the town."
     },
     "2969109": {
       "zh-Hans": "塞纳河畔维尼厄",
@@ -7745,6 +8154,10 @@
       "ko": null,
       "why": "ko: The Bren machine gun"
     },
+    "3030965": {
+      "ru": null,
+      "why": "ru: A translation of the words in the name, not a name the town is known by."
+    },
     "3031137": {
       "ace": null,
       "why": "Regional check 2026-12-21, ace: a former name."
@@ -7785,6 +8198,10 @@
     "3035537": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3035939": {
+      "tt": null,
+      "why": "tt: The name of one of its villages or of a neighbour, not of the town."
     },
     "3036097": {
       "vi": null,
@@ -7922,6 +8339,10 @@
       "hr": null,
       "why": "hr: names something else (another place, a building, a person, an event), not this town"
     },
+    "3070820": {
+      "ce": null,
+      "why": "ce: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "3071213": {
       "vi": null,
       "why": "vi: \"small street of Prague\""
@@ -8009,6 +8430,10 @@
       "ur": "اوپولے",
       "why": "ur: has a consonant that no other name of the place has: misread, or another place · ur: the other recorded name of the place"
     },
+    "3090357": {
+      "bg": null,
+      "why": "bg: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "3090452": {
       "vi": "Nowy Tomyśl",
       "why": "vi: ran words together, or had a capital in the middle; the place's own spelling"
@@ -8024,6 +8449,10 @@
     "3093283": {
       "fa": null,
       "why": "fa: Misspelt past recognising, and no better one is recorded"
+    },
+    "3094633": {
+      "mk": null,
+      "why": "mk: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "3095194": {
       "ba": null,
@@ -8382,6 +8811,10 @@
       "ka": null,
       "why": "ka: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "3126854": {
+      "bg": null,
+      "why": "bg: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "3127967": {
       "ur": null,
       "why": "ur: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -8496,7 +8929,8 @@
     },
     "3167152": {
       "be": null,
-      "why": "be: the name of another place in the same country; sounds nothing like this one"
+      "kk": null,
+      "why": "be: the name of another place in the same country; sounds nothing like this one · kk: The name of one of its villages or of a neighbour, not of the town."
     },
     "3167751": {
       "zh-Hans": "圣萨尔沃",
@@ -8516,6 +8950,10 @@
       "tt": null,
       "why": "tt: the name of another place in the same country; sounds nothing like this one · ce: the name of another place in the same country; sounds nothing like this one"
     },
+    "3168388": {
+      "be": null,
+      "why": "be: The name of one of its villages or of a neighbour, not of the town."
+    },
     "3168673": {
       "kn": null,
       "why": "kn: rn read as m"
@@ -8527,6 +8965,10 @@
     "3170717": {
       "zh-Hant": "皮尼奧拉",
       "why": "zh-Hant: first character missing"
+    },
+    "3171757": {
+      "be": null,
+      "why": "be: The name of one of its villages or of a neighbour, not of the town."
     },
     "3171778": {
       "jv": null,
@@ -8573,9 +9015,11 @@
       "why": "xh: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
     "3175458": {
+      "be": null,
       "ce": null,
+      "kk": null,
       "tt": null,
-      "why": "ce: This is the name of Gragnano, a different place nearby · tt: This is the name of Gragnano, a different place nearby"
+      "why": "ce: This is the name of Gragnano, a different place nearby · tt: This is the name of Gragnano, a different place nearby · kk: The name of one of its villages or of a neighbour, not of the town. · be: The name of one of its villages or of a neighbour, not of the town."
     },
     "3175986": {
       "ta": null,
@@ -8598,6 +9042,10 @@
       "ar": "سينزانو",
       "why": "ar: without the word that says what or where it is, or the one slip mended"
     },
+    "3179075": {
+      "be": null,
+      "why": "be: The name of one of its villages or of a neighbour, not of the town."
+    },
     "3179099": {
       "ar": "سيريس",
       "why": "ar: without the word that says what or where it is, or the one slip mended"
@@ -8613,6 +9061,10 @@
     "3179866": {
       "bn": null,
       "why": "bn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "3180470": {
+      "tg": null,
+      "why": "tg: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "3180838": {
       "zh-Hans": "卡尼诺",
@@ -8760,6 +9212,10 @@
       "ur": null,
       "why": "ur: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "3209310": {
+      "bg": null,
+      "why": "bg: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "3230000": {
       "fr": null,
       "why": "fr: This is Bosnia, the whole of it"
@@ -8888,6 +9344,10 @@
     "3404924": {
       "fa": null,
       "why": "fa: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "3423146": {
+      "bg": null,
+      "why": "bg: The name of one of its villages or of a neighbour, not of the town."
     },
     "3426691": {
       "la": null,
@@ -9095,6 +9555,10 @@
       "te": null,
       "why": "hi: lacks a consonant that all other names of the place have: misread, cut short, or another place · te: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "3454091": {
+      "kk": null,
+      "why": "kk: A translation of the words in the name, not a name the town is known by."
+    },
     "3454847": {
       "th": "ปาสซอส",
       "why": "th: The same without the state"
@@ -9269,6 +9733,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3472172": {
+      "kk": null,
+      "why": "kk: A translation of the words in the name, not a name the town is known by."
+    },
     "3472344": {
       "hy": null,
       "why": "hy: This is the name of Irecê, a different place nearby"
@@ -9387,6 +9855,10 @@
     "3522790": {
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "3523202": {
+      "sr": "Милпа Алта",
+      "why": "sr: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "3523272": {
       "fi": null,
@@ -10261,6 +10733,10 @@
       "ar": null,
       "why": "ar: the name of another place in the same country; sounds nothing like this one"
     },
+    "4120286": {
+      "ce": null,
+      "why": "ce: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "4128927": {
       "fa": "رولند",
       "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
@@ -10435,6 +10911,10 @@
       "fa": null,
       "why": "fa: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "4325242": {
+      "ru": null,
+      "why": "ru: A translation of the words in the name, not a name the town is known by."
+    },
     "4329308": {
       "fa": null,
       "why": "fa: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -10600,6 +11080,11 @@
       "fa": "یونیون‌ویل",
       "why": "fa: So spelt for other places of this name; the name in use was misspelt"
     },
+    "4500572": {
+      "kk": null,
+      "ky": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town. · ky: The name of one of its villages or of a neighbour, not of the town."
+    },
     "4501018": {
       "ur": "کیمڈن",
       "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
@@ -10616,6 +11101,10 @@
       "ta": null,
       "why": "ta: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "4503944": {
+      "kk": null,
+      "why": "kk: Not a name: a formal title, or letters without sense."
+    },
     "4504003": {
       "eo": null,
       "why": "eo: a dictionary word: the English or local word of the name was translated, and the town is not called that"
@@ -10627,6 +11116,10 @@
     "4517557": {
       "ar": null,
       "why": "ar: the name of another place in the same country; sounds nothing like this one"
+    },
+    "4518834": {
+      "ru": "Маунт-Кармел",
+      "why": "ru: As Russian spells the other Mount Carmels of the United States; Кармель is the mountain in Israel."
     },
     "4520905": {
       "ur": null,
@@ -10644,6 +11137,11 @@
       "zh-Hans": "阿拉帕霍",
       "zh-Hant": "阿拉帕霍",
       "why": "zh-Hans: The people; the same without \"people\" · zh-Hant: The people; the same without \"people\""
+    },
+    "4533006": {
+      "kk": null,
+      "ky": null,
+      "why": "kk: The name of another place: the sister languages have this name for a town elsewhere and another name here. · ky: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "4559168": {
       "ar": null,
@@ -10690,6 +11188,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "4643153": {
+      "ru": "Маунт-Кармел",
+      "why": "ru: As Russian spells the other Mount Carmels of the United States; Кармель is the mountain in Israel."
+    },
     "4658948": {
       "fa": "ساوت فولتون",
       "why": "fa: So spelt for other places of this name; the name in use was another place's"
@@ -10701,6 +11203,10 @@
     "4664218": {
       "fa": "یونیون‌ویل",
       "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "4670592": {
+      "ur": null,
+      "why": "ur: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "4676316": {
       "eo": null,
@@ -10785,9 +11291,17 @@
       "ne": null,
       "why": "ne: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "4752250": {
+      "sr": "Честерфилд",
+      "why": "sr: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "4754219": {
       "cy": "Countryside",
       "why": "cy: ran words together, or had a capital in the middle; the place's own spelling"
+    },
+    "4755158": {
+      "ar": null,
+      "why": "ar: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "4758495": {
       "zh-Hant": "法姆維爾",
@@ -10804,6 +11318,10 @@
     "4784902": {
       "vi": null,
       "why": "vi: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "4786946": {
+      "sr": "Спотсилвејнија",
+      "why": "sr: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "4790025": {
       "ur": null,
@@ -11016,6 +11534,10 @@
       "ur": "مونٹیسیلو",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
+    "4972660": {
+      "ru": null,
+      "why": "ru: A translation of the words in the name, not a name the town is known by."
+    },
     "4979158": {
       "ar": null,
       "why": "ar: has a consonant that no other name of the place has: misread, or another place"
@@ -11023,6 +11545,11 @@
     "4987154": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4991692": {
+      "kk": null,
+      "ky": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town. · ky: The name of one of its villages or of a neighbour, not of the town."
     },
     "4996274": {
       "ar": null,
@@ -11046,6 +11573,10 @@
       "he": "שלבי",
       "why": "cy: names something else (another place, a building, a person, an event), not this town · he: without the word that says what or where it is, or the one slip mended"
     },
+    "5010548": {
+      "kk": null,
+      "why": "kk: Not a name: a formal title, or letters without sense."
+    },
     "5011428": {
       "ur": null,
       "why": "ur: has a consonant that no other name of the place has: misread, or another place"
@@ -11065,6 +11596,10 @@
     "5016877": {
       "fa": "آرورا",
       "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
+    },
+    "5018620": {
+      "sr": null,
+      "why": "sr: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "5021351": {
       "vi": "Clara City",
@@ -11095,6 +11630,10 @@
       "fa": "سینت پال",
       "why": "fa: So spelt for other places of this name; the name in use was another place's"
     },
+    "5079250": {
+      "fa": null,
+      "why": "fa: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "5088090": {
       "ja": null,
       "why": "ja: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -11112,6 +11651,11 @@
       "fa": "اونول",
       "ur": "ایوینل",
       "why": "fa: The same without the words for what or where it is · ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
+    },
+    "5096813": {
+      "kk": null,
+      "ky": null,
+      "why": "kk: Not a name: a formal title, or letters without sense. · ky: Not a name: a formal title, or letters without sense."
     },
     "5097402": {
       "ur": "مشرقی برنزوک",
@@ -11136,6 +11680,10 @@
     "5102339": {
       "ur": "اوکسفرڈ",
       "why": "ur: The same without the words for what or where it is"
+    },
+    "5103500": {
+      "ur": null,
+      "why": "ur: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "5104855": {
       "ur": null,
@@ -11273,6 +11821,10 @@
       "zh-Hant": "北坎頓",
       "why": "zh-Hant: leaves out the North, South, East or West that tells it from its neighbour"
     },
+    "5164916": {
+      "sr": null,
+      "why": "sr: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "5166177": {
       "bn": null,
       "why": "bn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -11406,6 +11958,10 @@
       "ur": "ووڈ ویل",
       "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
     },
+    "5282868": {
+      "sr": null,
+      "why": "sr: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "5283386": {
       "fa": "کینن",
       "why": "fa: So spelt for other places of this name; the name in use was another place's"
@@ -11477,6 +12033,10 @@
     "5364916": {
       "fa": null,
       "why": "fa: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "5373492": {
+      "sr": null,
+      "why": "sr: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "5374322": {
       "th": null,
@@ -11562,6 +12122,10 @@
     "5531968": {
       "he": null,
       "why": "he: This is the name of Texas"
+    },
+    "5538668": {
+      "bg": null,
+      "why": "bg: A translation of the words in the name, not a name the town is known by."
     },
     "5552323": {
       "ur": "اورا ویلی",
@@ -11656,6 +12220,10 @@
       "ko": null,
       "why": "ko: has a consonant that no other name of the place has: misread, or another place"
     },
+    "5741069": {
+      "ru": null,
+      "why": "ru: A translation of the words in the name, not a name the town is known by."
+    },
     "5741646": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -11663,6 +12231,14 @@
     "5759289": {
       "fa": "ورنتن",
       "why": "fa: A list slipped by a row: this name stood at Creswell"
+    },
+    "5760009": {
+      "bg": null,
+      "why": "bg: A translation of the words in the name, not a name the town is known by."
+    },
+    "5767144": {
+      "ru": null,
+      "why": "ru: A translation of the words in the name, not a name the town is known by."
     },
     "5774685": {
       "fa": null,
@@ -11704,6 +12280,10 @@
     "5803622": {
       "fa": null,
       "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "5815213": {
+      "sr": null,
+      "why": "sr: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "5848308": {
       "ur": "کا پاؤ",
@@ -11952,6 +12532,11 @@
     "6535045": {
       "ar": "جيني",
       "why": "ar: without the word that says what or where it is, or the one slip mended"
+    },
+    "6535101": {
+      "kk": null,
+      "tt": null,
+      "why": "kk: The name of one of its villages or of a neighbour, not of the town. · tt: The name of one of its villages or of a neighbour, not of the town."
     },
     "6535206": {
       "ha": null,
@@ -12256,11 +12841,15 @@
       "vi": null,
       "why": "vi: \"Cavey\", for Canvey"
     },
+    "7915400": {
+      "fa": null,
+      "why": "fa: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "7931312": {
       "ko": null,
       "th": null,
-      "ur": "گولوگ",
-      "why": "ur: The same without the words for what or where it is · ko: Golog prefecture, not Maqin · th: Golog prefecture, not Maqin"
+      "ur": null,
+      "why": "ur, ko, th: Golog prefecture, not Maqin"
     },
     "8020297": {
       "sv": null,
@@ -12462,9 +13051,10 @@
       "why": "bn: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
     "8859831": {
+      "ce": null,
       "sr": null,
       "tt": null,
-      "why": "tt: the name of another place in the same country; sounds nothing like this one · sr: the name of another place in the same country; sounds nothing like this one"
+      "why": "tt: the name of another place in the same country; sounds nothing like this one · sr: the name of another place in the same country; sounds nothing like this one · ce: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "8860747": {
       "bn": null,
@@ -12531,6 +13121,10 @@
       "nl": null,
       "why": "nl: This is the name of Marotta, a different place nearby"
     },
+    "9036888": {
+      "ru": "Петровский",
+      "why": "ru: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "9073431": {
       "ca": null,
       "why": "ca: names something else (another place, a building, a person, an event), not this town"
@@ -12544,9 +13138,17 @@
       "uk": null,
       "why": "uk: another district (Ora) · ko: has a consonant that no other name of the place has: misread, or another place"
     },
+    "9283213": {
+      "tt": "Махастангарх",
+      "why": "tt: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "9408449": {
       "gu": "શ્રીકાળહસ્તી",
       "why": "gu: without the word that says what or where it is, or the one slip mended"
+    },
+    "9533872": {
+      "sr": null,
+      "why": "sr: The name of another place: the sister languages have this name for a town elsewhere and another name here."
     },
     "9633186": {
       "th": null,
@@ -12714,6 +13316,10 @@
       "kn": null,
       "why": "kn: names something else (another place, a building, a person, an event), not this town"
     },
+    "11695689": {
+      "bg": null,
+      "why": "bg: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "11711973": {
       "ml": null,
       "why": "ml: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -12774,6 +13380,10 @@
       "te": null,
       "why": "te: says East Horndon, the next village · bn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "12725745": {
+      "mn": "Ар Түрэг",
+      "why": "mn: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "12750575": {
       "de": null,
       "why": "de: names something else (another place, a building, a person, an event), not this town"
@@ -12819,6 +13429,10 @@
       "hi": "अम्बाजी",
       "why": "hi: without the word that says what or where it is, or the one slip mended"
     },
+    "13158434": {
+      "kk": null,
+      "why": "kk: The name of another place: the sister languages have this name for a town elsewhere and another name here."
+    },
     "13237018": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -12827,9 +13441,17 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "13353695": {
+      "be": null,
+      "why": "be: Not a name: a formal title, or letters without sense."
+    },
     "13353864": {
       "gu": null,
       "why": "gu: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "13408681": {
+      "cv": "Зей",
+      "why": "cv: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "13494543": {
       "ms": "Fertilizer Corporation of India Township",
@@ -12844,9 +13466,21 @@
       "sr": null,
       "why": "sr: says southeast; the borough is southwest · hy: says southeast; the borough is southwest"
     },
+    "13562212": {
+      "kk": "Алтынасыр",
+      "why": "kk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "13589074": {
+      "kk": "Шәржеу",
+      "why": "kk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
     "13607978": {
       "pt": null,
       "why": "pt: The name of the administration, not the place"
+    },
+    "13608018": {
+      "kk": "Дәулетлі",
+      "why": "kk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "13732115": {
       "sd": "ڪبل",
@@ -13815,6 +14449,7 @@
     "7845495": "Q10932208",
     "7850116": "none",
     "7858348": "none",
+    "7931312": "Q1026109",
     "8052551": "none",
     "8299875": "Q13423629",
     "8310663": "Q2944411",
@@ -16138,6 +16773,54 @@
     "about": "Places that were renamed, with what they were called before, in the local spelling or the usual Latin one. That name finds the place in every language and is shown in none. Not for names a language has of its own (Bombay in French, Lemberg in Alemannic), nor where both names are in use."
   },
   "find": {
+    "321327": [
+      "Юкары-Лори"
+    ],
+    "586845": [
+      "Ленин"
+    ],
+    "737573": [
+      "Евады"
+    ],
+    "737854": [
+      "Тасна"
+    ],
+    "738356": [
+      "Кисха"
+    ],
+    "738583": [
+      "Мустафалы"
+    ],
+    "743223": [
+      "Кырдамы"
+    ],
+    "744767": [
+      "Медресе"
+    ],
+    "746603": [
+      "Агванис"
+    ],
+    "746806": [
+      "Юкары-Гереде"
+    ],
+    "747842": [
+      "Хинс"
+    ],
+    "747986": [
+      "Ипсиле"
+    ],
+    "748364": [
+      "Шамилер"
+    ],
+    "749215": [
+      "Петерек"
+    ],
+    "751493": [
+      "Эзйнепазары"
+    ],
+    "752064": [
+      "Зудай"
+    ],
     "1848988": [
       "沖永良部島"
     ],
