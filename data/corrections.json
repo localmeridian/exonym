@@ -533,6 +533,12 @@
       "he": null,
       "why": "he: Like none of its names"
     },
+    "360526": {
+      "es": null,
+      "fr": null,
+      "it": null,
+      "why": "es: the ancient city, not the town · fr: the ancient city, not the town · it: the ancient city, not the town"
+    },
     "362041": {
       "af": null,
       "de": "Abu Simbel",
@@ -1423,6 +1429,10 @@
     "1278708": {
       "ce": null,
       "why": "ce: the district's former name, Jyotiba Phule Nagar"
+    },
+    "1278994": {
+      "arz": null,
+      "why": "arz: the city of Allahabad: its former name"
     },
     "1279396": {
       "en": "Mount Abu",
@@ -3598,6 +3608,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3035092": {
+      "ru": null,
+      "why": "ru: that is Le Perthus, another commune"
+    },
     "3035537": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -4209,6 +4223,14 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3428023": {
+      "ja": null,
+      "why": "ja: says Suase, not Sauce"
+    },
+    "3429866": {
+      "ja": null,
+      "why": "ja: says Presidente, not Presidencia"
+    },
     "3430029": {
       "en": "Perugorría",
       "why": "en: Wikidata's label is a funeral home in another country"
@@ -4224,6 +4246,10 @@
     "3431367": {
       "de": null,
       "why": "de: the label is the railway station"
+    },
+    "3433363": {
+      "ja": null,
+      "why": "ja: says Itari, not Itatí"
     },
     "3433638": {
       "ur": null,
@@ -4737,9 +4763,17 @@
       "fa": "لیبرتادور جنرال سان مارتین",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "3849375": {
+      "ja": null,
+      "why": "ja: says Polma, not Poma"
+    },
     "3849516": {
       "ar": "لاباز",
       "why": "ar: Said \"suit of La Paz\"; GeoNames has the right one"
+    },
+    "3851985": {
+      "ja": null,
+      "why": "ja: says Concha, not Cocha"
     },
     "3854985": {
       "zh-Hans": null,
@@ -6135,6 +6169,11 @@
       "fa": "جوانینگ",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "8310663": {
+      "fr": "Central Coast",
+      "pt": "Central Coast",
+      "why": "fr: a translation; its French texts say Central Coast · pt: a translation of an English name"
+    },
     "8310780": {
       "az": null,
       "why": "az: a dictionary word: the English or local word of the name was translated, and the town is not called that"
@@ -6372,7 +6411,6 @@
     }
   },
   "item": {
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's.",
     "39271": "Q16902056",
     "58831": "Q5515405",
     "77529": "none",
@@ -7383,7 +7421,8 @@
     "13589383": "Q10330273",
     "13608002": "Q662694",
     "13608003": "Q788812",
-    "13631407": "Q2618523"
+    "13631407": "Q2618523",
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
   },
   "add": {
     "1851454": {
@@ -7558,7 +7597,6 @@
     "13631665": "Solnechnogorsk (490996) a second time, spelt another way."
   },
   "twin": {
-    "about": "Towns GeoNames has twice, which the rule in tools/nearby.mjs does not catch: the entry to drop, and the one to keep.",
     "250624": 6946409,
     "510225": 510291,
     "1278026": 7279597,
@@ -7587,7 +7625,8 @@
     "9035534": 6534796,
     "10944629": 7536245,
     "13117899": 5847486,
-    "13589107": 708585
+    "13589107": 708585,
+    "about": "Towns GeoNames has twice, which the rule in tools/nearby.mjs does not catch: the entry to drop, and the one to keep."
   },
   "noCountry": {
     "about": "Places whose country is disputed. Labels give the region alone, as the big map services do for readers elsewhere. This takes no side and is not a list of claims; a site can override it.",
@@ -8785,7 +8824,6 @@
     }
   },
   "renamed": {
-    "about": "Places that were renamed, with what they were called before, in the local spelling or the usual Latin one. That name finds the place in every language and is shown in none. Not for names a language has of its own (Bombay in French, Lemberg in Alemannic), nor where both names are in use.",
     "120351": [
       "Deh Barez"
     ],
@@ -9488,7 +9526,8 @@
     ],
     "13631698": [
       "Surian"
-    ]
+    ],
+    "about": "Places that were renamed, with what they were called before, in the local spelling or the usual Latin one. That name finds the place in every language and is shown in none. Not for names a language has of its own (Bombay in French, Lemberg in Alemannic), nor where both names are in use."
   },
   "find": {
     "1848988": [
@@ -9545,7 +9584,6 @@
     "about": "What else a place is looked for by, and never shown as: islands, by the town on them."
   },
   "pop": {
-    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known.",
     "7987": {
       "is": 0,
       "why": "the population of the Kīā Kolā 134 km away (126962)"
@@ -9961,6 +9999,7 @@
     "12718630": {
       "is": 0,
       "why": "the population of the Githunguri 36 km away (197226)"
-    }
+    },
+    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known."
   }
 }

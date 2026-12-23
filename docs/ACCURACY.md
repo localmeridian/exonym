@@ -1,6 +1,6 @@
 # How accurate it is
 
-Measured in December 2026, for release 0.1.10, and again for Persian and Urdu in 0.1.11. About 6,000 names have been corrected, added or taken out since, in 0.1.12, and the figures have not been taken again. Everything here can be run again; the commands are at the end.
+Measured in December 2026, for release 0.1.10, and again for Persian and Urdu in 0.1.11. Much has been corrected since, and in 0.1.16 some 57,000 machine-made names were taken out. The scores against the lists were then taken again on the same places and hardly moved: Polish 99.1%, French 93.1%, Spanish 87.1%, Slovenian 71.5%. The tables below are the first ones; the judges and the random sample have not been repeated. Everything here can be run again; the commands are at the end.
 
 ## In short
 

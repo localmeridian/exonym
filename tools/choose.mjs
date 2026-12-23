@@ -60,7 +60,7 @@ const KIND = { fr: /^(?:arrondissement|préfecture|sous-comté|kecamatan|distric
 const AREA_WORDS = {
   en: /^(.{2,}) (Town|town|Department|Prefecture|Province|district|Governorate|commune|Commune|Raion|Partido)$/u, es: /^(Provincia|Distrito|Raión|Departamento|Municipalidad|Prefectura|Gobernación|Partido) (?:del |de )?(\p{Lu}.+)$/u,
   pt: /^(Província|Departamento|Raion) (?:de|do|da) (\p{Lu}.+)$/u, fr: /^(Département|Province|Gouvernorat|Raïon) (?:de |du |d['’])(\p{Lu}.+)$/u, it: /^(Provincia|Dipartimento) (?:di |del |d['’])(\p{Lu}.+)$/u,
-  de: /^(Distrikt|Provinz|Rajon|Landkreis) (\p{Lu}.+)$/u, nl: /^(.{2,}) (District)$/u, pl: /^(Dystrykt|Prowincja|Rejon|Hrabstwo) (\p{Lu}.+)$/u, ro: /^([dD]istrictul) (\p{Lu}.+)$/u, tr: /^(Partido) de (\p{Lu}.+)$/u,
+  de: /^(Distrikt|Provinz|Rajon|Landkreis|Gouvernement) (\p{Lu}.+)$/u, nl: /^(.{2,}) (District)$/u, pl: /^(Dystrykt|Prowincja|Rejon|Hrabstwo) (\p{Lu}.+)$/u, ro: /^([dD]istrictul) (\p{Lu}.+)$/u, tr: /^(Partido) de (\p{Lu}.+)$/u,
   uz: /^(.{2,}) (gubernatorligi|viloyati|rayoni)$/u, id: /^(Daerah|Barangay|Pemukiman|Distrik) (\p{Lu}.+)$/u, ms: /^(Bandar|Perbandaran|Munisipaliti|Paroki|Pekan) ?(\p{Lu}.+)$/u, tl: /^(Lungsod) (\p{Lu}.+)$/u,
   // Persian and Urdu have such words before and behind; a Paris arrondissement keeps its number
   ur: /^(?:رورل میونسپلٹی آف|رورل میونسپلیٹی آف|بلدیہ) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:ذیلی|ریجنسی|(?:چارٹر )?ٹاؤن شپ|گاؤں|بلدیہ|میونسپلیٹی|میونسپیلیٹی|تعقلہ|تعلقہ|منڈل|ڈسٹرکٹ|کینٹن|ڈویژن|صوبہ|\S+ (?:اور \S+ )?خود مختار)|ضلع)$/u, pa: /^(ਜ਼ਿਲ੍ਹਾ|ਜਿਲ਼੍ਹਾ|ਗ੍ਰਾਮ ਪੰਚਾਇਤ) (.{2,})$/u, si: /^(.{2,}) (නගර සභාව|මුනිසිපලිටි)$/u, te: /^(.{2,}) (ప్రావిన్స్|నగరం)$/u, ar: /^(ولسوالی|مقاطعة|مجلس|منطقة)[ _]+([^_]+)_*$/u, fa: /^(?:ولسوالی|ناحیهٔ?|ناحیۀ|منطقهٔ?|روستای|تحصیل) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:مونیکیپلیتی|تاونشیپ|کانتی)|[ -]آنهالت)$/u, ps: /^(.{2,}) (ولسوالۍ)$/u, bn: /^(.{2,}) (প্রদেশ|পৌর ইউনিট)$/u,
@@ -70,11 +70,11 @@ const LATIN_KIND = /^(?<a>.{2,}) (?:Sub-?[Cc]ounty|Subdistrict|District|County|D
 const ABROAD = { vi: ['VN', /^(?:Quận|Huyện) (?<b>\p{Lu}.+)$/u], th: ['TH', /^(?:เทศบาล|อำเภอ|เขต)(?<b>.{2,})$/u] }; // there, it is how the place is said
 const LATIN_TOWN = /^(?<a>.{2,}) (?:City|Town|town|Village)$/u, PINYIN = /^(?<a>.{2,}?) (?:Chengguanzhen|Zhen|Xiang|zhen|xiang|shi)$/u, ENGLISH = /^(US|CA|GB|IE|AU|NZ|JM|BZ|BS|AG|MU|ZA|GH|NG|PH)$/;
 const OTHER_KIND = {
-  he: /^(?:מחוז|נפת|מועצת|עיריית|בלדיית) (?<b>.{2,})$/u, hi: /^(?<a>.{2,}?) (?:तहसील|उपज़िला|ज़िला|जिला|सिटी|टाउन|टाउनशिप|नगर पालिका)$/u, bn: /^(?<a>.{2,}?) (?:কাউন্টি|শহর|টাউন|নগরী)$/u, si: /^(?<a>.{2,}?) (?:දිස්ත්‍?රික්කය|සිටි|ප්‍?රාන්තය|පළාත|ටවුම)$/u,
+  he: /^(?:מחוז|נפת|מועצת|עיריית|בלדיית) (?<b>.{2,})$/u, hi: /^(?<a>.{2,}?) (?:तहसील|उपज़िला|ज़िला|जिला|प्रान्त|प्रांत|सिटी|टाउन|टाउनशिप|नगर पालिका)$/u, bn: /^(?<a>.{2,}?) (?:কাউন্টি|শহর|টাউন|নগরী)$/u, si: /^(?<a>.{2,}?) (?:දිස්ත්‍?රික්කය|සිටි|ප්‍?රාන්තය|පළාත|ටවුම)$/u,
   gu: /^(?<a>.{2,}?) કાઉન્ટી$/u, kn: /^(?<a>.{2,}?) (?:ಕೌಂಟಿ|ಟೌನ್)$/u, or: /^(?<a>.{2,}?) ଜିଲ୍ଲା$/u, sd: /^(?<a>.{2,}?) تعلقو$/u, mn: /^(?<a>.{2,}?)-гүнь$/u, el: /^(?<a>.{2,}?)-γκουν$|^(?:Επαρχία|Κομητεία|Περιοχή) (?<b>.{2,})$/u, ug: /^(?<a>.{2,}?) شەھىر$/u,
   uk: /^(?<a>.{2,}?) Тауншип$/u, kk: /^(?<a>.{2,}?) Вилладж$/u, ky: /^(?<a>.{2,}?) Вилладж$/u, ar: /^(?:وصاية|مقاطعة) (?<b>.{2,})$/u, en: /^(?<a>.{2,}?)(?: \p{Lu}\p{L}+(?: and \p{Lu}\p{L}+)?)? (?:Ethnic|Nationality|Autonomous)$|^(?<b>.{2,}?) (?:township|Tehsil|Cumhuriyet)$/u,
   mr: /^(?<a>.{2,}?) (?:तहसील|जिल्हा)$/u, ml: /^(?<a>.{2,}?) (?:ജില്ല|ഗ്രാമപഞ്ചായത്ത്|മുനിസിപ്പാലിറ്റി)$/u, te: /^(?<a>.{2,}?) (?:ఉపజిల్లా|జిల్లా)$/u, ta: /^(?<a>.{2,}?) (?:நகரியம்|மண்டலம்|வட்டம்|மாவட்டம்)$/u,
-  ur: /^(?<a>.{2,}?) کونسل$/u, pnb: /^ضلع (?<b>.{2,})$/u, ru: /^(?:район|округ) (?<b>\p{Lu}.+)$/u, ja: /^(?<a>.{3,}?)・?(?:カウンシル|コムーネ)$/u,
+  ur: /^(?<a>.{2,}?) کونسل$/u, pnb: /^ضلع (?<b>.{2,})$/u, ru: /^(?:район|округ) (?<b>\p{Lu}.+)$/u, ja: /^(?<a>.{2,}?[^・])・?(?:カウンシル|コムーネ)$|^(?<b>.+?)・デパルタメント$/u,
   tt: /^(?<a>.{2,}?)(?: борынгы)? (?:Җумһуриет|районы|каласы|авылы|бистәсе|муниципалитеты)$/u, ko: /^(?<a>.{2,}?) (?:타운|디스트릭트?|(?:\S+족 )+자치현)$/u,
 };
 const COUNTY = /District|County|Distri[ck]t|Comtat|Contae|Okrožje|Subdistrik|Sottodistretto|^(מחוז|נפת)|কাউন্টি|දිස්ත්/u;
