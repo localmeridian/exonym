@@ -1,6 +1,6 @@
 {
   "name": "exonym",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "private": true,
   "description": "What people call the place where they live, and what everyone else calls it: a multilingual gazetteer that runs in the browser from static files.",
   "type": "module",
