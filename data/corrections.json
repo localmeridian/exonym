@@ -123,6 +123,10 @@
       "ja": null,
       "why": "ja: This is Tehran Province"
     },
+    "120936": {
+      "nl": "Pol Sefid",
+      "why": "nl: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "122397": {
       "ba": null,
       "tt": null,
@@ -160,6 +164,10 @@
     "137436": {
       "ku": null,
       "why": "ku: Madaktu, the ancient Elamite city"
+    },
+    "139131": {
+      "en": "Cham Golak",
+      "why": "en: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "142623": {
       "ur": null,
@@ -336,6 +344,12 @@
     "246636": {
       "tt": null,
       "why": "tt: names something else (another place, a building, a person, an event), not this town"
+    },
+    "250294": {
+      "nl": "Ash Shajarah",
+      "nn": "Ash Shajarah",
+      "ro": "Ash Shajarah",
+      "why": "nl: ran words together, or had a capital in the middle; the place's own spelling · nn: ran words together, or had a capital in the middle; the place's own spelling · ro: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "250420": {
       "ar": "عنجرة",
@@ -917,6 +931,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "665875": {
+      "tr": null,
+      "why": "tr: SubÇatana is no spelling of Subcetate"
+    },
     "666767": {
       "fa": "سلاتینا",
       "why": "fa: So spelt for other places of this name; the name in use was another place's"
@@ -950,6 +968,10 @@
     "672497": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "674030": {
+      "tr": null,
+      "why": "tr: MălDaya is not Măldăeni, and no Turkish word"
     },
     "674295": {
       "fa": null,
@@ -1221,6 +1243,10 @@
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
     },
+    "758276": {
+      "tr": "Stary Zamość",
+      "why": "tr: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "759734": {
       "bn": "রজেশো",
       "why": "bn: less like the name than the other source"
@@ -1232,6 +1258,10 @@
     "764414": {
       "zh-Hans": null,
       "why": "zh-Hans: The name of Poland around it, not of the town"
+    },
+    "765286": {
+      "tr": "Mały Płock",
+      "why": "tr: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "770751": {
       "zh-Hans": null,
@@ -1301,6 +1331,10 @@
     "865238": {
       "el": "Ειρηνούπολη",
       "why": "el: The municipal unit's label, in the nominative."
+    },
+    "874660": {
+      "ab": null,
+      "why": "ab: a capital in the middle stands for another letter"
     },
     "877784": {
       "de": null,
@@ -1903,6 +1937,10 @@
       "dz": null,
       "why": "dz: names something else (another place, a building, a person, an event), not this town"
     },
+    "1626703": {
+      "fr": "Soe",
+      "why": "fr: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "1628926": {
       "th": null,
       "why": "th: This is the name of Ko Samet, Thailand, another place"
@@ -2236,6 +2274,11 @@
     "1802204": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1802472": {
+      "en": "Longquan",
+      "fr": "Longquan",
+      "why": "en: ran words together, or had a capital in the middle; the place's own spelling · fr: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "1802788": {
       "ar": null,
@@ -2653,6 +2696,10 @@
       "fa": "بالان",
       "why": "fa: The same without the words for what or where it is"
     },
+    "2177413": {
+      "ce": null,
+      "why": "ce: cut short"
+    },
     "2177806": {
       "es": null,
       "why": "es: names something else (another place, a building, a person, an event), not this town"
@@ -2906,6 +2953,10 @@
     "2497411": {
       "la": null,
       "why": "la: \"river city\", coined"
+    },
+    "2499104": {
+      "br": "Iɣil n Lmizan",
+      "why": "br: typed with a Greek letter"
     },
     "2505572": {
       "la": null,
@@ -4046,6 +4097,10 @@
       "ml": null,
       "why": "ml: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "2858249": {
+      "nds": null,
+      "why": "nds: a misread word"
+    },
     "2859691": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -4061,6 +4116,10 @@
     "2874545": {
       "azb": null,
       "why": "Regional check 2026-12-21, azb: Dortmund."
+    },
+    "2880181": {
+      "he": "לאוונבורג",
+      "why": "he: the river after a stroke is not part of the name"
     },
     "2885050": {
       "fa": "کرام",
@@ -4503,6 +4562,10 @@
     "3089823": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3090452": {
+      "vi": "Nowy Tomyśl",
+      "why": "vi: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "3092080": {
       "zh-Hant": "米亞斯特科",
@@ -5032,6 +5095,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "3396601": {
+      "ca": "Lago da Pedra",
+      "why": "ca: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "3398050": {
       "zh-Hans": null,
       "zh-Hant": null,
@@ -5287,15 +5354,32 @@
     },
     "3514660": {
       "he": null,
-      "why": "he: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+      "vi": "Camarón de Tejeda",
+      "why": "he: a dictionary word: the English or local word of the name was translated, and the town is not called that · vi: ran words together, or had a capital in the middle; the place's own spelling"
+    },
+    "3514680": {
+      "vi": "Villa del Carbón",
+      "why": "vi: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "3514783": {
       "si": null,
       "why": "si: another town's name"
     },
+    "3515188": {
+      "vi": "Totontepec Villa de Morelos",
+      "why": "vi: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "3515355": {
       "es": null,
       "why": "es: the name of another place in the same country; sounds nothing like this one"
+    },
+    "3515807": {
+      "vi": "Cuautitlán Izcalli",
+      "why": "vi: ran words together, or had a capital in the middle; the place's own spelling"
+    },
+    "3515887": {
+      "vi": "Tepeji del Río de Ocampo",
+      "why": "vi: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "3516428": {
       "ur": "تادزیبیچین",
@@ -5491,6 +5575,10 @@
       "ja": null,
       "why": "ja: This is Margarita Island"
     },
+    "3644767": {
+      "vi": "Cumanacoa",
+      "why": "vi: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "3646190": {
       "nb": null,
       "why": "nb: Las Mercedes is not this town"
@@ -5596,6 +5684,11 @@
       "chr": null,
       "why": "chr: word for word; no Cherokee article"
     },
+    "3722579": {
+      "en": "Lascahobas",
+      "fr": "Lascahobas",
+      "why": "en: ran words together, or had a capital in the middle; the place's own spelling · fr: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "3818718": {
       "es": null,
       "why": "es: the name of another place in the same country; sounds nothing like this one"
@@ -5652,6 +5745,10 @@
     "3843123": {
       "la": null,
       "why": "la: the province"
+    },
+    "3846634": {
+      "gn": "Loncopué",
+      "why": "gn: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "3846915": {
       "fa": "لیبرتادور جنرال سان مارتین",
@@ -6320,6 +6417,10 @@
       "vi": "Wolfe City",
       "why": "vi: Half the name: \"City\" was taken off"
     },
+    "4754219": {
+      "cy": "Countryside",
+      "why": "cy: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "4758495": {
       "zh-Hant": "法姆維爾",
       "why": "zh-Hant: a translation, as for the game"
@@ -6794,6 +6895,10 @@
       "ta": null,
       "why": "ta: names something else (another place, a building, a person, an event), not this town"
     },
+    "5357730": {
+      "fr": "Home Garden",
+      "why": "fr: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "5375938": {
       "ja": null,
       "why": "ja: This is the name of San Bernardino, a different place nearby"
@@ -6964,6 +7069,10 @@
       "es": null,
       "why": "es: names something else (another place, a building, a person, an event), not this town"
     },
+    "5881576": {
+      "sm": "Pago Pago",
+      "why": "sm: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "5883074": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
@@ -6979,6 +7088,10 @@
     "5942798": {
       "lt": null,
       "why": "lt: names something else (another place, a building, a person, an event), not this town"
+    },
+    "5955895": {
+      "es": "Fort McMurray",
+      "why": "es: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "5966622": {
       "fa": null,
@@ -7044,6 +7157,10 @@
     "6316298": {
       "fi": null,
       "why": "fi: This is the name of Kannur, India, another place"
+    },
+    "6316755": {
+      "sv": "Canabrava do Norte",
+      "why": "sv: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "6318662": {
       "es": null,
@@ -7168,6 +7285,11 @@
       "ar": null,
       "why": "ar: names something else (another place, a building, a person, an event), not this town"
     },
+    "7039332": {
+      "en": "Penanae",
+      "id": "Penanae",
+      "why": "en: ran words together, or had a capital in the middle; the place's own spelling · id: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "7257640": {
       "ky": null,
       "why": "ky: names something else (another place, a building, a person, an event), not this town"
@@ -7195,6 +7317,10 @@
     "7258897": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "7259330": {
+      "ru": null,
+      "why": "ru: half in Latin, spelled out letter by letter"
     },
     "7260219": {
       "nb": null,
@@ -7397,6 +7523,10 @@
       "zh-Hant": null,
       "why": "zh-Hant: the name of another place or an earlier one; shares nothing with the name in use"
     },
+    "8403882": {
+      "en": "Ganning",
+      "why": "en: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "8413208": {
       "fa": null,
       "why": "fa: Not this place's name, and none is recorded"
@@ -7408,6 +7538,10 @@
     "8417606": {
       "zh-Hans": "钓鱼城",
       "why": "zh-Hans: 遗址 is \"ruins of\"; the name is 钓鱼城."
+    },
+    "8418838": {
+      "en": "Qingjiang",
+      "why": "en: ran words together, or had a capital in the middle; the place's own spelling"
     },
     "8425974": {
       "pl": "Powstańców Śląskich",
@@ -7627,6 +7761,10 @@
       "ar": "ريف الفجيرة",
       "why": "ar: GeoNames; what was shown is the city of Fujairah."
     },
+    "12076997": {
+      "tr": "José C. Paz",
+      "why": "tr: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "12096348": {
       "pt": null,
       "why": "pt: the name of the place next to it"
@@ -7691,6 +7829,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "13494543": {
+      "ms": "Fertilizer Corporation of India Township",
+      "why": "ms: ran words together, or had a capital in the middle; the place's own spelling"
+    },
     "13512576": {
       "sk": null,
       "why": "sk: The name of Brazil around it, not of the town"
@@ -7710,6 +7852,7 @@
     }
   },
   "item": {
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's.",
     "39271": "Q16902056",
     "58831": "Q5515405",
     "77529": "none",
@@ -7740,6 +7883,8 @@
     "320211": "none",
     "321426": "Q737822",
     "355595": "Q123453271",
+    "411736": "Q4703565",
+    "411738": "Q4501894",
     "433774": "Q5352068",
     "445694": "Q421302",
     "527697": "Q19669370",
@@ -8726,8 +8871,7 @@
     "13589383": "Q10330273",
     "13608002": "Q662694",
     "13608003": "Q788812",
-    "13631407": "Q2618523",
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
+    "13631407": "Q2618523"
   },
   "add": {
     "1851454": {
@@ -11851,11 +11995,11 @@
       "en": "Dashkasan"
     },
     "AZ.17": {
-      "th": null,
+      "id": null,
+      "ms": null,
       "nl": null,
       "pl": null,
-      "ms": null,
-      "id": null
+      "th": null
     },
     "AZ.20": {
       "en": "Ganja"
@@ -11931,8 +12075,8 @@
       "en": "Khachmaz"
     },
     "AZ.61": {
-      "en": "Khankendi",
-      "el": "Χανκεντί"
+      "el": "Χανκεντί",
+      "en": "Khankendi"
     },
     "AZ.62": {
       "id": "Goygol",
@@ -12049,8 +12193,8 @@
       "th": null
     },
     "BS.10": {
-      "ur": null,
-      "ro": null
+      "ro": null,
+      "ur": null
     },
     "BT.21": {
       "en": "Trongsa"
@@ -12114,9 +12258,9 @@
     },
     "CL.06": {
       "gu": null,
-      "te": null,
       "si": null,
       "ta": null,
+      "te": null,
       "ur": null
     },
     "CL.12": {
@@ -12188,8 +12332,8 @@
       "en": "Southern Denmark"
     },
     "DO.19": {
-      "tg": null,
-      "ht": null
+      "ht": null,
+      "tg": null
     },
     "DO.34": {
       "en": "Distrito Nacional"
@@ -12292,8 +12436,8 @@
       "th": null
     },
     "FR.32": {
-      "la": null,
-      "fa": null
+      "fa": null,
+      "la": null
     },
     "FR.75": {
       "en": "Nouvelle-Aquitaine"
@@ -12360,16 +12504,16 @@
     },
     "IQ.13": {
       "eu": null,
-      "tg": null,
-      "ms": null
+      "ms": null,
+      "tg": null
     },
     "IQ.15": {
+      "el": null,
       "gu": null,
-      "te": null,
-      "si": null,
       "kn": null,
       "mr": null,
-      "el": null
+      "si": null,
+      "te": null
     },
     "IQ.18": {
       "en": "Saladin"
@@ -12474,26 +12618,26 @@
       "en": "Akmola"
     },
     "KZ.05": {
+      "arz": null,
+      "ay": null,
       "ckb": null,
       "gu": null,
+      "km": "អាស្តាណា",
       "my": null,
-      "ay": null,
-      "arz": null,
-      "sat": null,
-      "km": "អាស្តាណា"
+      "sat": null
     },
     "KZ.06": {
       "en": "Atyrau"
     },
     "KZ.10": {
+      "ace": null,
       "eu": null,
-      "sv": null,
-      "nn": null,
-      "vi": null,
-      "ms": null,
       "frr": null,
+      "ms": null,
+      "nn": null,
       "sco": null,
-      "ace": null
+      "sv": null,
+      "vi": null
     },
     "KZ.17": {
       "en": "Jambyl"
@@ -12514,8 +12658,8 @@
     },
     "LA.14": {
       "en": "Xiangkhouang",
-      "ms": null,
-      "id": null
+      "id": null,
+      "ms": null
     },
     "LA.16": {
       "en": "Luang Namtha"
@@ -12585,15 +12729,15 @@
       "en": "Wadi al Shatii"
     },
     "MD.62": {
-      "pt": "Bender",
-      "nl": "Bender"
+      "nl": "Bender",
+      "pt": "Bender"
     },
     "MD.73": {
       "en": "Edineț"
     },
     "MD.78": {
-      "hi": null,
       "bn": null,
+      "hi": null,
       "te": null
     },
     "MD.81": {
@@ -12722,6 +12866,9 @@
     "ML.08": {
       "en": "Timbuktu"
     },
+    "MM": {
+      "ha": "Miyamar"
+    },
     "MN.06": {
       "en": "Dornod"
     },
@@ -12800,8 +12947,8 @@
     },
     "MX.12": {
       "gu": null,
-      "si": null,
       "kn": null,
+      "si": null,
       "ta": null
     },
     "MX.20": {
@@ -12848,11 +12995,49 @@
     "NZ.F1": {
       "th": null
     },
+    "OM.02": {
+      "ar": "جنوب الباطنة",
+      "el": null,
+      "es": "Al Batinah Sur",
+      "gu": null,
+      "kn": null,
+      "mr": null,
+      "nl": null,
+      "nn": "Al Batinah Sør",
+      "pl": "Dżanub al-Batina",
+      "pt": "Al Batinah Sul",
+      "sv": "Södra Al Batinah",
+      "uk": "Південна Ель-Батіна",
+      "ur": null,
+      "vi": null
+    },
     "OM.04": {
-      "en": "Ash Sharqiyah South"
+      "ar": "جنوب الشرقية",
+      "ca": "Ash Sharqiyah Sud",
+      "en": "Ash Sharqiyah South",
+      "eo": null,
+      "es": "Ash Sharqiyah Sur",
+      "gu": null,
+      "mr": null,
+      "nl": null,
+      "nn": "Ash Sharqiyah Sør",
+      "pl": null,
+      "ur": null
+    },
+    "OM.11": {
+      "es": "Al Batinah Norte",
+      "nn": "Al Batinah Nord",
+      "pl": "Szamal al-Batina"
     },
     "OM.12": {
-      "en": "Ash Sharqiyah North"
+      "bn": null,
+      "en": "Ash Sharqiyah North",
+      "es": "Ash Sharqiyah Norte",
+      "mr": null,
+      "nl": null,
+      "nn": "Ash Sharqiyah Nord",
+      "pt": "Ash Sharqiyah Norte",
+      "ur": null
     },
     "PF.01": {
       "en": "Windward Islands"
@@ -12885,6 +13070,9 @@
     },
     "PK.08": {
       "bg": null
+    },
+    "PL.73": {
+      "gu": null
     },
     "PR.025": {
       "th": null
@@ -13057,6 +13245,9 @@
     },
     "SV.14": {
       "si": null
+    },
+    "SY": {
+      "ha": "Siriya"
     },
     "SY.08": {
       "bg": null

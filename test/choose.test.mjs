@@ -151,7 +151,7 @@ test('A label for the district, or one that ends by saying where, gives the name
 
 test('Greek letters that only look right are put right, and what is cut short is no name', () => {
   assert.equal(say('ru', 'Карοти', 'Karotí', 'GR'), 'Кароти'); assert.equal(say('ru', 'Нэοс Скοпοс', 'Néos Skopós', 'GR'), null);
-  assert.equal(say('en', 'Monastιraki', 'Monastiráki', 'GR'), 'Monastiraki'); assert.equal(say('ak', 'Kalgεri', 'Calgary', 'CA'), 'Kalgεri');
+  assert.equal(say('en', 'Monastιraki', 'Monastiráki', 'GR'), 'Monastiraki'); assert.equal(say('ak', 'Kalgεri', 'Calgary', 'CA'), 'Kalgɛri'); // the letter of Twi, not the Greek one
   assert.notEqual(say('ku', 'parêzgeha Matanzasê', 'Matanzas', 'CU'), 'Matanzasê');
   assert.equal(say('nb', 'M`Sila', "M'Sila", 'DZ'), "M'Sila"); assert.equal(say('ku', 'Sant&', "Sant'Omobono Terme", 'IT'), null); assert.equal(say('tk', 'Har\u00adkiw', 'Kharkiv', 'UA'), 'Harkiw');
 });
@@ -283,4 +283,14 @@ test('a page that spells the Caucasian Ӏ counts for more than a list that has a
   const ce = { tag: 'ce', from: ['ce'], gn: ['ce'] }, khankala = { name: 'Khankala', cc: 'RU', links: 20, labels: { ce: 'ХьангIала' }, alts: [] };
   assert.equal(choose(khankala, ce).name, 'ХьангӀала');
   assert.equal(choose({ ...khankala, titles: { ce: 'Хан-ГӀала' } }, ce).name, 'Хан-ГӀала');
+});
+
+test('stray signs in a name', () => {
+  assert.equal(say('it', 'Kam"janka', 'Kamyanka', 'UA'), "Kam'janka");
+  assert.equal(say('en', 'Saint‐Joseph‐de‐Sorel', 'Saint-Joseph-de-Sorel', 'CA'), 'Saint-Joseph-de-Sorel');
+  assert.equal(say('pms', 'BrisgÃ³via', 'Breisgau', 'DE'), 'Brisgóvia');
+  assert.equal(say('gl', 'Doboj - Дoбoј', 'Doboj', 'BA'), 'Doboj'); assert.equal(say('es', 'Тахе', 'Tahe', 'CN'), null);
+  assert.equal(say('tr', 'Br√≥s', 'Brozzo', 'IT'), null);
+  assert.equal(say('ht', '† Central High', 'Central High', 'US'), 'Central High');
+  assert.equal(say('he', 'ניל"י', 'Nili', 'IL'), 'ניל"י'); // an abbreviation, which Hebrew marks so
 });

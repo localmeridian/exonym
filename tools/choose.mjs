@@ -125,7 +125,7 @@ const SURELY = {
   th: /^(?<a>.{2,}?) (?:คันทรี่|ซิตี้|ทาวส์|ทาวน์)$/u, te: /^(?<a>.{2,}?) (?:కంట్రీ|పట్టణం|సిటీ)$/u, ta: /^(?<a>(?!.*ஆடோனோமோஸ்).{2,}?) (?:கவுண்டி|ஊராட்சி|பிரிட்டிஷ் கொலம்பியா)$/u, el: /^(?<a>.{2,}?) Σίτι$/u,
   ko: /^(?<a>.{2,}?)(?:(?: \S+족)+ (?:향|진|자치현)| 테실| 향| 진| 현|(?: \S+)? 자치현)$/u, sv: /^(?:Srŏk|Desa) (?<b>\p{Lu}.+)$|^(?<a>.{2,}?)(?: Stad|[ -]?distriktet)$/u, da: /^(?<a>.{2,}?)[ -]?distriktet$/u, nb: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, nn: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, eu: /^(?<a>.{2,}?) city$/u,
   hu: /^(?<a>.{2,}?) kormányzóság$/u, hr: /^(?<a>.{2,}?) village\. Utah$/u, fr: /^Xian autonome .*?(?:de |d['’])(?<b>\p{Lu}.+)$|^(?:de |d['’])(?<c>\p{Lu}.+)$/u, tr: /^(?<a>.{2,}?)(?: \S+ Özerk)? İlçesi$/u,
-  mg: /^Distrikan['’]i (?<b>.{2,})$/u,
+  mg: /^Distrikan['’]i (?<b>.{2,})$/u, av: /^(?<a>.{2,}?) шагьар$/u,
   km: /^(?:ភូមិ|ស្រុក|សង្កាត់|ឃុំ|ខណ្ឌ|ខេត្ត)\s*(?<b>.{3,})$/u, lo: /^(?:ແຂວງ|ຈັງຫວັດ)\s*(?<b>.{3,})$/u, ne: /^(?<a>.{2,}?) (?:उप)?महानगरपालिका$/u, dz: /^(?<a>.{3,}?)་?རྫོང་ཁག$/u, ml: /^(?<a>.{2,}?) (?:ഗ്രാമ ?പഞ്ചായത്ത്|പഞ്ചായത്ത്|നഗരസഭ)$/u, bn: /^(?<a>.{2,}?) (?:সমষ্টি উন্নয়ন|সমষ্টি উন্নয়ন) ব্লক$/u,
   hi: /^(?<a>.{2,}?) (?:विधानसभा निर्वाचन क्षेत्र|उर्फ .+)$/u, as: /^(?<a>.{2,}?) (?:মহকুমা|জিলা)$/u, pa: /^(?<a>.{2,}?) (?:ਜ਼ਿਲ੍ਹਾ|ਜ਼ਿਲ੍ਹਾ)$/u, ur: /^تحصیل (?<b>.{2,})$/u, am: /^(?<a>.{2,}?) ዞን$/u,
   uk: /^(?:Повіт|Округ) (?<b>\p{Lu}.+)$|^(?<a>\p{Lu}[^\s-]+)-\S+ський автономний повіт$/u, ru: /^(?<a>\p{Lu}[^\s-]+)-\S+ский автономный уезд$/u,
@@ -229,6 +229,16 @@ const STANDIN = /[IІ](?=\p{Script=Cyrillic})|(?<=\p{Script=Cyrillic})[IІ]/gu; 
 for (const t of ['ce', 'av', 'inh', 'lez', 'kbd', 'ady', 'dar', 'lbe']) KEYS[t] = [[STANDIN, 'Ӏ']];
 /** A name in the letters its language is written with. */
 export function typed(s, tag) {
+  // read in the wrong character set: PeÃ±uelas is Peñuelas; "Br√≥s" is past mending
+  if (/Ã[\u0080-\u00bf]/.test(s)) s = s.replace(/[ÃÂ][\u0080-\u00bf]/g, (x) => String.fromCharCode(((x.charCodeAt(0) & 31) << 6) | (x.charCodeAt(1) & 63)));
+  s = s.replace(/[\u2010\u2011]|(?<=\p{L})--(?=\p{L})/gu, '-').replace(/ʽ/g, '‘').replace(/^[\s"„“”†]+(?=[^"“”]*$)/u, '').replace(/(?<=\p{L})[¡?$]$/u, '');
+  if (scriptsFor(tag)[0] === 'Latn') {
+    s = s.replace(/(?<=\p{L})["″](?=\p{L})/gu, "'").replace(/^Sː(?=t )/, 'S:'); // Kam"janka, where the Ukrainian has an apostrophe
+    if (tag === 'pl') s = s.replace(/[′ʹ]/g, '´');
+    if (tag === 'ak' || tag === 'ee') s = s.replace(/ε/g, 'ɛ');
+    if (/\p{Script=Cyrillic}/u.test(s) && /\p{Script=Latin}/u.test(s)) s = s.replace(/(?<=\p{Script=Latin}.*)\s+(?:[-–—/]\s*)?\S*\p{Script=Cyrillic}\S*(?:\s+\S*\p{Script=Cyrillic}\S*)*$/u, '') // "Doboj - Дoбoј"
+      .replace(/ӯ/g, 'ū').normalize('NFD').replace(/\p{Script=Cyrillic}/gu, (c) => ALIKE[c] ?? c).normalize('NFC');
+  }
   if (/[\ufb50-\ufdff\ufe70-\ufefe]/.test(s)) s = s.replace(/[\ufb50-\ufdff\ufe70-\ufefe]+/g, (x) => x.normalize('NFKC'));
   if (!/^(km|lo|my|th|shn|bo|dz)$/.test(tag)) s = s.replace(/(?<=[\u0c4d\u0ccd])\u200b/g, '\u200c').replace(/[\u200b\u2060\ufeff\u00ad]/g, ''); // Telugu letters kept apart, with the sign for it
   if (/\p{Script=Cyrillic}/u.test(s)) s = s.replace(/(?<=\p{Script=Cyrillic})\u0301/gu, ''); // where the stress falls, as an encyclopedia's first line has it
@@ -288,6 +298,7 @@ export function clean(raw, tag, code, place, loose = false) {
   raw = raw.replace(/#.*$/u, '').replace(/[*+\\…`]+$/u, '').replace(/^["“«](.*)["”»]$/u, '$1');
   if (/^(ar|fa|ur)$/.test(tag)) raw = raw.replace(/[\u064b-\u0650\u0652]/g, ''); // vowel marks, which other names go without
   raw = typed(persian(raw, tag), tag);
+  if (raw.includes('√') || (scriptsFor(tag)[0] === 'Latn' && /\p{Script=Latin}/u.test(raw) && /\p{Script=Cyrillic}/u.test(raw.replace(/\s*[(（].*$/u, '')))) return null;
   if (NEVER[tag]?.test(raw.replace(/\s*[(（].*$/u, ''))) return null;
   // "Fort, Wright", as a program wrote it: one name, where the two together are what the place is called
   const halves = /^(fa|ur)$/.test(tag) && /[\s–-]/.test(place.name) && /^([^,،]+?)\s*[,،]\s*([^,،(]+?)\s*$/u.exec(raw), whole = halves && `${halves[1]} ${halves[2]}`;
@@ -366,7 +377,7 @@ const UNSAYABLE = new RegExp(`[${VOWEL}][${VOWEL}${MUTED}]|(?:^|[\\s-])[${VOWEL}
 const WARD = /^(.{2,}?)\s*-\s*(?:కు|கு|ಕು|कु|कू|কু|කු|ку|კუ|կու|קו|κου|كو)$/u;
 const NOT_A_NAME = /^[\p{L}\p{M} ]{2,}\d*(:|\.\.)|^zz|^[A-Z]{2}-[A-Z0-9]{1,3}$|^(village|town|city|commune|municipality|settlement) (in|of) |^(provincia|província|province|provinz|provincie) (en|in) \p{Lu}\p{L}+$|^இந்தோனேசியாவில் /u;
 // Cyrillic letters that look like Latin ones, typed into a Latin name (Tоshkеnt)
-const ALIKE = { а: 'a', е: 'e', о: 'o', р: 'p', с: 'c', х: 'x', у: 'y', і: 'i', А: 'A', В: 'B', Е: 'E', К: 'K', М: 'M', Н: 'H', О: 'O', Р: 'P', С: 'C', Т: 'T', Х: 'X', І: 'I', ї: 'i' };
+const ALIKE = { а: 'a', е: 'e', о: 'o', р: 'p', с: 'c', х: 'x', у: 'y', і: 'i', А: 'A', В: 'B', Е: 'E', К: 'K', М: 'M', Н: 'H', О: 'O', Р: 'P', С: 'C', Т: 'T', Х: 'X', І: 'I', ї: 'i', ј: 'j', ѕ: 's' };
 // and Latin ones in a Cyrillic name (Кepeтapo, Медельín); Chuvash has letters of its own that are often typed so
 const ALIKE_CYRL = { a: 'а', á: 'а', e: 'е', é: 'е', o: 'о', ó: 'о', p: 'р', c: 'с', x: 'х', y: 'у', i: 'і', í: 'и', k: 'к', m: 'м', h: 'һ', A: 'А', B: 'В', E: 'Е', K: 'К', M: 'М', H: 'Н', O: 'О', P: 'Р', C: 'С', T: 'Т', X: 'Х' }, CHUVASH = { ă: 'ӑ', ĕ: 'ӗ', ç: 'ҫ', Ă: 'Ӑ', Ĕ: 'Ӗ', Ç: 'Ҫ' };
 
