@@ -1259,3 +1259,7 @@
 {"id":1639215,"place":"Kudus","lang":"ar","kind":"differ","was":"القدس","verdict":"remove","evidence":"from the title of the regency; by itself it says Jerusalem","date":"2026-12-22","by":"Claude Opus 5.6, round of 2026-12-22"}
 {"id":454910,"place":"Tērvete","lang":"sl","kind":"differ","was":"Tērvetes","verdict":"remove","evidence":"Latvian's genitive, from \"municipality of\"","date":"2026-12-22","by":"Claude Opus 5.6, round of 2026-12-22"}
 {"id":456954,"place":"Ozolnieki","lang":"sl","kind":"differ","was":"Ozolnieku","verdict":"remove","evidence":"Latvian's genitive, from \"municipality of\"","date":"2026-12-22","by":"Claude Opus 5.6, round of 2026-12-22"}
+{"id":790776,"place":"Gamzigrad","lang":"he","kind":"differ","was":"ארמון גלריוס בגמיזגראד","verdict":"remove","evidence":"the palace of Galerius there, not the village","date":"2026-12-23","by":"Claude Opus 5.6, round of 2026-12-23"}
+{"id":3065328,"place":"Staré Město","lang":"en","kind":"differ","was":"Old Town","verdict":"change","name":"Staré Město","evidence":"a translation; English writes Staré Město","date":"2026-12-23","by":"Claude Opus 5.6, round of 2026-12-23"}
+{"id":9188982,"place":"Ōwa","lang":"uk","kind":"differ","was":"Повіт Ора","verdict":"remove","evidence":"another district (Ora)","date":"2026-12-23","by":"Claude Opus 5.6, round of 2026-12-23"}
+{"id":1851169,"place":"Takada","lang":"uk","kind":"differ","was":"Повіт Йоро","verdict":"remove","evidence":"another district (Yoro)","date":"2026-12-23","by":"Claude Opus 5.6, round of 2026-12-23"}

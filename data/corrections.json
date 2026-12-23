@@ -748,6 +748,10 @@
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
     },
+    "790776": {
+      "he": null,
+      "why": "he: the palace of Galerius there, not the village"
+    },
     "792227": {
       "de": "Brvenica",
       "why": "de: The same without \"municipality\"; GeoNames has the right one"
@@ -1455,6 +1459,10 @@
       "zh-Hans": "东京",
       "zh-Hant": "東京",
       "why": "The sources name the metropolis (東京都); the city is 東京."
+    },
+    "1851169": {
+      "uk": null,
+      "why": "uk: another district (Yoro)"
     },
     "1853483": {
       "ur": "اویاما",
@@ -2856,6 +2864,10 @@
     "3064413": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3065328": {
+      "en": "Staré Město",
+      "why": "en: a translation; English writes Staré Město"
     },
     "3072345": {
       "fa": null,
@@ -4818,6 +4830,10 @@
     "9036385": {
       "nl": null,
       "why": "nl: This is the name of Marotta, a different place nearby"
+    },
+    "9188982": {
+      "uk": null,
+      "why": "uk: another district (Ora)"
     },
     "10172104": {
       "zh-Hans": null,

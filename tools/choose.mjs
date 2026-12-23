@@ -51,7 +51,7 @@ const allItsOwn = (s, tag, place) => words(s).every((w) => (CITY_WORD.test(plain
 const plainOf = (s) => s.normalize('NFD').replace(/\p{M}/gu, ''); // Bānsgāon
 const CITY_WORD = /sha?hr|sahar$|[sş]eh[ie]r|\b(city(?! of)|town|gorodok)\b/i;
 // Languages whose sources write "Lhasa city" for Lhasa
-const CITY = { ar: /^مدينة (.+)$/u, ta: /^(.+) நகரம்$/u, si: /^(.+) නගරය$/u, kn: /^(.+) ನಗರ$/u, ur: /^(.+) شہر$/u, mr: /^(.+) शहर$/u, qu: /^(.+) llaqta$/u, nn: /^Byen (.+)$/u, ga: /^Cathair (.+)$/u, cy: /^Dinas (.+)$/u, sw: /^Jiji la (.+)$/u, ha: /^Birnin (?!Kebbi|Kudu|Gwari|Magaji|Konni|Gaour)(.+)$/u, ky: /^(.+) шаары$/u, kk: /^(.+) қаласы$/u, ba: /^(.+) ҡалаһы$/u, tt: /^(.+) шәһәре$/u, uz: /^(.+) (?:shahri|shahar)$/u, az: /^(.+) şəhəri$/u, ug: /^(.+) شەھىرى$/u, mn: /^(.+) хот$/u, tk: /^(.+) şäheri$/u, nan: /^(.+)-(?:chhī|kūn|koān|tìn|khu|hiong)$/iu, hak: /^(.+)-(?:sṳ|yen|khî)$/iu, myv: /^(.+) ош$/u, xal: /^(.+) балһсн$/u, bxr: /^(.+) (?:хото|һуурин)$/u, new: /^(.+) (?:उपमहानगर|नगरपालिका|जिल्ला)$/u, za: /^(.+) (?:Si|Gih|Yen)$/u, tly: /^(.+) rəjon$/u, su: /^Kota (.+)$/u, nds: /^Gemeen (.+)$/u, gsw: /^(.+) [A-Z]{2}$/u, udm: /^(.+) (?:кар|черкогурт)$/u, sat: /^(.+) ᱦᱚᱱᱚᱛ$/u, shn: /^ဝဵင်း(.{3,})$/u, min: /^(?:Koto|Kota) (.+)$/u, bjn: /^(?:Kuta|Kota) (.+)$/u, ace: /^(?:Kuta|Kota) (.+)$/u, ban: /^Kota (.+)$/u, bug: /^(?:Kuta|Kota) (.+)$/u, hil: /^Dakbanwa sang (.+)$/u, ilo: /^Siudad (?:ti|a) (.+)$/u, bcl: /^Syudad (?:nin|kan) (.+)$/u, war: /^Syudad han (.+)$/u, ceb: /^Dakbayan sa (.+)$/u, pam: /^Lakanbalen ning (.+)$/u, lad: /^Sivdad de (.+)$/u, kaa: /^(.+) qalası$/u, zza: /^(.+) \(?bacar\)?$/u }; // not Slovene mesto: Novo mesto is a name
+const CITY = { ar: /^مدينة (.+)$/u, ta: /^(.+) நகரம்$/u, gu: /^(.+) શહેર$/u, sd: /^(.+) (?:شهر|شھر)$/u, ne: /^(.+?)(?:को)?(?: (?:पुरानो|प्राचीन))? सहर$/u, ps: /^(?!د )(.+) ښار$/u, si: /^(.+) නගරය$/u, kn: /^(.+) ನಗರ$/u, ur: /^(.+) شہر$/u, mr: /^(.+) शहर$/u, qu: /^(.+) llaqta$/u, nn: /^Byen (.+)$/u, ga: /^Cathair (.+)$/u, cy: /^Dinas (.+)$/u, sw: /^Jiji la (.+)$/u, ha: /^Birnin (?!Kebbi|Kudu|Gwari|Magaji|Konni|Gaour)(.+)$/u, ky: /^(.+) шаары$/u, kk: /^(.+) қаласы$/u, ba: /^(.+) ҡалаһы$/u, tt: /^(.+) шәһәре$/u, uz: /^(.+) (?:shahri|shahar)$/u, az: /^(.+) şəhəri$/u, ug: /^(.+) شەھىرى$/u, mn: /^(.+) хот$/u, tk: /^(.+) şäheri$/u, nan: /^(.+)-(?:chhī|kūn|koān|tìn|khu|hiong)$/iu, hak: /^(.+)-(?:sṳ|yen|khî)$/iu, myv: /^(.+) ош$/u, xal: /^(.+) балһсн$/u, bxr: /^(.+) (?:хото|һуурин)$/u, new: /^(.+) (?:उपमहानगर|नगरपालिका|जिल्ला)$/u, za: /^(.+) (?:Si|Gih|Yen)$/u, tly: /^(.+) rəjon$/u, su: /^Kota (.+)$/u, nds: /^Gemeen (.+)$/u, gsw: /^(.+) [A-Z]{2}$/u, udm: /^(.+) (?:кар|черкогурт)$/u, sat: /^(.+) ᱦᱚᱱᱚᱛ$/u, shn: /^ဝဵင်း(.{3,})$/u, min: /^(?:Koto|Kota) (.+)$/u, bjn: /^(?:Kuta|Kota) (.+)$/u, ace: /^(?:Kuta|Kota) (.+)$/u, ban: /^Kota (.+)$/u, bug: /^(?:Kuta|Kota) (.+)$/u, hil: /^Dakbanwa sang (.+)$/u, ilo: /^Siudad (?:ti|a) (.+)$/u, bcl: /^Syudad (?:nin|kan) (.+)$/u, war: /^Syudad han (.+)$/u, ceb: /^Dakbayan sa (.+)$/u, pam: /^Lakanbalen ning (.+)$/u, lad: /^Sivdad de (.+)$/u, kaa: /^(.+) qalası$/u, zza: /^(.+) \(?bacar\)?$/u }; // not Slovene mesto: Novo mesto is a name
 
 // Wards, counties and towns named by their kind: right for a region's name, not for a town's
 const KIND = { fr: /^(?:arrondissement|préfecture|sous-comté|kecamatan|district administratif) (?:de |d'|d’|du )(.+)$/iu, uk: /^Район (.+)$/u, ro: /^(?:Districtul|Sectorul) (\p{Lu}.+)$/u, pt: /^(?:[Cc]ondado|[Cc]idade) de (\p{Lu}.+)$/u, es: /^(?:[Cc]ondado|[Cc]iudad) de (\p{Lu}.+)$/u, ar: /^(?:منطقة|مديرية) (.+)$/u, ko: /^(\S{2,}) 지구$/u, ur: /^ضلع (.+)$/u, tr: /^(.+) (?:şehristanı|ili)$/u };
@@ -66,7 +66,7 @@ const AREA_WORDS = {
   ur: /^(?:رورل میونسپلٹی آف|رورل میونسپلیٹی آف|بلدیہ) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:ذیلی|ریجنسی|(?:چارٹر )?ٹاؤن شپ|گاؤں|بلدیہ|میونسپلیٹی|میونسپیلیٹی|تعقلہ|تعلقہ|منڈل|ڈسٹرکٹ|کینٹن|ڈویژن|صوبہ|\S+ (?:اور \S+ )?خود مختار)|ضلع)$/u, pa: /^(ਜ਼ਿਲ੍ਹਾ|ਜਿਲ਼੍ਹਾ|ਗ੍ਰਾਮ ਪੰਚਾਇਤ) (.{2,})$/u, si: /^(.{2,}) (නගර සභාව|මුනිසිපලිටි)$/u, te: /^(.{2,}) (ప్రావిన్స్|నగరం)$/u, ar: /^(ولسوالی|مقاطعة|مجلس|منطقة)[ _]+([^_]+)_*$/u, fa: /^(?:ولسوالی|ناحیهٔ?|ناحیۀ|منطقهٔ?|روستای|تحصیل) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:مونیکیپلیتی|تاونشیپ|کانتی)|[ -]آنهالت)$/u, ps: /^(.{2,}) (ولسوالۍ)$/u, bn: /^(.{2,}) (প্রদেশ|পৌর ইউনিট)$/u,
 };
 // And words that came along from another language, or that say district and county: "Budaka District" in Dutch, "Subdistrik Yutan"
-const LATIN_KIND = /^(?<a>.{2,}) (?:Sub-?[Cc]ounty|Subdistrict|District|County|Department|Governorate|Prefecture|Community|Nahiyesi|Mahallesi|[Kk]ommune?|vald|[Mm]unicipality|[Tt]ownship|Distrikt|Ortschaft|Tehsil|Gramapanchayath|Cumhuriyet|munitsipaliteti|partido|xoy|İlçesi|ilçəsi|körzet|kerület|Hiria|udal|īpašais rajons)$|^(?:Subdistrik|County(?: Otonom(?: \p{L}+)?)?|Kabupat[èé]n|Nāḩiyat|Comitatul|Gundumar|Garin|Yanayin|Kijiji cha|City|Town|Shire|Borough|Municipality|[Cc]ommune|Comune|Municipi[oi]?|municipi|Municipalitatea|Municipalità locale|Consiglio|Gemeente|Op[šs]tina|Općina|Contea(?: autonoma)?(?: [\p{Ll}\p{Lu}]+(?: e [\p{Ll}]+)?)?|Condado(?: Autónomo)?|Distretto (?:rurale|speciale)|Distriktet|[Dd]istri[ck]t(?:ul)?|Mukim|Comuna|Districte|Comtat|Distrito(?: electoral)?|[Dd]istrikto|[Kk]vartalo|[Dd]istretto|[Tt]zitade|Distrett|Ceantar|[Kk]antono|Okrožje|Distrikt|Poddistrikt|Regenca|Dimos|Občina|OBEC|Nagari|Desa|Bezirk|Contae|dystrykt|Jednostka regionalna) (?:(?:de|di|del|of) |d['’]|ta['’] )?(?<b>\p{Lu}.+)$/u;
+const LATIN_KIND = /^(?<a>.{2,}) (?:Sub-?[Cc]ounty|Subdistrict|District|County|Department|Governorate|Prefecture|Community|Nahiyesi|Mahallesi|[Kk]ommune?|vald|[Mm]unicipality|[Tt]ownship|Distrikt|Ortschaft|Tehsil|Gramapanchayath|Cumhuriyet|munitsipaliteti|partido|xoy|İlçesi|ilçəsi|körzet|kerület|közösség|Hiria|udal|īpašais rajons)$|^(?:Subdistrik|County(?: Otonom(?: \p{L}+)?)?|Kabupat[eèé]n|Nāḩiyat|Comitatul|Gundumar|Garin|Yanayin|Kijiji cha|City|Town|Shire|Borough|Municipality|[Cc]ommune|Comune|Municipi[oi]?|municipi|Municipalitatea|Municipalità locale|Consiglio|Gemeente|(?:Op|Ob)[šs]tina|Općina|Contea(?: autonoma)?(?: [\p{Ll}\p{Lu}]+(?: e [\p{Ll}]+)?)?|Condado(?: Autónomo)?|Distretto (?:rurale|speciale)|Distriktet|[Dd]istri[ck]t(?:ul)?|Mukim|Comuna|Districte|Comtat|Distrito(?: electoral)?|[Dd]istrikto|[Kk]vartalo|[Dd]istretto|[Tt]zitade|Distrett|Ceantar|[Kk]antono|Okrožje|Distrikt|Poddistrikt|Regenca|Dimos|Občina|OBEC|Nagari|Desa|Bezirk|Contae|dystrykt|Jednostka regionalna) (?:(?:de|di|del|of) |d['’]|ta['’] )?(?<b>\p{Lu}.+)$/u;
 const ABROAD = { vi: ['VN', /^(?:Quận|Huyện) (?<b>\p{Lu}.+)$/u], th: ['TH', /^(?:เทศบาล|อำเภอ|เขต)(?<b>.{2,})$/u] }; // there, it is how the place is said
 const LATIN_TOWN = /^(?<a>.{2,}) (?:City|Town|town|Village)$/u, PINYIN = /^(?<a>.{2,}?) (?:Chengguanzhen|Zhen|Xiang|zhen|xiang|shi)$/u, ENGLISH = /^(US|CA|GB|IE|AU|NZ|JM|BZ|BS|AG|MU|ZA|GH|NG|PH)$/;
 const OTHER_KIND = {
@@ -109,6 +109,33 @@ function whereTail(s, tag, place) {
     const w = s.split(' '), of = words(land); if (of.includes(last)) { while (w.length > 1 && of.includes(w.at(-1))) w.pop(); return cut(w.join(' ').length); } // Comendador Elías Piña
   }
   return null;
+}
+// Words that only ever say what a place is, so what is left is its name, whether or not it sounds like the one we know it by: a
+// county's seat is told by its county (Түнэл сум, Poskam İlçesi). Not where the place's own name has such a word (Atafu Village)
+const SURELY = {
+  kk: /^(?<a>.{2,}?) (?:сум|кенті|ауылы|ауданы)$|^Вилладж оф (?<b>.{2,})$/u, ky: /^(?<a>.{2,}?) (?:айылы|району|аймагы)$|^Вилладж оф (?<b>.{2,})$/u, tt: /^(?<a>.{2,}?) (?:муниципалитеты|кенте|авылы|районы)$/u,
+  az: /^(?<a>.{2,}?)(?<!sk) (?:rayonu|dehistanı|qəsəbəsi)$/u, tk: /^(?<a>.{2,}?) (?:etraby|welaýaty)$/u, uz: /^(?<a>.{2,}?)(?: qishloq)? (?:okrugi|qishlog['ʻ‘’]i)$/u, mn: /^(?<a>(?!.*гарын).{2,}?) хошуу$/u, zu: /^(?<a>.{2,}?) (?:Constituency|Territory)$/u,
+  rw: /^Umurenge wa (?<b>.{2,})$/u, tg: /^Деҳоти (?<b>.{2,})$/u, sd: /^(?<a>.{2,}?) ضلعو$/u, gu: /^(?<a>.{2,}?) (?:કાઉન્ટી|તહેસીલ)$/u, mr: /^(?<a>(?!.*ऑटोनोमस).{2,}?) काउंटी$/u, ps: /^(?<a>.{2,}?) ولسوالي$/u, myv: /^(?<a>.{2,}?)(?<!нь) веле$/u, ce: /^(?<a>.{2,}?) ДжумхӀурийет$/u,
+  th: /^(?<a>.{2,}?) (?:คันทรี่|ซิตี้|ทาวส์|ทาวน์)$/u, te: /^(?<a>.{2,}?) (?:కంట్రీ|పట్టణం|సిటీ)$/u, ta: /^(?<a>(?!.*ஆடோனோமோஸ்).{2,}?) (?:கவுண்டி|பிரிட்டிஷ் கொலம்பியா)$/u, el: /^(?<a>.{2,}?) Σίτι$/u,
+  ko: /^(?<a>.{2,}?)(?:(?: \S+족)+ (?:향|진|자치현)| 테실| 향| 진| 현|(?: \S+)? 자치현)$/u, sv: /^(?:Srŏk|Desa) (?<b>\p{Lu}.+)$|^(?<a>.{2,}?) Stad$/u, nb: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, nn: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, eu: /^(?<a>.{2,}?) city$/u,
+  hr: /^(?<a>.{2,}?) village\. Utah$/u, fr: /^Xian autonome .*?(?:de |d['’])(?<b>\p{Lu}.+)$|^(?:de |d['’])(?<c>\p{Lu}.+)$/u, tr: /^(?<a>.{2,}?)(?: \S+ Özerk)? İlçesi$/u,
+  uk: /^(?:Повіт|Округ) (?<b>\p{Lu}.+)$|^(?<a>\p{Lu}[^\s-]+)-\S+ський автономний повіт$/u, ru: /^(?<a>\p{Lu}[^\s-]+)-\S+ский автономный уезд$/u,
+};
+const IN_CHINA = /^(?<a>.{2,}?)(?: \p{Lu}\p{L}+(?: and \p{Lu}\p{L}+)?)?(?: Ethnic| Autonomous) ?(?:Town|Township|County)?$|^(?<b>.{2,}?) (?:City|Town|Township|Village|Şehri)$|^Kota (?<c>\p{Lu}.+)$/u; // Jili Town
+// And labels that hold no name: an adjective, a genitive, the battle there, or letters lost on the way ("Bol sie Kajbicy")
+const NO_NAME = {
+  uz: / viloyati$/u, az: /sk rayonu$/u, ce: / кӀошт$/u, uk: / сільська адміністрація$/u, lv: / komūna$/u, sq: /^E \p{Lu}/u, el: /^Δημοτική [Εε]νότητα /u, he: /^קרב (?<b>.{3,})$/u,
+};
+const EAST_SLAVIC = /^(?:RU|UA|BY|KZ|KG|MD)$/;
+function surely(s, tag, place) {
+  if (NUMBERED.test(s) || /\b(?:hamlet|island|okrug)\b|(?:town|city)$/i.test(place.name)) return s;
+  const far = (x) => apart(x, tag, place.name, 'en');
+  if (tag === 'sq' && EAST_SLAVIC.test(place.cc) && /\s-|\s(?!(?:mbi|në|i|e|të) )\p{Ll}/u.test(s)) return null;
+  if (tag === 'ha' && place.cc === 'US') s = s.replace(/ Il$/u, ''); // Gardner, Illinois
+  if (tag === 'ms' && place.cc === 'ID' && /^Kota \p{Lu}/u.test(s) && (!/^Kota/i.test(place.name) || /^Kota Kota/.test(s))) return s.slice(5);
+  const none = NO_NAME[tag]?.exec(s); if (none && !(tag === 'sq' && /^E /.test(place.name)) && !(tag === 'az' && /s['’]?k$/.test(place.name))) return none.groups?.b && far(none.groups.b) < 0.6 ? none.groups.b : null;
+  const m = SURELY[tag]?.exec(s) ?? (place.cc === 'CN' && scriptsFor(tag)[0] === 'Latn' ? IN_CHINA.exec(s) : null), bare = m && (m.groups.a ?? m.groups.b ?? m.groups.c);
+  return !bare || (tag === 'uk' && place.cc === 'JP' && far(bare) > 0.6) ? s : bare;
 }
 const INFLECTS = /^(?:ka|xmf|fi|et|vro|lv|ltg|lt|eu|hy|hyw|os|sr|hr|bs|sh|sl|cs|sk|pl|uk|ru|be|bg|mk|eo)$/, UNBENT = /^(?:ta|te|si|kn|gu|mr|hi|bn|ne|ml|pa|or|ug|uz|az|tr|hu|da|nb|nn|sv|zu)$/; // not where "North" or "land" ends a town's name too
 /** A name without a word for what the place is, where the rest sounds nearer to what it is called; null for a county's name on a town. */
@@ -210,7 +237,7 @@ export function clean(raw, tag, code, place, loose = false) {
     // "city" is kept where it tells a city from its country (Kuwait City, Mexico City), or is part of the name (Carson City)
     if (tag === 'th' && place.cc !== 'TH') s = s.replace(/^เขต(?=.{2})/u, '');
     const m = CITY[tag]?.exec(s) ?? (/^(ciudad|cidade|condado)| town$/i.test(place.name) ? null : KIND[tag]?.exec(s)), own = m && place.landLabels?.[code ?? tag];
-    if (m && !(tag === 'ur' && CITY_WORD.test(plainOf(place.name))) && !/ City$/.test((place.cc === 'CN' ? null : place.labels?.en) ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
+    if (m && !(/^(ur|sd|ps|gu|ne)$/.test(tag) && CITY_WORD.test(plainOf(place.name))) && !/ City$/.test((place.cc === 'CN' ? null : place.labels?.en) ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
   }
   if (!place.area && /^(zh|yue|ja)/.test(tag) && !/^(CN|TW|HK|MO|JP|KR|KP)$/.test(place.cc) && !(s = notTheTown(s, tag, place))) return null;
   if (!place.area && !OWN_WORD.test(place.name)) {
@@ -219,6 +246,8 @@ export function clean(raw, tag, code, place, loose = false) {
     const w = AREA_WORDS[tag]?.exec(s);
     const bare = w && (/^(en|nl|uz|si|te|ps|bn)$/.test(tag) ? w[1] : /^(fa|ur)$/.test(tag) ? w[1] ?? w[2] : w[2]);
     if (bare && !(tag === 'ur' && / گاؤں$/u.test(s) && /ga+(on|m|w)|gao$/i.test(plainOf(place.name))) && apart(bare, tag, place.name, 'en') < 0.6) s = bare; // but Muar is Bandar Maharani, and Chalisgaon ends in the word for a village
+    s = surely(s, tag, place);
+    if (!s) return null;
     s = unkind(s, tag, place);
     if (!s) return null;
     if (tag === 'th') s = s.replace(/^(?:แขวง|จังหวัด)(?=.{3})/u, '');
