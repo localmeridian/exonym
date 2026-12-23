@@ -4970,7 +4970,178 @@
     "13608002": "Q662694",
     "13608003": "Q788812",
     "13631407": "Q2618523",
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's.",
+    "11749713": "Q214051",
+    "11790353": "Q179645",
+    "11790369": "Q232641",
+    "1851454": "Q235135",
+    "11790374": "Q233903",
+    "11790342": "Q231645",
+    "11808021": "Q193638",
+    "8572994": "Q236680",
+    "10968247": "Q232624",
+    "1861321": "Q232635",
+    "10987897": "Q213464",
+    "11071717": "Q214056",
+    "1851510": "Q232631",
+    "1855502": "Q232655",
+    "7475133": "Q212713"
+  },
+  "add": {
+    "about": "Towns GeoNames has only as a quarter of another or as an area. Tokyo's 23 wards are municipalities of their own; eight were here, and these fifteen were not. At their ward offices, by Wikidata; people for three from there too, 2021.",
+    "11749713": {
+      "name": "Chiyoda",
+      "at": [
+        35.693945,
+        139.753611
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11790353": {
+      "name": "Shinjuku",
+      "at": [
+        35.693889,
+        139.703417
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11790369": {
+      "name": "Taito",
+      "at": [
+        35.7125,
+        139.78
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "1851454": {
+      "name": "Sumida",
+      "at": [
+        35.710694,
+        139.8015
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11790374": {
+      "name": "Meguro",
+      "at": [
+        35.6415,
+        139.698278
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11790342": {
+      "name": "Setagaya",
+      "at": [
+        35.646556,
+        139.653222
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11808021": {
+      "name": "Shibuya",
+      "at": [
+        35.663667,
+        139.697722
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "8572994": {
+      "name": "Toshima",
+      "at": [
+        35.726111,
+        139.716667
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "10968247": {
+      "name": "Arakawa",
+      "at": [
+        35.736111,
+        139.783389
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "1861321": {
+      "name": "Itabashi",
+      "at": [
+        35.751194,
+        139.709278
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "10987897": {
+      "name": "Adachi",
+      "at": [
+        35.775,
+        139.804444
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "11071717": {
+      "name": "Edogawa",
+      "at": [
+        35.706639,
+        139.868278
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo"
+    },
+    "1851510": {
+      "name": "Suginami",
+      "at": [
+        35.6995,
+        139.636417
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo",
+      "pop": 583609
+    },
+    "1855502": {
+      "name": "Nerima",
+      "at": [
+        35.735528,
+        139.651694
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo",
+      "pop": 742463
+    },
+    "7475133": {
+      "name": "Bunkyō",
+      "at": [
+        35.708,
+        139.75225
+      ],
+      "cc": "JP",
+      "a1": "40",
+      "tz": "Asia/Tokyo",
+      "pop": 235981
+    }
   },
   "drop": {
     "101313": "Turaif (101312) a second time, spelt another way.",

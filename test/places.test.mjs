@@ -66,3 +66,9 @@ test("Taiwan's towns have no region, and a former city gives way to the one it i
   assert.equal((await x.byId(12908892)).region, ''); assert.equal((await x.byId(1668341)).full, 'Taipei, Taiwan');
   assert.deepEqual((await x.at(35.112, 136.207, { lang: 'ja' })).place.id, 11611947); assert.equal(await x.byId(10346478), null); assert.ok((await x.byId(1859100)).pop > 100000);
 });
+test("Tokyo's 23 wards, all of them", async () => {
+  const wards = '千代田 中央 港 新宿 文京 台東 墨田 江東 品川 目黒 大田 世田谷 渋谷 中野 杉並 豊島 北 荒川 板橋 練馬 足立 葛飾 江戸川'.split(' '); assert.equal(wards.length, 23);
+  for (const w of wards) { const hits = await x.search(w + '区', { lang: 'ja', limit: 20 }); assert.ok(hits.some((p) => p.label === `東京・${w}区`), `${w}区: ${hits.map((p) => p.label)}`); }
+  assert.equal((await x.search('新宿', { lang: 'ja' }))[0].id, 11790353); assert.equal((await x.search('世田谷', { lang: 'ja' }))[0].id, 11790342); assert.equal((await x.search('Tokyo'))[0].id, 1850147);
+  assert.equal((await x.at(35.6895, 139.6917)).place.id, 1850147);
+});
