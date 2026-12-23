@@ -390,12 +390,17 @@
     },
     "454910": {
       "fa": "تروته",
-      "why": "fa: Recorded in Wikidata or as a title there; the name in use was another place's"
+      "sl": null,
+      "why": "fa: Recorded in Wikidata or as a title there; the name in use was another place's · sl: Latvian's genitive, from \"municipality of\""
     },
     "456185": {
       "th": null,
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded · th: does not say the name; for Riebiņi it is Rimini"
+    },
+    "456954": {
+      "sl": null,
+      "why": "sl: Latvian's genitive, from \"municipality of\""
     },
     "460285": {
       "ru": "Драбеши",
@@ -1159,6 +1164,10 @@
     "1638562": {
       "ur": "لامونگان",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was another place's"
+    },
+    "1639215": {
+      "ar": null,
+      "why": "ar: from the title of the regency; by itself it says Jerusalem"
     },
     "1643776": {
       "fa": "گرسیک",

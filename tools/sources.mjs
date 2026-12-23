@@ -240,11 +240,16 @@ export async function load(languages, corrections, log = () => {}) {
     if (process.env.SHARING) writeFileSync(process.env.SHARING, JSON.stringify({ again: [...again], lost: [...lost], copied: [...copied] }));
     log(`${suburbs.size} suburbs had their city's population; ${twice.size} towns were here twice: ${[...twice].map(([id, o]) => `${id}=${o}`).join(' ')}`);
   }
+  // the words that regions end with in each language (Province, provints, პროვინცია)
+  const ends = {}, regionKinds = {};
+  for (const g of regions.values()) for (const l in g.labels ?? {}) { const w = g.labels[l].split(' '); if (w.length > 1) (ends[l] ??= new Map()).set(w.at(-1), (ends[l].get(w.at(-1)) ?? 0) + 1); }
+  for (const l in ends) regionKinds[l] = new Set([...ends[l]].filter(([w, n]) => n >= 12 && !/\p{Nd}/u.test(w)).map(([w]) => w));
+  if (process.env.KINDS) writeFileSync(process.env.KINDS, Object.entries(regionKinds).map(([l, k]) => `${l}: ${[...k].join(' | ')}`).join('\n'));
   // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?
   for (const p of places.values()) {
     const L = p.labels;
     p.cityWord = p.cc === 'KR' || /市$/.test(L?.ja ?? '') || /市$/.test(L?.zh ?? '');
-    p.landLabels = countries.get(p.cc)?.labels;
+    p.landLabels = countries.get(p.cc)?.labels; p.regionLabels = regions.get(`${p.cc}.${p.a1}`)?.labels; p.regionKinds = regionKinds; p.langs = countries.get(p.cc)?.langs.map((l) => l.split('-')[0]);
   }
   log(`${linked} linked to Wikidata; ${repaired} through GeoNames' own link or by name and nearness; ${refused} links refused, ${astray} astray`);
   return { countries, regions, places };

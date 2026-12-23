@@ -130,6 +130,21 @@ test("A word for the kind of place, in another language or another's, is not par
   ]) assert.equal(say(tag, label, name, cc), want, `${tag} ${label}`);
 });
 
+test('A label for the district, or one that ends by saying where, gives the name if it holds it', () => {
+  const at = (tag, label, name, cc, more = {}) => choose({ name, cc, links: 9, labels: { [tag]: label }, ...more }, { tag, from: [tag], gn: [tag] })?.name ?? null, kinds = (tag, ...w) => ({ regionKinds: { [tag]: new Set(w) } });
+  assert.equal(at('tr', 'Yengisar İlçesi', 'Yengisar', 'CN'), 'Yengisar'); assert.equal(at('mn', 'Хэнам-гүнь', 'Haenam', 'KR'), 'Хэнам'); assert.equal(at('uk', 'Спарта Тауншип', 'Sparta', 'US'), 'Спарта');
+  assert.equal(at('en', 'Yamansu Kyrgyz Ethnic', 'Yamansu', 'CN'), 'Yamansu'); assert.equal(at('en', 'Lungmar township', 'Lungmar', 'CN'), 'Lungmar');
+  assert.equal(at('ka', 'სლივნიცის თემი', 'Slivnitsa', 'BG'), null); assert.equal(at('fi', 'Wisen piirikunta', 'Wise', 'US'), null); assert.equal(at('sv', 'Komuna e Cakranit', 'Cakran', 'AL'), null); assert.equal(at('lv', 'Ntoroko distrikts', 'Ntoroko', 'UG'), 'Ntoroko');
+  assert.equal(at('nn', 'Warkworth på New Zealand', 'Warkworth', 'NZ'), 'Warkworth'); assert.equal(at('en', 'Gefyroudi Serron', 'Gefyroúdi', 'GR'), 'Gefyroudi'); assert.equal(at('hi', 'अदाची -कू', 'Adachi', 'JP'), 'अदाची');
+  assert.equal(at('ar', 'هيدا غيفو', 'Hida', 'JP', { regionLabels: { ar: 'غيفو' } }), 'هيدا'); assert.equal(at('ar', 'سونغ نيجيريا', 'Song', 'NG', { landLabels: { ar: 'نيجيريا' } }), 'سونغ');
+  assert.equal(at('es', 'Santiago de Chile', 'Santiago', 'CL', { landLabels: { es: 'Chile' } }), 'Santiago de Chile'); assert.equal(at('de', 'Washington D.C.', 'Washington', 'US', { regionLabels: { de: 'Washington D.C.' } }), 'Washington D.C.');
+  assert.equal(at('si', 'මාලි ප්රාන්තය', 'Mali', 'GN', kinds('si', 'ප්රාන්තය')), 'මාලි'); assert.equal(at('et', 'Tokati provints', 'Tokat', 'TR', kinds('et', 'provints')), null); assert.equal(at('et', 'Tokat provints', 'Tokat', 'TR', kinds('et', 'provints')), 'Tokat');
+  assert.equal(at('ka', 'პარიზის XIII რაიონი', 'Paris 13 Gobelins', 'FR'), 'პარიზის XIII რაიონი'); assert.equal(at('et', "Scarborough' ringkond", 'Scarborough', 'GB', kinds('et', 'ringkond')), 'Scarborough');
+  assert.equal(at('si', 'කොමෙන්දොදෝර් එලයස් පිනා', 'Comendador', 'DO', { regionLabels: { si: 'එලයස් පිනා' } }), 'කොමෙන්දොදෝර්');
+  assert.equal(at('jv', 'Bajanegara', 'Bojonegoro', 'ID', { titles: { jv: 'Kabupatèn Bojanegara' } }), 'Bajanegara'); assert.equal(at('tr', 'Canar Province', 'Cañar', 'EC', { titles: { tr: 'Cañar' }, ...kinds('tr', 'Province') }), 'Cañar');
+  assert.equal(at('pl', 'Chartum Północny', 'Khartoum North', 'SD', kinds('pl', 'Północny')), 'Chartum Północny'); assert.equal(at('id', 'Mantingan Tengah', 'Mantingantengah', 'ID', { regionLabels: { id: 'Jawa Tengah' } }), 'Mantingan Tengah');
+});
+
 test('Greek letters that only look right are put right, and what is cut short is no name', () => {
   assert.equal(say('ru', 'Карοти', 'Karotí', 'GR'), 'Кароти'); assert.equal(say('ru', 'Нэοс Скοпοс', 'Néos Skopós', 'GR'), null);
   assert.equal(say('en', 'Monastιraki', 'Monastiráki', 'GR'), 'Monastiraki'); assert.equal(say('ak', 'Kalgεri', 'Calgary', 'CA'), 'Kalgεri');

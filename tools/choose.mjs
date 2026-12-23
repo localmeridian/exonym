@@ -66,14 +66,16 @@ const AREA_WORDS = {
   ur: /^(?:رورل میونسپلٹی آف|رورل میونسپلیٹی آف|بلدیہ) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:ذیلی|ریجنسی|(?:چارٹر )?ٹاؤن شپ|گاؤں|بلدیہ|میونسپلیٹی|میونسپیلیٹی|تعقلہ|تعلقہ|منڈل|ڈسٹرکٹ|کینٹن|ڈویژن|صوبہ|\S+ (?:اور \S+ )?خود مختار)|ضلع)$/u, pa: /^(ਜ਼ਿਲ੍ਹਾ|ਜਿਲ਼੍ਹਾ|ਗ੍ਰਾਮ ਪੰਚਾਇਤ) (.{2,})$/u, si: /^(.{2,}) (නගර සභාව|මුනිසිපලිටි)$/u, te: /^(.{2,}) (ప్రావిన్స్|నగరం)$/u, ar: /^(ولسوالی|مقاطعة|مجلس|منطقة)[ _]+([^_]+)_*$/u, fa: /^(?:ولسوالی|ناحیهٔ?|ناحیۀ|منطقهٔ?|روستای|تحصیل) (?!.*\p{Nd})(.{2,})$|^(.{2,}?)(?: (?:مونیکیپلیتی|تاونشیپ|کانتی)|[ -]آنهالت)$/u, ps: /^(.{2,}) (ولسوالۍ)$/u, bn: /^(.{2,}) (প্রদেশ|পৌর ইউনিট)$/u,
 };
 // And words that came along from another language, or that say district and county: "Budaka District" in Dutch, "Subdistrik Yutan"
-const LATIN_KIND = /^(?<a>.{2,}) (?:Sub-?[Cc]ounty|Subdistrict|District|County|Department|Governorate|Prefecture|Community|Nahiyesi|Mahallesi|[Kk]ommune?|vald|[Mm]unicipality|īpašais rajons)$|^(?:Subdistrik|City|Town|Shire|Borough|Municipality|[Cc]ommune|Comune|Municipi[oi]?|municipi|Municipalitatea|Municipalità locale|Consiglio|Gemeente|Op[šs]tina|Općina|Contea(?: autonoma)?(?: [\p{Ll}\p{Lu}]+(?: e [\p{Ll}]+)?)?|Condado(?: Autónomo)?|Distretto (?:rurale|speciale)|Distriktet|[Dd]istri[ck]t(?:ul)?|Mukim|Comuna|Districte|Comtat|Distrito(?: electoral)?|[Dd]istrikto|[Kk]vartalo|[Dd]istretto|[Tt]zitade|Distrett|Ceantar|[Kk]antono|Okrožje|Distrikt|Poddistrikt|Regenca|Dimos|Občina|OBEC|Nagari|Desa|Bezirk|Contae|dystrykt|Jednostka regionalna) (?:(?:de|di|del|of) |d['’]|ta['’] )?(?<b>\p{Lu}.+)$/u;
+const LATIN_KIND = /^(?<a>.{2,}) (?:Sub-?[Cc]ounty|Subdistrict|District|County|Department|Governorate|Prefecture|Community|Nahiyesi|Mahallesi|[Kk]ommune?|vald|[Mm]unicipality|[Tt]ownship|Distrikt|Ortschaft|Tehsil|Gramapanchayath|Cumhuriyet|munitsipaliteti|partido|xoy|İlçesi|ilçəsi|körzet|kerület|Hiria|udal|īpašais rajons)$|^(?:Subdistrik|County(?: Otonom(?: \p{L}+)?)?|Kabupatèn|Nāḩiyat|Comitatul|Gundumar|Garin|Yanayin|Kijiji cha|City|Town|Shire|Borough|Municipality|[Cc]ommune|Comune|Municipi[oi]?|municipi|Municipalitatea|Municipalità locale|Consiglio|Gemeente|Op[šs]tina|Općina|Contea(?: autonoma)?(?: [\p{Ll}\p{Lu}]+(?: e [\p{Ll}]+)?)?|Condado(?: Autónomo)?|Distretto (?:rurale|speciale)|Distriktet|[Dd]istri[ck]t(?:ul)?|Mukim|Comuna|Districte|Comtat|Distrito(?: electoral)?|[Dd]istrikto|[Kk]vartalo|[Dd]istretto|[Tt]zitade|Distrett|Ceantar|[Kk]antono|Okrožje|Distrikt|Poddistrikt|Regenca|Dimos|Občina|OBEC|Nagari|Desa|Bezirk|Contae|dystrykt|Jednostka regionalna) (?:(?:de|di|del|of) |d['’]|ta['’] )?(?<b>\p{Lu}.+)$/u;
 const ABROAD = { vi: ['VN', /^(?:Quận|Huyện) (?<b>\p{Lu}.+)$/u], th: ['TH', /^(?:เทศบาล|อำเภอ|เขต)(?<b>.{2,})$/u] }; // there, it is how the place is said
 const LATIN_TOWN = /^(?<a>.{2,}) (?:City|Town|town|Village)$/u, PINYIN = /^(?<a>.{2,}?) (?:Chengguanzhen|Zhen|Xiang|zhen|xiang|shi)$/u, ENGLISH = /^(US|CA|GB|IE|AU|NZ|JM|BZ|BS|AG|MU|ZA|GH|NG|PH)$/;
 const OTHER_KIND = {
-  he: /^(?:מחוז|נפת|מועצת|עיריית|בלדיית) (?<b>.{2,})$/u, hi: /^(?<a>.{2,}?) (?:तहसील|ज़िला|जिला|सिटी|टाउन|टाउनशिप|नगर पालिका)$/u, bn: /^(?<a>.{2,}?) (?:কাউন্টি|শহর|টাউন|নগরী)$/u, si: /^(?<a>.{2,}?) (?:දිස්ත්‍?රික්කය|සිටි)$/u,
-  mr: /^(?<a>.{2,}?) (?:तहसील|जिल्हा)$/u, ml: /^(?<a>.{2,}?) (?:ജില്ല|മുനിസിപ്പാലിറ്റി)$/u, te: /^(?<a>.{2,}?) (?:ఉపజిల్లా|జిల్లా)$/u, ta: /^(?<a>.{2,}?) (?:வட்டம்|மாவட்டம்)$/u,
+  he: /^(?:מחוז|נפת|מועצת|עיריית|בלדיית) (?<b>.{2,})$/u, hi: /^(?<a>.{2,}?) (?:तहसील|उपज़िला|ज़िला|जिला|सिटी|टाउन|टाउनशिप|नगर पालिका)$/u, bn: /^(?<a>.{2,}?) (?:কাউন্টি|শহর|টাউন|নগরী)$/u, si: /^(?<a>.{2,}?) (?:දිස්ත්‍?රික්කය|සිටි|ප්‍?රාන්තය|පළාත|ටවුම)$/u,
+  gu: /^(?<a>.{2,}?) કાઉન્ટી$/u, kn: /^(?<a>.{2,}?) (?:ಕೌಂಟಿ|ಟೌನ್)$/u, or: /^(?<a>.{2,}?) ଜିଲ୍ଲା$/u, sd: /^(?<a>.{2,}?) تعلقو$/u, mn: /^(?<a>.{2,}?)-гүнь$/u, el: /^(?<a>.{2,}?)-γκουν$|^(?:Επαρχία|Κομητεία|Περιοχή) (?<b>.{2,})$/u, ug: /^(?<a>.{2,}?) شەھىر$/u,
+  uk: /^(?<a>.{2,}?) Тауншип$/u, kk: /^(?<a>.{2,}?) Вилладж$/u, ky: /^(?<a>.{2,}?) Вилладж$/u, ar: /^(?:وصاية|مقاطعة) (?<b>.{2,})$/u, en: /^(?<a>.{2,}?)(?: \p{Lu}\p{L}+(?: and \p{Lu}\p{L}+)?)? (?:Ethnic|Nationality|Autonomous)$|^(?<b>.{2,}?) (?:township|Tehsil|Cumhuriyet)$/u,
+  mr: /^(?<a>.{2,}?) (?:तहसील|जिल्हा)$/u, ml: /^(?<a>.{2,}?) (?:ജില്ല|ഗ്രാമപഞ്ചായത്ത്|മുനിസിപ്പാലിറ്റി)$/u, te: /^(?<a>.{2,}?) (?:ఉపజిల్లా|జిల్లా)$/u, ta: /^(?<a>.{2,}?) (?:நகரியம்|மண்டலம்|வட்டம்|மாவட்டம்)$/u,
   ur: /^(?<a>.{2,}?) کونسل$/u, pnb: /^ضلع (?<b>.{2,})$/u, ru: /^(?:район|округ) (?<b>\p{Lu}.+)$/u, ja: /^(?<a>.{3,}?)・?(?:カウンシル|コムーネ)$/u,
-  tt: /^(?<a>.{2,}?)(?: борынгы)? (?:районы|каласы|авылы|бистәсе|муниципалитеты)$/u, ko: /^(?<a>.{2,}?) (?:타운|디스트릭트?)$/u,
+  tt: /^(?<a>.{2,}?)(?: борынгы)? (?:Җумһуриет|районы|каласы|авылы|бистәсе|муниципалитеты)$/u, ko: /^(?<a>.{2,}?) (?:타운|디스트릭트?|(?:\S+족 )+자치현)$/u,
 };
 const COUNTY = /District|County|Distri[ck]t|Comtat|Contae|Okrožje|Subdistrik|Sottodistretto|^(מחוז|נפת)|কাউন্টি|දිස්ත්/u;
 // In Chinese and Japanese: 堪萨斯州 (Kansas) for Burlingame, 罗德岛州纳拉甘西特, コシュタ駅 (its station), 泰勒凯比尔之战 (its battle)
@@ -89,18 +91,43 @@ function notTheTown(s, tag, place) {
 }
 // A common noun, and then the name: станиця Казанська, kvartalo Minato. "Имени Оразова" is a name
 const COMMON = /^(?!имени |imeni |villa |urbs |δ|ε|î)(?:\p{Ll}{4,}|с\.)(?: (?:\p{Ll}{5,}|de|of|di|ka))? (?<b>\p{Lu}.+)$/u;
+// "Lerik's district", "the community of Tervel": the name is in the genitive, and nobody has recorded it by itself. At home it is another matter
+const OF_THE = { ka: ['GE', /ს (?:თემი|ნაჰია|რაიონი|ოლქი)$/u], fi: ['FI', /n (?:piiri|piirikunta|kunta|maakunta|lääni)$/u], lv: ['LV', / (?:rajons|apgabals|distrikts)$/u], lt: ['LT', / (?:sritis|apskritis|rajonas)$/u], sv: ['', /^Komuna e /u], se: ['', / gielda$/u], is: ['IS', /sveitarfélag$/u] };
+// What stands before a tail that only says where: Warkworth på New Zealand, هيدا غيفو (Hida, Gifu), Gefyroudi Serron
+const GREEK_OF = /^(.{2,}) (?:Serron|Ioanninon|Xanthis|Kavalas|Dramas|Pellis|Imathias|Trikalon|Kozanis|Florinas|Evrou|Rodopis|Chalkidikis|Prevezas|Kefalonias|Achaias|Korinthias|Argolidas|Arkadias|Lakonias|Messinias|Attikis|Voiotias|Fthiotidas)$/u;
+const NUMBERED = /\p{Nd}|(?<!\p{L})[IVXL]+(?!\p{L})/u; // a Paris arrondissement keeps its number, and the word
+function whereTail(s, tag, place) {
+  if (/^(?:nn|nb|da|sv)$/.test(tag)) { const m = /^(.{2,}) (?:på|i) \p{Lu}.*$/u.exec(s); if (m) return m[1]; }
+  if (place.cc === 'GR' && GREEK_OF.test(s)) return GREEK_OF.exec(s)[1];
+  if (place.cc === 'JP' && / -\S{1,4}$/u.test(s)) return s.replace(/ -\S+$/u, ''); // अदाची -कू, Adachi and the word for a ward
+  const at = s.lastIndexOf(' '), last = s.slice(at + 1), region = place.regionLabels?.[tag], cut = (n) => s.slice(0, n).replace(/[\s–.-]+$/u, ''); if (at < 2) return null;
+  // "El Tarf Province": the last word is one that regions end with in this language. Where the name before it is in the genitive there is none to take
+  if (place.regionKinds?.[tag]?.has(last) && (INFLECTS.test(tag) ? !/^\p{Lu}/u.test(last) : UNBENT.test(tag))) return INFLECTS.test(tag) || place.cc === 'LV' ? (fold(cut(at)) === fold(place.name) ? cut(at).replace(/['’]$/u, '') : '') : cut(at);
+  if (/^(?:MG|KI)$/.test(place.cc)) return null; // Betioky Atsimo and Tarawa Sud are whole names
+  for (const land of [place.landLabels?.[tag], region]) if (land && !land.includes(cut(at)) && last.length > 2) { // but Washington D.C. is in Washington D.C.
+    if (s.endsWith(' ' + land)) return cut(-land.length - 1);
+    const w = s.split(' '), of = words(land); if (of.includes(last)) { while (w.length > 1 && of.includes(w.at(-1))) w.pop(); return cut(w.join(' ').length); } // Comendador Elías Piña
+  }
+  return null;
+}
+const INFLECTS = /^(?:ka|xmf|fi|et|vro|lv|ltg|lt|eu|hy|hyw|os|sr|hr|bs|sh|sl|cs|sk|pl|uk|ru|be|bg|mk|eo)$/, UNBENT = /^(?:ta|te|si|kn|gu|mr|hi|bn|ne|ml|pa|or|ug|uz|az|tr|hu|da|nb|nn|sv|zu)$/; // not where "North" or "land" ends a town's name too
 /** A name without a word for what the place is, where the rest sounds nearer to what it is called; null for a county's name on a town. */
 function unkind(s, tag, place) {
   const latin = tag !== 'en' && scriptsFor(tag)[0] === 'Latn', en = place.labels?.en ?? '';
   const abroad = ABROAD[tag] && ABROAD[tag][0] !== place.cc ? ABROAD[tag][1].exec(s) : null;
   const m = abroad ?? (latin ? LATIN_KIND.exec(s) ?? (place.cc === 'CN' ? PINYIN.exec(s) : null) ?? (ENGLISH.test(place.cc) || / (City|Town|Village)$/.test(en) && place.cc !== 'CN' ? null : LATIN_TOWN.exec(s)) : OTHER_KIND[tag]?.exec(s));
   if (!m) {
+    if (OF_THE[tag] && OF_THE[tag][0] !== place.cc && !NUMBERED.test(s) && OF_THE[tag][1].test(s)) { const b = s.replace(/^Komuna e | \S+$/u, ''); return fold(b) === fold(place.name) ? b : null; }
+    const tail = whereTail(s, tag, place);
+    if (tail === '' && !NUMBERED.test(s) && !(place.langs ?? []).includes(tag)) return null;
+    if (tail && !/\s\S{1,3}$/u.test(tail) && words(place.name).length <= words(tail).length && !(tag === 'ar' && place.cc === 'SA') && apart(tail, tag, place.name, 'en') < 0.35 && apart(tail, tag, place.name, 'en') <= apart(s, tag, place.name, 'en')) return tail;
     const low = tag === 'ku' ? null : COMMON.exec(s), b = low?.groups.b; // Kurdish: parêzgeha Matanzasê, Matanzas with an ending
     if (!b) return tag === 'el' && /^(δήμος|δημοτική ενότητα|κοινότητα|επαρχίας) /u.test(s) ? null : s; // the rest is in the genitive
     return apart(b, tag, place.name, 'en') < 0.35 && apart(b, tag, place.name, 'en') <= apart(s, tag, place.name, 'en') ? b : s;
   }
   if ((!latin && !COUNTY.test(s) && place.cc !== 'CN' && / (City|Town|Village)$/.test(en))) return s;
   let bare = m.groups.a ?? m.groups.b; if (/ [Kk]ommun$/.test(s) && bare === place.name + 's') bare = place.name; // Danderyds kommun
+  if (tag === 'uz') bare = bare.replace(/ qishloq$/u, '');
   const far = (x) => apart(x, tag, place.name, 'en');
   if (far(bare) < 0.5 && far(bare) <= far(s)) return bare === bare.toUpperCase() && latin ? place.name : bare;
   return COUNTY.test(s) && far(bare) >= 0.6 && !(en && !COUNTY.test(en) && apart(bare, tag, en, 'en') < 0.5) ? null : s;
@@ -246,9 +273,12 @@ export function choose(place, lang) {
   let wd = null, wdRaw = null;
   if (labels) for (const c of from) { const r = labels[c]; if (r && (wd = lent(clean(r, tag, c, place), tag, place, c))) { wdRaw = r; break; } }
   // the title of its article; not where that says more than the label does ("municipality of", "and suburbs")
-  let title = null;
-  if (place.titles && !place.code) for (const c of from) { const r = place.titles[c]; if (r && (title = lent(clean(r, tag, c, place), tag, place, c))) break; }
+  let title = null, titleRaw = null;
+  if (place.titles && !place.code) for (const c of from) { const r = place.titles[c]; if (r && (title = lent(clean(r, tag, c, place), tag, place, c))) { titleRaw = r; break; } }
   const called = title; // even where the label is preferred, the title finds the place
+  // one that had a word for the district taken off it (Kabupatèn Sidaarja, Canar Province) gives way to one that is the name as it stands
+  const worn = (raw) => { const plain = raw?.replace(/\s*[(,،].*$/u, ''); return !!plain && !place.area && unkind(plain, tag, place) !== plain; }, wdWorn = worn(wdRaw), titleWorn = worn(titleRaw);
+  if (tag === 'jv' && title && wd && titleWorn && !wdWorn) title = null; // only there: elsewhere the label may have a word of the kind we do not know
   // but in Persian and Urdu "Boyne City" where the label is only "Boyne", if every word of it is the place's own
   const fuller = title && wd && /^(fa|ur)$/.test(tag) && words(title).length <= words(place.name).length && title.replace(/[\s-]/g, '') !== wd.replace(/[\s-]/g, '') && allItsOwn(title, tag, place);
   if (title && wd && title.split(/[\s-]+/).length > wd.split(/[\s-]+/).length && !fuller && !(/ (City|Town|Village)$/.test(place.name) && fold(title) === fold(place.name))) title = null;
@@ -276,7 +306,7 @@ export function choose(place, lang) {
   if (fixed === null) return null; // looked into, and no name was found
   if (fixed) [name, src] = [fixed, 'exonym'];
   else if (tag === 'en' && place.code) [name, src] = [place.name, 'geonames']; // regions: Crimea and Tibet, not their official titles
-  else if (title) [name, src] = wd && fold(wd) === fold(title) ? [title.includes('\u200c') || tag === 'ja' ? title : wd, 'wikidata'] /* サンディエゴ, not サン・ディエゴ: how to divide a name is settled in the encyclopedia */ : [title, 'title'];
+  else if (title) [name, src] = wd && fold(wd) === fold(title) ? [title.includes('\u200c') || tag === 'ja' || (wdWorn && !titleWorn) ? title : wd, 'wikidata'] /* サンディエゴ, not サン・ディエゴ: how to divide a name is settled in the encyclopedia */ : [title, 'title'];
   else if (wd && (place.links >= 10 || same || !preferred)) [name, src] = [wd, 'wikidata'];
   else if (preferred) [name, src] = [preferred, 'geonames'];
   else { const a = alts.find((x) => !x[2]) ?? alts[0]; if (a) [name, src] = [a[0], 'geonames']; }

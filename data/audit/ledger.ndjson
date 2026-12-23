@@ -1256,3 +1256,6 @@
 {"id":148842,"place":"Wete","lang":"am","kind":"wordy","was":"ወ!ተ","verdict":"remove","evidence":"has an exclamation mark in it","date":"2026-12-22","by":"Claude Opus 5.6, round of 2026-12-22"}
 {"id":456185,"place":"Riebiņi","lang":"th","kind":"differ","was":"ริมินี","verdict":"remove","evidence":"does not say the name; for Riebiņi it is Rimini","date":"2026-12-22","by":"Claude Opus 5.6, round of 2026-12-22"}
 {"id":461602,"place":"Aizpute","lang":"th","kind":"differ","was":"ไอย์ซปุน","verdict":"remove","evidence":"does not say the name; for Riebiņi it is Rimini","date":"2026-12-22","by":"Claude Opus 5.6, round of 2026-12-22"}
+{"id":1639215,"place":"Kudus","lang":"ar","kind":"differ","was":"القدس","verdict":"remove","evidence":"from the title of the regency; by itself it says Jerusalem","date":"2026-12-22","by":"Claude Opus 5.6, round of 2026-12-22"}
+{"id":454910,"place":"Tērvete","lang":"sl","kind":"differ","was":"Tērvetes","verdict":"remove","evidence":"Latvian's genitive, from \"municipality of\"","date":"2026-12-22","by":"Claude Opus 5.6, round of 2026-12-22"}
+{"id":456954,"place":"Ozolnieki","lang":"sl","kind":"differ","was":"Ozolnieku","verdict":"remove","evidence":"Latvian's genitive, from \"municipality of\"","date":"2026-12-22","by":"Claude Opus 5.6, round of 2026-12-22"}
