@@ -37,8 +37,8 @@ const ALSO = {
 const FIX = { no: 'nb', zh: 'zh-Hans', cmn: 'zh-Hans', 'zh-tw': 'zh-Hant', 'zh-hk': 'zh-Hant', 'zh-cn': 'zh-Hans', 'fa-af': 'fa', prs: 'fa', fil: 'tl', 'ca-valencia': 'ca', 'de-ch': 'de', ber: 'kab' };
 export const tidy = (l) => FIX[l.toLowerCase()] ?? (l.startsWith('zh-') ? l : l.split('-')[0]);
 
-// Cities where most people speak another language than the province around them, by the census: Karachi, and Xinjiang's northern and railway cities
-const CITY = { 1174872: 'ur', ...Object.fromEntries([1529102, 1529195, 1529401, 1529085, 1529569, 1529376, 1529484, 8521718].map((id) => [id, 'zh-Hans'])) };
+// Cities where most people speak another language than the province around them, by the census: Karachi, St. Antoni in Fribourg, and Xinjiang's northern and railway cities
+const CITY = { 1174872: 'ur', 2658826: 'de', ...Object.fromEntries([1529102, 1529195, 1529401, 1529085, 1529569, 1529376, 1529484, 8521718].map((id) => [id, 'zh-Hans'])) };
 
 /** The languages of a place, its main one first. `official` is what Wikidata lists for its region. */
 export function languagesOf(p, a1, countryLangs, official = []) {

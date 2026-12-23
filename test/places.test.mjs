@@ -76,3 +76,21 @@ test("Tokyo's 23 wards, all of them", async () => {
 test('a town is not the ancient city under it, nor the place beside it', async () => {
   for (const [id, lang, name] of [[2479215, 'ar', 'سوق أهراس'], [2479215, 'fr', 'Souk Ahras'], [745026, 'tr', 'İznik'], [3190103, 'sr', 'Сремска Митровица'], [321426, 'tr', 'Bergama'], [5373492, 'en', 'Jurupa Valley']]) assert.equal((await x.byId(id, { lang })).name, name, `${id} ${lang}`);
 });
+test('a town is joined to the entry everybody writes about, not to an empty one beside it', async () => {
+  for (const [id, lang, name] of [[3175627, 'ru', 'Езоло'], [2895638, 'ru', 'Исни'], [616435, 'en', 'Masis']]) assert.ok((await x.byId(id, { lang })).name.startsWith(name), `${id} ${lang}`);
+  assert.ok((await x.allNames(await x.byId(616435))).families.flat().length > 5);
+});
+test('names that a program made up are left out', async () => {
+  const p = await x.byId(3572233); assert.equal(p.name, 'Hard Bargain'); assert.ok(!(await x.search('صفقة صعبة', { lang: 'ar' })).some((h) => h.id === 3572233));
+});
+test('a town with two names has them one by one', async () => {
+  const local = async (id) => (await x.allNames(await x.byId(id))).local.map((l) => l[0]);
+  assert.deepEqual((await local(6535868)).slice(0, 2), ['Scena', 'Schenna']); assert.deepEqual((await local(6534786)).slice(0, 2), ['Renon', 'Ritten']); assert.deepEqual((await local(3114980)).slice(0, 2), ['Orduña', 'Urduña']);
+});
+test('a town renamed lately is under its new name in every language, and its old one finds it', async () => {
+  for (const [id, lang, old] of [[5880054, 'tr', 'Barrow'], [1516438, 'he', 'זיריאנובסק'], [1538311, 'nl', 'Chkalovsk'], [162158, 'it', 'Baharly']]) assert.notEqual((await x.byId(id, { lang })).name, old, `${id} ${lang}`);
+  assert.equal((await x.byId(1790587, { lang: 'fr' })).name, 'Xiangyang'); assert.ok(Object.keys(await x.allNames(await x.byId(1790587))).length && (await x.allNames(await x.byId(1790587))).families.flat().length > 10);
+  assert.ok((await x.search('Barrow', { limit: 20 })).some((h) => h.id === 5880054)); assert.ok((await x.search('Zyryanovsk')).some((h) => h.id === 1516438));
+  const local = async (id) => (await x.allNames(await x.byId(id))).local.map((l) => l[0]);
+  assert.deepEqual((await local(2658826)).slice(0, 2), ['St. Antoni', 'Saint-Antoine']); assert.equal((await local(1514027))[0], 'Amir Temur');
+});

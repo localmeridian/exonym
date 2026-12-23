@@ -9,7 +9,7 @@ import { createWriteStream, mkdirSync, readFileSync, readdirSync, rmSync, writeF
 import { finished } from 'node:stream/promises';
 import { gzipSync } from 'node:zlib';
 import { fallback, fold, keysOf as spell, scriptOf, scriptsFor } from '../lib/text.js';
-import { asSaid, choose, formerly, kanaOf } from './choose.mjs';
+import { asSaid, choose, formerly, half, kanaOf } from './choose.mjs';
 import { roman } from './families.mjs';
 import { LANGUAGES } from './languages.mjs';
 import { languagesOf, tidy } from './local.mjs';
@@ -68,8 +68,9 @@ function nameLocally(p) {
   let latin;
   if (isLatin(main)) {
     // GeoNames' own name is the local spelling, except for famous cities, which it gives in English
-    const gn = p.cc === 'RO' || p.cc === 'MD' ? p.name.replace(/[şŞţŢ]/g, (c) => ({ ş: 'ș', Ş: 'Ș', ţ: 'ț', Ţ: 'Ț' }[c])) : p.name;
+    const whole = p.cc === 'RO' || p.cc === 'MD' ? p.name.replace(/[şŞţŢ]/g, (c) => ({ ş: 'ș', Ş: 'Ș', ţ: 'ț', Ţ: 'Ț' }[c])) : p.name;
     const own = say(main), others = all.filter((t) => t !== main && isLatin(t)).map(say);
+    const gn = half(whole, own, others);
     const longer = own && fold(own).startsWith(fold(gn) + ' '); // Höfn, not Höfn í Hornafirði
     const known = own && !longer && fold(own) !== fold(gn) && ((p.links ?? 0) >= 20 || native.has(main) || fold(gn) === fold(p.names.get('en')?.name ?? '')) && !others.some((o) => o && fold(o) === fold(gn));
     // the same name, and one of them has lost its accents: México, not Mexico

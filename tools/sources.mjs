@@ -26,6 +26,10 @@ const bare = (s) => s.slice(1, -1);
 const qid = (s) => s.slice(s.lastIndexOf('/') + 1, -1);
 const literal = (s) => { const i = s.lastIndexOf('"@'); return i < 0 ? [bare(s), ''] : [s.slice(1, i).replace(/\\"/g, '"'), s.slice(i + 2).toLowerCase()]; };
 
+// One upload to GeoNames in 2026 gave some 7,000 places the same 29 languages one after another. Where Wikidata had a name it has that one,
+// and where it had none a program made one up: "Hard Bargain" is صفقة صعبة, Prijedor "Прибой", Žiri "Зири". No one is known to say these
+const MADE_UP = { from: 20381634, to: 20985742, langs: new Set('en ru ar kk tr uz ky id ms es fr hi bn ur am az de fa ha ja jv om pa ps pt so sw tg tt'.split(' ')) };
+
 export async function load(languages, corrections, log = () => {}) {
   const codes = new Set(languages.flatMap((l) => l.from)), gnCodes = new Set(languages.flatMap((l) => l.gn));
   const national = new Set(languages.filter((l) => !l.regional).flatMap((l) => l.from)), nationalGn = new Set(languages.filter((l) => !l.regional).flatMap((l) => l.gn)); national.add('mul'); nationalGn.add('');
@@ -45,7 +49,8 @@ export async function load(languages, corrections, log = () => {}) {
   log(`${places.size} places, ${regions.size} regions, ${countries.size} countries`);
 
   // GeoNames alternate names: id, place, language, name, preferred, short, colloquial, historic
-  const said = new Map();
+  const said = new Map(), upload = new Map();
+  const alternate = (p, f) => (nationalGn.has(f[0]) ? (p.alts ??= []) : (p.regionalAlts ??= [])).push([f[0], f[1], f[2] === '1', f[3] === '1']);
   const unzip = spawn('unzip', ['-p', RAW + 'geonames/alternateNamesV2.zip', 'alternateNamesV2.txt'], { stdio: ['ignore', 'pipe', 'inherit'] });
   for await (const line of createInterface({ input: unzip.stdout })) {
     const a = line.indexOf('\t') + 1, b = line.indexOf('\t', a), id = line.slice(a, b);
@@ -57,9 +62,15 @@ export async function load(languages, corrections, log = () => {}) {
     if (f[0] === 'link') { const [a] = addresses(f[1]); if (a) (p.pages ??= []).push(sameAddress(a)); continue; }
     if (f[0] === 'abbr') { if (p.pop >= 100000 && f[4] !== '1' && f[5] !== '1' && f[1].length > 1) (p.short ??= []).push(f[1]); continue; }
     if (f[4] === '1' || f[5] === '1') { (p.old ??= []).push([f[0], f[1]]); continue; }
-    (nationalGn.has(f[0]) ? (p.alts ??= []) : (p.regionalAlts ??= [])).push([f[0], f[1], f[2] === '1', f[3] === '1']);
+    const n = +line.slice(0, a - 1); if (n >= MADE_UP.from && n <= MADE_UP.to && MADE_UP.langs.has(f[0])) { let u = upload.get(p); if (!u) upload.set(p, (u = [])); u.push(f); continue; }
+    alternate(p, f);
   }
-  log('GeoNames names read');
+  let madeUp = 0;
+  for (const [p, u] of upload) { // one or two languages are someone's own work; the country's own languages stay
+    const own = new Set((countries.get(p.cc)?.langs ?? []).map((l) => l.split('-')[0])), all = new Set(u.map((f) => f[0])).size >= 5;
+    for (const f of u) if (all && !own.has(f[0])) madeUp++; else alternate(p, f);
+  }
+  log(`GeoNames names read; ${madeUp} that a program made up left out`);
 
   // Wikidata items: labels, and how many wikis write about them
   const links = new Map(), items = new Map(), offered = new Map();

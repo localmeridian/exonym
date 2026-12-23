@@ -1,7 +1,7 @@
 // Cleaning a source's label down to the name: what goes, and what only looks as if it should.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { asSaid, choose, clean, hant, formerly } from '../tools/choose.mjs';
+import { asSaid, choose, clean, hant, formerly, another, half } from '../tools/choose.mjs';
 
 const say = (tag, label, name = 'X', cc = 'XX', more = {}) => clean(label, tag, tag, { name, cc, labels: { en: name }, ...more });
 
@@ -68,9 +68,9 @@ test('the town, not its office', () => {
 });
 
 test('names lent by the commune or province of the same name', () => {
-  const p = { name: 'Bursa', ascii: 'Bursa', cc: 'TR', links: 90, labels: { cv: 'Бурса', tl: 'Lalawigan ng Bursa', ml: 'ബർസ ജില്ല', zh: '布尔萨乡', yue: '布爾沙省' }, lent: new Set(['cv', 'tl', 'ml', 'zh', 'yue']) };
+  const p = { name: 'Bursa', ascii: 'Bursa', cc: 'TR', links: 90, labels: { cv: 'Бурса', tl: 'Lalawigan ng Bursa', ceb: 'Lalawigan sa Bursa', ml: 'ബർസ ജില്ല', zh: '布尔萨乡', yue: '布爾沙省' }, lent: new Set(['cv', 'tl', 'ceb', 'ml', 'zh', 'yue']) };
   const get = (tag, from = [tag]) => choose(p, { tag, from, gn: [tag] })?.name ?? null;
-  assert.equal(get('cv'), 'Бурса'); assert.equal(get('tl'), null); assert.equal(get('ml'), 'ബർസ'); assert.equal(get('yue'), null);
+  assert.equal(get('cv'), 'Бурса'); assert.equal(get('tl'), 'Bursa'); assert.equal(get('ceb'), null); assert.equal(get('ml'), 'ബർസ'); assert.equal(get('yue'), null);
   assert.equal(get('zh-Hans', ['zh']), '布尔萨');
 });
 
@@ -187,6 +187,8 @@ test('a place that was renamed is not shown under its old name, in any spelling'
   const of = (tag, q = p) => choose(q, { tag, from: [tag], gn: [tag] })?.name;
   assert.equal(of('ca'), undefined); assert.equal(of('ja'), undefined); assert.equal(of('fr'), 'Cheptytsky'); assert.equal(of('de'), 'Scheptyzkyj'); assert.equal(of('uk'), 'Шептицький');
   assert.equal(of('ca', { ...p, was: undefined }), 'Txervonohrad'); assert.equal(of('ca', { ...p, fix: { ca: 'Xeptitski' } }), 'Xeptitski');
+  const city = { name: 'Xiangyang', cc: 'CN', was: ['Xiangfan'] }, stale = { name: 'Maloyaroslavets Pershyy', cc: 'UA', was: ['Малоярославець Перший'] };
+  assert.ok(formerly('Xiangfan', 'nb', city) && !formerly('Xiangyang', 'nb', city) && !formerly('Сянъян', 'ru', city)); assert.ok(formerly('Малоярославец Первый', 'ru', stale) || formerly('Maloyaroslavets Pershyi', 'en', stale));
   assert.ok(formerly('Червоноград', 'ru', p) && !formerly('Шептицкий', 'ru', p) && !formerly('Червоноград', 'ru', { ...p, was: undefined }));
 });
 
@@ -195,6 +197,26 @@ test('a village is not called a village, nor a town by its council', () => {
   assert.equal(asSaid('ភូមិ កោះសំរោង', 'km', at('Kaoh Samraong', 'KH')), 'កោះសំរោង'); assert.equal(asSaid('घोराही उपमहानगरपालिका', 'ne', at('Ghorahi', 'NP')), 'घोराही');
   assert.equal(asSaid('അഴിയൂർ ഗ്രാമപഞ്ചായത്ത്', 'ml', at('Azhiyūr', 'IN')), 'അഴിയൂർ'); assert.equal(asSaid('ແຂວງອັດຕະປື', 'lo', at('Attapeu', 'LA')), 'ອັດຕະປື'); assert.equal(asSaid('Ҷамоати Ванҷ', 'tg', at('Vanj', 'TJ')), 'Ванҷ');
   assert.equal(asSaid('علائين', 'fa', at('Shahrak-e ‘Alā’īn', 'IR')), 'علائین');
+});
+test('a district is not called one, and a Czech village goes without its neighbour', () => {
+  for (const [tag, label, want, name, cc] of [
+    ['da', 'Luquan-distriktet', 'Luquan', 'Luquan', 'CN'], ['sv', 'Luquandistriktet', 'Luquan', 'Luquan', 'CN'], ['tl', 'Lalawigan ng Bukidnon', 'Bukidnon', 'Bukidnon', 'PH'], ['th', 'เทศมณฑลโมฮาวี', 'โมฮาวี', 'Mohave', 'US'], ['lo', 'ຈັງຫວັດລຳປາງ', 'ລຳປາງ', 'Lampang', 'TH'],
+    ['de', 'Petrovice u Chabařovic', 'Petrovice', 'Petrovice', 'CZ'], ['cs', 'Petrovice u Chabařovic', 'Petrovice u Chabařovic', 'Petrovice', 'CZ'], ['de', 'Ústí nad Labem', 'Ústí nad Labem', 'Ústí nad Labem', 'CZ'],
+  ]) assert.equal(say(tag, label, name, cc), want, label);
+});
+test("a village hasn't got the Turkish or Serbian name of a namesake far away", () => {
+  const at = (a1, more) => ({ name: 'Satu Nou', cc: 'RO', a1, ...more });
+  assert.ok(another('Ново село', 'sr', at('04')) && !another('Ново село', 'sr', at('36')) && !another('Сату Ноу', 'sr', at('04')) && !another('Ново село', 'mk', at('04')));
+  assert.ok(!another('Vilagoş', 'tr', { name: 'Şiria', cc: 'RO', a1: '02', labels: { hu: 'Világos' } }) && !another('X', 'tr', { name: 'X' }) && !another('X', 'xx', { name: 'X' }));
+});
+test('a Hawaiian name for a town far away needs an article', () => {
+  const haw = (p) => choose({ links: 40, ...p }, { tag: 'haw', from: ['haw'], gn: ['haw'] })?.name;
+  assert.equal(haw({ name: 'Tutayev', cc: 'RU', labels: { haw: 'Kukaleʻmō' } }), undefined); assert.equal(haw({ name: 'Moscow', cc: 'RU', labels: { haw: 'Mokekao' }, titles: { haw: 'Mokekao' } }), 'Mokekao');
+  assert.equal(haw({ name: 'Peresvet', cc: 'RU', labels: { haw: 'Peresvet' } }), 'Peresvet'); assert.equal(haw({ name: 'Key West', cc: 'US', labels: { haw: 'Kī-komohana' } }), 'Kī-komohana');
+});
+test('two names in one are taken apart', () => {
+  assert.equal(half('Urduña / Orduña', 'Orduña', ['Urduña']), 'Orduña'); assert.equal(half('Beseit / Beceite', undefined, ['Beseit', 'Bezeit']), 'Beceite'); assert.equal(half('Valle di Casies - Gsies', undefined, ['Gsies']), 'Valle di Casies');
+  assert.equal(half('Luson - Luesen', 'Luson', ['Lüsen']), 'Luson'); assert.equal(half('Walheim - Hahn', undefined, []), 'Walheim - Hahn'); assert.equal(half('Baden-Baden', 'Baden-Baden', []), 'Baden-Baden');
 });
 test('a Greek town without the island it is on', () => {
   const el = (s, name) => asSaid(s, 'el', { name, cc: 'GR' });

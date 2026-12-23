@@ -78,6 +78,12 @@ If the same fault turns up three times, fix the rule rather than the names: type
 
 **A town and the ancient city under it.** GeoNames' links to Wikipedia often lead from a town to the ruins it stands on: Souk Ahras to Thagaste, İznik to Nicaea. Where another entry close by bears the town's own name, that one is taken; the ancient names go under `former`, so that they still find the place. To look for more: local names that sound like nothing else the place is called, and entries more than some 20 km from their place.
 
+**Names made up by a program.** In 2026 one upload gave some 7,000 places on GeoNames the same 29 languages in the same order. Where Wikidata had a name it is that one, so the upload agrees with Wikidata almost perfectly; where Wikidata had none, a program wrote something: Hard Bargain, in the Bahamas, became صفقة صعبة, "a difficult deal". GeoNames numbers its names in the order they came, so a batch can be told by its numbers: `MADE_UP` in [`tools/sources.mjs`](tools/sources.mjs) leaves this one out, all but the languages of the country itself. To judge another batch, look only at the names Wikidata doesn't have.
+
+**A name copied to every namesake.** A Turkish name belongs to one village in Dobruja, and fourteen villages called Fântânele had it. Look for one odd name shared by places of the same name far apart; the rule is `NOT_THERE` in [`tools/choose.mjs`](tools/choose.mjs). Populations are copied in the same way: the same figure on two places of one name is usually right for only one of them.
+
+**A town joined to an empty entry.** Wikidata has many entries that a program made from GeoNames, with the town's name and nothing else, beside the one every encyclopedia writes about: Schlanders, Jesolo and Mdina were joined to the empty ones. Look for an entry of the same name close by with many more articles than the place's own has, and then for one whose name is a little longer: Endingen am Kaiserstuhl for Endingen.
+
 **Names no longer used** find a place and are never shown. If Wikidata has an entry of its own for the city that used to stand there (Constantinople, Edo), name it under `former`, and run `npm run fetch`: it brings that city's name in every language. For the rest, write down the ones you know as leads, a line for each city, and let `node tools/former.mjs leads.txt --write` check them:
 
 ```
@@ -89,3 +95,5 @@ It asks the Wikipedia in each language where the name leads. Only a name that le
 If a place is joined to the wrong Wikidata item, all its names will be off. Name the right one under `item` in `data/corrections.json`, run `npm run fetch` and rebuild. The build warns when an item named there wasn't fetched. A population that can't be the place's own goes under `pop`, with `"is": 0` for not known. The places most worth a look are large ones with no entry, or one hardly any Wikipedia writes about; `node tools/large.mjs` lists them with the entries around each.
 
 And fix it at the source when you can: Wikidata and GeoNames both take corrections from anyone, and the next snapshot then no longer needs ours.
+
+**A former name nearly like the present one.** Recording that Xiangyang was Xiangfan once took away every name the city had, and all the tests passed. After adding to `renamed`, compare how many names each place has with what it had before.

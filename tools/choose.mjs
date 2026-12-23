@@ -32,8 +32,8 @@ const TYPE_WORDS = {
   lv: [[/ (novads|pagasts|pašvaldība|pilsēta)$/, null]], lt: [[/ (savivaldybė|seniūnija|rajonas|miestas)$/, null]], pl: [[/^(Gmina|Powiat) /i, null]], cs: [[/^(Obec|Okres) /i, null]], sk: [[/^(Obec|Okres) /i, null]],
   hr: [[/^(Općina|Grad) /, null]], bs: [[/^(Općina|Grad) /, null]], sl: [[/^(Občina|Mestna občina) /, null]], sr: [[/^(Општина|Град) /, null]], mk: [[/^(Општина|Град) /, null]], bg: [[/^Община /, null]],
   uk: [[/ (район|міськрада|громада|сільрада)$/, null]], ru: [[/ (район|сельсовет|муниципалитет)$/, null]], be: [[/ (раён|сельсавет)$/, null]],
-  vi: [[/^(Thành phố|Thị xã|Thị trấn|Huyện|Xã) /i, '']], id: [[/^(Kota|Kotamadya|Munisipalitas|Distrik) /, ''], [/^Kabupaten /, null]], ms: [[/^Bandar Raya /, ''], [/^(Daerah|Majlis|Kabupaten) /, null]], tl: [[/^Lungsod ng /i, '']],
-  tr: [[/ (Belediyesi|ilçesi)$/i, null]], th: [[/^ประเทศ/, ''], [/^(เทศบาลนคร|เทศบาลเมือง|เทศบาลตำบล|อำเภอ|ตำบล)/, '']], hi: [[/ (जिला|ज़िला|जिल्हा|नगर निगम|काउंटी|नगरपालिका)$/, ''], [/ गाँव$/, '']],
+  vi: [[/^(Thành phố|Thị xã|Thị trấn|Huyện|Xã) /i, '']], id: [[/^(Kota|Kotamadya|Munisipalitas|Distrik) /, ''], [/^Kabupaten /, null]], ms: [[/^Bandar Raya /, ''], [/^(Daerah|Majlis|Kabupaten) /, null]], tl: [[/^(Lungsod|Lalawigan|Distrito) ng /i, '']],
+  tr: [[/ (Belediyesi|ilçesi)$/i, null]], th: [[/^ประเทศ/, ''], [/^(เทศมณฑล|เทศบาลนคร|เทศบาลเมือง|เทศบาลตำบล|อำเภอ|ตำบล)/, '']], hi: [[/ (जिला|ज़िला|जिल्हा|नगर निगम|काउंटी|नगरपालिका)$/, ''], [/ गाँव$/, '']],
   he: [[/^עיריית /, '']], fa: [[/^(شهرستان|بخش|دهستان|شهرداری) /, null], [/^(شهر|شهرک) /, '']], ar: [[/^(بلدية|محافظة|قضاء|ناحية|مركز|مقاطعة|ولاية) /, null], [/^(قرية|ريف|بلدة|حي|بلد|عزلة|ضاحية|لواء|دائرة|آتول) /, '']], el: [[/^Δήμος /, null]], ka: [[/ს (მუნიციპალიტეტი|რაიონი)$/, null]],
   sw: [[/^(Tarafa|Wilaya|Mkoa|Mji) (ya|wa|la) /i, '']], cy: [[/^(Ardal|Bwrdeistref|Sir|Bwrdeisdref) /, '']], jv: [[/^Kutha /, '']], mg: [[/^Kota /, '']], tg: [[/^(Вилояти|Шаҳри|Ноҳияи) /, '']], sq: [[/^(Komuna|Bashkia) /, '']], ur: [[/ (کاؤنٹی|ضلع|میونسپلٹی|تحصیل)$/, '']],
   ko: [[/ (시|군|구)$/, '']], mn: [[/ (сум|аймаг|дүүрэг)$/, '']], ug: [[/ (يېزىسى|بازىرى|ناھىيىسى|ناھىيەسى)$/, '']], eu: [[/ (barrutia|konderria|udalerria)$/i, '']], hu: [[/ (járás|község|megye)$/, '']], uz: [[/ tumani$/, '']], ba: [[/ ауылы$/, '']], ta: [[/ (நகராட்சி|மாவட்டம்)$/, '']], bn: [[/ (পৌরসভা|জেলা|উপজেলা)$/, '']], ne: [[/ (नगरपालिका|जिल्ला|गाउँपालिका)$/, '']], gu: [[/ (મ્યુનિસિપાલિટી|જિલ્લો)$/, '']], te: [[/ (మున్సిపాలిటీ|మండలం|జిల్లా)$/, '']], mr: [[/ (म्युन्सिपाल्टी|जिल्हा)$/, '']], kn: [[/ (ಪುರಸಭೆ|ಜಿಲ್ಲೆ)$/, '']], hy: [[/ (շրջան|համայնք)$/, null]], kk: [[/ (Тауншип|ауданы)$/, '']], ky: [[/ (Тауншип|району)$/, '']], fo: [[/ kommuna$/, null]], qu: [[/ (kitilli|distritu)$/, '']], ay: [[/ jisk'a t'aqa suyu$/, '']], nn: [[/ kommune$/, null], [/ i \p{Lu}[\p{L} ]+$/u, '']], oc: [[/^Comuna de /, '']], eo: [[/ (AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/, '']],
@@ -98,6 +98,8 @@ const GREEK_OF = /^(.{2,}) (?:Serron|Ioanninon|Xanthis|Kavalas|Dramas|Pellis|Ima
 const NUMBERED = /\p{Nd}|(?<!\p{L})[IVXL]+(?!\p{L})/u; // a Paris arrondissement keeps its number, and the word
 function whereTail(s, tag, place) {
   if (/^(?:nn|nb|da|sv)$/.test(tag)) { const m = /^(.{2,}) (?:på|i) \p{Lu}.*$/u.exec(s); if (m) return m[1]; }
+  // German articles tell Czech villages apart by a neighbour: Petrovice u Chabařovic
+  if (place.cc === 'CZ' && !/^(cs|sk)$/.test(tag) && s.startsWith(place.name + ' ') && /^ (?:u|nad|pod|v|ve|na) \p{L}/u.test(s.slice(place.name.length))) return place.name;
   if (place.cc === 'GR' && GREEK_OF.test(s)) return GREEK_OF.exec(s)[1];
   if (place.cc === 'JP' && / -\S{1,4}$/u.test(s)) return s.replace(/ -\S+$/u, ''); // अदाची -कू, Adachi and the word for a ward
   const at = s.lastIndexOf(' '), last = s.slice(at + 1), region = place.regionLabels?.[tag], cut = (n) => s.slice(0, n).replace(/[\s–.-]+$/u, ''); if (at < 2) return null;
@@ -117,10 +119,10 @@ const SURELY = {
   az: /^(?<a>.{2,}?)(?<!sk) (?:rayonu|dehistanı|qəsəbəsi)$/u, tk: /^(?<a>.{2,}?) (?:etraby|welaýaty)$/u, uz: /^(?<a>.{2,}?)(?: qishloq)? (?:okrugi|qishlog['ʻ‘’]i)$/u, mn: /^(?<a>(?!.*гарын).{2,}?) хошуу$/u, zu: /^(?<a>.{2,}?) (?:Constituency|Territory)$/u,
   rw: /^Umurenge wa (?<b>.{2,})$/u, tg: /^(?:Деҳоти|Ҷамоати(?: деҳоти)?) (?<b>.{2,})$/u, sd: /^(?<a>.{2,}?) ضلعو$/u, gu: /^(?<a>.{2,}?) (?:કાઉન્ટી|તહેસીલ)$/u, mr: /^(?<a>(?!.*ऑटोनोमस).{2,}?) काउंटी$/u, ps: /^(?<a>.{2,}?) ولسوالي$/u, myv: /^(?<a>.{2,}?)(?<!нь) веле$/u, mdf: /^(?<a>.{2,}?)(?<!нь) веле$/u, ce: /^(?<a>.{2,}?) ДжумхӀурийет$/u,
   th: /^(?<a>.{2,}?) (?:คันทรี่|ซิตี้|ทาวส์|ทาวน์)$/u, te: /^(?<a>.{2,}?) (?:కంట్రీ|పట్టణం|సిటీ)$/u, ta: /^(?<a>(?!.*ஆடோனோமோஸ்).{2,}?) (?:கவுண்டி|ஊராட்சி|பிரிட்டிஷ் கொலம்பியா)$/u, el: /^(?<a>.{2,}?) Σίτι$/u,
-  ko: /^(?<a>.{2,}?)(?:(?: \S+족)+ (?:향|진|자치현)| 테실| 향| 진| 현|(?: \S+)? 자치현)$/u, sv: /^(?:Srŏk|Desa) (?<b>\p{Lu}.+)$|^(?<a>.{2,}?) Stad$/u, nb: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, nn: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, eu: /^(?<a>.{2,}?) city$/u,
-  hr: /^(?<a>.{2,}?) village\. Utah$/u, fr: /^Xian autonome .*?(?:de |d['’])(?<b>\p{Lu}.+)$|^(?:de |d['’])(?<c>\p{Lu}.+)$/u, tr: /^(?<a>.{2,}?)(?: \S+ Özerk)? İlçesi$/u,
+  ko: /^(?<a>.{2,}?)(?:(?: \S+족)+ (?:향|진|자치현)| 테실| 향| 진| 현|(?: \S+)? 자치현)$/u, sv: /^(?:Srŏk|Desa) (?<b>\p{Lu}.+)$|^(?<a>.{2,}?)(?: Stad|[ -]?distriktet)$/u, da: /^(?<a>.{2,}?)[ -]?distriktet$/u, nb: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, nn: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, eu: /^(?<a>.{2,}?) city$/u,
+  hu: /^(?<a>.{2,}?) kormányzóság$/u, hr: /^(?<a>.{2,}?) village\. Utah$/u, fr: /^Xian autonome .*?(?:de |d['’])(?<b>\p{Lu}.+)$|^(?:de |d['’])(?<c>\p{Lu}.+)$/u, tr: /^(?<a>.{2,}?)(?: \S+ Özerk)? İlçesi$/u,
   mg: /^Distrikan['’]i (?<b>.{2,})$/u,
-  km: /^(?:ភូមិ|ស្រុក|សង្កាត់|ឃុំ|ខណ្ឌ|ខេត្ត)\s*(?<b>.{3,})$/u, lo: /^ແຂວງ\s*(?<b>.{3,})$/u, ne: /^(?<a>.{2,}?) (?:उप)?महानगरपालिका$/u, dz: /^(?<a>.{3,}?)་?རྫོང་ཁག$/u, ml: /^(?<a>.{2,}?) (?:ഗ്രാമ ?പഞ്ചായത്ത്|പഞ്ചായത്ത്|നഗരസഭ)$/u, bn: /^(?<a>.{2,}?) (?:সমষ্টি উন্নয়ন|সমষ্টি উন্নয়ন) ব্লক$/u,
+  km: /^(?:ភូមិ|ស្រុក|សង្កាត់|ឃុំ|ខណ្ឌ|ខេត្ត)\s*(?<b>.{3,})$/u, lo: /^(?:ແຂວງ|ຈັງຫວັດ)\s*(?<b>.{3,})$/u, ne: /^(?<a>.{2,}?) (?:उप)?महानगरपालिका$/u, dz: /^(?<a>.{3,}?)་?རྫོང་ཁག$/u, ml: /^(?<a>.{2,}?) (?:ഗ്രാമ ?പഞ്ചായത്ത്|പഞ്ചായത്ത്|നഗരസഭ)$/u, bn: /^(?<a>.{2,}?) (?:সমষ্টি উন্নয়ন|সমষ্টি উন্নয়ন) ব্লক$/u,
   hi: /^(?<a>.{2,}?) (?:विधानसभा निर्वाचन क्षेत्र|उर्फ .+)$/u, as: /^(?<a>.{2,}?) (?:মহকুমা|জিলা)$/u, pa: /^(?<a>.{2,}?) (?:ਜ਼ਿਲ੍ਹਾ|ਜ਼ਿਲ੍ਹਾ)$/u, ur: /^تحصیل (?<b>.{2,})$/u, am: /^(?<a>.{2,}?) ዞን$/u,
   uk: /^(?:Повіт|Округ) (?<b>\p{Lu}.+)$|^(?<a>\p{Lu}[^\s-]+)-\S+ський автономний повіт$/u, ru: /^(?<a>\p{Lu}[^\s-]+)-\S+ский автономный уезд$/u,
 };
@@ -318,14 +320,38 @@ const ABBREVIATION = /^[\p{Lu}. ]{1,5}$/u, KANA = /^[\p{Script=Hiragana}\p{Scrip
  * preferred name; the Wikidata label anyway; GeoNames' other names. Historic and colloquial names never.
  */
 /** Whether this is what the place was called before it was renamed (`renamed` in data/corrections.json), however the language spells it. */
-export const formerly = (name, tag, place) => !!name && !!place.was && place.was.some((old) => apart(name, tag, old, scriptOf(old) === 'Cyrl' ? 'uk' : 'en') < 0.3);
+export const formerly = (name, tag, place) => {
+  if (!name || !place.was) return false;
+  const near = (a, t) => Math.min(...place.was.map((old) => apart(a, t, old, scriptOf(old) === 'Cyrl' ? 'uk' : 'en'))), nearest = near(name, tag);
+  // Xiangyang was Xiangfan, and the two are nearly alike; but GeoNames may have only the old name itself
+  return nearest < 0.3 && !(place.name && near(place.name, 'en') > 0.1 && apart(name, tag, place.name, 'en') < nearest);
+};
+
+// Names of one place that were given to every other of the same name, or to the municipality it is in. A Turkish name belongs to one
+// village in Dobruja, and fourteen called Fântânele all over Romania had it; "Satu Nou" is Ново село only where Serbs live
+const NOT_THERE = {
+  tr: ['RO', /^(14|37)$/, ['hu', 'de', 'sr']], sr: ['RO', /^(02|05|12|36)$/, ['hu', 'de', 'bg']], kk: ['AT', /^$/, []],
+};
+export function another(name, tag, place) {
+  const [cc, home, others] = NOT_THERE[tag] ?? []; if (!name || !cc || cc !== place.cc || place.area || home.test(place.a1) || apart(name, tag, place.name, 'ro') < 0.9) return false;
+  return !others.some((l) => place.labels?.[l] && apart(name, tag, place.labels[l], l) < 0.6); // Vilagoş, as the Hungarians have it
+}
+
+/** GeoNames writes some places' names in both their languages at once: of "Urduña / Orduña", the half that is not the other language's, or is known to be this one's. */
+export function half(name, own, others) {
+  const parts = name.split(/ [-–/] /); if (parts.length !== 2) return name;
+  const same = (a) => (b) => !!b && fold(a) === fold(b), i = parts.findIndex((x) => others.some(same(x)));
+  return i >= 0 && !others.some(same(parts[1 - i])) ? parts[1 - i] : parts.find(same(own ?? '')) ?? name;
+}
 
 export function choose(place, lang) {
   const { tag, from, gn } = lang;
   const fixed = place.fix?.[tag];
   const labels = lang.regional ? place.regionalLabels : place.labels, names = lang.regional ? place.regionalAlts : place.alts;
   let wd = null, wdRaw = null;
-  const read = (r, c) => { const n = formerly(r, tag, place) ? null : lent(clean(r, tag, c, place), tag, place, c); return formerly(n, tag, place) ? null : n; };
+  // someone put 125 Russian towns into Hawaiian on Wikidata, Tutayev as Kukaleʻmō; no one writes them. Away from Hawaii it takes an article
+  const coined = (n) => tag === 'haw' && !!n && place.cc !== 'US' && !place.area && !place.titles?.haw && fold(n) !== fold(place.name);
+  const read = (r, c) => { const n = formerly(r, tag, place) ? null : lent(clean(r, tag, c, place), tag, place, c); return formerly(n, tag, place) || another(n, tag, place) || coined(n) ? null : n; };
   if (labels) for (const c of from) { const r = labels[c]; if (r && (wd = read(r, c))) { wdRaw = r; break; } }
   // the title of its article; not where that says more than the label does ("municipality of", "and suburbs")
   let title = null, titleRaw = null;
