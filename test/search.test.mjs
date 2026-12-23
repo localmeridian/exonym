@@ -26,6 +26,7 @@ const CASES = {
   'with a word for town': `서울시 ko 1835848|부산시 ko 1838524|г. москва ru 524901|м. київ uk 703448|thành phố đà nẵng vi 1583992|ciudad de nueva york es 5128581`,
   "a city's own name in full": `京都市 ja 1857910|京都 ja 1857910|大津市 ja 1853574|広島市 ja 1862415|北京市 ja 1816670`,
   'a state, a prefecture or a country by itself': `大阪府 ja 1853909|京都府 ja 1857910|北海道 ja 2128295|愛知県 ja 1856057|神奈川県 ja 1848354|広島県 ja 1862415|沖縄県 ja 1856035|Bavaria en 2867714|Bayern de 2867714|日本 ja 1850147|France fr 2988507`,
+  'a region by the name it had, or has in GeoNames alone': `Boucle du Mouhoun en 2361477|Bankui en 2361477|Guiriko fr 2362344|bobo-dioulasso, hauts-bassins en 2362344|potenza, basilicate en 3170027|matadi, bas-congo en 2313002`,
   'an island by its Japanese name': `石垣島 ja 1861416|奄美大島 ja 7303145|佐渡島 ja 6825492`,
   'written another way': `ベネチア ja 3164603|ヴェネツィア ja 3164603|龍ヶ崎 ja 2111258|鎌ヶ谷 ja 11611942|อยุธยา th 1607532|โฮจิมินห์ th 1566083|זכרון־יעקב he 293067|استانبول fa 745044|kejptaun sr-Latn 3369157`,
 };

@@ -243,8 +243,10 @@ log(`${entries.length} search keys`);
 const LETTERS = { CA: { '01': 'AB', '02': 'BC', '03': 'MB', '04': 'NB', '05': 'NL', '07': 'NS', '08': 'ON', '09': 'PE', 10: 'QC', 11: 'SK', 12: 'YT', 13: 'NT', 14: 'NU' }, AU: { '01': 'ACT', '02': 'NSW', '03': 'NT', '04': 'QLD', '05': 'SA', '06': 'TAS', '07': 'VIC', '08': 'WA' } };
 const letters = (code) => { const [cc, a1] = code.split('.'); return cc === 'US' ? (/^[A-Z]{2}$/.test(a1) ? a1 : undefined) : LETTERS[cc]?.[a1]; };
 const regionNames = R.map(({ r }) => (r ? r.shown.join('|') : ''));
+// what GeoNames calls a region where nobody else does (Boucle du Mouhoun, now Bankui; Basilicate): not shown, but it still finds the region
+const onceCalled = (r) => { const n = r?.name.replace(/ (Region|Province|Department|County|Governorate|District|Municipality|State|Oblast|Voivodeship)$/, ''); return n && ![...r.shown, r.names?.get('en')?.name ?? ''].some((s) => fold(s).startsWith(fold(n))) ? n : ''; };
 write('core.json', { row: deltas(core.map((p) => p.row)), ...columns(core), k: core.map((p) => (p.type === 'PPLC' ? 2 : p.type === 'PPLA' ? 1 : 0)).join(''), h: core.map((p) => String(p.heft).padStart(2, '0')).join('') });
-write('regions.json', { zones, regions: { c: R.map((r) => (r.hide ? r.cc.toLowerCase() : r.cc)).join(''), n: regionNames.join('\n'), s: Object.fromEntries(R.map(({ code }, i) => [i, letters(code.replace('*', ''))]).filter(([, s]) => s)) } });
+write('regions.json', { zones, regions: { c: R.map((r) => (r.hide ? r.cc.toLowerCase() : r.cc)).join(''), n: regionNames.join('\n'), s: Object.fromEntries(R.map(({ code }, i) => [i, letters(code.replace('*', ''))]).filter(([, s]) => s)), o: Object.fromEntries(R.map(({ r }, i) => [i, onceCalled(r)]).filter(([, s]) => s)) } });
 
 manifest.langs = {};
 const spoken = new Map(LANGUAGES.map((l) => [l.tag, { big: [], small: [], n: 0 }]));

@@ -41,7 +41,7 @@ Capitals, regional seats and every place over 100,000 people, in the same column
 
 ### `regions.json`
 
-`zones` is the list of time zones. `regions.c` has two letters for each region, its ISO 3166 country code, in **small letters where no country should be shown**. `regions.n` has its names, a line each, as in a tile. `regions.s` has the postal letters of American, Canadian and Australian ones, by position: `MO`, `NS`, `QLD`.
+`zones` is the list of time zones. `regions.c` has two letters for each region, its ISO 3166 country code, in **small letters where no country should be shown**. `regions.n` has its names, a line each, as in a tile. `regions.s` has the postal letters of American, Canadian and Australian ones, by position: `MO`, `NS`, `QLD`. `regions.o` has, by position, what a region was called before or is called in GeoNames alone: Boucle du Mouhoun for Bankui. Don't show it; it is there so that the name still finds the region.
 
 ### `ids/N.json`: from id to row
 
