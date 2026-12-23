@@ -210,6 +210,9 @@ export async function load(languages, corrections, log = () => {}) {
     const { suburbs, twice } = borrowed([...places.values()].map((p) => ({ ...p, links: p.links ?? 0 })));
     for (const id of suburbs.keys()) places.get(id).pop = 0; // the city's, not its own
     for (const [id, other] of twice) { const p = places.get(id), o = places.get(other); o.once = [...new Set([...(o.once ?? []), p.name])]; places.delete(id); }
+    let filled = 0; // from Wikidata, where it counts the same thing: see tools/populations.mjs
+    for (const [id, n] of Object.entries(JSON.parse(readFileSync(new URL('../data/populations.json', import.meta.url), 'utf8')).places)) { const p = places.get(id); if (p && !p.pop && !suburbs.has(id) && !corrections.pop?.[id]) { p.pop = n; filled++; } }
+    log(`${filled} populations from Wikidata`);
     log(`${suburbs.size} suburbs had their city's population; ${twice.size} towns were here twice: ${[...twice].map(([id, o]) => `${id}=${o}`).join(' ')}`);
   }
   // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?
