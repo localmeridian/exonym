@@ -259,7 +259,7 @@ export function choose(place, lang) {
   if (fixed === null) return null; // looked into, and no name was found
   if (fixed) [name, src] = [fixed, 'exonym'];
   else if (tag === 'en' && place.code) [name, src] = [place.name, 'geonames']; // regions: Crimea and Tibet, not their official titles
-  else if (title) [name, src] = wd && fold(wd) === fold(title) ? [title.includes('\u200c') ? title : wd, 'wikidata'] : [title, 'title'];
+  else if (title) [name, src] = wd && fold(wd) === fold(title) ? [title.includes('\u200c') || tag === 'ja' ? title : wd, 'wikidata'] /* サンディエゴ, not サン・ディエゴ: how to divide a name is settled in the encyclopedia */ : [title, 'title'];
   else if (wd && (place.links >= 10 || same || !preferred)) [name, src] = [wd, 'wikidata'];
   else if (preferred) [name, src] = [preferred, 'geonames'];
   else { const a = alts.find((x) => !x[2]) ?? alts[0]; if (a) [name, src] = [a[0], 'geonames']; }

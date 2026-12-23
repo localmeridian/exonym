@@ -147,3 +147,8 @@ test('Kansas City is not Kansas', () => {
 test('an Arabic name for a town leaves off the word for its district', () => {
   assert.equal(say('ar', 'عزلة شبام', 'Shibām', 'YE'), 'شبام'); assert.equal(say('ar', 'لواء ناعور', 'Nā‘ūr', 'JO'), 'ناعور'); assert.equal(say('ar', 'خربة غزالة', 'Khirbat Ghazālah', 'SY'), 'خربة غزالة');
 });
+
+test('in Japanese the article says how a name is divided', () => {
+  const p = { name: 'San Diego', cc: 'US', links: 164, labels: { ja: 'サン・ディエゴ' }, titles: { ja: 'サンディエゴ' } }, ja = { tag: 'ja', from: ['ja'], gn: ['ja'] };
+  assert.equal(choose(p, ja).name, 'サンディエゴ'); assert.equal(choose({ ...p, name: 'The Hague', cc: 'NL', labels: { ja: 'デン・ハーグ' }, titles: { ja: 'デン・ハーグ' } }, ja).name, 'デン・ハーグ');
+});

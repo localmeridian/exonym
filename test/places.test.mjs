@@ -10,7 +10,7 @@ const at = async (lat, lon, lang) => { const r = await x.at(lat, lon, { lang });
 test('points', async (t) => {
   for (const [lat, lon, lang, want, near = false] of [
     [48.8566, 2.3522, 'en', 'Paris, France'], [48.8566, 2.3522, 'ja', 'フランス・パリ'], [48.8566, 2.3522, 'zh-CN', '法国 巴黎'], [48.8566, 2.3522, 'ar', 'باريس، فرنسا'], [48.8566, 2.3522, 'th', 'ปารีส, ฝรั่งเศส'],
-    [40.7831, -73.9712, 'en', 'Manhattan, New York'], [35.68, 139.76, 'en', 'Tokyo, Japan'], [35.68, 139.76, 'ja', '日本・東京'], [64.2539, -15.2082, 'en', 'Höfn, Iceland'], [64.4, -15.6, 'en', 'Höfn, Iceland', true],
+    [40.7831, -73.9712, 'en', 'Manhattan, New York'], [35.68, 139.76, 'en', 'Tokyo, Japan'], [35.68, 139.76, 'ja', '東京'], [64.2539, -15.2082, 'en', 'Höfn, Iceland'], [64.4, -15.6, 'en', 'Höfn, Iceland', true],
     [50.85, 4.35, 'nl', 'Brussel, België'], [50.85, 4.35, 'fr', 'Bruxelles, Belgique'], [-18.1416, 178.4419, 'en', 'Suva, Fiji'],
   ]) await t.test(`${lat}, ${lon} (${lang})`, async () => assert.deepEqual(await at(lat, lon, lang), [want, near]));
 });
@@ -55,4 +55,14 @@ test('the islands of the Gulf of Thailand, alike', async () => {
 });
 test('no language with letters of its own is written half in Latin ones', async () => {
   for (const id of [2643743, 1850147, 524901, 1154689]) for (const [name, ...langs] of (await x.allNames(await x.byId(id))).families.flat().map((e) => [e[0], ...[e[1]].flat()])) if (langs.includes('ru')) assert.ok(!/\p{Script=Latin}/u.test(name), name);
+});
+test('labels among Japanese', async () => {
+  const ja = async (id) => (await (await x.byId(id)).in('ja'));
+  for (const [id, want] of [[1848354, '神奈川・横浜'], [1857910, '京都'], [2128295, '北海道・札幌'], [5391811, 'カリフォルニア州・サンディエゴ'], [5490263, 'ニューメキシコ州・サンタフェ'], [3858677, 'アルゼンチン\u3000エル・カラファテ'], [2314302, 'コンゴ民主共和国・キンシャサ'], [2260535, 'コンゴ共和国・ブラザヴィル'], [1298824, 'ミャンマー・ヤンゴン'], [1668341, '台湾・台北'], [12908892, '台湾・新北']]) assert.equal((await ja(id)).label, want);
+  assert.equal((await ja(1848354)).full, '日本・神奈川・横浜'); assert.equal((await ja(1848354)).region, '神奈川県'); assert.match((await ja(2314302)).country, /キンシャサ/);
+  assert.equal((await (await x.byId(1848354)).in('en')).label, 'Yokohama, Japan');
+});
+test("Taiwan's towns have no region, and a former city gives way to the one it is part of", async () => {
+  assert.equal((await x.byId(12908892)).region, ''); assert.equal((await x.byId(1668341)).full, 'Taipei, Taiwan');
+  assert.deepEqual((await x.at(35.112, 136.207, { lang: 'ja' })).place.id, 11611947); assert.equal(await x.byId(10346478), null); assert.ok((await x.byId(1859100)).pop > 100000);
 });

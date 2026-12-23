@@ -5010,6 +5010,12 @@
     "IL.WE": "PS.WE",
     "UA.20": "UA.11"
   },
+  "noRegion": {
+    "about": "Countries whose regions in GeoNames are out of date: Taipei under a province, New Taipei under Taipei. Their towns have a country and no region.",
+    "countries": [
+      "TW"
+    ]
+  },
   "move": {
     "1841246": {
       "at": [
@@ -6239,6 +6245,118 @@
       "is": 0,
       "why": "a village in the small commune of Quilleco"
     },
-    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known."
+    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known.",
+    "11611947": {
+      "is": 112459,
+      "why": "GeoNames has none; Q240891 on Wikidata, 2021-03"
+    },
+    "1857737": {
+      "is": 43061,
+      "why": "GeoNames has none; Q850527 on Wikidata, 2021-03"
+    },
+    "6822183": {
+      "is": 49470,
+      "why": "GeoNames has none; Q692857 on Wikidata, 2021-03"
+    },
+    "11611630": {
+      "is": 641499,
+      "why": "GeoNames has none; Q271417 on Wikidata, 2021-03"
+    },
+    "11790343": {
+      "is": 194460,
+      "why": "GeoNames has none; Q242885 on Wikidata, 2021-03"
+    },
+    "11611635": {
+      "is": 111858,
+      "why": "GeoNames has none; Q495809 on Wikidata, 2021-03"
+    },
+    "11611661": {
+      "is": 140930,
+      "why": "GeoNames has none; Q734532 on Wikidata, 2021-03"
+    },
+    "11612706": {
+      "is": 110135,
+      "why": "GeoNames has none; Q696407 on Wikidata, 2020-12"
+    },
+    "11612477": {
+      "is": 28802,
+      "why": "GeoNames has none; Q720402 on Wikidata, 2021-03"
+    },
+    "11611616": {
+      "is": 25497,
+      "why": "GeoNames has none; Q861279 on Wikidata, 2021-03"
+    },
+    "11612575": {
+      "is": 23500,
+      "why": "GeoNames has none; Q990371 on Wikidata, 2020-09"
+    },
+    "11611934": {
+      "is": 56639,
+      "why": "GeoNames has none; Q861270 on Wikidata, 2020-09"
+    },
+    "11611641": {
+      "is": 46723,
+      "why": "GeoNames has none; Q857202 on Wikidata, 2020-09"
+    },
+    "1862569": {
+      "is": 46671,
+      "why": "GeoNames has none; Q15716 on Wikidata, 2021-03"
+    },
+    "11612703": {
+      "is": 23973,
+      "why": "GeoNames has none; Q877232 on Wikidata, 2021-03"
+    },
+    "11612458": {
+      "is": 35208,
+      "why": "GeoNames has none; Q376901 on Wikidata, 2020-09"
+    },
+    "11611949": {
+      "is": 52767,
+      "why": "GeoNames has none; Q114147 on Wikidata, 2021-03"
+    },
+    "11611484": {
+      "is": 19688,
+      "why": "GeoNames has none; Q850508 on Wikidata, 2021-03"
+    },
+    "11612319": {
+      "is": 32551,
+      "why": "GeoNames has none; Q166946 on Wikidata, 2021-03"
+    },
+    "11612332": {
+      "is": 34898,
+      "why": "GeoNames has none; Q819620 on Wikidata, 2021-03"
+    },
+    "11612551": {
+      "is": 11543,
+      "why": "GeoNames has none; Q431889 on Wikidata, 2021-03"
+    },
+    "11612549": {
+      "is": 26376,
+      "why": "GeoNames has none; Q877689 on Wikidata, 2021-03"
+    },
+    "11612550": {
+      "is": 32123,
+      "why": "GeoNames has none; Q877209 on Wikidata, 2021-03"
+    },
+    "1850152": {
+      "is": 0,
+      "why": "the population of a former city, now part of Shūnan (11612583)"
+    },
+    "1857470": {
+      "is": 0,
+      "why": "the population of a former city, now part of Hakusan (11612706)"
+    },
+    "1848382": {
+      "is": 0,
+      "why": "the population of a former city, now part of Higashiōmi (11611947)"
+    },
+    "1861164": {
+      "is": 0,
+      "why": "the population of a former city, now part of Saitama"
+    },
+    "2112312": {
+      "is": 0,
+      "why": "the population of a former city, now part of Hitachi-Naka (6822096)"
+    }
   }
 }

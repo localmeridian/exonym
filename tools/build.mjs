@@ -124,6 +124,13 @@ for (const p of everything) nameLocally(p);
     const k = fold(p.name) + p.cc, near = grid.get(k) ?? [];
     if (near.some((o) => Math.abs(o.lat - p.lat) < 0.03 && Math.abs(o.lon - p.lon) * Math.cos(p.lat * Math.PI / 180) < 0.03)) { places.delete(p.id); gone++; } else { near.push(p); grid.set(k, near); }
   }
+  // Kofu once with its people and once, four km off, as the seat of its own city hall: one item, one local name, and nobody living in the other
+  const twins = new Map();
+  for (const p of [...places.values()].sort((a, b) => b.pop - a.pop || a.id - b.id)) {
+    if (!p.q) continue;
+    const k = `${p.cc} ${p.q} ${p.local[0]?.[0] ?? p.name}`, o = twins.get(k);
+    if (!o) twins.set(k, p); else if (o.pop && !p.pop && Math.hypot(o.lat - p.lat, (o.lon - p.lon) * Math.cos(p.lat * Math.PI / 180)) * 111 < 12) { places.delete(p.id); gone++; }
+  }
   log(`${gone} doubles dropped`);
 }
 /** Distance along a Hilbert curve over the map: neighbours on it are neighbours on the ground. */
@@ -151,7 +158,7 @@ for (const p of P) {
   if (fixes.sameRegion[code]) code = fixes.sameRegion[code] + '*';
   else if (noLand[p.id]) code = p.cc + '*';
   else if (noCountry.has(code)) code += '*';
-  else if (!regions.has(code)) code = p.cc;
+  else if (!regions.has(code) || fixes.noRegion.countries.includes(p.cc)) code = p.cc;
   p.regionCode = code; usedRegions.add(code);
 }
 for (const code of [...usedRegions].sort()) { regionOf.set(code, R.length); const plain = code.replace('*', ''); R.push({ code, cc: plain.slice(0, 2), hide: code.endsWith('*'), r: regions.get(plain) }); }
