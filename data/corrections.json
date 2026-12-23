@@ -10613,6 +10613,10 @@
       "is": 0,
       "why": "the population of the Kīā Kolā 134 km away (126962)"
     },
+    "100077": {
+      "is": 189000,
+      "why": "the town itself, by Wikidata, 2003; GeoNames has 900000, which is the district around it or another place"
+    },
     "110059": {
       "is": 0,
       "why": "the population of the Al ‘Aqīq 49 km away (110060)"
@@ -10625,17 +10629,49 @@
       "is": 0,
       "why": "the population of the Aznā 51 km away (142497)"
     },
+    "147611": {
+      "is": 8576,
+      "why": "the town itself, by Wikidata, 2019; GeoNames has 87000, which is the district around it or another place"
+    },
+    "173334": {
+      "is": 153,
+      "why": "the town itself, by Wikidata, 2004; GeoNames has 36143, which is the district around it or another place"
+    },
     "193627": {
       "is": 0,
       "why": "the population of Karuri in Kiambu (193624)"
+    },
+    "195272": {
+      "is": 91778,
+      "why": "the town itself, by Wikidata, 2009; GeoNames has 1867579, which is the district around it or another place"
     },
     "200755": {
       "is": 0,
       "why": "the population of the Awendo 47 km away (11003038)"
     },
+    "216281": {
+      "is": 781875,
+      "why": "the city, by Wikidata, 2024; GeoNames' 78200 is long out of date"
+    },
+    "262426": {
+      "is": 3197,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 48157, which is the district around it or another place"
+    },
+    "285839": {
+      "is": 30991,
+      "why": "the town itself, by Wikidata, 2018; GeoNames has 637411, which is the district around it or another place"
+    },
+    "321580": {
+      "is": 10316,
+      "why": "the town itself, by Wikidata, 2025; GeoNames has 73260, which is the district around it or another place"
+    },
     "324859": {
       "is": 0,
       "why": "a village; 84366 is the whole province of Tunceli"
+    },
+    "336760": {
+      "is": 5426,
+      "why": "the town itself, by Wikidata, 2007; GeoNames has 27789, which is the district around it or another place"
     },
     "379302": {
       "is": 0,
@@ -10649,9 +10685,25 @@
       "is": 0,
       "why": "the population of the Rossosh’ 126 km away (501231)"
     },
+    "509981": {
+      "is": 1102,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 30000, which is the district around it or another place"
+    },
     "528521": {
       "is": 0,
       "why": "the people of the district seat, 238 km away (528513)"
+    },
+    "554679": {
+      "is": 2341,
+      "why": "the town itself, by Wikidata, 2010; GeoNames has 23414, which is the district around it or another place"
+    },
+    "562321": {
+      "is": 0,
+      "why": "53212 is not this settlement, which has a few thousand at most"
+    },
+    "581928": {
+      "is": 932,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 20000, which is the district around it or another place"
     },
     "595842": {
       "is": 0,
@@ -10661,6 +10713,34 @@
       "is": 0,
       "why": "a railway station; the town beside it has 1,518"
     },
+    "735481": {
+      "is": 8447,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 37022, which is the district around it or another place"
+    },
+    "735803": {
+      "is": 2905,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 30030, which is the district around it or another place"
+    },
+    "744093": {
+      "is": 1272,
+      "why": "the town itself, by Wikidata, 2023; GeoNames has 39508, which is the district around it or another place"
+    },
+    "772227": {
+      "is": 31,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 28351, which is the district around it or another place"
+    },
+    "783926": {
+      "is": 3432,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 25422, which is the district around it or another place"
+    },
+    "785113": {
+      "is": 3038,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 23096, which is the district around it or another place"
+    },
+    "788654": {
+      "is": 2138,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 28102, which is the district around it or another place"
+    },
     "831165": {
       "is": 0,
       "why": "the population of the Zarechnyy 93 km away (464625)"
@@ -10669,6 +10749,46 @@
       "is": 0,
       "why": "not known; the figure on Wikidata is for the Kurram district"
     },
+    "1169607": {
+      "is": 149913,
+      "why": "the town itself, by Wikidata, 2020; GeoNames has 725000, which is the district around it or another place"
+    },
+    "1176358": {
+      "is": 89679,
+      "why": "the town itself, by Wikidata, 2023; GeoNames has 500000, which is the district around it or another place"
+    },
+    "1180281": {
+      "is": 109686,
+      "why": "the town itself, by Wikidata, 2017; GeoNames has 763195, which is the district around it or another place"
+    },
+    "1180942": {
+      "is": 64386,
+      "why": "the town itself, by Wikidata, 2017; GeoNames has 634236, which is the district around it or another place"
+    },
+    "1183105": {
+      "is": 27083,
+      "why": "the town itself, by Wikidata, 2020; GeoNames has 700000, which is the district around it or another place"
+    },
+    "1183460": {
+      "is": 62191,
+      "why": "the town itself, by Wikidata, 2017; GeoNames has 1357890, which is the district around it or another place"
+    },
+    "1184370": {
+      "is": 95655,
+      "why": "the town itself, by Wikidata, 2017; GeoNames has 854462, which is the district around it or another place"
+    },
+    "1185159": {
+      "is": 32538,
+      "why": "the town itself, by Wikidata, 2022; GeoNames has 238422, which is the district around it or another place"
+    },
+    "1220253": {
+      "is": 64300,
+      "why": "the town itself, by Wikidata, 2022; GeoNames has 273500, which is the district around it or another place"
+    },
+    "1225142": {
+      "is": 18000,
+      "why": "the town itself, by Wikidata, 2007; GeoNames has 78205, which is the district around it or another place"
+    },
     "1230089": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
@@ -10676,6 +10796,10 @@
     "1258393": {
       "is": 0,
       "why": "the people of all Visakhapatnam"
+    },
+    "1270845": {
+      "is": 7577,
+      "why": "the town itself, by Wikidata, 2011; GeoNames has 66358, which is the district around it or another place"
     },
     "1283150": {
       "is": 0,
@@ -10693,9 +10817,17 @@
       "is": 0,
       "why": "not known; the figure on Wikidata is for the Achham district"
     },
+    "1303361": {
+      "is": 0,
+      "why": "188083 is the whole township; the town is far smaller"
+    },
     "1335232": {
       "is": 0,
       "why": "the population of the Talagang 48 km away (1164069)"
+    },
+    "1430991": {
+      "is": 8178,
+      "why": "the town itself, by Wikidata, 2001; GeoNames has 104000, which is the district around it or another place"
     },
     "1493523": {
       "is": 0,
@@ -10704,6 +10836,14 @@
     "1493524": {
       "is": 5423,
       "why": "GeoNames has it on the Rostovka 115 km away (1493523)"
+    },
+    "1514896": {
+      "is": 54900,
+      "why": "the town itself, by Wikidata, 2022; GeoNames has 274000, which is the district around it or another place"
+    },
+    "1519691": {
+      "is": 14305,
+      "why": "the town itself, by Wikidata, 2009; GeoNames has 76919, which is the district around it or another place"
     },
     "1586357": {
       "is": 0,
@@ -10773,9 +10913,41 @@
       "is": 0,
       "why": "a barangay; the largest in the country has about 260,000 people"
     },
+    "1732676": {
+      "is": 22470,
+      "why": "the town itself, by Wikidata; GeoNames has 194387, which is the district around it or another place"
+    },
+    "1735106": {
+      "is": 794313,
+      "why": "the city, by Wikidata, 2020; GeoNames' 158336 is long out of date"
+    },
     "1771023": {
       "is": 0,
       "why": "a village; the figure is that of a city near by"
+    },
+    "1790842": {
+      "is": 1382713,
+      "why": "the town itself, by Wikidata, 2020; GeoNames has 7202654, which is the district around it or another place"
+    },
+    "1796989": {
+      "is": 124829,
+      "why": "the town itself, by Wikidata; GeoNames has 688242, which is the district around it or another place"
+    },
+    "1798425": {
+      "is": 460726,
+      "why": "the town itself, by Wikidata, 2020; GeoNames has 3590000, which is the district around it or another place"
+    },
+    "1821940": {
+      "is": 52000,
+      "why": "the town itself, by Wikidata; GeoNames has 843931, which is the district around it or another place"
+    },
+    "1834885": {
+      "is": 171213,
+      "why": "the city, by Wikidata, 2024; GeoNames' 32778 is long out of date"
+    },
+    "1840982": {
+      "is": 10903,
+      "why": "the town itself, by Wikidata; GeoNames has 92009, which is the district around it or another place"
     },
     "1848382": {
       "is": 0,
@@ -10817,6 +10989,10 @@
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
     },
+    "1897122": {
+      "is": 732783,
+      "why": "the city, by Wikidata, 2024; GeoNames' 90798 is long out of date"
+    },
     "1978681": {
       "is": 0,
       "why": "a barangay; the largest in the country has about 260,000 people"
@@ -10837,6 +11013,14 @@
       "is": 0,
       "why": "the population of the Cazombo 898 km away (876482)"
     },
+    "2266249": {
+      "is": 700,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 50000, which is the district around it or another place"
+    },
+    "2289071": {
+      "is": 7462,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 37165, which is the district around it or another place"
+    },
     "2422488": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
@@ -10845,17 +11029,57 @@
       "is": 0,
       "why": "the population of the Garachico 107 km away (2517350)"
     },
+    "2546917": {
+      "is": 13558,
+      "why": "the town itself, by Wikidata, 2024; GeoNames has 73782, which is the district around it or another place"
+    },
+    "2558545": {
+      "is": 50225,
+      "why": "the town itself, by Wikidata, 2024; GeoNames has 395644, which is the district around it or another place"
+    },
+    "2620583": {
+      "is": 11591,
+      "why": "the town itself, by Wikidata, 2015; GeoNames has 47099, which is the district around it or another place"
+    },
+    "2636616": {
+      "is": 13468,
+      "why": "the town itself, by Wikidata; GeoNames has 60155, which is the district around it or another place"
+    },
     "2638703": {
       "is": 0,
       "why": "the population of the district of Thanet around it"
+    },
+    "2639069": {
+      "is": 3171,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 21756, which is the district around it or another place"
+    },
+    "2641690": {
+      "is": 9536,
+      "why": "the town itself, by Wikidata; GeoNames has 41347, which is the district around it or another place"
     },
     "2645411": {
       "is": 0,
       "why": "the population of the Kington 69 km away (2645410)"
     },
+    "2654668": {
+      "is": 5878,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 35179, which is the district around it or another place"
+    },
     "2686979": {
       "is": 0,
       "why": "the population of the Olstorp 274 km away (7283918)"
+    },
+    "2721946": {
+      "is": 1150,
+      "why": "the town itself, by Wikidata, 2020; GeoNames has 23088, which is the district around it or another place"
+    },
+    "2743373": {
+      "is": 3717,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 34332, which is the district around it or another place"
+    },
+    "2758587": {
+      "is": 1486,
+      "why": "the town itself, by Wikidata, 1960; GeoNames has 22285, which is the district around it or another place"
     },
     "2828287": {
       "is": 0,
@@ -10869,6 +11093,14 @@
       "is": 0,
       "why": "the people of the Oldřiš 14 km away (3069063)"
     },
+    "3126917": {
+      "is": 1085,
+      "why": "the town itself, by Wikidata, 2024; GeoNames has 30263, which is the district around it or another place"
+    },
+    "3345283": {
+      "is": 3560,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 62545, which is the district around it or another place"
+    },
     "3345432": {
       "is": 0,
       "why": "the population of the Neston 216 km away (2641795)"
@@ -10881,6 +11113,18 @@
       "is": 0,
       "why": "the population of the Calandula 626 km away (2242999)"
     },
+    "3428759": {
+      "is": 4592,
+      "why": "the town itself, by Wikidata, 2022; GeoNames has 47626, which is the district around it or another place"
+    },
+    "3430861": {
+      "is": 8070,
+      "why": "the town itself, by Wikidata, 2010; GeoNames has 83016, which is the district around it or another place"
+    },
+    "3433360": {
+      "is": 27487,
+      "why": "the town itself, by Wikidata, 2022; GeoNames has 168419, which is the district around it or another place"
+    },
     "3448742": {
       "is": 0,
       "why": "a hamlet; São José the city is 85 km away"
@@ -10889,9 +11133,37 @@
       "is": 0,
       "why": "the people of the Água Rasa in São Paulo, 376 km away"
     },
+    "3517270": {
+      "is": 703215,
+      "why": "the city, by Wikidata, 2020; GeoNames' 70519 is long out of date"
+    },
+    "3601787": {
+      "is": 7540,
+      "why": "the town itself, by Wikidata, 2013; GeoNames has 63829, which is the district around it or another place"
+    },
+    "3692073": {
+      "is": 2090,
+      "why": "the town itself, by Wikidata, 2017; GeoNames has 21982, which is the district around it or another place"
+    },
+    "3692667": {
+      "is": 4253,
+      "why": "the town itself, by Wikidata, 2017; GeoNames has 39200, which is the district around it or another place"
+    },
+    "3695675": {
+      "is": 3081,
+      "why": "the town itself, by Wikidata, 2017; GeoNames has 27045, which is the district around it or another place"
+    },
+    "3698194": {
+      "is": 5037,
+      "why": "the town itself, by Wikidata, 2017; GeoNames has 32370, which is the district around it or another place"
+    },
     "4300488": {
       "is": 0,
       "why": "a hamlet with the people of the whole Huntington area"
+    },
+    "4504048": {
+      "is": 3346,
+      "why": "the town itself, by Wikidata, 2020; GeoNames has 37433, which is the district around it or another place"
     },
     "4592485": {
       "is": 0,
@@ -10917,6 +11189,10 @@
       "is": 0,
       "why": "the population of the Shiloh 172 km away (4561215)"
     },
+    "5218270": {
+      "is": 7160,
+      "why": "the town itself, by Wikidata, 2020; GeoNames has 30892, which is the district around it or another place"
+    },
     "5301692": {
       "is": 0,
       "why": "the population of the LeChee 213 km away (7261646)"
@@ -10925,17 +11201,45 @@
       "is": 0,
       "why": "the population of the Lee Acres 213 km away (5475668)"
     },
+    "5815538": {
+      "is": 5937,
+      "why": "the town itself, by Wikidata, 2000; GeoNames has 33929, which is the district around it or another place"
+    },
+    "5943865": {
+      "is": 4944,
+      "why": "the town itself, by Wikidata, 2016; GeoNames has 22199, which is the district around it or another place"
+    },
+    "6049429": {
+      "is": 25888,
+      "why": "the town itself, by Wikidata, 2016; GeoNames has 132603, which is the district around it or another place"
+    },
     "6138671": {
       "is": 0,
       "why": "a quarter or suburb with nearly the whole city's population"
+    },
+    "6317459": {
+      "is": 4662,
+      "why": "the town itself, by Wikidata, 2025; GeoNames has 27511, which is the district around it or another place"
     },
     "6822183": {
       "is": 49470,
       "why": "GeoNames has none; Q692857 on Wikidata, 2021-03"
     },
+    "6847550": {
+      "is": 0,
+      "why": "544984 is the whole district of Kuala Muda"
+    },
+    "6853140": {
+      "is": 135,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 55100, which is the district around it or another place"
+    },
     "7649119": {
       "is": 0,
       "why": "not known; the figure on Wikidata is for the Surkhet district"
+    },
+    "7886881": {
+      "is": 354,
+      "why": "the town itself, by Wikidata, 2021; GeoNames has 45412, which is the district around it or another place"
     },
     "11611484": {
       "is": 19688,
@@ -11021,6 +11325,10 @@
       "is": 0,
       "why": "a village in the small commune of Quilleco"
     },
+    "12032137": {
+      "is": 17982,
+      "why": "the town itself, by Wikidata, 2001; GeoNames has 274403, which is the district around it or another place"
+    },
     "12165956": {
       "is": 52507,
       "why": "the town in the 2011 census; GeoNames has the whole district"
@@ -11028,6 +11336,14 @@
     "12718630": {
       "is": 0,
       "why": "the population of the Githunguri 36 km away (197226)"
+    },
+    "13118225": {
+      "is": 0,
+      "why": "607000 cannot be one suburb of Sungai Buloh"
+    },
+    "13308376": {
+      "is": 6124,
+      "why": "the town itself, by Wikidata, 2007; GeoNames has 84510, which is the district around it or another place"
     },
     "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known."
   }
