@@ -295,11 +295,18 @@ test('stray signs in a name', () => {
   assert.equal(say('he', 'ניל"י', 'Nili', 'IL'), 'ניל"י'); // an abbreviation, which Hebrew marks so
 });
 
+test('French saints a program spelled in Urdu', () => {
+  assert.equal(say('ur', 'سینٹ-نظارے', 'Saint-Nazaire', 'FR'), null);
+  assert.equal(say('ur', 'سینٹ لوئس', 'Saint-Louis', 'FR'), 'سینٹ لوئس');
+});
+
 test('the word for a town that its own name does not have', () => {
   assert.equal(say('hi', 'योकोहामा शहर', 'Yokohama', 'JP'), 'योकोहामा');
   assert.equal(say('pnb', 'کیسری شہر', 'Kayseri', 'TR'), 'کیسری');
   assert.equal(say('pnb', 'اسلام شہر', 'Eslamshahr', 'IR'), 'اسلام شہر'); // part of the name
   assert.equal(say('mr', 'मुकोनो नगर', 'Mukono', 'UG'), 'मुकोनो');
+  assert.equal(say('kn', 'ಜಾಮ್ ನಗರ', 'Jamnagar', 'IN'), 'ಜಾಮ್ ನಗರ'); // nagar is half the name
+  assert.equal(say('mr', 'नवान शहर', 'Nawanshahr', 'IN'), 'नवान शहर');
   assert.equal(say('hi', 'वैटिकन नगर', 'Vatican City', 'VA'), 'वैटिकन नगर');
   assert.equal(say('ckb', 'پارێزگای ڤێرۆنا', 'Verona', 'IT'), 'ڤێرۆنا'); // "province of"
   assert.equal(say('ja', 'テーサバーンナコーン・チエンマイ', 'Chiang Mai', 'TH'), 'チエンマイ'); // the Thai for "city municipality"

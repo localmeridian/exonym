@@ -335,10 +335,12 @@ export function clean(raw, tag, code, place, loose = false) {
     // Mukono Nagar: "town", where no town is called so
     if (/^(?:hi|mr|gu|ne|te|kn|bn|ur)$/.test(tag) && !/^(?:IN|PK|BD|NP|LK|BT)$/.test(place.cc) && !/nag[ao]r|negara|\b(?:City|Town)\b|^Mad[iī]nat/i.test(place.name) && !(place.cc !== 'CN' && /\bCity\b/.test(place.labels?.en ?? ''))) s = s.replace(/^(.{2,}) (?:नगर|નગર|নগর|నగర్|ನಗರ|نگر)$/u, '$1');
     if (tag === 'ko' && place.cityWord) s = s.replace(/^(.{2,}?)(특별자치시|특별시|광역시|시)$/u, '$1');
+    // a program spelled 1,600 French towns letter by letter: سینٹ-نظارے for Saint-Nazaire
+    if (tag === 'ur' && place.cc === 'FR' && /^سینٹ?-/u.test(s)) return null;
     // "city" is kept where it tells a city from its country (Kuwait City, Mexico City), or is part of the name (Carson City)
     if (tag === 'th' && place.cc !== 'TH') s = s.replace(/^เขต(?=.{2})/u, '');
     const m = CITY[tag]?.exec(s) ?? (/^(ciudad|cidade|condado)| town$/i.test(place.name) ? null : KIND[tag]?.exec(s)), own = m && place.landLabels?.[code ?? tag];
-    if (m && place.name !== 'City of London' && !(/^(ur|pnb|sd|ps|gu|ne|hi|bn|te|pa)$/.test(tag) && CITY_WORD.test(plainOf(place.name))) && !/ City$/.test((place.cc === 'CN' ? null : place.labels?.en) ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
+    if (m && place.name !== 'City of London' && !(/^(ur|pnb|sd|ps|gu|ne|hi|bn|te|pa|mr|kn|si|ta)$/.test(tag) && CITY_WORD.test(plainOf(place.name))) && !(tag === 'kn' && /nag[ao]r/i.test(plainOf(place.name))) && !/ City$/.test((place.cc === 'CN' ? null : place.labels?.en) ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
   }
   if (!place.area && /^(zh|yue|ja)/.test(tag) && !/^(CN|TW|HK|MO|JP|KR|KP)$/.test(place.cc) && !(s = notTheTown(s, tag, place))) return null;
   if (!place.area && !OWN_WORD.test(place.name)) {
