@@ -142,6 +142,7 @@ test('A label for the district, or one that ends by saying where, gives the name
   assert.equal(at('ka', 'პარიზის XIII რაიონი', 'Paris 13 Gobelins', 'FR'), 'პარიზის XIII რაიონი'); assert.equal(at('et', "Scarborough' ringkond", 'Scarborough', 'GB', kinds('et', 'ringkond')), 'Scarborough');
   assert.equal(at('si', 'කොමෙන්දොදෝර් එලයස් පිනා', 'Comendador', 'DO', { regionLabels: { si: 'එලයස් පිනා' } }), 'කොමෙන්දොදෝර්');
   assert.equal(at('jv', 'Bajanegara', 'Bojonegoro', 'ID', { titles: { jv: 'Kabupatèn Bojanegara' } }), 'Bajanegara'); assert.equal(at('tr', 'Canar Province', 'Cañar', 'EC', { titles: { tr: 'Cañar' }, ...kinds('tr', 'Province') }), 'Cañar');
+  assert.equal(at('su', 'Kabupatén Pandéglang', 'Pandeglang', 'ID'), 'Pandéglang');
   assert.equal(at('pl', 'Chartum Północny', 'Khartoum North', 'SD', kinds('pl', 'Północny')), 'Chartum Północny'); assert.equal(at('id', 'Mantingan Tengah', 'Mantingantengah', 'ID', { regionLabels: { id: 'Jawa Tengah' } }), 'Mantingan Tengah');
 });
 

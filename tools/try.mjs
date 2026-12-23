@@ -19,7 +19,7 @@ try { writeFileSync(old, execFileSync('git', ['show', 'HEAD:tools/choose.mjs'], 
 const { places } = await load(LANGUAGES, JSON.parse(readFileSync(here + '../data/corrections.json', 'utf8')));
 const tagOf = new Map(); for (const l of LANGUAGES) for (const c of l.from) if (!tagOf.has(c)) tagOf.set(c, l.tag);
 const changed = new Map(); let n = 0;
-for (const p of places.values()) for (const set of [p.labels, p.titles]) for (const code in set ?? {}) {
+for (const p of places.values()) for (const set of [p.labels, p.regionalLabels, p.titles]) for (const code in set ?? {}) {
   const raw = set[code], tag = tagOf.get(code); if (typeof raw !== 'string' || !tag || raw === p.name || (only && !only.includes(tag))) continue;
   n++; const a = before(raw, tag, code, p), b = clean(raw, tag, code, p);
   if (a !== b) { if (!changed.has(tag)) changed.set(tag, new Set()); changed.get(tag).add(`${p.name} ${p.cc} ${p.id}: ${raw} | ${a} → ${b}`); }
