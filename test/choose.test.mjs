@@ -242,8 +242,23 @@ test('the English label of a region is not its name in another language', () => 
   assert.equal(clean('Central Province', 'da', 'da', region('ZM.02', 'Central')), 'Central Province'); // English is spoken there
   assert.equal(clean('Free State', 'fo', 'fo', region('ZA.03', 'Free State')), 'Free State');
   assert.equal(clean('Wallonische Region', 'de', 'de', region('BE.WAL', 'Wallonia')), 'Wallonische Region');
+  assert.equal(clean("Tul'skaya Oblast'", 'ceb', 'ceb', region('RU.76', 'Tula Oblast')), null); // Russian, letter by letter
+  assert.equal(clean('Muḩāfaz̧at Dumyāţ', 'ceb', 'ceb', region('EG.20', 'Damietta')), null);
+  assert.equal(clean('Muhafazat Maskat', 'pl', 'pl', region('OM.06', 'Muscat')), 'Muhafazat Maskat'); // Polish has the word
+  assert.equal(clean('Changwat Trat', 'nl', 'nl', region('TH.49', 'Trat')), 'Trat');
+  assert.equal(clean('Qusar Rayonu', 'sv', 'sv', region('AZ.44', 'Qusar District')), 'Qusar');
+  assert.equal(clean('Kusar Rayonu', 'tr', 'tr', region('AZ.44', 'Qusar District')), 'Kusar Rayonu');
   assert.equal(clean('Fujian', 'nl', 'nl', region('CN.07', 'Fujian')), 'Fujian');
   assert.equal(clean('Silesian Voivodeship', 'cy', 'cy', region('PL.83', 'Silesia')), null);
   assert.equal(clean('Nimba County', 'de', 'de', region('LR.09', 'Nimba', { titles: { de: 'Nimba County' } })), 'Nimba County'); // the title of its article
   assert.equal(clean('Bukhara Region', 'en', 'en', region('UZ.02', 'Bukhara')), 'Bukhara Region');
+});
+
+test('Sinhala letters are joined where Sinhala joins them', () => {
+  assert.equal(say('si', 'දිස්ත්රික්කය'), 'දිස්ත්\u200dරික්කය');
+  assert.equal(say('si', 'ශ්රී ජයවර්ධනපුර'), 'ශ්\u200dරී ජයවර්ධනපුර');
+  assert.equal(say('si', 'ප්\u200dරාන්තය'), 'ප්\u200dරාන්තය');
+  assert.equal(say('si', 'බහ්රේන්'), 'බහ්රේන්');
+  // the state's name still comes off, however it is typed
+  assert.equal(say('si', 'ක්රස් ඇල්ටා රියෝ ග්රන්ඩේ ඩු සල්', 'Cruz Alta', 'BR', { regionLabels: { si: 'රියෝ ග්රන්ඩේ ඩු සල්' } }), 'ක්\u200dරස් ඇල්ටා');
 });

@@ -2103,3 +2103,21 @@
 {"id":3374166,"place":"Tarrafal, CV","lang":"es","kind":"wrong","was":"Mangui","verdict":"remove","evidence":"a name it no longer has","date":"2026-12-23","by":"Claude Opus 5.6, round 19 of 2026-12-23"}
 {"id":3374211,"place":"São Domingos, CV","lang":"es","kind":"wrong","was":"Várzea da Igreja","verdict":"remove","evidence":"a name it no longer has","date":"2026-12-23","by":"Claude Opus 5.6, round 19 of 2026-12-23"}
 {"id":148141,"place":"Jabrayil, AZ","lang":"it","kind":"wrong","was":"Mekhakavan","verdict":"remove","evidence":"the name used during the occupation","date":"2026-12-23","by":"Claude Opus 5.6, round 19 of 2026-12-23"}
+{"id":2634467,"place":"Cornforth, GB","lang":"ta","kind":"wrong","was":"கன்போர்த்","verdict":"remove","evidence":"rn read as m","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":2649665,"place":"Farndon, GB","lang":"hy","kind":"wrong","was":"Ֆամդոն","verdict":"remove","evidence":"rn read as m","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":3495137,"place":"Pedernales, DO","lang":"te","kind":"wrong","was":"పెడెమాలెస్","verdict":"remove","evidence":"rn read as m","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":2437732,"place":"Birni N Konni, NE","lang":"el","kind":"wrong","was":"Μπίμι Νκόνι","verdict":"change","name":"Μπίρνι Νκόνι","evidence":"rn read as m","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":3168673,"place":"Salerno, IT","lang":"kn","kind":"wrong","was":"ಸಲೆಮೊ","verdict":"remove","evidence":"rn read as m","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":3165771,"place":"Terni, IT","lang":"kn","kind":"wrong","was":"ಟೆಮಿ","verdict":"remove","evidence":"rn read as m","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":589580,"place":"Pärnu, EE","lang":"si","kind":"wrong","was":"පාමු","verdict":"remove","evidence":"rn read as m","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":3524275,"place":"Lolotla, MX","lang":"bg","kind":"wrong","was":"Лототла","verdict":"change","name":"Лолотла","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":5151174,"place":"Cortland, US","lang":"fa","kind":"wrong","was":"کورتند","verdict":"change","name":"کورتلند","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":747340,"place":"Esenler, TR","lang":"kk","kind":"wrong","was":"Есендер","verdict":"change","name":"Есенлер","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":747340,"place":"Esenler, TR","lang":"ky","kind":"wrong","was":"Эсендер","verdict":"change","name":"Эсенлер","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":621732,"place":"Smilavičy, BY","lang":"hy","kind":"wrong","was":"Սմիտովիչի","verdict":"change","name":"Սմիլովիչի","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":3112265,"place":"Rasquera, ES","lang":"ka","kind":"wrong","was":"პასკერა","verdict":"change","name":"რასკერა","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":4148399,"place":"Boca Del Mar, US","lang":"sr","kind":"wrong","was":"Лока Дел Мар","verdict":"change","name":"Бока Дел Мар","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":1850892,"place":"Takayama, JP","lang":"bn","kind":"wrong","was":"তাকাইয়ার্না","verdict":"remove","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":2932921,"place":"Ehingen, DE","lang":"mk","kind":"wrong","was":"Еринген","verdict":"remove","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":3168070,"place":"San Marino, SM","lang":"ti","kind":"wrong","was":"ሳን ማሪዮ","verdict":"remove","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":1259896,"place":"Perambalur, IN","lang":"kn","kind":"wrong","was":"ಪೆರಂಬದೂರ್","verdict":"remove","evidence":"the name of Sriperumbudur, another town","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}

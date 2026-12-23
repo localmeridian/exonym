@@ -97,6 +97,10 @@ const OF_THE = { ka: ['GE', /ს (?:თემი|ნაჰია|რაიონ
 const GREEK_OF = /^(.{2,}) (?:Serron|Ioanninon|Xanthis|Kavalas|Dramas|Pellis|Imathias|Trikalon|Kozanis|Florinas|Evrou|Rodopis|Chalkidikis|Prevezas|Kefalonias|Achaias|Korinthias|Argolidas|Arkadias|Lakonias|Messinias|Attikis|Voiotias|Fthiotidas)$/u;
 const NUMBERED = /\p{Nd}|(?<!\p{L})[IVXL]+(?!\p{L})/u; // a Paris arrondissement keeps its number, and the word
 function whereTail(s, tag, place) {
+  if (tag === 'si' && s.includes('\u200d')) { // compared without the sign that joins letters, which one label has and the next has not
+    const apiece = (x) => x?.replace(/\u200d/g, ''), of = (o) => ({ si: apiece(o?.si) }), t = whereTail(apiece(s), tag, { ...place, landLabels: of(place.landLabels), regionLabels: of(place.regionLabels), regionKinds: { si: new Set([...(place.regionKinds?.si ?? [])].map(apiece)) } });
+    return t && joined(t);
+  }
   if (/^(?:nn|nb|da|sv)$/.test(tag)) { const m = /^(.{2,}) (?:på|i) \p{Lu}.*$/u.exec(s); if (m) return m[1]; }
   // German articles tell Czech villages apart by a neighbour: Petrovice u Chabařovic
   if (place.cc === 'CZ' && !/^(cs|sk)$/.test(tag) && s.startsWith(place.name + ' ') && /^ (?:u|nad|pod|v|ve|na) \p{L}/u.test(s.slice(place.name.length))) return place.name;
@@ -209,6 +213,8 @@ function halfOf(s, tag, place) {
   return b && far(b, place.name) < far(a, place.name) - 0.1 ? b : a;
 }
 
+/** Sinhala letters, joined as they are written. */
+const joined = (s) => s.replace(/(?<=[ක-ඝටඨඩඪඬත-ධඳප-භඹෆවශ]්)(?=ර)|(?<=[ජදධ]්)(?=ය)/gu, '\u200d');
 /** Persian and Urdu typed with the Arabic yeh and kaf, which look the same in the middle of a word and are other letters. */
 const persian = (s, tag) => (/^(fa|ur)$/.test(tag) ? s.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک') : s);
 /** A name as GeoNames has it in a language of the place, which no label or title goes with. */
@@ -221,8 +227,14 @@ const ENGLISH_KIND = /^(?:(?<a>.+?) (?:Province|Governorate|Prefecture|Departmen
 const ENGLISH_WORD = /(^|[\s-])(North|South|East|West|Northern|Southern|Eastern|Western|(?:North|South)(?:east|west)(?:ern)?|High|Upper|Lower|Middle|Central|Inner|Outer|of|and|the|in|Autonomous|Republic|Federal|Capital|Metropolitan|Special|Islands?|Coast|Highlands|Valley|Red|White|Blue|River|Sea|Lakes?|Mountains?|Economic|Administrative|Union)(?=$|[\s-])/;
 const SPEAK_ENGLISH = /^(A[GISU]|B[BMSWZ]|C[AK]|DM|F[JK]|G[BDGHIMUY]|HK|I[EMN]|J[EM]|K[EINY]|L[CRS]|M[HPSTUW]|N[AFGRUZ]|P[GHNRW]|RW|S[BCGHLSXZ]|T[COTVZ]|U[GMS]|V[CGIU]|WS|Z[AMW])$/;
 const SAME_WORD = { nl: 'West', de: 'West', af: 'West', fy: 'West', nds: 'West' }, NEEDS_KIND = /(^|[\s-])(Central|Capital|Federal|Special|the|in|Red)(?=$|[\s-])/;
+// Cebuano "Muḩāfaz̧at Dumyāţ" and "Tul'skaya Oblast'" are Arabic and Russian, letter by letter, and no Cebuano says them; Dutch
+// "Changwat Trat" and Swedish "Qusar Rayonu" are the name with the Thai or Azerbaijani word for its kind, which Dutch and Swedish lack
+const UNTRANSLATED = /^Muhafazat |^Eparchia | Oblast['’]$/;
 function regionally(s, tag, code, place) {
-  if (!place.code || /^(en|sco|jam)/.test(tag) || scriptsFor(tag)[0] !== 'Latn' || place.titles?.[code] === s) return s;
+  if (!place.code || /^(en|sco|jam)/.test(tag) || scriptsFor(tag)[0] !== 'Latn') return s;
+  if (tag !== 'pl' && UNTRANSLATED.test(s.normalize('NFD').replace(/\p{M}/gu, ''))) return null; // the titles of Cebuano's articles were made by the same program
+  if (place.titles?.[code] === s) return s;
+  s = s.replace(/^Changwat (?=\p{Lu})/u, ''); if (!/^(az|tr|crh|gag)$/.test(tag)) s = s.replace(/(?<=\p{L}) Rayonu$/u, '');
   const m = ENGLISH_KIND.exec(s), bare = m ? m.groups.a ?? m.groups.b : s, word = ENGLISH_WORD.exec(bare)?.[2];
   if (/Free State$|'s \S+$|ische Region$/.test(s)) return s;
   if (!word) return /ian\S* Voivodeship$/.test(s) ? null : bare; // Silesian is no name
@@ -242,6 +254,9 @@ export function clean(raw, tag, code, place, loose = false) {
   if (scriptsFor(tag)[0] === 'Cyrl' && /\p{Script=Cyrillic}/u.test(raw) && /\p{Script=Latin}/u.test(raw)) raw = raw.normalize('NFC').replace(/(?<![\p{L}\p{M}])[IVX]+(?![\p{L}\p{M}])|\p{Script=Latin}/gu, (c) => (tag === 'cv' && CHUVASH[c]) || (ALIKE_CYRL[c] ?? c));
   if (tag === 'ja') raw = raw.replace(/(?<=[\u30a1-\u30fa])[―—]/gu, 'ー');
   if (INDIC.test(tag)) { raw = raw.normalize('NFC').replace(/(\p{Mc}|\p{Mn})\1+/gu, '$1').replace(/\u093e([\u0945\u0947\u0948])/gu, (_, c) => ({ '\u0945': '\u0949', '\u0947': '\u094b', '\u0948': '\u094c' })[c]) /* नेपीडाॅ: two signs that look like the one meant */; if (UNSAYABLE.test(raw)) return null; }
+  // Sinhala joins an r, and in its own words a y, to the letter before with an invisible sign, which most labels have lost:
+  // without it the province comes out in pieces. Not after s, h, l, m or n: Israel and Bahrain are written apart
+  if (tag === 'si') raw = joined(raw);
   if (tag === 'ja' && place.cc === 'CN') raw = raw.replace(/[鄉乡]/gu, '郷').replace(/镇/gu, '鎮'); // the Japanese characters, not the Chinese
   if (place.cc === 'JP' && !/[ -]ku$/i.test(place.name)) raw = raw.replace(WARD, '$1');
   if (place.cc === 'IN' && !/ alias /i.test(place.name)) raw = raw.replace(/^(.{2,}?) alias .+$/iu, '$1');

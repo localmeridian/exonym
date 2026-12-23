@@ -814,6 +814,10 @@
       "ky": null,
       "why": "ky: This is the name of Khachmaz, another place"
     },
+    "589580": {
+      "si": null,
+      "why": "si: rn read as m"
+    },
     "590888": {
       "eu": null,
       "why": "eu: names something else (another place, a building, a person, an event), not this town"
@@ -852,6 +856,10 @@
     "617788": {
       "ka": null,
       "why": "ka: names something else (another place, a building, a person, an event), not this town"
+    },
+    "621732": {
+      "hy": "Սմիլովիչի",
+      "why": "hy: one letter wrong"
     },
     "625324": {
       "ur": "مازیر",
@@ -1174,6 +1182,11 @@
       "nb": null,
       "sw": null,
       "why": "fr: the name of another place in the same country; sounds nothing like this one · it: the name of another place in the same country; sounds nothing like this one · ga: the name of another place in the same country; sounds nothing like this one · nb: the name of another place in the same country; sounds nothing like this one · hi: the name of another place in the same country; sounds nothing like this one · ms: the name of another place in the same country; sounds nothing like this one · sw: the name of another place in the same country; sounds nothing like this one"
+    },
+    "747340": {
+      "kk": "Есенлер",
+      "ky": "Эсенлер",
+      "why": "kk: one letter wrong · ky: one letter wrong"
     },
     "747712": {
       "ta": null,
@@ -1505,6 +1518,10 @@
     "1259395": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1259896": {
+      "kn": null,
+      "why": "kn: the name of Sriperumbudur, another town"
     },
     "1260482": {
       "fa": null,
@@ -2400,6 +2417,10 @@
       "zh-Hant": "東京",
       "why": "The sources name the metropolis (東京都); the city is 東京."
     },
+    "1850892": {
+      "bn": null,
+      "why": "bn: one letter wrong"
+    },
     "1851169": {
       "uk": null,
       "why": "uk: another district (Yoro)"
@@ -2821,6 +2842,10 @@
     "2409306": {
       "chr": null,
       "why": "chr: \"free town\", word for word"
+    },
+    "2437732": {
+      "el": "Μπίρνι Νκόνι",
+      "why": "el: rn read as m"
     },
     "2454530": {
       "ha": null,
@@ -3321,6 +3346,10 @@
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
     },
+    "2634467": {
+      "ta": null,
+      "why": "ta: rn read as m"
+    },
     "2634502": {
       "zh-Hans": "西湾",
       "zh-Hant": "西灣",
@@ -3492,6 +3521,10 @@
     "2648828": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2649665": {
+      "hy": null,
+      "why": "hy: rn read as m"
     },
     "2649784": {
       "lt": null,
@@ -4057,6 +4090,10 @@
       "el": null,
       "why": "el: names something else (another place, a building, a person, an event), not this town"
     },
+    "2932921": {
+      "mk": null,
+      "why": "mk: one letter wrong"
+    },
     "2932924": {
       "fa": "اهینگن",
       "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
@@ -4584,6 +4621,10 @@
       "fa": "ربیدو د لا تره",
       "why": "fa: A list slipped by a row: this name stood at Rabé de las Calzadas"
     },
+    "3112265": {
+      "ka": "რასკერა",
+      "why": "ka: one letter wrong"
+    },
     "3112363": {
       "fa": "رابه د لاس کالساداس",
       "why": "fa: A list slipped by a row: this name stood at Rábanos"
@@ -4752,6 +4793,10 @@
       "fa": "تراساکو",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "3165771": {
+      "kn": null,
+      "why": "kn: rn read as m"
+    },
     "3165896": {
       "fa": "تاوانیاکو",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
@@ -4773,6 +4818,10 @@
       "zh-Hant": "聖薩爾沃",
       "why": "zh-Hans: The name of Abruzzo around it, not of the town · zh-Hant: The name of Abruzzo around it, not of the town"
     },
+    "3168070": {
+      "ti": null,
+      "why": "ti: one letter wrong"
+    },
     "3168110": {
       "az": null,
       "why": "az: a dictionary word: the English or local word of the name was translated, and the town is not called that"
@@ -4781,6 +4830,10 @@
       "ce": null,
       "tt": null,
       "why": "tt: the name of another place in the same country; sounds nothing like this one · ce: the name of another place in the same country; sounds nothing like this one"
+    },
+    "3168673": {
+      "kn": null,
+      "why": "kn: rn read as m"
     },
     "3170717": {
       "zh-Hant": "皮尼奧拉",
@@ -5208,6 +5261,10 @@
       "ru": null,
       "why": "ru: names something else (another place, a building, a person, an event), not this town"
     },
+    "3495137": {
+      "te": null,
+      "why": "te: rn read as m"
+    },
     "3514292": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -5278,6 +5335,10 @@
       "pt": null,
       "vi": null,
       "why": "pt: the name of another place in the same country; sounds nothing like this one · nb: the name of another place in the same country; sounds nothing like this one · vi: the name of another place in the same country; sounds nothing like this one"
+    },
+    "3524275": {
+      "bg": "Лолотла",
+      "why": "bg: one letter wrong"
     },
     "3526279": {
       "ur": "کوچول",
@@ -5866,6 +5927,10 @@
     "4141363": {
       "he": null,
       "why": "he: This is the name of the state of Delaware, another place"
+    },
+    "4148399": {
+      "sr": "Бока Дел Мар",
+      "why": "sr: one letter wrong"
     },
     "4148957": {
       "ar": null,
@@ -6587,6 +6652,10 @@
     "5150132": {
       "ur": "کرسچین برگ",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
+    "5151174": {
+      "fa": "کورتلند",
+      "why": "fa: one letter wrong"
     },
     "5164653": {
       "hy": null,
@@ -11723,6 +11792,12 @@
     "AM.03": {
       "tr": "Armavir"
     },
+    "AM.04": {
+      "fa": "استان گغارکونیک"
+    },
+    "AM.07": {
+      "tr": "Şirak"
+    },
     "AO.02": {
       "en": "Bié"
     },
@@ -11764,7 +11839,11 @@
       "en": "Dashkasan"
     },
     "AZ.17": {
-      "th": null
+      "th": null,
+      "nl": null,
+      "pl": null,
+      "ms": null,
+      "id": null
     },
     "AZ.20": {
       "en": "Ganja"
@@ -11777,6 +11856,9 @@
     },
     "AZ.24": {
       "en": "Imishli"
+    },
+    "AZ.26": {
+      "si": "කල්බජාර් දිස්ත්‍රික්කය"
     },
     "AZ.29": {
       "en": "Lankaran"
@@ -11826,14 +11908,24 @@
     "AZ.54": {
       "en": "Sumgait"
     },
+    "AZ.57": {
+      "si": "ටාටාර් දිස්ත්‍රික්කය"
+    },
     "AZ.59": {
-      "en": "Ujar"
+      "en": "Ujar",
+      "ur": "اوجار"
     },
     "AZ.60": {
       "en": "Khachmaz"
     },
     "AZ.61": {
-      "en": "Khankendi"
+      "en": "Khankendi",
+      "el": "Χανκεντί"
+    },
+    "AZ.62": {
+      "id": "Goygol",
+      "ms": "Goygol",
+      "sv": "Göygöl"
     },
     "AZ.63": {
       "en": "Khizi"
@@ -11917,6 +12009,9 @@
     "BG.39": {
       "th": null
     },
+    "BG.41": {
+      "si": "ගබ්‍රෝවෝ පළාත"
+    },
     "BG.42": {
       "en": "Sofia City"
     },
@@ -11956,6 +12051,9 @@
     },
     "BW.08": {
       "th": null
+    },
+    "BW.13": {
+      "ar": "فرانسيستاون"
     },
     "BW.17": {
       "en": "Selebi-Phikwe"
@@ -12034,20 +12132,39 @@
     "CO.34": {
       "en": "Bogotá"
     },
+    "CR.07": {
+      "tr": "Puntarenas"
+    },
+    "CU.03": {
+      "si": "මටන්සාස් පළාත"
+    },
     "CY.01": {
       "en": "Famagusta"
     },
     "CY.02": {
-      "en": "Kyrenia"
+      "en": "Kyrenia",
+      "es": "Kyrenia"
     },
     "CY.03": {
-      "en": "Larnaca"
+      "en": "Larnaca",
+      "si": "ලාර්නාකා දිස්ත්‍රික්කය",
+      "sv": "Larnaca"
+    },
+    "CY.04": {
+      "sv": "Nicosia"
+    },
+    "CY.05": {
+      "sv": "Limassol"
     },
     "CY.06": {
-      "en": "Paphos"
+      "en": "Paphos",
+      "sv": "Pafos"
     },
     "CZ.81": {
       "en": "Karlovy Vary Region"
+    },
+    "DE.04": {
+      "la": "Hamburgum"
     },
     "DE.08": {
       "en": "Rhineland-Palatinate"
@@ -12057,6 +12174,10 @@
     },
     "DK.21": {
       "en": "Southern Denmark"
+    },
+    "DO.19": {
+      "tg": null,
+      "ht": null
     },
     "DO.34": {
       "en": "Distrito Nacional"
@@ -12112,6 +12233,10 @@
     "EE.21": {
       "en": "Võru County"
     },
+    "EG.15": {
+      "nb": "Suez",
+      "ro": "Suez"
+    },
     "EG.18": {
       "en": "Beni Suef"
     },
@@ -12154,8 +12279,15 @@
     "FJ.01": {
       "th": null
     },
+    "FR.32": {
+      "la": null,
+      "fa": null
+    },
     "FR.75": {
       "en": "Nouvelle-Aquitaine"
+    },
+    "FR.76": {
+      "az": null
     },
     "GA.01": {
       "bn": null
@@ -12202,6 +12334,15 @@
     "HU.06": {
       "en": "Csongrád-Csanád County"
     },
+    "ID.36": {
+      "tpi": null
+    },
+    "IN.22": {
+      "ar": "بودوتشيري"
+    },
+    "IN.39": {
+      "tg": null
+    },
     "IQ.04": {
       "en": "Al-Qādisiyyah"
     },
@@ -12247,6 +12388,9 @@
     },
     "KE.14": {
       "en": "Elgeyo-Marakwet"
+    },
+    "KE.30": {
+      "fa": "لامو"
     },
     "KG.02": {
       "bn": null
@@ -12329,6 +12473,16 @@
     "KZ.06": {
       "en": "Atyrau"
     },
+    "KZ.10": {
+      "eu": null,
+      "sv": null,
+      "nn": null,
+      "vi": null,
+      "ms": null,
+      "frr": null,
+      "sco": null,
+      "ace": null
+    },
     "KZ.17": {
       "en": "Jambyl"
     },
@@ -12337,7 +12491,8 @@
       "km": null
     },
     "LA.03": {
-      "en": "Houaphanh"
+      "en": "Houaphanh",
+      "tl": null
     },
     "LA.07": {
       "en": "Oudomxay"
@@ -12346,7 +12501,9 @@
       "en": "Sainyabuli"
     },
     "LA.14": {
-      "en": "Xiangkhouang"
+      "en": "Xiangkhouang",
+      "ms": null,
+      "id": null
     },
     "LA.16": {
       "en": "Luang Namtha"
@@ -12357,11 +12514,20 @@
     "LA.26": {
       "en": "Sekong"
     },
+    "LI.04": {
+      "fa": "ماورن"
+    },
     "LS.18": {
       "th": null
     },
     "LU.ME": {
       "uk": null
+    },
+    "LV.02": {
+      "fa": "آلوکسنه"
+    },
+    "LV.11": {
+      "mr": "येल्गाव्हा"
     },
     "LV.18": {
       "th": null
@@ -12406,6 +12572,10 @@
     "LY.78": {
       "en": "Wadi al Shatii"
     },
+    "MD.62": {
+      "pt": "Bender",
+      "nl": "Bender"
+    },
     "MD.73": {
       "en": "Edineț"
     },
@@ -12423,6 +12593,9 @@
     "ME.09": {
       "en": "Kolašin"
     },
+    "ME.11": {
+      "fa": "مویکوواس"
+    },
     "ME.12": {
       "en": "Nikšić"
     },
@@ -12437,7 +12610,8 @@
     },
     "ME.21": {
       "en": "Žabljak",
-      "th": null
+      "th": null,
+      "ur": "ژابیاک"
     },
     "MG.11": {
       "th": null
@@ -12447,6 +12621,9 @@
     },
     "MG.24": {
       "mr": null
+    },
+    "MH.190": {
+      "sk": "Majuro"
     },
     "MK.01": {
       "en": "Aračinovo"
@@ -12466,6 +12643,9 @@
     "MK.28": {
       "th": "เทศบาลดอลเนนี"
     },
+    "MK.35": {
+      "pt-PT": "Gradsko"
+    },
     "MK.40": {
       "th": null
     },
@@ -12483,6 +12663,9 @@
     },
     "MK.54": {
       "en": "Kruševo"
+    },
+    "MK.60": {
+      "tr": "Lozova"
     },
     "MK.78": {
       "en": "Pehčevo"
@@ -12609,6 +12792,9 @@
       "kn": null,
       "ta": null
     },
+    "MX.20": {
+      "ur": "واخاکا"
+    },
     "MY.06": {
       "ar": null
     },
@@ -12676,6 +12862,14 @@
     },
     "PH.08": {
       "cy": null
+    },
+    "PH.11": {
+      "id": "Davao",
+      "ms": "Davao",
+      "tl": "Davao"
+    },
+    "PK.07": {
+      "ceb": null
     },
     "PK.08": {
       "bg": null
@@ -12774,7 +12968,8 @@
       "nn": null
     },
     "SC.12": {
-      "nn": null
+      "nn": null,
+      "ur": "گلاسی"
     },
     "SC.14": {
       "th": null
@@ -12802,11 +12997,18 @@
       "nb": null,
       "zza": null
     },
+    "SI.G1": {
+      "bn": null,
+      "te": null
+    },
     "SI.M9": {
       "bn": null
     },
     "SI.N5": {
       "kn": null
+    },
+    "SK.05": {
+      "de": "Prešovský kraj"
     },
     "SN.03": {
       "th": null
@@ -12859,8 +13061,20 @@
     "TH.10": {
       "gu": null
     },
+    "TH.22": {
+      "tl": "Khon Kaen"
+    },
     "TH.25": {
       "km": null
+    },
+    "TH.75": {
+      "tl": "Ubon Ratchathani"
+    },
+    "TH.76": {
+      "tl": null
+    },
+    "TH.79": {
+      "tl": "Nong Bua Lamphu"
     },
     "TL.AL": {
       "th": null
@@ -12868,11 +13082,17 @@
     "TL.VI": {
       "kn": null
     },
+    "TR.04": {
+      "hi": "अग्री"
+    },
     "TR.39": {
       "th": null
     },
     "TR.48": {
       "th": null
+    },
+    "TR.88": {
+      "hi": "इग्दीर"
     },
     "TT.PED": {
       "th": null
