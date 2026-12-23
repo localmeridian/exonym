@@ -1,6 +1,6 @@
 # How accurate it is
 
-Measured in December 2026, for release 0.1.10, and again for Persian and Urdu in 0.1.11. Everything here can be run again; the commands are at the end.
+Measured in December 2026, for release 0.1.10, and again for Persian and Urdu in 0.1.11. About 6,000 names have been corrected, added or taken out since, in 0.1.12, and the figures have not been taken again. Everything here can be run again; the commands are at the end.
 
 ## In short
 

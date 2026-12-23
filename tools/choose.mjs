@@ -34,7 +34,7 @@ const TYPE_WORDS = {
   uk: [[/ (район|міськрада|громада|сільрада)$/, null]], ru: [[/ (район|сельсовет|муниципалитет)$/, null]], be: [[/ (раён|сельсавет)$/, null]],
   vi: [[/^(Thành phố|Thị xã|Thị trấn|Huyện|Xã) /i, '']], id: [[/^(Kota|Kotamadya|Munisipalitas|Distrik) /, ''], [/^Kabupaten /, null]], ms: [[/^Bandar Raya /, ''], [/^(Daerah|Majlis|Kabupaten) /, null]], tl: [[/^Lungsod ng /i, '']],
   tr: [[/ (Belediyesi|ilçesi)$/i, null]], th: [[/^ประเทศ/, ''], [/^(เทศบาลนคร|เทศบาลเมือง|เทศบาลตำบล|อำเภอ|ตำบล)/, '']], hi: [[/ (जिला|ज़िला|जिल्हा|नगर निगम|काउंटी|नगरपालिका)$/, ''], [/ गाँव$/, '']],
-  he: [[/^עיריית /, '']], fa: [[/^(شهرستان|بخش|دهستان|شهرداری) /, null], [/^(شهر|شهرک) /, '']], ar: [[/^(بلدية|محافظة|قضاء|ناحية|مركز|مقاطعة|ولاية) /, null], [/^(قرية|ريف|بلدة|حي|بلد) /, '']], el: [[/^Δήμος /, null]], ka: [[/ს (მუნიციპალიტეტი|რაიონი)$/, null]],
+  he: [[/^עיריית /, '']], fa: [[/^(شهرستان|بخش|دهستان|شهرداری) /, null], [/^(شهر|شهرک) /, '']], ar: [[/^(بلدية|محافظة|قضاء|ناحية|مركز|مقاطعة|ولاية) /, null], [/^(قرية|ريف|بلدة|حي|بلد|عزلة|ضاحية|لواء|دائرة|آتول) /, '']], el: [[/^Δήμος /, null]], ka: [[/ს (მუნიციპალიტეტი|რაიონი)$/, null]],
   sw: [[/^(Tarafa|Wilaya|Mkoa|Mji) (ya|wa|la) /i, '']], cy: [[/^(Ardal|Bwrdeistref|Sir|Bwrdeisdref) /, '']], jv: [[/^Kutha /, '']], mg: [[/^Kota /, '']], tg: [[/^(Вилояти|Шаҳри|Ноҳияи) /, '']], sq: [[/^(Komuna|Bashkia) /, '']], ur: [[/ (کاؤنٹی|ضلع|میونسپلٹی|تحصیل)$/, '']],
   ko: [[/ (시|군|구)$/, '']], mn: [[/ (сум|аймаг|дүүрэг)$/, '']], ug: [[/ (يېزىسى|بازىرى|ناھىيىسى|ناھىيەسى)$/, '']], eu: [[/ (barrutia|konderria|udalerria)$/i, '']], hu: [[/ (járás|község|megye)$/, '']], uz: [[/ tumani$/, '']], ba: [[/ ауылы$/, '']], ta: [[/ (நகராட்சி|மாவட்டம்)$/, '']], bn: [[/ (পৌরসভা|জেলা|উপজেলা)$/, '']], ne: [[/ (नगरपालिका|जिल्ला|गाउँपालिका)$/, '']], gu: [[/ (મ્યુનિસિપાલિટી|જિલ્લો)$/, '']], te: [[/ (మున్సిపాలిటీ|మండలం|జిల్లా)$/, '']], mr: [[/ (म्युन्सिपाल्टी|जिल्हा)$/, '']], kn: [[/ (ಪುರಸಭೆ|ಜಿಲ್ಲೆ)$/, '']], hy: [[/ (շրջան|համայնք)$/, null]], kk: [[/ (Тауншип|ауданы)$/, '']], ky: [[/ (Тауншип|району)$/, '']], fo: [[/ kommuna$/, null]], qu: [[/ (kitilli|distritu)$/, '']], ay: [[/ jisk'a t'aqa suyu$/, '']], nn: [[/ kommune$/, null], [/ i \p{Lu}[\p{L} ]+$/u, '']], oc: [[/^Comuna de /, '']], eo: [[/ (AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/, '']],
 };
@@ -146,9 +146,9 @@ export function clean(raw, tag, code, place, loose = false) {
   if (tag === 'zh-Hans') s = simplify(s);
   // "zh" may hold either kind of characters: if simplifying changes it, it was already traditional
   else if (tag === 'zh-Hant' || tag === 'yue') s = hant(s, code, place.cc);
-  // Kansas City is not "Kansas": there "Kota Kansas" is no name to cut down, and Tagalog's Lungsod ng Kansas is its whole name
+  // Kansas City is not "Kansas": there "Kota Kansas" and Tagalog's "Lungsod ng Kansas" are the whole name
   const cityToo = / City$/.test(place.name) && place.cc !== 'PH' && ENGLISH.test(place.cc);
-  if (cityToo && (/^(id|jv)$/.test(tag) ? /^(Kota|Kutha) / : tag === 'vi' ? /^Thành phố /i : tag === 'ms' ? /^Bandar(aya| Raya) / : /^$/).test(s)) return null;
+  if (cityToo && (/^(id|jv)$/.test(tag) ? /^(Kota|Kutha) / : tag === 'vi' ? /^Thành phố /i : tag === 'ms' ? /^Bandar(aya| Raya) / : /^$/).test(s)) return s;
   for (const [re, to] of TYPE_WORDS[tag] ?? []) if (re.test(s) && !(cityToo && tag === 'tl') && !(tag === 'id' && /^Kota/.test(place.name)) && !(tag === 'fa' && to === '' && CITY_WORD.test(plainOf(place.name)))) { if (to === null && !(loose && re.source[0] === '^')) return null; if (s.replace(re, to) === place.landLabels?.[tag]) break; s = s.replace(re, to ?? ''); if (to === null && /^\p{Ll}/u.test(s)) return null; s = s[0].toUpperCase() + s.slice(1); break; }
   if (!place.area) {
     if (tag === 'km') s = s.replace(/^(ទី)?ក្រុង(?!ទេព)\s*(?=.{3})/u, '').replace(/\s+រដ្ឋ.*$/u, ''); // Krung Thep is a name
@@ -244,6 +244,8 @@ export function choose(place, lang) {
   }
   let alts = [];
   if (names) for (const c of gn) for (const a of names) if (a[0] === c) { const n = clean(a[1], tag, c, place); if (n && (!ABBREVIATION.test(n) || scriptOf(n) !== 'Latn')) alts.push([n, a[2], a[3]]); }
+  // Lake City for a small town that somebody knows so, not "Thành phố Lake"
+  if (wd && !title && place.links < 60 && / City$/.test(place.name) && /^(Thành phố|Kota|Kutha|Bandar\S*( Raya)?) /i.test(wd)) wd = alts.find((a) => fold(a[0]) === fold(place.name))?.[0] ?? wd;
   let kana = [];
   if (tag === 'ja' && place.cc === 'JP') { // GeoNames files readings (さっぽろ) among the names
     kana = alts.filter((a) => KANA.test(a[0])).map((a) => a[0]);

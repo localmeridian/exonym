@@ -136,8 +136,14 @@ test('A state, a station or a battle is not the town', () => {
 
 test('Kansas City is not Kansas', () => {
   const p = { name: 'Kansas City', cc: 'US', links: 30, labels: { en: 'Kansas City', id: 'Kota Kansas' } }, id = { tag: 'id', from: ['id'], gn: ['id'] };
-  assert.equal(say('vi', 'Thành phố Pearl', 'Pearl City', 'US'), null); assert.equal(say('vi', 'Thành phố Huế', 'Huế', 'VN'), 'Huế');
+  assert.equal(say('vi', 'Thành phố Pearl', 'Pearl City', 'US'), 'Thành phố Pearl'); assert.equal(say('vi', 'Thành phố Huế', 'Huế', 'VN'), 'Huế');
   assert.equal(say('tl', 'Lungsod ng Kansas', 'Kansas City', 'US'), 'Lungsod ng Kansas'); assert.equal(say('tl', 'Lungsod ng Cebu', 'Cebu City', 'PH'), 'Cebu'); assert.equal(say('id', 'Kota Paris', 'Paris', 'FR'), 'Paris');
-  assert.equal(choose({ ...p, titles: { id: 'Kansas City' } }, id).name, 'Kansas City');
+  assert.equal(choose({ ...p, titles: { id: 'Kansas City' } }, id).name, 'Kansas City'); assert.equal(choose(p, id).name, 'Kota Kansas');
+  const lake = { name: 'Lake City', cc: 'US', links: 12, labels: { vi: 'Thành phố Lake' }, alts: [['vi', 'Lake City', 0, 0]] }, vi = { tag: 'vi', from: ['vi'], gn: ['vi'] };
+  assert.equal(choose(lake, vi).name, 'Lake City'); assert.equal(choose({ ...lake, name: 'New York City', links: 300, labels: { vi: 'Thành phố New York' }, alts: [] }, vi).name, 'Thành phố New York');
   assert.equal(choose({ ...p, name: 'Johnson City', labels: { id: 'Johnson' }, titles: { id: 'Johnson City, Tennessee' } }, id).name, 'Johnson City');
+});
+
+test('an Arabic name for a town leaves off the word for its district', () => {
+  assert.equal(say('ar', 'عزلة شبام', 'Shibām', 'YE'), 'شبام'); assert.equal(say('ar', 'لواء ناعور', 'Nā‘ūr', 'JO'), 'ناعور'); assert.equal(say('ar', 'خربة غزالة', 'Khirbat Ghazālah', 'SY'), 'خربة غزالة');
 });
