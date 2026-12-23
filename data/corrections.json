@@ -345,6 +345,10 @@
       "hr": null,
       "why": "hr: names something else (another place, a building, a person, an event), not this town"
     },
+    "253394": {
+      "el": "Σπάρτη",
+      "why": "el: The label is that of ancient Sparta; the town, which this is, is Σπάρτη."
+    },
     "254315": {
       "ro": null,
       "why": "ro: the name of another place in the same country; sounds nothing like this one"
@@ -1762,6 +1766,10 @@
       "ur": "فؤ مئی",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
+    "1580541": {
+      "pt": "Hoi An",
+      "why": "pt: The label is that of the old town, a World Heritage site; the city is Hoi An."
+    },
     "1605221": {
       "uk": null,
       "why": "uk: names something else (another place, a building, a person, an event), not this town"
@@ -1930,6 +1938,11 @@
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
     },
+    "1784129": {
+      "ja": "周口店",
+      "zh-Hans": "周口店",
+      "why": "zh-Hans: The label is that of the Peking Man site; the town is 周口店. · ja: The label is that of the Peking Man site; the town is 周口店."
+    },
     "1784556": {
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
@@ -2046,6 +2059,10 @@
       "zh-Hant": "宜州",
       "why": "the labels add 区, district · ur: Misspelt past recognising, and no better one is recorded"
     },
+    "1798636": {
+      "pt": null,
+      "why": "pt: The label is that of the ancient city of Pingyao, a World Heritage site."
+    },
     "1798998": {
       "ru": null,
       "why": "ru: the name of another place in the same country; sounds nothing like this one"
@@ -2140,6 +2157,10 @@
     "1807492": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1808233": {
+      "en": null,
+      "why": "en: Cut short from the ancient town of Hexia."
     },
     "1808476": {
       "ja": null,
@@ -6997,6 +7018,10 @@
       "fa": null,
       "why": "fa: Not this place's name, and none is recorded"
     },
+    "8417606": {
+      "zh-Hans": "钓鱼城",
+      "why": "zh-Hans: 遗址 is \"ruins of\"; the name is 钓鱼城."
+    },
     "8425974": {
       "pl": "Powstańców Śląskich",
       "ru": null,
@@ -8615,6 +8640,14 @@
     ]
   },
   "move": {
+    "707601": {
+      "at": [
+        47.68278,
+        33.15861
+      ],
+      "a1": "04",
+      "why": "The former town of Inhulets, whose 62,173 people it has; GeoNames puts it at the village of the same name, 9 km away. Position from Wikidata Q4200649."
+    },
     "1841246": {
       "at": [
         35.18333,
@@ -11346,5 +11379,707 @@
       "why": "the town itself, by Wikidata, 2007; GeoNames has 84510, which is the district around it or another place"
     },
     "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known."
+  },
+  "regions": {
+    "about": "By GeoNames code. English names for regions that GeoNames has in a local or a mistaken spelling (Takao for Kaohsiung), and names in other languages; also for countries.",
+    "AF.09": {
+      "en": "Ghor"
+    },
+    "AF.19": {
+      "en": "Nimruz"
+    },
+    "AF.37": {
+      "en": "Khost"
+    },
+    "AF.39": {
+      "en": "Uruzgan"
+    },
+    "AO.02": {
+      "en": "Bié"
+    },
+    "AO.06": {
+      "en": "Cuanza Sul"
+    },
+    "AO.17": {
+      "en": "Lunda Norte"
+    },
+    "AR.07": {
+      "en": "Buenos Aires"
+    },
+    "AZ.01": {
+      "en": "Absheron"
+    },
+    "AZ.02": {
+      "en": "Aghjabadi"
+    },
+    "AZ.03": {
+      "en": "Aghdam"
+    },
+    "AZ.04": {
+      "en": "Aghdash"
+    },
+    "AZ.05": {
+      "en": "Aghstafa"
+    },
+    "AZ.09": {
+      "en": "Baku"
+    },
+    "AZ.12": {
+      "en": "Beylagan"
+    },
+    "AZ.16": {
+      "en": "Dashkasan"
+    },
+    "AZ.20": {
+      "en": "Ganja"
+    },
+    "AZ.22": {
+      "en": "Goychay"
+    },
+    "AZ.23": {
+      "en": "Hajigabul"
+    },
+    "AZ.24": {
+      "en": "Imishli"
+    },
+    "AZ.29": {
+      "en": "Lankaran"
+    },
+    "AZ.30": {
+      "en": "Lankaran City"
+    },
+    "AZ.33": {
+      "en": "Mingachevir"
+    },
+    "AZ.36": {
+      "en": "Neftchala"
+    },
+    "AZ.37": {
+      "en": "Oghuz"
+    },
+    "AZ.39": {
+      "en": "Qakh"
+    },
+    "AZ.41": {
+      "en": "Gobustan"
+    },
+    "AZ.42": {
+      "en": "Guba"
+    },
+    "AZ.43": {
+      "en": "Gubadly"
+    },
+    "AZ.45": {
+      "en": "Saatly"
+    },
+    "AZ.50": {
+      "en": "Shamakhi"
+    },
+    "AZ.51": {
+      "en": "Shamkir"
+    },
+    "AZ.52": {
+      "en": "Samukh"
+    },
+    "AZ.53": {
+      "en": "Siyazan"
+    },
+    "AZ.54": {
+      "en": "Sumgait"
+    },
+    "AZ.59": {
+      "en": "Ujar"
+    },
+    "AZ.60": {
+      "en": "Khachmaz"
+    },
+    "AZ.61": {
+      "en": "Khankendi"
+    },
+    "AZ.63": {
+      "en": "Khizi"
+    },
+    "AZ.67": {
+      "en": "Yevlakh"
+    },
+    "AZ.68": {
+      "en": "Yevlakh City"
+    },
+    "BA.01": {
+      "en": "Federation of Bosnia and Herzegovina"
+    },
+    "BA.02": {
+      "en": "Republika Srpska"
+    },
+    "BG.42": {
+      "en": "Sofia City"
+    },
+    "BH.16": {
+      "en": "Capital Governorate"
+    },
+    "BT.21": {
+      "en": "Trongsa"
+    },
+    "BT.22": {
+      "en": "Wangdue Phodrang"
+    },
+    "BT.24": {
+      "en": "Trashiyangtse"
+    },
+    "BW.17": {
+      "en": "Selebi-Phikwe"
+    },
+    "BY.02": {
+      "en": "Gomel Region"
+    },
+    "BY.03": {
+      "en": "Grodno Region"
+    },
+    "CD.04": {
+      "en": "Kasaï-Oriental"
+    },
+    "CD.08": {
+      "en": "Kongo Central"
+    },
+    "CH.BS": {
+      "en": "Basel-Stadt"
+    },
+    "CH.SG": {
+      "en": "St. Gallen"
+    },
+    "CM.10": {
+      "en": "Adamawa"
+    },
+    "CO.25": {
+      "en": "San Andrés and Providencia"
+    },
+    "CO.34": {
+      "en": "Bogotá"
+    },
+    "CY.01": {
+      "en": "Famagusta"
+    },
+    "CY.02": {
+      "en": "Kyrenia"
+    },
+    "CY.03": {
+      "en": "Larnaca"
+    },
+    "CY.06": {
+      "en": "Paphos"
+    },
+    "CZ.81": {
+      "en": "Karlovy Vary Region"
+    },
+    "DE.08": {
+      "en": "Rhineland-Palatinate"
+    },
+    "DK.21": {
+      "en": "Southern Denmark"
+    },
+    "DO.34": {
+      "en": "Distrito Nacional"
+    },
+    "EE.01": {
+      "en": "Harju County"
+    },
+    "EE.02": {
+      "en": "Hiiu County"
+    },
+    "EE.03": {
+      "en": "Ida-Viru County"
+    },
+    "EE.04": {
+      "en": "Järva County"
+    },
+    "EE.05": {
+      "en": "Jõgeva County"
+    },
+    "EE.08": {
+      "en": "Lääne-Viru County"
+    },
+    "EE.11": {
+      "en": "Pärnu County"
+    },
+    "EE.12": {
+      "en": "Põlva County"
+    },
+    "EE.13": {
+      "en": "Rapla County"
+    },
+    "EE.19": {
+      "en": "Valga County"
+    },
+    "EE.20": {
+      "en": "Viljandi County"
+    },
+    "EE.21": {
+      "en": "Võru County"
+    },
+    "EG.18": {
+      "en": "Beni Suef"
+    },
+    "ES.54": {
+      "en": "Castilla–La Mancha"
+    },
+    "ES.55": {
+      "en": "Castile and León"
+    },
+    "ET.47": {
+      "en": "Benishangul-Gumuz"
+    },
+    "ET.51": {
+      "en": "Oromia"
+    },
+    "FR.75": {
+      "en": "Nouvelle-Aquitaine"
+    },
+    "GA.04": {
+      "en": "Ngounié"
+    },
+    "GM.05": {
+      "en": "West Coast"
+    },
+    "GT.20": {
+      "en": "Suchitepéquez Department"
+    },
+    "HU.06": {
+      "en": "Csongrád-Csanád County"
+    },
+    "IQ.04": {
+      "en": "Al-Qādisiyyah"
+    },
+    "IQ.18": {
+      "en": "Saladin"
+    },
+    "IT.02": {
+      "en": "Basilicata"
+    },
+    "JM.11": {
+      "en": "Saint Elizabeth"
+    },
+    "JO.12": {
+      "en": "Tafilah"
+    },
+    "KE.14": {
+      "en": "Elgeyo-Marakwet"
+    },
+    "KH.10": {
+      "en": "Mondulkiri"
+    },
+    "KH.27": {
+      "en": "Oddar Meanchey"
+    },
+    "KH.31": {
+      "en": "Tbong Khmum"
+    },
+    "KN.05": {
+      "en": "Saint James Windward Parish"
+    },
+    "KN.06": {
+      "en": "Saint John Capisterre Parish"
+    },
+    "KN.09": {
+      "en": "Saint Paul Capisterre Parish"
+    },
+    "KP.09": {
+      "en": "Kangwon Province"
+    },
+    "KP.11": {
+      "en": "North Pyongan Province"
+    },
+    "KP.13": {
+      "en": "Ryanggang Province"
+    },
+    "KR.01": {
+      "en": "Jeju Province"
+    },
+    "KR.03": {
+      "en": "North Jeolla"
+    },
+    "KR.06": {
+      "en": "Gangwon Province"
+    },
+    "KR.13": {
+      "en": "Gyeonggi Province"
+    },
+    "KR.14": {
+      "en": "North Gyeongsang"
+    },
+    "KR.16": {
+      "en": "South Jeolla"
+    },
+    "KR.17": {
+      "en": "South Chungcheong"
+    },
+    "KR.20": {
+      "en": "South Gyeongsang"
+    },
+    "KR.22": {
+      "en": "Sejong"
+    },
+    "KW.07": {
+      "en": "Farwaniya"
+    },
+    "KW.09": {
+      "en": "Mubarak Al-Kabeer"
+    },
+    "KZ.03": {
+      "en": "Akmola"
+    },
+    "KZ.06": {
+      "en": "Atyrau"
+    },
+    "KZ.17": {
+      "en": "Jambyl"
+    },
+    "LA.01": {
+      "en": "Attapeu"
+    },
+    "LA.03": {
+      "en": "Houaphanh"
+    },
+    "LA.07": {
+      "en": "Oudomxay"
+    },
+    "LA.13": {
+      "en": "Sainyabuli"
+    },
+    "LA.14": {
+      "en": "Xiangkhouang"
+    },
+    "LA.16": {
+      "en": "Luang Namtha"
+    },
+    "LA.18": {
+      "en": "Phongsaly"
+    },
+    "LA.26": {
+      "en": "Sekong"
+    },
+    "LV.20": {
+      "en": "Madona Municipality"
+    },
+    "LV.22": {
+      "en": "Preiļi Municipality"
+    },
+    "LV.27": {
+      "en": "Saldus Municipality"
+    },
+    "LV.28": {
+      "en": "Talsi Municipality"
+    },
+    "LY.65": {
+      "en": "Kufra"
+    },
+    "LY.68": {
+      "en": "Zawiya"
+    },
+    "LY.69": {
+      "en": "Benghazi"
+    },
+    "LY.70": {
+      "en": "Derna"
+    },
+    "LY.72": {
+      "en": "Misurata"
+    },
+    "LY.76": {
+      "en": "Sirte"
+    },
+    "LY.78": {
+      "en": "Wadi al Shatii"
+    },
+    "MD.73": {
+      "en": "Edineț"
+    },
+    "MD.81": {
+      "en": "Ocnița"
+    },
+    "ME.09": {
+      "en": "Kolašin"
+    },
+    "ME.12": {
+      "en": "Nikšić"
+    },
+    "ME.13": {
+      "en": "Plav"
+    },
+    "ME.15": {
+      "en": "Plužine"
+    },
+    "ME.18": {
+      "en": "Šavnik"
+    },
+    "ME.21": {
+      "en": "Žabljak"
+    },
+    "MK.01": {
+      "en": "Aračinovo"
+    },
+    "MK.18": {
+      "en": "Centar Župa"
+    },
+    "MK.20": {
+      "en": "Čučer-Sandevo"
+    },
+    "MK.22": {
+      "en": "Delčevo"
+    },
+    "MK.43": {
+      "en": "Kičevo"
+    },
+    "MK.46": {
+      "en": "Kočani"
+    },
+    "MK.47": {
+      "en": "Konče"
+    },
+    "MK.53": {
+      "en": "Krivogaštani"
+    },
+    "MK.54": {
+      "en": "Kruševo"
+    },
+    "MK.78": {
+      "en": "Pehčevo"
+    },
+    "MK.83": {
+      "en": "Probištip"
+    },
+    "MK.84": {
+      "en": "Radoviš"
+    },
+    "MK.97": {
+      "en": "Staro Nagoričane"
+    },
+    "MK.98": {
+      "en": "Štip"
+    },
+    "MK.A2": {
+      "en": "Studeničani"
+    },
+    "MK.B3": {
+      "en": "Vevčani"
+    },
+    "MK.B7": {
+      "en": "Vrapčište"
+    },
+    "MK.C3": {
+      "en": "Želino"
+    },
+    "MK.C9": {
+      "en": "Čaška"
+    },
+    "MK.F6": {
+      "en": "Skopje"
+    },
+    "ML.08": {
+      "en": "Timbuktu"
+    },
+    "MN.06": {
+      "en": "Dornod"
+    },
+    "MN.07": {
+      "en": "Dornogovi"
+    },
+    "MN.08": {
+      "en": "Dundgovi"
+    },
+    "MN.09": {
+      "en": "Zavkhan"
+    },
+    "MN.11": {
+      "en": "Khentii"
+    },
+    "MN.12": {
+      "en": "Khovd"
+    },
+    "MN.14": {
+      "en": "Ömnögovi"
+    },
+    "MN.15": {
+      "en": "Övörkhangai"
+    },
+    "MN.17": {
+      "en": "Sükhbaatar"
+    },
+    "MN.18": {
+      "en": "Töv"
+    },
+    "MN.23": {
+      "en": "Darkhan-Uul"
+    },
+    "MN.25": {
+      "en": "Orkhon"
+    },
+    "MR.01": {
+      "en": "Hodh Ech Chargui"
+    },
+    "MR.10": {
+      "en": "Guidimakha"
+    },
+    "MV.31": {
+      "en": "Baa Atoll"
+    },
+    "MV.32": {
+      "en": "Dhaalu Atoll"
+    },
+    "MV.33": {
+      "en": "Faafu Atoll"
+    },
+    "MV.36": {
+      "en": "Haa Alif Atoll"
+    },
+    "MV.37": {
+      "en": "Haa Dhaalu Atoll"
+    },
+    "MV.41": {
+      "en": "Meemu Atoll"
+    },
+    "MV.42": {
+      "en": "Gnaviyani Atoll"
+    },
+    "MV.45": {
+      "en": "Shaviyani Atoll"
+    },
+    "MV.46": {
+      "en": "Thaa Atoll"
+    },
+    "MV.47": {
+      "en": "Vaavu Atoll"
+    },
+    "NG.11": {
+      "en": "Federal Capital Territory"
+    },
+    "PF.01": {
+      "en": "Windward Islands"
+    },
+    "QA.01": {
+      "en": "Doha"
+    },
+    "QA.06": {
+      "en": "Al Rayyan"
+    },
+    "RU.01": {
+      "en": "Adygea"
+    },
+    "RU.06": {
+      "en": "Arkhangelsk Oblast"
+    },
+    "RU.11": {
+      "en": "Buryatia"
+    },
+    "RU.16": {
+      "en": "Chuvashia"
+    },
+    "RU.19": {
+      "en": "Ingushetia"
+    },
+    "RU.22": {
+      "en": "Kabardino-Balkaria"
+    },
+    "RU.24": {
+      "en": "Kalmykia"
+    },
+    "RU.27": {
+      "en": "Karachay-Cherkessia"
+    },
+    "RU.29": {
+      "en": "Kemerovo Oblast"
+    },
+    "RU.31": {
+      "en": "Khakassia"
+    },
+    "RU.42": {
+      "en": "Leningrad Oblast"
+    },
+    "RU.45": {
+      "en": "Mari El"
+    },
+    "RU.46": {
+      "en": "Mordovia"
+    },
+    "RU.70": {
+      "en": "Stavropol Krai"
+    },
+    "RU.79": {
+      "en": "Tuva"
+    },
+    "RU.80": {
+      "en": "Udmurtia"
+    },
+    "RU.93": {
+      "en": "Zabaykalsky Krai"
+    },
+    "SD.38": {
+      "en": "Gezira"
+    },
+    "SD.47": {
+      "en": "West Darfur"
+    },
+    "SD.49": {
+      "en": "South Darfur"
+    },
+    "SD.50": {
+      "en": "South Kordofan"
+    },
+    "SD.55": {
+      "en": "North Darfur"
+    },
+    "SD.60": {
+      "en": "East Darfur"
+    },
+    "SO.07": {
+      "en": "Hiran"
+    },
+    "SO.13": {
+      "en": "Middle Shebelle"
+    },
+    "SO.14": {
+      "en": "Lower Shebelle"
+    },
+    "SO.18": {
+      "en": "Nugal"
+    },
+    "SS.05": {
+      "en": "Northern Bahr el Ghazal"
+    },
+    "SS.09": {
+      "en": "Western Bahr el Ghazal"
+    },
+    "TD.22": {
+      "en": "Bahr el Gazel"
+    },
+    "TF.04": {
+      "en": "Adélie Land"
+    },
+    "TW.02": {
+      "en": "Kaohsiung"
+    },
+    "VN.79": {
+      "en": "Ho Chi Minh City"
+    },
+    "XK.10097359": {
+      "en": "Peja"
+    },
+    "YE.04": {
+      "en": "Hadhramaut"
+    },
+    "YE.15": {
+      "en": "Saada"
+    },
+    "YE.18": {
+      "en": "Dhale"
+    },
+    "YE.19": {
+      "en": "Amran"
+    },
+    "YE.28": {
+      "en": "Socotra"
+    },
+    "PS": {
+      "sk": "Palestína"
+    }
   }
 }

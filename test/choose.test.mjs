@@ -234,3 +234,16 @@ test('a ward of Tokyo, a street office in China and an alias in a census', () =>
   assert.equal(say('ja', '東海街道', 'Donghai', 'CN'), '東海'); assert.equal(say('ja', '盛家壩鄉', 'Shengjiaba', 'CN'), '盛家壩郷'); assert.equal(say('ja', '洛門鎮', 'Luomen', 'CN'), '洛門鎮');
   assert.equal(say('vi', 'Roshan Pura alias Dichaon Khurd', 'Roshanpura', 'IN'), 'Roshan Pura');
 });
+
+test('the English label of a region is not its name in another language', () => {
+  const region = (code, name, more) => ({ code, cc: code.slice(0, 2), name, area: true, labels: {}, ...more });
+  assert.equal(clean('Kémo Prefecture', 'da', 'da', region('CF.06', 'Kémo')), 'Kémo');
+  assert.equal(clean('Eastern Province', 'da', 'da', region('SA.06', 'Eastern Province')), null);
+  assert.equal(clean('Central Province', 'da', 'da', region('ZM.02', 'Central')), 'Central Province'); // English is spoken there
+  assert.equal(clean('Free State', 'fo', 'fo', region('ZA.03', 'Free State')), 'Free State');
+  assert.equal(clean('Wallonische Region', 'de', 'de', region('BE.WAL', 'Wallonia')), 'Wallonische Region');
+  assert.equal(clean('Fujian', 'nl', 'nl', region('CN.07', 'Fujian')), 'Fujian');
+  assert.equal(clean('Silesian Voivodeship', 'cy', 'cy', region('PL.83', 'Silesia')), null);
+  assert.equal(clean('Nimba County', 'de', 'de', region('LR.09', 'Nimba', { titles: { de: 'Nimba County' } })), 'Nimba County'); // the title of its article
+  assert.equal(clean('Bukhara Region', 'en', 'en', region('UZ.02', 'Bukhara')), 'Bukhara Region');
+});

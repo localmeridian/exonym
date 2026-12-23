@@ -32,7 +32,7 @@ export function itsOwn(p, l, c, known) {
   if (known.has(s)) return home && c.sure;
   if (!home && !p.area && (p.links ?? 0) < KNOWN && away(p, l) > (l.reach ?? 400)) return false;
   // a national name with a word more is that name with its kind: Kota Palembang, Comuna Mădăras
-  const words = s.split(' '), usual = plain(p.names.get('en')?.name ?? p.name).split(' ').length;
+  const words = s.split(' '), long = (n) => plain(n).split(' ').length, usual = p.fix?.en && p.area ? Math.max(long(p.fix.en), long(p.name)) : long(p.names.get('en')?.name ?? p.name);
   if (words.length > usual) for (let i = 0; i < words.length; i++) for (let j = i + 1; j <= words.length; j++) if (j - i < words.length && j - i >= usual && known.has(words.slice(i, j).join(' '))) return false;
   return true;
 }

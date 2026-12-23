@@ -30,6 +30,10 @@ const literal = (s) => { const i = s.lastIndexOf('"@'); return i < 0 ? [bare(s),
 // and where it had none a program made one up: "Hard Bargain" is صفقة صعبة, Prijedor "Прибой", Žiri "Зири". No one is known to say these
 const MADE_UP = { from: 20381634, to: 20985742, langs: new Set('en ru ar kk tr uz ky id ms es fr hi bn ur am az de fa ha ja jv om pa ps pt so sw tg tt'.split(' ')) };
 
+// Wikidata also lists what was official once, or never: Etruscan in Cerveteri, Japanese in the Gobi, seven languages on Mount Athos.
+// (Lviv has five, and languagesOf() takes no notice of so many)
+const STRAY = new Set(['MN ja', 'IT ett', ...'grc cu bg ka ro ru sq sr'.split(' ').map((l) => 'GR ' + l)]);
+
 export async function load(languages, corrections, log = () => {}) {
   const codes = new Set(languages.flatMap((l) => l.from)), gnCodes = new Set(languages.flatMap((l) => l.gn));
   const national = new Set(languages.filter((l) => !l.regional).flatMap((l) => l.from)), nationalGn = new Set(languages.filter((l) => !l.regional).flatMap((l) => l.gn)); national.add('mul'); nationalGn.add('');
@@ -37,7 +41,7 @@ export async function load(languages, corrections, log = () => {}) {
 
   const countries = new Map(), regions = new Map(), places = new Map(), all = new Map();
   for (const f of rows('countryInfo.txt')) if (!['CS', 'AN'].includes(f[0])) countries.set(f[0], { id: f[16], cc: f[0], iso: f[2], name: f[4], langs: (f[15] || '').split(',').filter(Boolean), area: true, pop: +f[7] });
-  for (const f of rows('admin1CodesASCII.txt')) regions.set(f[0], { id: f[3], code: f[0], cc: f[0].slice(0, 2), name: f[1], ascii: f[2], area: true });
+  for (const f of rows('admin1CodesASCII.txt')) regions.set(f[0], { id: f[3], code: f[0], cc: f[0].slice(0, 2), name: f[1].replace(/ǝ/g, 'ə') /* Gəncə, not with the look-alike of another alphabet */, ascii: f[2], area: true, fix: corrections.regions?.[f[0]] });
   for (const f of rows('cities500.txt')) {
     const add = corrections.add?.[f[0]]; if (add) add.pop ??= +f[14] || 0;
     if (NOT_TOWNS.has(f[7]) || add || corrections.drop[f[0]] || /duplicate|https?:/i.test(f[1])) continue; // GeoNames' editors leave notes in names
@@ -103,7 +107,7 @@ export async function load(languages, corrections, log = () => {}) {
   for (const f of files.filter((f) => /^articles-/.test(f))) for (const [i, a] of tsv(f)) if (a) about.set(sameAddress(a), qid(i));
   const kana = new Map(), official = new Map();
   for (const [g, l] of tsv('kana')) if (l && all.has(bare(g))) push(kana, bare(g), bare(l.replace(/"@[a-z-]+$/, '"')));
-  for (const [g, c] of tsv('official-language')) if (c && all.has(bare(g))) push(official, bare(g), bare(c));
+  for (const [g, c] of tsv('official-language')) if (c && all.has(bare(g)) && !STRAY.has(`${all.get(bare(g)).cc} ${bare(c)}`)) push(official, bare(g), bare(c));
   log(`${items.size} Wikidata items read`);
 
   // One item per place. Either side can point at the wrong thing (Geneva's id led to an office in Geneva),

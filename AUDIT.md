@@ -90,6 +90,8 @@ If the same fault turns up three times, fix the rule rather than the names: type
 
 **A town with its district's people.** Lerik had 87,000, Tonypandy the 62,545 of its valley, and San Lorenzo those of a namesake. `node tools/crowds.mjs` sets GeoNames beside Wikidata and lists what is far apart. Neither is always right, so judge each; the town's own figure goes under `pop`, or 0 where nobody has one.
 
+**A region under a local or an English name.** GeoNames called Kaohsiung "Takao" and Lunda Norte "Luanda Norte", and Danish and Malay had some 800 regions each under their English labels ("Kémo Prefecture"). Names go under `regions` in data/corrections.json, by GeoNames code (`TW.02`, or `PS` for a country); the English one is what the region is called wherever a language has none.
+
 **A town listed twice, under two names.** GeoNames often has an Italian commune and the village it is named after on the same spot, as Paderno del Grappa and Paderno. Name the one to drop under `twin`; its people and its name pass to the other.
 
 **A name copied to every namesake.** A Turkish name belongs to one village in Dobruja, and fourteen villages called Fântânele had it. Look for one odd name shared by places of the same name far apart; the rule is `NOT_THERE` in [`tools/choose.mjs`](tools/choose.mjs). Populations are copied in the same way: the same figure on two places of one name is usually right for only one of them.

@@ -45,7 +45,7 @@ function nameEverything(p) {
       if (base && c && c.name !== base && p.cc !== 'BR') p.names.set(l.tag, c); // Brazil's towns are spelt its way
       continue;
     }
-    const land = p.iso && LAND_NAMES.get(l.tag)?.[PLAIN.has(p.cc) ? 1 : 0].of(p.cc);
+    const land = p.iso && (fixes.regions[p.cc]?.[l.tag] ?? LAND_NAMES.get(l.tag)?.[PLAIN.has(p.cc) ? 1 : 0].of(p.cc));
     if (land) { p.names.set(l.tag, { name: land, src: 'cldr', others: [] }); continue; }
     // nothing recorded in it, as for most languages here: no need to look further
     if (l.regional && !p.fix && !l.from.some((c) => p.regionalLabels?.[c] || p.titles?.[c]) && !p.regionalAlts?.some((a) => l.gn.includes(a[0]))) continue;
@@ -307,7 +307,7 @@ writeFileSync(ROOT + 'data/report.json', JSON.stringify({ version: DATE, places:
 
 // For tools that look closer (the audit, the tests): the whole choice, unpacked
 if (process.argv.includes('--dump')) {
-  writeFileSync(ROOT + 'raw/areas.ndjson', [...countries.values(), ...regions].map((r) => (Array.isArray(r) ? { code: r[0], ...r[1] } : { code: r.cc, ...r })).map((r) => JSON.stringify({ code: r.code, id: r.id, name: r.name, names: Object.fromEntries([...(r.names ?? [])].map(([t, c]) => [t, c.name])) })).join('\n') + '\n');
+  writeFileSync(ROOT + 'raw/areas.ndjson', [...countries.values(), ...regions].map((r) => (Array.isArray(r) ? { code: r[0], ...r[1] } : { code: r.cc, ...r })).map((r) => JSON.stringify({ code: r.code, id: r.id, name: r.name, shown: r.shown, names: Object.fromEntries([...(r.names ?? [])].map(([t, c]) => [t, c.name])) })).join('\n') + '\n');
   const file = createWriteStream(ROOT + 'raw/chosen.ndjson');
   for (let i = 0; i < P.length; i += 4000) file.write(P.slice(i, i + 4000).map((p) => JSON.stringify({ id: +p.id, name: p.name, cc: p.cc, a1: p.a1, lat: p.lat, lon: p.lon, pop: p.pop, type: p.type, q: p.q, odd: p.odd, links: p.links, local: p.local, shown: p.shown, names: Object.fromEntries([...p.names].map(([t, c]) => [t, [c.name, c.src, c.others, c.rival, c.sure ? 1 : 0]])) }) + '\n').join(''));
   file.end(); await finished(file);

@@ -215,12 +215,29 @@ const persian = (s, tag) => (/^(fa|ur)$/.test(tag) ? s.replace(/[يى]/g, 'ی').
 export const asSaid = (name, tag, place) => surely(persian(name.replace(/\s*\(.*\)$/, ''), tag), tag, place) ?? name;
 
 /** A label as a name: without "(Spain)" or ", Illinois", in the right script and Chinese in the right characters; or null. */
+// Danish "Kémo Prefecture" and Malay "Eastern Province": the English label of a region, copied. Without the English word it is a
+// name; where a word of English is left, it is not, unless they speak English there. An article's title is what people do write
+const ENGLISH_KIND = /^(?:(?<a>.+?) (?:Province|Governorate|Prefecture|Department|Municipality|County|Parish|District|Region|State|Division|Voivodeship|Territory)|(?:Province|Governorate|Emirate|Parish|State|Municipality|Canton|County|District|Region|Republic|Department) of (?:the )?(?<b>.+))$/;
+const ENGLISH_WORD = /(^|[\s-])(North|South|East|West|Northern|Southern|Eastern|Western|(?:North|South)(?:east|west)(?:ern)?|High|Upper|Lower|Middle|Central|Inner|Outer|of|and|the|in|Autonomous|Republic|Federal|Capital|Metropolitan|Special|Islands?|Coast|Highlands|Valley|Red|White|Blue|River|Sea|Lakes?|Mountains?|Economic|Administrative|Union)(?=$|[\s-])/;
+const SPEAK_ENGLISH = /^(A[GISU]|B[BMSWZ]|C[AK]|DM|F[JK]|G[BDGHIMUY]|HK|I[EMN]|J[EM]|K[EINY]|L[CRS]|M[HPSTUW]|N[AFGRUZ]|P[GHNRW]|RW|S[BCGHLSXZ]|T[COTVZ]|U[GMS]|V[CGIU]|WS|Z[AMW])$/;
+const SAME_WORD = { nl: 'West', de: 'West', af: 'West', fy: 'West', nds: 'West' }, NEEDS_KIND = /(^|[\s-])(Central|Capital|Federal|Special|the|in|Red)(?=$|[\s-])/;
+function regionally(s, tag, code, place) {
+  if (!place.code || /^(en|sco|jam)/.test(tag) || scriptsFor(tag)[0] !== 'Latn' || place.titles?.[code] === s) return s;
+  const m = ENGLISH_KIND.exec(s), bare = m ? m.groups.a ?? m.groups.b : s, word = ENGLISH_WORD.exec(bare)?.[2];
+  if (/Free State$|'s \S+$|ische Region$/.test(s)) return s;
+  if (!word) return /ian\S* Voivodeship$/.test(s) ? null : bare; // Silesian is no name
+  if (SPEAK_ENGLISH.test(place.cc)) return s;
+  return m || (s === place.labels?.en && !NEEDS_KIND.test(s) && word !== SAME_WORD[tag]) ? null : s;
+}
+
 export function clean(raw, tag, code, place, loose = false) {
   if (NOT_A_NAME.test(raw)) return null;
+  if (place.code && (raw = regionally(raw, tag, code, place)) === null) return null;
   if (scriptsFor(tag)[0] === 'Latn' && fold(raw) === fold(place.name) && /^\p{Ll}{4,} /u.test(raw)) return place.name; // "villa di Serio" is not a villa
   raw = raw.replace(/_/g, ' ').replace(/\s*(?:\||:(?!\p{L}{1,2} )).*$/u, ''); // but S:t Michel, Paris 10:e
   if (/ [–—] /.test(raw)) raw = halfOf(raw.replace(/\s*[(（].*$/u, ''), tag, place);
   if (scriptsFor(tag)[0] === 'Latn' && /[a-z]/i.test(raw) && /[а-яіїА-ЯІ]/.test(raw)) raw = raw.replace(/[а-яіїА-ЯІ]/g, (c) => ALIKE[c] ?? c);
+  if (place.cc === 'AZ') raw = raw.replace(/ǝ/g, 'ə').replace(/Ǝ/g, 'Ə');
   if (tag === 'os') raw = raw.replace(/æ/g, 'ӕ').replace(/Æ/g, 'Ӕ'); // the same letter, typed on a Latin keyboard
   if (scriptsFor(tag)[0] === 'Cyrl' && /\p{Script=Cyrillic}/u.test(raw) && /\p{Script=Latin}/u.test(raw)) raw = raw.normalize('NFC').replace(/(?<![\p{L}\p{M}])[IVX]+(?![\p{L}\p{M}])|\p{Script=Latin}/gu, (c) => (tag === 'cv' && CHUVASH[c]) || (ALIKE_CYRL[c] ?? c));
   if (tag === 'ja') raw = raw.replace(/(?<=[\u30a1-\u30fa])[―—]/gu, 'ー');
