@@ -36,3 +36,9 @@ test('a nasal in Hindi and its neighbours is written two ways', () => {
   for (const [a, b] of [['बम्बई', 'बंबई'], ['हिन्दी', 'हिंदी'], ['ಬೆಙ್ಗಳೂರು', 'ಬೆಂಗಳೂರು']]) assert.equal(fold(a), fold(b));
   assert.notEqual(fold('पन्ना'), fold('पंना'));
 });
+
+test('the Caucasian Ӏ is found as people type it', () => {
+  for (const typed of ['ГIала', 'Г1ала', 'гӏала']) assert.equal(fold(typed), fold('ГӀала'));
+  assert.equal(fold('Iалхан'), fold('Ӏалхан'));
+  assert.equal(fold('1 Мая'), '1 мая'); assert.equal(fold('Пий XII'), 'пии xii');
+});

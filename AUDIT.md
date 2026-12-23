@@ -96,6 +96,8 @@ If the same fault turns up three times, fix the rule rather than the names: type
 
 **North for West.** In Sinhala, West Covina and West Fargo were called North Covina and North Fargo. `node --max-old-space-size=6144 tools/compass.mjs` learns from the data how each language says north, south, upper and so on, and lists the names that say another point than the place's own does; `--left` adds the names that leave the point out, as when West Springfield is only Springfield in Hebrew. Read them: a place may simply be called something else.
 
+**Letters from the next alphabet.** Among the Russian names of French villages stood Сен-Жан-ла-Потрі, which is Ukrainian, and an Arabic name may be typed on a Persian keyboard. To find more, count the letters of all names in one language and look at the rarest. If it is the same letter in another form, it goes in `KEYS` in [`tools/choose.mjs`](tools/choose.mjs) and is mended; a letter the language never uses goes in `NEVER`, and the name is dropped.
+
 **A town listed twice, under two names.** GeoNames often has an Italian commune and the village it is named after on the same spot, as Paderno del Grappa and Paderno. Name the one to drop under `twin`; its people and its name pass to the other.
 
 **A name copied to every namesake.** A Turkish name belongs to one village in Dobruja, and fourteen villages called Fântânele had it. Look for one odd name shared by places of the same name far apart; the rule is `NOT_THERE` in [`tools/choose.mjs`](tools/choose.mjs). Populations are copied in the same way: the same figure on two places of one name is usually right for only one of them.

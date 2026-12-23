@@ -2121,3 +2121,6 @@
 {"id":2932921,"place":"Ehingen, DE","lang":"mk","kind":"wrong","was":"Еринген","verdict":"remove","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
 {"id":3168070,"place":"San Marino, SM","lang":"ti","kind":"wrong","was":"ሳን ማሪዮ","verdict":"remove","evidence":"one letter wrong","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
 {"id":1259896,"place":"Perambalur, IN","lang":"kn","kind":"wrong","was":"ಪೆರಂಬದೂರ್","verdict":"remove","evidence":"the name of Sriperumbudur, another town","date":"2026-12-23","by":"Claude Opus 5.6, round 20 of 2026-12-23"}
+{"id":6640031,"place":"Chilthorne Domer, GB","lang":"ur","kind":"wrong","was":"چلتهورن ڈومر","verdict":"change","name":"چلتھورن ڈومر","evidence":"th is written with its own h in Urdu","date":"2026-12-23","by":"Claude Opus 5.6, round 21 of 2026-12-23"}
+{"id":1171965,"place":"Lodhran, PK","lang":"ur","kind":"wrong","was":"لودهراں","verdict":"change","name":"لودھراں","evidence":"dh is one letter with its own h in Urdu","date":"2026-12-23","by":"Claude Opus 5.6, round 21 of 2026-12-23"}
+{"id":3185638,"place":"Fushë-Krujë, AL","lang":"hy","kind":"wrong","was":"ՖՈՒՇԵ-ԿՐՈՒՋԱ","verdict":"change","name":"Ֆուշե-Կրուջա","evidence":"was all in capitals","date":"2026-12-23","by":"Claude Opus 5.6, round 21 of 2026-12-23"}

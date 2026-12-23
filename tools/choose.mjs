@@ -106,11 +106,11 @@ function whereTail(s, tag, place) {
   if (place.cc === 'CZ' && !/^(cs|sk)$/.test(tag) && s.startsWith(place.name + ' ') && /^ (?:u|nad|pod|v|ve|na) \p{L}/u.test(s.slice(place.name.length))) return place.name;
   if (place.cc === 'GR' && GREEK_OF.test(s)) return GREEK_OF.exec(s)[1];
   if (place.cc === 'JP' && / -\S{1,4}$/u.test(s)) return s.replace(/ -\S+$/u, ''); // अदाची -कू, Adachi and the word for a ward
-  const at = s.lastIndexOf(' '), last = s.slice(at + 1), region = place.regionLabels?.[tag], cut = (n) => s.slice(0, n).replace(/[\s–.-]+$/u, ''); if (at < 2) return null;
+  const at = s.lastIndexOf(' '), last = s.slice(at + 1), around = (o) => (o?.[tag] && KEYS[tag] ? typed(o[tag], tag) : o?.[tag]), region = around(place.regionLabels), cut = (n) => s.slice(0, n).replace(/[\s–.-]+$/u, ''); if (at < 2) return null;
   // "El Tarf Province": the last word is one that regions end with in this language. Where the name before it is in the genitive there is none to take
   if (place.regionKinds?.[tag]?.has(last) && (INFLECTS.test(tag) ? !/^\p{Lu}/u.test(last) : UNBENT.test(tag))) return INFLECTS.test(tag) || place.cc === 'LV' ? (fold(cut(at)) === fold(place.name) ? cut(at).replace(/['’]$/u, '') : '') : cut(at);
   if (/^(?:MG|KI)$/.test(place.cc)) return null; // Betioky Atsimo and Tarawa Sud are whole names
-  for (const land of [place.landLabels?.[tag], region]) if (land && !land.includes(cut(at)) && last.length > 2) { // but Washington D.C. is in Washington D.C.
+  for (const land of [around(place.landLabels), region]) if (land && !land.includes(cut(at)) && last.length > 2) { // but Washington D.C. is in Washington D.C.
     if (s.endsWith(' ' + land)) return cut(-land.length - 1);
     const w = s.split(' '), of = words(land); if (of.includes(last)) { while (w.length > 1 && of.includes(w.at(-1))) w.pop(); return cut(w.join(' ').length); } // Comendador Elías Piña
   }
@@ -217,8 +217,33 @@ function halfOf(s, tag, place) {
 const joined = (s) => s.replace(/(?<=[ක-ඝටඨඩඪඬත-ධඳප-භඹෆවශ]්)(?=ර)|(?<=[ජදධ]්)(?=ය)/gu, '\u200d');
 /** Persian and Urdu typed with the Arabic yeh and kaf, which look the same in the middle of a word and are other letters. */
 const persian = (s, tag) => (/^(fa|ur)$/.test(tag) ? s.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک') : s);
+// Typed on a neighbour's keyboard, letter for letter: Persian letters in Arabic, Arabic ones in Kurdish, Uzbek ones in Tajik, a digit
+// for the Kannada sign it looks like. What a letter is at the end of an Arabic word depends on the word: Musa, but Ali
+const KEYS = {
+  fa: [[/ے/g, 'ی'], [/ھ/g, 'ه']], ur: [[/ه/g, 'ہ'], [/ې/g, 'ی'], [/ة/g, 'ۃ']], ckb: [[/[يى]/g, 'ی'], [/ك/g, 'ک']], azb: [[/[يى]/g, 'ی'], [/ك/g, 'ک']], pnb: [[/[يى]/g, 'ی'], [/ك/g, 'ک']], mzn: [[/[يى]/g, 'ی'], [/ك/g, 'ک']],
+  ar: [[/(?<=موس|عیس|عيس|مصطف|سفل)ی(?!\p{L})/gu, 'ى'], [/ی/g, 'ي'], [/ک/g, 'ك'], [/[ھہە]/g, 'ه']], ps: [[/ك/g, 'ک'], [/ہ/g, 'ه']], sd: [[/ی/g, 'ي']], ks: [[/ي/g, 'ی']],
+  he: [[/[\u0591-\u05bd\u05bf\u05c1-\u05c7]/g, '']], tg: [[/ў/g, 'ӯ'], [/Ў/g, 'Ӯ']], el: [[/ἰ/g, 'ί']],
+  kn: [[/(?<=[\u0c80-\u0cbf\u0cc0-\u0ccd])೦(?=[\u0c80-\u0cb9])/gu, 'ಂ']], te: [[/(?<=[\u0c00-\u0c4d])౦(?=[\u0c00-\u0c39])/gu, 'ం']],
+};
+const STANDIN = /[IІ](?=\p{Script=Cyrillic})|(?<=\p{Script=Cyrillic})[IІ]/gu; // for the Caucasian Ӏ, which no keyboard has
+for (const t of ['ce', 'av', 'inh', 'lez', 'kbd', 'ady', 'dar', 'lbe']) KEYS[t] = [[STANDIN, 'Ӏ']];
+/** A name in the letters its language is written with. */
+export function typed(s, tag) {
+  if (/[\ufb50-\ufdff\ufe70-\ufefe]/.test(s)) s = s.replace(/[\ufb50-\ufdff\ufe70-\ufefe]+/g, (x) => x.normalize('NFKC'));
+  if (!/^(km|lo|my|th|shn|bo|dz)$/.test(tag)) s = s.replace(/(?<=[\u0c4d\u0ccd])\u200b/g, '\u200c').replace(/[\u200b\u2060\ufeff\u00ad]/g, ''); // Telugu letters kept apart, with the sign for it
+  if (/\p{Script=Cyrillic}/u.test(s)) s = s.replace(/(?<=\p{Script=Cyrillic})\u0301/gu, ''); // where the stress falls, as an encyclopedia's first line has it
+  for (const [re, to] of KEYS[tag] ?? []) s = s.replace(re, to);
+  return s;
+}
+// Letters that a language never uses: the name is another one's, Ukrainian Сен-Жан-ла-Потрі among the Russian ones
+const NEVER = {
+  ru: /[іїєґўњљћђџјѕѳәөүұқғңһ]/i, uk: /[ыэъёўњљћђџјһ]/i, be: /[ищъїєњљј]/i, bg: /[ыэёіїєґўјњљћђџ]/i, sr: /[ьъыэёщіїєґўйюя]/i, mk: /[ьъыэёщіїєґўйюяћђ]/i, ug: /[یہک]/,
+  hi: /\p{Script=Cyrillic}/u, mr: /\p{Script=Cyrillic}/u, ne: /\p{Script=Cyrillic}/u, ur: /[ێۆڕە]/,
+};
+for (const t of ['kk', 'ky', 'tt', 'ba', 'ce', 'cv', 'os', 'sah', 'mn', 'udm', 'mhr']) NEVER[t] = /[їєґњљћђџ]/i;
+NEVER.ce = /[іїєґњљћђџқ]/i;
 /** A name as GeoNames has it in a language of the place, which no label or title goes with. */
-export const asSaid = (name, tag, place) => surely(persian(name.replace(/\s*\(.*\)$/, ''), tag), tag, place) ?? name;
+export const asSaid = (name, tag, place) => surely(typed(persian(name.replace(/\s*\(.*\)$/, ''), tag), tag), tag, place) ?? name;
 
 /** A label as a name: without "(Spain)" or ", Illinois", in the right script and Chinese in the right characters; or null. */
 // Danish "Kémo Prefecture" and Malay "Eastern Province": the English label of a region, copied. Without the English word it is a
@@ -262,7 +287,8 @@ export function clean(raw, tag, code, place, loose = false) {
   if (place.cc === 'IN' && !/ alias /i.test(place.name)) raw = raw.replace(/^(.{2,}?) alias .+$/iu, '$1');
   raw = raw.replace(/#.*$/u, '').replace(/[*+\\…`]+$/u, '').replace(/^["“«](.*)["”»]$/u, '$1');
   if (/^(ar|fa|ur)$/.test(tag)) raw = raw.replace(/[\u064b-\u0650\u0652]/g, ''); // vowel marks, which other names go without
-  raw = persian(raw, tag);
+  raw = typed(persian(raw, tag), tag);
+  if (NEVER[tag]?.test(raw.replace(/\s*[(（].*$/u, ''))) return null;
   // "Fort, Wright", as a program wrote it: one name, where the two together are what the place is called
   const halves = /^(fa|ur)$/.test(tag) && /[\s–-]/.test(place.name) && /^([^,،]+?)\s*[,،]\s*([^,،(]+?)\s*$/u.exec(raw), whole = halves && `${halves[1]} ${halves[2]}`;
   if (whole && allItsOwn(halves[2], tag, place) && words(whole).length <= words(place.name).length && apart(whole, tag, place.name, 'en') < Math.min(0.4, apart(halves[1], tag, place.name, 'en') - 0.1)) raw = whole;
@@ -397,6 +423,7 @@ export function choose(place, lang) {
   // the title of its article; not where that says more than the label does ("municipality of", "and suburbs")
   let title = null, titleRaw = null;
   if (place.titles && !place.code) for (const c of from) { const r = place.titles[c]; if (r && (title = read(r, c))) { titleRaw = r; break; } }
+  if (title && wd && KEYS[tag]?.[0][0] === STANDIN && wdRaw.search(STANDIN) >= 0) wd = title; // Goyty is ГӀойтӀа on its own page, and was ГIойта on a list
   const called = title; // even where the label is preferred, the title finds the place
   // one that had a word for the district taken off it (Kabupatèn Sidaarja, Canar Province) gives way to one that is the name as it stands
   const worn = (raw) => { const plain = raw?.replace(/\s*[(,،].*$/u, ''); return !!plain && !place.area && unkind(plain, tag, place) !== plain; }, wdWorn = worn(wdRaw), titleWorn = worn(titleRaw);

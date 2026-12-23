@@ -262,3 +262,25 @@ test('Sinhala letters are joined where Sinhala joins them', () => {
   // the state's name still comes off, however it is typed
   assert.equal(say('si', 'ක්රස් ඇල්ටා රියෝ ග්රන්ඩේ ඩු සල්', 'Cruz Alta', 'BR', { regionLabels: { si: 'රියෝ ග්රන්ඩේ ඩු සල්' } }), 'ක්\u200dරස් ඇල්ටා');
 });
+
+test('A name is in the letters of its language', () => {
+  // typed on a neighbour's keyboard: mended
+  assert.equal(say('ar', 'کوترال کو'), 'كوترال كو');
+  assert.equal(say('ar', 'موسی'), 'موسى');
+  assert.equal(say('ur', 'سبته'), 'سبتہ');
+  assert.equal(say('ckb', 'ماسايا'), 'ماسایا');
+  assert.equal(say('he', 'פַּרָל'), 'פרל');
+  assert.equal(say('ce', 'ШаІмин-Юрт'), 'ШаӀмин-Юрт');
+  assert.equal(say('kk', 'Чолпо́н-Ата́'), 'Чолпон-Ата');
+  assert.equal(say('kn', 'ಪ್ರಾ೦ತ'), 'ಪ್ರಾಂತ');
+  // another language's: dropped
+  for (const [tag, name] of [['ru', 'Сен-Жан-ла-Потрі'], ['bg', 'Сангачалы'], ['sr', 'Кременець'], ['be', 'Наихати'], ['uk', 'Одунпазары'], ['tt', 'Форт-Єйтс'], ['hi', 'पампас']]) assert.equal(say(tag, name), null);
+  assert.equal(say('ab', 'Џуба'), 'Џуба'); // which has the letter
+  assert.equal(say('ur', 'ماریانا پیمینتەل'), null);
+});
+
+test('a page that spells the Caucasian Ӏ counts for more than a list that has a Latin I', () => {
+  const ce = { tag: 'ce', from: ['ce'], gn: ['ce'] }, khankala = { name: 'Khankala', cc: 'RU', links: 20, labels: { ce: 'ХьангIала' }, alts: [] };
+  assert.equal(choose(khankala, ce).name, 'ХьангӀала');
+  assert.equal(choose({ ...khankala, titles: { ce: 'Хан-ГӀала' } }, ce).name, 'Хан-ГӀала');
+});

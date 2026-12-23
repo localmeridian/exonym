@@ -1390,6 +1390,10 @@
       "si": "ඔකාරා",
       "why": "si: The same without the words for what or where it is"
     },
+    "1171965": {
+      "ur": "لودھراں",
+      "why": "ur: dh is one letter with its own h in Urdu"
+    },
     "1177169": {
       "tt": null,
       "why": "tt: names something else (another place, a building, a person, an event), not this town"
@@ -4918,6 +4922,10 @@
       "fa": "آرزنه",
       "why": "fa: Recorded in Wikidata or as a title there; the name in use was another place's"
     },
+    "3185638": {
+      "hy": "Ֆուշե-Կրուջա",
+      "why": "hy: was all in capitals"
+    },
     "3186557": {
       "es": "Zetale",
       "why": "es: The same without words for what or where it is"
@@ -7082,6 +7090,10 @@
     "6611854": {
       "sw": null,
       "why": "sw: This is Pyinmana, the town beside it"
+    },
+    "6640031": {
+      "ur": "چلتھورن ڈومر",
+      "why": "ur: th is written with its own h in Urdu"
     },
     "6671378": {
       "ur": null,
