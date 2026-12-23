@@ -1998,3 +1998,4 @@
 {"id":1580541,"place":"Hoi An","lang":"pt","kind":"site","was":"Cidade Antiga de Hoi An","verdict":"change","name":"Hoi An","evidence":"The label is that of the old town, a World Heritage site; the city is Hoi An.","date":"2026-12-23","by":"Claude Opus 5.6, round of 2026-12-23"}
 {"id":1798636,"place":"Gutao","lang":"pt","kind":"site","was":"Antiga cidade de Pingyao","verdict":"remove","evidence":"The label is that of the ancient city of Pingyao, a World Heritage site.","date":"2026-12-23","by":"Claude Opus 5.6, round of 2026-12-23"}
 {"id":1808233,"place":"Hexia","lang":"en","kind":"site","was":"Hexia Ancient","verdict":"remove","evidence":"Cut short from the ancient town of Hexia.","date":"2026-12-23","by":"Claude Opus 5.6, round of 2026-12-23"}
+{"id":707601,"place":"Inhulets, UA","lang":"nl","kind":"wrong","was":"Inhuleț","verdict":"remove","evidence":"the Romanian spelling, not Dutch","date":"2026-12-23","by":"Claude Opus 5.6, round of 2026-12-23"}

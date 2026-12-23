@@ -92,6 +92,8 @@ If the same fault turns up three times, fix the rule rather than the names: type
 
 **A region under a local or an English name.** GeoNames called Kaohsiung "Takao" and Lunda Norte "Luanda Norte", and Danish and Malay had some 800 regions each under their English labels ("Kémo Prefecture"). Names go under `regions` in data/corrections.json, by GeoNames code (`TW.02`, or `PS` for a country); the English one is what the region is called wherever a language has none.
 
+**A region with another region's name.** In Thai the Eritrean region of Anseba was called Michigan, and in Gujarati Santiago was Minsk: somebody had filled in a list a row out of step. `node tools/misplaced.mjs` lists the names that don't sound like the region (15 seconds). Many are right, because they are a translation or a name of its own, so read them. The right name goes under `regions`, or null where none is recorded.
+
 **A town listed twice, under two names.** GeoNames often has an Italian commune and the village it is named after on the same spot, as Paderno del Grappa and Paderno. Name the one to drop under `twin`; its people and its name pass to the other.
 
 **A name copied to every namesake.** A Turkish name belongs to one village in Dobruja, and fourteen villages called Fântânele had it. Look for one odd name shared by places of the same name far apart; the rule is `NOT_THERE` in [`tools/choose.mjs`](tools/choose.mjs). Populations are copied in the same way: the same figure on two places of one name is usually right for only one of them.

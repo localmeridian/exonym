@@ -996,6 +996,10 @@
       "pl": null,
       "why": "pl: the name of another place in the same country; sounds nothing like this one"
     },
+    "707601": {
+      "nl": null,
+      "why": "nl: the Romanian spelling, not Dutch"
+    },
     "708403": {
       "uz": null,
       "why": "uz: The name of Kherson around it, not of the town"
@@ -7357,6 +7361,7 @@
     "683770": "Q2718065",
     "686254": "Q173591",
     "703883": "Q7835",
+    "707601": "Q4200649",
     "713181": "none",
     "735649": "Q3298912",
     "747327": "Q6748222",
@@ -11383,7 +11388,8 @@
   "regions": {
     "about": "By GeoNames code. English names for regions that GeoNames has in a local or a mistaken spelling (Takao for Kaohsiung), and names in other languages; also for countries.",
     "AF.09": {
-      "en": "Ghor"
+      "en": "Ghor",
+      "gu": null
     },
     "AF.19": {
       "en": "Nimruz"
@@ -11393,6 +11399,9 @@
     },
     "AF.39": {
       "en": "Uruzgan"
+    },
+    "AL.42": {
+      "th": null
     },
     "AO.02": {
       "en": "Bié"
@@ -11405,6 +11414,9 @@
     },
     "AR.07": {
       "en": "Buenos Aires"
+    },
+    "AU.08": {
+      "si": null
     },
     "AZ.01": {
       "en": "Absheron"
@@ -11419,7 +11431,8 @@
       "en": "Aghdash"
     },
     "AZ.05": {
-      "en": "Aghstafa"
+      "en": "Aghstafa",
+      "mr": null
     },
     "AZ.09": {
       "en": "Baku"
@@ -11429,6 +11442,9 @@
     },
     "AZ.16": {
       "en": "Dashkasan"
+    },
+    "AZ.17": {
+      "th": null
     },
     "AZ.20": {
       "en": "Ganja"
@@ -11447,6 +11463,9 @@
     },
     "AZ.30": {
       "en": "Lankaran City"
+    },
+    "AZ.31": {
+      "gu": null
     },
     "AZ.33": {
       "en": "Mingachevir"
@@ -11511,11 +11530,97 @@
     "BA.02": {
       "en": "Republika Srpska"
     },
+    "BF.01": {
+      "en": "Bankui",
+      "fr": "Bankui",
+      "sw": "Bankui"
+    },
+    "BF.02": {
+      "ar": "الشلالات",
+      "en": "Tannounyan",
+      "fr": "Tannounyan",
+      "sw": "Tannounyan"
+    },
+    "BF.03": {
+      "en": "Kadiogo",
+      "fr": "Kadiogo",
+      "sw": "Kadiogo"
+    },
+    "BF.04": {
+      "en": "Nakambé",
+      "fr": "Nakambé",
+      "sw": "Nakambé"
+    },
+    "BF.05": {
+      "en": "Kuilsé",
+      "fr": "Kuilsé",
+      "sw": "Kuilsé"
+    },
+    "BF.06": {
+      "en": "Nando",
+      "fr": "Nando",
+      "sw": "Nando"
+    },
+    "BF.07": {
+      "en": "Nazinon",
+      "fr": "Nazinon",
+      "sw": "Nazinon"
+    },
+    "BF.08": {
+      "en": "Goulmou",
+      "fr": "Goulmou",
+      "sw": "Goulmou"
+    },
+    "BF.09": {
+      "en": "Guiriko",
+      "fr": "Guiriko",
+      "sw": "Guiriko"
+    },
+    "BF.10": {
+      "en": "Yaadga",
+      "fr": "Yaadga"
+    },
+    "BF.11": {
+      "en": "Oubri",
+      "fr": "Oubri",
+      "sw": "Oubri"
+    },
+    "BF.12": {
+      "en": "Liptako",
+      "fr": "Liptako"
+    },
+    "BF.13": {
+      "en": "Djôrô",
+      "fr": "Djôrô",
+      "sw": "Djôrô"
+    },
+    "BG.39": {
+      "th": null
+    },
     "BG.42": {
       "en": "Sofia City"
     },
+    "BG.53": {
+      "th": null
+    },
     "BH.16": {
       "en": "Capital Governorate"
+    },
+    "BI.10": {
+      "th": null
+    },
+    "BJ.18": {
+      "gu": null
+    },
+    "BR.05": {
+      "hy": null
+    },
+    "BS.06": {
+      "th": null
+    },
+    "BS.10": {
+      "ur": null,
+      "ro": null
     },
     "BT.21": {
       "en": "Trongsa"
@@ -11526,8 +11631,14 @@
     "BT.24": {
       "en": "Trashiyangtse"
     },
+    "BW.08": {
+      "th": null
+    },
     "BW.17": {
       "en": "Selebi-Phikwe"
+    },
+    "BY.01": {
+      "th": "เขตเบรสต์"
     },
     "BY.02": {
       "en": "Gomel Region"
@@ -11541,17 +11652,61 @@
     "CD.08": {
       "en": "Kongo Central"
     },
+    "CD.12": {
+      "te": null
+    },
+    "CF.03": {
+      "th": null
+    },
+    "CF.07": {
+      "ro": null
+    },
+    "CF.12": {
+      "si": "ඖහම් ප්‍රාන්තය"
+    },
+    "CG.14": {
+      "bn": null
+    },
+    "CH.BE": {
+      "si": null
+    },
     "CH.BS": {
       "en": "Basel-Stadt"
     },
     "CH.SG": {
       "en": "St. Gallen"
     },
+    "CI.77": {
+      "th": null
+    },
+    "CL.06": {
+      "gu": null,
+      "te": null,
+      "si": null,
+      "ta": null,
+      "ur": null
+    },
+    "CL.12": {
+      "gu": null
+    },
+    "CM.09": {
+      "te": null
+    },
     "CM.10": {
       "en": "Adamawa"
     },
+    "CM.11": {
+      "th": null
+    },
+    "CN.18": {
+      "ug": null
+    },
+    "CO.08": {
+      "ta": null
+    },
     "CO.25": {
-      "en": "San Andrés and Providencia"
+      "en": "San Andrés and Providencia",
+      "pt": null
     },
     "CO.34": {
       "en": "Bogotá"
@@ -11574,11 +11729,29 @@
     "DE.08": {
       "en": "Rhineland-Palatinate"
     },
+    "DJ.08": {
+      "th": null
+    },
     "DK.21": {
       "en": "Southern Denmark"
     },
     "DO.34": {
       "en": "Distrito Nacional"
+    },
+    "DZ.22": {
+      "th": null
+    },
+    "DZ.50": {
+      "si": "ඖර්ග්ලා පළාත"
+    },
+    "DZ.53": {
+      "th": null
+    },
+    "DZ.55": {
+      "lv": null
+    },
+    "EC.10": {
+      "bn": null
     },
     "EE.01": {
       "en": "Harju County"
@@ -11619,6 +11792,15 @@
     "EG.18": {
       "en": "Beni Suef"
     },
+    "EG.23": {
+      "mr": null
+    },
+    "ER.01": {
+      "th": null
+    },
+    "ER.04": {
+      "th": null
+    },
     "ES.54": {
       "en": "Castilla–La Mancha"
     },
@@ -11631,17 +11813,53 @@
     "ET.51": {
       "en": "Oromia"
     },
+    "ET.52": {
+      "si": null
+    },
+    "FI.01": {
+      "sr": null
+    },
+    "FI.10": {
+      "el": null
+    },
+    "FJ.01": {
+      "th": null
+    },
     "FR.75": {
       "en": "Nouvelle-Aquitaine"
+    },
+    "GA.01": {
+      "bn": null
     },
     "GA.04": {
       "en": "Ngounié"
     },
+    "GH.01": {
+      "th": null
+    },
+    "GH.04": {
+      "ro": null
+    },
+    "GM.04": {
+      "th": null
+    },
     "GM.05": {
       "en": "West Coast"
     },
+    "GT.19": {
+      "bn": null
+    },
     "GT.20": {
       "en": "Suchitepéquez Department"
+    },
+    "GW.12": {
+      "mr": null
+    },
+    "GY.16": {
+      "th": null
+    },
+    "HN.08": {
+      "nah": null
     },
     "HU.06": {
       "en": "Csongrád-Csanád County"
@@ -11649,8 +11867,22 @@
     "IQ.04": {
       "en": "Al-Qādisiyyah"
     },
+    "IQ.15": {
+      "gu": null,
+      "te": null,
+      "si": null,
+      "kn": null,
+      "mr": null,
+      "el": null
+    },
     "IQ.18": {
       "en": "Saladin"
+    },
+    "IR.13": {
+      "te": null
+    },
+    "IS.43": {
+      "th": null
     },
     "IT.02": {
       "en": "Basilicata"
@@ -11661,8 +11893,17 @@
     "JO.12": {
       "en": "Tafilah"
     },
+    "JP.01": {
+      "ne": null
+    },
+    "JP.13": {
+      "el": "Νομός Χιόγκο"
+    },
     "KE.14": {
       "en": "Elgeyo-Marakwet"
+    },
+    "KG.02": {
+      "bn": null
     },
     "KH.10": {
       "en": "Mondulkiri"
@@ -11757,8 +11998,18 @@
     "LA.26": {
       "en": "Sekong"
     },
+    "LS.18": {
+      "th": null
+    },
+    "LU.ME": {
+      "uk": null
+    },
+    "LV.18": {
+      "th": null
+    },
     "LV.20": {
-      "en": "Madona Municipality"
+      "en": "Madona Municipality",
+      "th": null
     },
     "LV.22": {
       "en": "Preiļi Municipality"
@@ -11768,6 +12019,9 @@
     },
     "LV.28": {
       "en": "Talsi Municipality"
+    },
+    "LV.A2": {
+      "th": null
     },
     "LY.65": {
       "en": "Kufra"
@@ -11780,6 +12034,9 @@
     },
     "LY.70": {
       "en": "Derna"
+    },
+    "LY.71": {
+      "th": null
     },
     "LY.72": {
       "en": "Misurata"
@@ -11812,10 +12069,20 @@
       "en": "Šavnik"
     },
     "ME.21": {
-      "en": "Žabljak"
+      "en": "Žabljak",
+      "th": null
+    },
+    "MG.11": {
+      "th": null
+    },
+    "MG.22": {
+      "th": null
     },
     "MK.01": {
       "en": "Aračinovo"
+    },
+    "MK.04": {
+      "th": null
     },
     "MK.18": {
       "en": "Centar Župa"
@@ -11825,6 +12092,12 @@
     },
     "MK.22": {
       "en": "Delčevo"
+    },
+    "MK.28": {
+      "th": "เทศบาลดอลเนนี"
+    },
+    "MK.40": {
+      "th": null
     },
     "MK.43": {
       "en": "Kičevo"
@@ -11850,6 +12123,9 @@
     "MK.84": {
       "en": "Radoviš"
     },
+    "MK.85": {
+      "th": null
+    },
     "MK.97": {
       "en": "Staro Nagoričane"
     },
@@ -11858,6 +12134,9 @@
     },
     "MK.A2": {
       "en": "Studeničani"
+    },
+    "MK.A4": {
+      "th": null
     },
     "MK.B3": {
       "en": "Vevčani"
@@ -11869,7 +12148,8 @@
       "en": "Želino"
     },
     "MK.C9": {
-      "en": "Čaška"
+      "en": "Čaška",
+      "th": null
     },
     "MK.F6": {
       "en": "Skopje"
@@ -11935,7 +12215,8 @@
       "en": "Haa Dhaalu Atoll"
     },
     "MV.41": {
-      "en": "Meemu Atoll"
+      "en": "Meemu Atoll",
+      "gu": null
     },
     "MV.42": {
       "en": "Gnaviyani Atoll"
@@ -11949,11 +12230,76 @@
     "MV.47": {
       "en": "Vaavu Atoll"
     },
+    "MX.03": {
+      "ka": null
+    },
+    "MX.12": {
+      "gu": null,
+      "si": null,
+      "kn": null,
+      "ta": null
+    },
+    "MY.06": {
+      "ar": null
+    },
+    "NA.33": {
+      "th": null
+    },
+    "NA.36": {
+      "ar": "إقليم أوموساتي"
+    },
+    "NA.37": {
+      "th": null
+    },
+    "NE.06": {
+      "si": null
+    },
+    "NE.07": {
+      "th": null
+    },
     "NG.11": {
       "en": "Federal Capital Territory"
     },
+    "NG.43": {
+      "th": null
+    },
+    "NI.06": {
+      "nl": null,
+      "pl": null,
+      "ru": null
+    },
+    "NI.14": {
+      "da": null
+    },
+    "NO.34": {
+      "hy": null
+    },
+    "NR.08": {
+      "pt": null
+    },
+    "NZ.F1": {
+      "th": null
+    },
     "PF.01": {
       "en": "Windward Islands"
+    },
+    "PG.02": {
+      "bn": null
+    },
+    "PG.13": {
+      "th": null
+    },
+    "PG.17": {
+      "lt": null
+    },
+    "PH.01": {
+      "eo": null
+    },
+    "PR.025": {
+      "th": null
+    },
+    "PS": {
+      "sk": "Palestína"
     },
     "QA.01": {
       "en": "Doha"
@@ -12009,8 +12355,41 @@
     "RU.80": {
       "en": "Udmurtia"
     },
+    "RU.81": {
+      "si": null
+    },
     "RU.93": {
       "en": "Zabaykalsky Krai"
+    },
+    "RW.11": {
+      "th": "จังหวัดอิสเทิร์น"
+    },
+    "SA.08": {
+      "th": null
+    },
+    "SC.01": {
+      "th": null
+    },
+    "SC.03": {
+      "th": null
+    },
+    "SC.05": {
+      "nn": null
+    },
+    "SC.06": {
+      "nn": null
+    },
+    "SC.08": {
+      "nn": null
+    },
+    "SC.12": {
+      "nn": null
+    },
+    "SC.14": {
+      "th": null
+    },
+    "SC.28": {
+      "pl": null
     },
     "SD.38": {
       "en": "Gezira"
@@ -12030,6 +12409,18 @@
     "SD.60": {
       "en": "East Darfur"
     },
+    "SI.M9": {
+      "bn": null
+    },
+    "SI.N5": {
+      "kn": null
+    },
+    "SN.03": {
+      "th": null
+    },
+    "SN.15": {
+      "th": null
+    },
     "SO.07": {
       "en": "Hiran"
     },
@@ -12042,11 +12433,20 @@
     "SO.18": {
       "en": "Nugal"
     },
+    "SR.17": {
+      "th": null
+    },
     "SS.05": {
       "en": "Northern Bahr el Ghazal"
     },
     "SS.09": {
       "en": "Western Bahr el Ghazal"
+    },
+    "SY.08": {
+      "bg": null
+    },
+    "TD.17": {
+      "th": null
     },
     "TD.22": {
       "en": "Bahr el Gazel"
@@ -12054,11 +12454,56 @@
     "TF.04": {
       "en": "Adélie Land"
     },
+    "TH.10": {
+      "gu": null
+    },
+    "TL.AL": {
+      "th": null
+    },
+    "TL.VI": {
+      "kn": null
+    },
+    "TR.39": {
+      "th": null
+    },
+    "TR.48": {
+      "th": null
+    },
+    "TT.PED": {
+      "th": null
+    },
+    "TT.SGE": {
+      "th": null
+    },
+    "TT.SJL": {
+      "th": null
+    },
     "TW.02": {
       "en": "Kaohsiung"
     },
+    "TZ.13": {
+      "ha": null
+    },
+    "TZ.15": {
+      "th": null
+    },
+    "TZ.22": {
+      "ha": null
+    },
+    "UY.02": {
+      "mr": null
+    },
+    "VE.18": {
+      "si": null
+    },
+    "VN.46": {
+      "ta": null
+    },
     "VN.79": {
       "en": "Ho Chi Minh City"
+    },
+    "WS.02": {
+      "th": null
     },
     "XK.10097359": {
       "en": "Peja"
@@ -12078,8 +12523,14 @@
     "YE.28": {
       "en": "Socotra"
     },
-    "PS": {
-      "sk": "Palestína"
+    "ZA.07": {
+      "th": null
+    },
+    "ZW.02": {
+      "cs": null
+    },
+    "ZW.05": {
+      "si": null
     }
   }
 }
