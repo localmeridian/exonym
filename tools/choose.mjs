@@ -115,7 +115,7 @@ function whereTail(s, tag, place) {
 const SURELY = {
   kk: /^(?<a>.{2,}?) (?:сум|кенті|ауылы|ауданы)$|^Вилладж оф (?<b>.{2,})$/u, ky: /^(?<a>.{2,}?) (?:айылы|району|аймагы)$|^Вилладж оф (?<b>.{2,})$/u, tt: /^(?<a>.{2,}?) (?:муниципалитеты|кенте|авылы|районы)$/u,
   az: /^(?<a>.{2,}?)(?<!sk) (?:rayonu|dehistanı|qəsəbəsi)$/u, tk: /^(?<a>.{2,}?) (?:etraby|welaýaty)$/u, uz: /^(?<a>.{2,}?)(?: qishloq)? (?:okrugi|qishlog['ʻ‘’]i)$/u, mn: /^(?<a>(?!.*гарын).{2,}?) хошуу$/u, zu: /^(?<a>.{2,}?) (?:Constituency|Territory)$/u,
-  rw: /^Umurenge wa (?<b>.{2,})$/u, tg: /^Деҳоти (?<b>.{2,})$/u, sd: /^(?<a>.{2,}?) ضلعو$/u, gu: /^(?<a>.{2,}?) (?:કાઉન્ટી|તહેસીલ)$/u, mr: /^(?<a>(?!.*ऑटोनोमस).{2,}?) काउंटी$/u, ps: /^(?<a>.{2,}?) ولسوالي$/u, myv: /^(?<a>.{2,}?)(?<!нь) веле$/u, ce: /^(?<a>.{2,}?) ДжумхӀурийет$/u,
+  rw: /^Umurenge wa (?<b>.{2,})$/u, tg: /^Деҳоти (?<b>.{2,})$/u, sd: /^(?<a>.{2,}?) ضلعو$/u, gu: /^(?<a>.{2,}?) (?:કાઉન્ટી|તહેસીલ)$/u, mr: /^(?<a>(?!.*ऑटोनोमस).{2,}?) काउंटी$/u, ps: /^(?<a>.{2,}?) ولسوالي$/u, myv: /^(?<a>.{2,}?)(?<!нь) веле$/u, mdf: /^(?<a>.{2,}?)(?<!нь) веле$/u, ce: /^(?<a>.{2,}?) ДжумхӀурийет$/u,
   th: /^(?<a>.{2,}?) (?:คันทรี่|ซิตี้|ทาวส์|ทาวน์)$/u, te: /^(?<a>.{2,}?) (?:కంట్రీ|పట్టణం|సిటీ)$/u, ta: /^(?<a>(?!.*ஆடோனோமோஸ்).{2,}?) (?:கவுண்டி|பிரிட்டிஷ் கொலம்பியா)$/u, el: /^(?<a>.{2,}?) Σίτι$/u,
   ko: /^(?<a>.{2,}?)(?:(?: \S+족)+ (?:향|진|자치현)| 테실| 향| 진| 현|(?: \S+)? 자치현)$/u, sv: /^(?:Srŏk|Desa) (?<b>\p{Lu}.+)$|^(?<a>.{2,}?) Stad$/u, nb: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, nn: /^(?<a>.{2,}?) (?:By|kibbutz)$/u, eu: /^(?<a>.{2,}?) city$/u,
   hr: /^(?<a>.{2,}?) village\. Utah$/u, fr: /^Xian autonome .*?(?:de |d['’])(?<b>\p{Lu}.+)$|^(?:de |d['’])(?<c>\p{Lu}.+)$/u, tr: /^(?<a>.{2,}?)(?: \S+ Özerk)? İlçesi$/u,
@@ -192,11 +192,20 @@ function oneOf(s, tag, place) {
   return best && (called.has(fold(best)) || far(best) < 0.5) ? best : '';
 }
 
+/** "Bratislava – mestská časť Petržalka" names Petržalka, "Phan Rang – Tháp Chàm" the whole of it, "Alsasua – Altsasu" says it twice. */
+function halfOf(s, tag, place) {
+  const [a, ...rest] = s.split(/ [–—] /), b = rest.join(' ').replace(/^(?:\p{Ll}+ )+(?=\p{Lu})/u, ''), far = (x, n) => apart(x, tag, n, 'en');
+  const own = place.name.split(/\s*[-–]\s*/); if (own.length > 2) own.splice(1, own.length, own.slice(1).join(' ')); // Drobeta-Turnu Severin
+  if (own.length === 2 && far(a, own[0]) < 0.5 && far(b, own[1]) < 0.5) return /-/.test(a + b) ? s : a + (/\s[-–]/.test(place.name) ? ' - ' : '-') + b;
+  return b && far(b, place.name) < far(a, place.name) - 0.1 ? b : a;
+}
+
 /** A label as a name: without "(Spain)" or ", Illinois", in the right script and Chinese in the right characters; or null. */
 export function clean(raw, tag, code, place, loose = false) {
   if (NOT_A_NAME.test(raw)) return null;
   if (scriptsFor(tag)[0] === 'Latn' && fold(raw) === fold(place.name) && /^\p{Ll}{4,} /u.test(raw)) return place.name; // "villa di Serio" is not a villa
-  raw = raw.replace(/_/g, ' ').replace(/\s*[|:].*$/u, '').replace(/ [–—] .*$/u, '');
+  raw = raw.replace(/_/g, ' ').replace(/\s*(?:\||:(?!\p{L}{1,2} )).*$/u, ''); // but S:t Michel, Paris 10:e
+  if (/ [–—] /.test(raw)) raw = halfOf(raw.replace(/\s*[(（].*$/u, ''), tag, place);
   if (scriptsFor(tag)[0] === 'Latn' && /[a-z]/i.test(raw) && /[а-яіїА-ЯІ]/.test(raw)) raw = raw.replace(/[а-яіїА-ЯІ]/g, (c) => ALIKE[c] ?? c);
   if (tag === 'os') raw = raw.replace(/æ/g, 'ӕ').replace(/Æ/g, 'Ӕ'); // the same letter, typed on a Latin keyboard
   if (scriptsFor(tag)[0] === 'Cyrl' && /\p{Script=Cyrillic}/u.test(raw) && /\p{Script=Latin}/u.test(raw)) raw = raw.normalize('NFC').replace(/(?<![\p{L}\p{M}])[IVX]+(?![\p{L}\p{M}])|\p{Script=Latin}/gu, (c) => (tag === 'cv' && CHUVASH[c]) || (ALIKE_CYRL[c] ?? c));
