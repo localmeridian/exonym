@@ -67,14 +67,17 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX wikibase: <http://wi
 const wikidata = (file, query) => async () => {
   file = `wikidata/${file}.tsv.gz`;
   if (have(file)) return say(`have  ${file}`);
-  const t = Date.now();
+  const t = Date.now(); let host = 'https://qlever.dev/api/wikidata';
   const body = await retry(file, async () => {
-    const r = await fetch('https://qlever.dev/api/wikidata', {
+    const r = await fetch(host, {
       method: 'POST', body: new URLSearchParams({ query: PREFIX + query }),
       headers: { ...UA, Accept: 'text/tab-separated-values' }, signal: AbortSignal.timeout(180000),
     });
     // QLever allows 600 s of query time an hour; a full snapshot can use that up, and then it says how long to wait
-    if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { wait: +r.headers.get('retry-after') || 0 });
+    const wait = +r.headers.get('retry-after') || 0;
+    // a question about a few items is one that Wikidata's own service can answer meanwhile
+    if (!r.ok && wait > 60 && query.length < 20000 && !host.includes('wikidata.org')) { host = 'https://query.wikidata.org/sparql'; throw Object.assign(new Error(`HTTP ${r.status}, wait ${wait} s; asking Wikidata itself`), { wait: 1 }); }
+    if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { wait });
     const b = Buffer.from(await r.arrayBuffer());
     if (b[0] !== 63) throw new Error('not a table: ' + b.subarray(0, 80)); // a result starts with its header, ?g or ?i
     return b;

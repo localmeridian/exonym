@@ -6,7 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import { fold } from '../lib/text.js';
 import { apart } from './families.mjs';
 import { addresses, article, sameAddress } from './titles.mjs';
-import { besideSite, betterKnown, borrowed, isArea, isIsle, namesakes, nearby, readRows, sameName, sharing, townsOf } from './nearby.mjs';
+import { besideSite, betterKnown, borrowed, isArea, isIsle, isSeat, namesakes, nearby, readRows, sameName, sharing, townsOf } from './nearby.mjs';
 
 const RAW = new URL('../raw/', import.meta.url).pathname;
 const rows = (f) => readFileSync(RAW + 'geonames/' + f, 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
@@ -194,8 +194,8 @@ export async function load(languages, corrections, log = () => {}) {
     const around = [...places.values()].filter((p) => p.q && isArea(p.labels?.en ?? p.labels?.mul) && !corrections.item?.[p.id]);
     for (const [id, q] of townsOf(around, (id) => [places.get(id).q], settled)) {
       const p = places.get(id); if (!items.has(q) || taken.has(q)) continue;
-      const wide = { labels: p.labels, titles: p.titles, regionalLabels: p.regionalLabels, links: p.links, native: p.native };
-      take(p, q, false); taken.add(q); n++;
+      const wide = { labels: p.labels, titles: p.titles, regionalLabels: p.regionalLabels, links: p.links, native: p.native }, seat = isSeat(p.labels?.en);
+      take(p, q, false); taken.add(q); n++; if (seat) continue;
       const rest = (own, more) => ({ ...Object.fromEntries(Object.entries(more ?? {}).filter(([l]) => !p.labels[l])), ...own });
       p.titles = rest(p.titles, wide.titles); p.regionalLabels = rest(p.regionalLabels, wide.regionalLabels); p.links = Math.max(p.links, wide.links); p.native ??= wide.native; p.labels = rest(p.labels, wide.labels);
     }

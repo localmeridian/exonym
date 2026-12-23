@@ -1,6 +1,7 @@
 // Choosing one name per language from what the sources offer.
 import { Converter } from 'opencc-js';
 import { apart } from './families.mjs';
+import { byLetter } from './byletter.mjs';
 import { fold, scriptOf, scriptsFor } from '../lib/text.js';
 
 const simplify = Converter({ from: 't', to: 'cn' }), traditional = Converter({ from: 'cn', to: 't' });
@@ -313,6 +314,7 @@ export function clean(raw, tag, code, place, loose = false) {
   if (tag !== 'ak' && /\p{Script=Latin}[οιν]|[οιν]\p{Script=Latin}/u.test(s)) s = s.replace(/ο/g, 'o').replace(/ι/g, 'i').replace(/ν/g, 'v');
   if (s.includes('/')) s = oneOf(s, tag, place) || (place.name.includes('/') ? s : '');
   if (!s || s.length > 70 || /^Q\d+$/.test(s)) return null;
+  if (!place.titles?.[code] && byLetter(s, tag, place)) return null; // Daqing as "daking"
   if (tag === 'zh-Hans') s = simplify(s);
   // "zh" may hold either kind of characters: if simplifying changes it, it was already traditional
   else if (tag === 'zh-Hant' || tag === 'yue') s = hant(s, code, place.cc);

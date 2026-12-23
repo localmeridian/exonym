@@ -72,16 +72,18 @@ export const readRows = (lines) => lines.map(([i, n, c, l]) => { const m = /POIN
 // A town and the district around it often share a name, and GeoNames' or Wikidata's link may lead to the wider one:
 // Neuquén to its province, Savar to its upazila.
 const AREA = / (Province|County|Prefecture|District|Region|Governorate|Department|Municipality|Partido|Canton|Subdistrict|Township|Division|Regency|Commune|Upazila|Tehsil|Taluka?|Raion|State|Parish)$/i;
+// and the block, or the seat in a parliament, that a town lends its name to: Karibib was joined to its constituency
+const OFFICE = / (Mandal|Block|(?:Vidhan Sabha |(?:Legislative )?Assembly |Lok Sabha )?Constituency)$/i, wider = (s) => AREA.test(s) || OFFICE.test(s);
 /**
  * places: { id, name, lat, lon, cc, a1 }; itemsOf(id): the items it may be joined to; rows as above.
  * → Map(id → item): the town's own entry, for a place that may be joined to an area of the same name.
  */
 export function townsOf(places, itemsOf, rows) {
   const label = new Map(rows.map((r) => [r[0], r[1]])), grid = new Map(), cell = (lat, lon) => Math.floor(lat * 20) + ',' + Math.floor(lon * 20), found = new Map();
-  for (const r of rows) if (r[4] >= 3 && !AREA.test(r[1])) { const k = cell(r[2], r[3]), a = grid.get(k); if (a) a.push(r); else grid.set(k, [r]); }
+  for (const r of rows) if (r[4] >= 3 && !wider(r[1])) { const k = cell(r[2], r[3]), a = grid.get(k); if (a) a.push(r); else grid.set(k, [r]); }
   for (const p of places) {
-    if (AREA.test(p.name)) continue;
-    const mine = [...itemsOf(p.id) ?? []]; if (!mine.some((q) => AREA.test(label.get(q) ?? ''))) continue;
+    if (wider(p.name)) continue;
+    const mine = [...itemsOf(p.id) ?? []]; if (!mine.some((q) => wider(label.get(q) ?? ''))) continue;
     const cos = Math.cos(p.lat * Math.PI / 180), wide = Math.ceil(NEAR / 5.5 / Math.max(0.1, cos)); let best = null, most = 0;
     for (let i = -1; i <= 1; i++) for (let j = -wide; j <= wide; j++) for (const r of grid.get(cell(p.lat + i / 20, p.lon + j / 20)) ?? []) {
       const same = letters(heard(p.name)) === letters(heard(r[1])), weight = r[4] + (same ? 1000 : 0); // Tromsø before Troms
@@ -196,7 +198,9 @@ export const sameName = (place, label) => {
   const a = heard(place), b = heard(label ?? ''); if (!a || !b || digits(a) !== digits(b)) return false;
   return b === a || b.startsWith(a + ' ') || (a.length >= 6 && apart(a, 'en', b, 'en') <= SAME);
 };
-export const isArea = (label) => AREA.test(label ?? '');
+export const isArea = (label) => wider(label ?? '');
+/** What languages call a constituency is no name for its town. */
+export const isSeat = (label) => / constituency$/i.test(label ?? '');
 
 // "Island", as part of a name: Ko Samui, 苏梅岛
 const ISLE = /(?<![\p{L}\p{M}])(island|isle|isla|isola|île|ilha|illa|insula|insulo|insel|eiland|sziget|sala|saar|ostrov|otok|ostrvo|wyspa|ada|adası|adasy|pulau|nusa|kisiwa|đảo|hòn|ko|koh|enez|ynys|eilean|oileán|остров|острів|острво|остриво|востраў|астраў|арал|аралы|утрау|утравы|جزيرة|جزیره|جزیرہ|האי|אי|νήσος|νησί|կղզի|კუნძული|ደሴት|बेट)(?![\p{L}\p{M}])|(insel|sziget|saari|eiland)$|島|岛|[도섬]$|द्वीप|দ্বীপ|தீவு|ద్వీప|దీవి|ದ್ವೀಪ|ദ്വീപ്|દ્વીપ|เกาะ|កោះ|ເກາະ|ကျွန်း|දූපත/iu;
