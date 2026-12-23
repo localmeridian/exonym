@@ -4986,6 +4986,19 @@
     "13156777": "Jaggayyapeta (1269570) a second time, spelt another way.",
     "13631665": "Solnechnogorsk (490996) a second time, spelt another way."
   },
+  "twin": {
+    "about": "Towns GeoNames has twice, which the rule in tools/nearby.mjs does not catch: the entry to drop, and the one to keep.",
+    "3688452": 3688451,
+    "1711082": 1711084,
+    "510225": 510291,
+    "1842754": 11101805,
+    "1795196": 7064006,
+    "1285693": 1303361,
+    "1694826": 1713018,
+    "8858105": 3994469,
+    "250624": 6946409,
+    "1278026": 7279597
+  },
   "noCountry": {
     "about": "Places whose country is disputed. Labels give the region alone, as the big map services do for readers elsewhere. This takes no side and is not a list of claims; a site can override it.",
     "regions": [
@@ -6136,6 +6149,60 @@
       ]
     }
   },
+  "find": {
+    "about": "What else a place is looked for by, and never shown as: islands, by the town on them.",
+    "1861416": [
+      "石垣島"
+    ],
+    "7303145": [
+      "奄美大島"
+    ],
+    "6825492": [
+      "佐渡島"
+    ],
+    "10630007": [
+      "対馬島"
+    ],
+    "11612327": [
+      "壱岐島"
+    ],
+    "11612338": [
+      "淡路島"
+    ],
+    "1851426": [
+      "淡路島"
+    ],
+    "11612479": [
+      "淡路島"
+    ],
+    "1850004": [
+      "小豆島"
+    ],
+    "1855203": [
+      "種子島"
+    ],
+    "6822157": [
+      "久米島"
+    ],
+    "7303387": [
+      "利尻島"
+    ],
+    "11611619": [
+      "八丈島"
+    ],
+    "11611620": [
+      "伊豆大島"
+    ],
+    "1848988": [
+      "沖永良部島"
+    ],
+    "1864655": [
+      "与論島"
+    ],
+    "1894385": [
+      "伊江島"
+    ]
+  },
   "pop": {
     "193627": {
       "is": 0,
@@ -6393,6 +6460,14 @@
     "2828287": {
       "is": 0,
       "why": "not known; the figure on Wikidata is for the Steinburg district"
+    },
+    "12165956": {
+      "is": 52507,
+      "why": "the town in the 2011 census; GeoNames has the whole district"
+    },
+    "615912": {
+      "is": 0,
+      "why": "a railway station; the town beside it has 1,518"
     }
   }
 }

@@ -1,11 +1,11 @@
 // Reading raw/ into memory: places, regions and countries, each with everything the sources call it.
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { gunzipSync } from 'node:zlib';
 import { fold } from '../lib/text.js';
 import { addresses, article, sameAddress } from './titles.mjs';
-import { besideSite, betterKnown, borrowed, isArea, isIsle, namesakes, nearby, readRows, sameName, townsOf } from './nearby.mjs';
+import { besideSite, betterKnown, borrowed, isArea, isIsle, namesakes, nearby, readRows, sameName, sharing, townsOf } from './nearby.mjs';
 
 const RAW = new URL('../raw/', import.meta.url).pathname;
 const rows = (f) => readFileSync(RAW + 'geonames/' + f, 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
@@ -110,7 +110,8 @@ export async function load(languages, corrections, log = () => {}) {
   };
   const settled = readRows(files.filter((f) => /^settlements/.test(f)).flatMap((f) => [...tsv(f)])), town = new Set(settled.map((r) => r[0]));
   // GeoNames' links to Wikipedia go astray by name: Mer to the sea, Burshtyn to amber. One must lead to somewhere near here
-  const where = new Map(settled.map((r) => [r[0], [r[2], r[3]]])), asked = new Set(town);
+  const where = new Map(settled.map((r) => [r[0], [r[2], r[3]]])), asked = new Set(town), spots = new Map();
+  for (const r of settled) { const at = { lat: r[2], lon: r[3] }, a = spots.get(r[0]); if (a) a.push(at); else spots.set(r[0], [at]); } // some have two
   for (const f of files.filter((f) => /^where-/.test(f))) for (const [i, c] of tsv(f)) { asked.add(qid(i)); const m = /POINT\(([-\d.]+) ([-\d.]+)\)/i.exec(c ?? ''); if (m) where.set(qid(i), [+m[2], +m[1]]); }
   const stray = (p, q) => {
     if (!asked.has(q) || !places.has(p.id) || offered.get(p.id)?.has(q)) return false;
@@ -121,7 +122,7 @@ export async function load(languages, corrections, log = () => {}) {
   let astray = 0; const vague = (p) => town.size > 0 && (p.pages ?? []).some((a) => about.has(a) && !town.has(about.get(a))); // to a county, a station or a people of that name
   const close = settled.length ? nearby([...places.values()].filter((p) => obscure(p.id, p.pop) || strange(p) || vague(p)), settled) : new Map();
   const take = (p, q, own) => {
-    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.regionalLabels = regionally.get(q); p.official = official.get(p.id); p.aliases = aliases.get(q); p.once = [...new Set([...(corrections.former?.[p.id] ?? []).flatMap((q) => before.get(q) ?? []), ...Object.values(corrections.once?.[p.id] ?? {}).flat()])];
+    p.q = q; p.links = links.get(q) ?? 0; p.labels = items.get(q); p.titles = titles.get(q); p.regionalLabels = regionally.get(q); p.official = official.get(p.id); p.aliases = aliases.get(q); p.once = [...new Set([...(corrections.former?.[p.id] ?? []).flatMap((q) => before.get(q) ?? []), ...Object.values(corrections.once?.[p.id] ?? {}).flat(), ...(corrections.find?.[p.id] ?? [])])];
     p.native = own ? native.get(p.id) ?? nativeItem.get(q) : nativeItem.get(q);
     if (own) p.kana = kana.get(p.id);
   };
@@ -213,6 +214,28 @@ export async function load(languages, corrections, log = () => {}) {
     let filled = 0; // from Wikidata, where it counts the same thing: see tools/populations.mjs
     for (const [id, n] of Object.entries(JSON.parse(readFileSync(new URL('../data/populations.json', import.meta.url), 'utf8')).places)) { const p = places.get(id); if (p && !p.pop && !suburbs.has(id) && !corrections.pop?.[id]) { p.pop = n; filled++; } }
     log(`${filled} populations from Wikidata`);
+    // Two joined to one item: the same town twice, or one of them with the other's names
+    const fixed = (p) => !!(corrections.item?.[p.id] || corrections.names?.[p.id]), byHand = Object.entries(corrections.twin ?? {}).filter(([id, o]) => places.has(id) && places.has(String(o))).map(([id, o]) => [id, String(o)]);
+    const { twice: again, astray: lost, copied } = sharing([...places.values()].filter((p) => !corrections.twin?.[p.id]), (q) => spots.get(q), title, fixed);
+    for (const [id, other] of [...again, ...byHand]) {
+      const p = places.get(id), o = places.get(other), w = spots.get(o?.q), off = (x) => Math.min(...w.map((w) => Math.hypot(x.lat - w.lat, (x.lon - w.lon) * Math.cos(w.lat * Math.PI / 180)) * 111)), called = title(o?.q); if (!p || !o) continue;
+      o.pop = corrections.pop?.[other] ? o.pop : Math.max(o.pop, p.pop);
+      if (w && off(o) > 3 && off(p) < off(o) - 2) { o.lat = p.lat; o.lon = p.lon; } // where the town is
+      if (called && fold(o.name) !== fold(called) && fold(p.name) === fold(called)) [o.name, p.name, o.ascii] = [p.name, o.name, p.ascii]; // Hida, not Furukawa
+      o.once = [...new Set([...(o.once ?? []), p.name, ...(p.once ?? [])])];
+      if (/^PPLA/.test(p.type) && !/^PPL[AC]/.test(o.type)) o.type = p.type;
+      places.delete(id);
+    }
+    for (const id of lost) {
+      const p = places.get(id); if (!p) continue;
+      // two Muhammadabads in one country are written alike there, though what other languages call the one says nothing of the other; in Chinese and the like, one sound has many spellings
+      const namesake = !/^(CN|JP|KR|TW)$/.test(p.cc) && fold(p.name) === fold(title(p.q) ?? ''), spoken = new Set((countries.get(p.cc)?.langs ?? []).map((l) => l.split('-')[0])), there = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([l]) => spoken.has(l.split('-')[0]) && l !== 'en')), kept = namesake && { labels: there(p.labels), titles: there(p.titles), regionalLabels: there(p.regionalLabels) };
+      for (const k of ['q', 'links', 'labels', 'titles', 'regionalLabels', 'aliases', 'once', 'native', 'lent', 'odd']) delete p[k];
+      if (kept) Object.assign(p, kept);
+      if (copied.has(id)) p.pop = 0;
+    }
+    log(`${again.size + byHand.length} more towns were here twice; ${lost.size} had the names of another, ${copied.size} its people too`);
+    if (process.env.SHARING) writeFileSync(process.env.SHARING, JSON.stringify({ again: [...again], lost: [...lost], copied: [...copied] }));
     log(`${suburbs.size} suburbs had their city's population; ${twice.size} towns were here twice: ${[...twice].map(([id, o]) => `${id}=${o}`).join(' ')}`);
   }
   // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?

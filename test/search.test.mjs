@@ -24,6 +24,9 @@ const CASES = {
   "a country's name in a language that is not the reader's": `法国巴黎 en 2988507|法国 巴黎 en 2988507|フランス・パリ en 2988507|フランス・パリ ko 2988507|パリ、フランス fr 2988507|munchen allemagne en 2867714|München, Allemagne en 2867714|paris frankreich en 2988507|paris, francja en 2988507|london, kanada en 6058560|valencia spanien fr 2509954|rom italien ja 3169070|париж франция en 2988507|лондон канада en 6058560|باريس، فرنسا en 2988507|런던, 캐나다 en 6058560|पेरिस फ़्रांस en 2988507|frankreich paris en 2988507|estados unidos boston de 4930956`,
   'the letters of a state': `san jose ca en 5392171|san francisco ca en 5391959|santa cruz ca en 5393052|porto al en 3452925`,
   'with a word for town': `서울시 ko 1835848|부산시 ko 1838524|г. москва ru 524901|м. київ uk 703448|thành phố đà nẵng vi 1583992|ciudad de nueva york es 5128581`,
+  "a city's own name in full": `京都市 ja 1857910|京都 ja 1857910|大津市 ja 1853574|広島市 ja 1862415|北京市 ja 1816670`,
+  'a state, a prefecture or a country by itself': `大阪府 ja 1853909|京都府 ja 1857910|北海道 ja 2128295|愛知県 ja 1856057|神奈川県 ja 1848354|広島県 ja 1862415|沖縄県 ja 1856035|Bavaria en 2867714|Bayern de 2867714|日本 ja 1850147|France fr 2988507`,
+  'an island by its Japanese name': `石垣島 ja 1861416|奄美大島 ja 7303145|佐渡島 ja 6825492`,
   'written another way': `ベネチア ja 3164603|ヴェネツィア ja 3164603|龍ヶ崎 ja 2111258|鎌ヶ谷 ja 11611942|อยุธยา th 1607532|โฮจิมินห์ th 1566083|זכרון־יעקב he 293067|استانبول fa 745044|kejptaun sr-Latn 3369157`,
 };
 

@@ -1,7 +1,7 @@
 // Finding the Wikidata item a place belongs to, when nobody has linked them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { besideSite, betterKnown, borrowed, isIsle, isSite, namesakes, nearby, sameName } from '../tools/nearby.mjs';
+import { besideSite, betterKnown, borrowed, isIsle, isSite, namesakes, nearby, sameName, sharing } from '../tools/nearby.mjs';
 import { addresses, article, sameAddress } from '../tools/titles.mjs';
 
 const rows = [['Q10389', 'Bandung', -6.92, 107.61, 114], ['Q571126', 'Bayannur', 40.74, 107.39, 42], ['Q200251', 'Kōchi-shi', 33.56, 133.53, 69], ['Q134093', 'Kōchi Prefecture', 33.56, 133.53, 95],
@@ -86,4 +86,21 @@ test('a town is not its abbey, its station or the camp beside it', () => {
   assert.equal(isSite('Battle', 'Battle'), false); assert.equal(isSite('Orchard MRT station', 'Orchard'), true);
   assert.equal(isSite('Newcastle', 'Newcastle'), false); assert.equal(isSite('Sanur Beach', 'Sanur'), false);
   assert.equal(isSite('Shankill (Castle ward)', 'Shankill'), false);
+});
+
+test('two places joined to one item: the same town twice, or one with the names of another', () => {
+  const P = (id, name, lat, lon, pop, a1 = '1', cc = 'BR') => ({ id, name, lat, lon, pop, a1, cc, q: 'Q1' }), at = (lat, lon) => () => [{ lat, lon }];
+  const run = (list, w, name = list[0].name, fixed) => { const r = sharing(list, w, () => name, fixed); return [[...r.twice], [...r.astray], [...r.copied]]; };
+  assert.deepEqual(run([P(1, 'Chang-hua', 24.07, 120.56, 226564), P(2, 'Changhua', 24.08, 120.54, 226564)], at(24.07, 120.54)), [[[2, 1]], [], []]);
+  assert.deepEqual(run([P(1, 'Breu Branco', -4.0, -49.7, 67332), P(2, 'Breu Branco', -3.77, -49.57, 0)], at(-3.77, -49.57)), [[[2, 1]], [], []]); // put in the wrong spot
+  assert.deepEqual(run([P(1, 'Reinach', 47.49, 7.59, 19216, 'BL'), P(2, 'Reinach', 47.25, 8.18, 7845, 'AG')], at(47.49, 7.59)), [[], [2], []]);
+  assert.deepEqual(run([P(1, 'Lystrup', 56.24, 10.24, 10116), P(2, 'Lystrup', 56.0, 9.9, 10116)], at(56.24, 10.24)), [[], [2], [2]]); // its people were the other's too
+  assert.deepEqual(run([P(1, 'Red Lake', 51.02, -93.83, 4366), P(2, 'Red Lake', 51.06, -93.72, 1177)], at(51.02, -93.83)), [[], [2], []]);
+  assert.deepEqual(run([P(1, 'Brennero', 47.0, 11.5, 2066), P(2, 'Colle Isarco', 46.99, 11.5, 1026)], at(47.0, 11.5)), [[], [2], []]);
+  assert.deepEqual(run([P(1, 'Tafo', 6.73, -1.61, 50457), P(2, 'New Tafo', 6.74, -1.6, 30380)], at(6.73, -1.6)), [[], [], []]);
+  assert.deepEqual(run([P(1, 'Sector 12', 28.6, 77.0, 9000), P(2, 'Sector 21', 28.605, 77.0, 5000)], at(28.6, 77.0)), [[], [2], []]);
+  assert.deepEqual(run([P(1, 'Kakogawachō-honmachi', 34.77, 134.83, 271634), P(2, 'Kakogawa', 34.76, 134.9, 0)], at(34.757, 134.84), 'Kakogawa'), [[[2, 1]], [], []]); // the city, and its hall
+  assert.deepEqual(run([P(1, 'Saint Charles', 38.6, -76.94, 36376), P(2, 'St. Charles', 38.61, -76.93, 33379)], at(38.6, -76.94)), [[[2, 1]], [], []]);
+  assert.deepEqual(run([P(1, 'Ganta', 7.23, -8.98, 63523), P(2, 'Ganta', 7.0, -8.6, 13802)], () => [{ lat: 7.23, lon: -8.98 }, { lat: 7.0, lon: -8.6 }]), [[], [], []]); // an item in two places tells us nothing
+  assert.deepEqual(run([P(1, 'Red Lake', 51.02, -93.83, 4366), P(2, 'Red Lake', 51.06, -93.72, 1177)], at(51.02, -93.83), 'Red Lake', (p) => p.id === 2), [[], [], []]); // corrected by hand
 });

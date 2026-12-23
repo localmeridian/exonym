@@ -153,6 +153,44 @@ export function borrowed(places) {
   }
   return { suburbs, twice };
 }
+/**
+ * Places joined to one item. Either a town is here twice (Changhua and Chang-hua; Breu Branco, and again 26 km off as a seat with
+ * nobody in it), or one of them has another's names, and now and then its people: Reinach in Aargau those of Reinach by Basel.
+ * `where`: the item's positions; `called`: its name; `fixed`: corrected by hand, so left alone.
+ * Gives twice (id → the one to keep), astray (not the item's), copied (whose population is the other's).
+ */
+export function sharing(places, where, called, fixed = () => false) {
+  const groups = new Map(), twice = new Map(), astray = new Set(), copied = new Set();
+  for (const p of places) if (p.q) { const k = p.cc + p.q, g = groups.get(k); if (g) g.push(p); else groups.set(k, [p]); }
+  const km = (a, b) => 111.2 * Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos(a.lat * Math.PI / 180)), saint = (s) => heard(s).replace(/\bst\b/g, 'saint');
+  const like = (a, b, most = SAME) => digits(a) === digits(b) && apart(saint(a), 'en', saint(b), 'en') <= most;
+  const within = (a, b) => { const x = heard(a).split(' '), y = heard(b).split(' '); return x.every((w) => y.includes(w)) || y.every((w) => x.includes(w)); };
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    const spots = where(g[0].q) ?? [], off = (p) => Math.min(...spots.map((w) => km(p, w))), title = called(g[0].q) ?? '', kept = [];
+    for (const p of g.sort((a, b) => fixed(b) - fixed(a) || b.pop - a.pop || a.id - b.id)) {
+      const same = kept.find((o) => {
+        const d = km(o, p), most = Math.max(o.pop, p.pop), r = most ? Math.min(o.pop, p.pop) / most : 0, sound = like(o.name, p.name), one = most && !r;
+        if (fixed(o) && fixed(p)) return false;
+        return (sound && (d < 1 || (d < 3 && (one || r > 0.2)) || (d < 10 && r > 0.5))) // under two spellings
+          || (d < 4 && r > 0.2 && like(o.name, p.name, 0.35))
+          || (d < (r > 0.94 ? 9 : 2) && r > 0.9 && o.a1 === p.a1) // or two names
+          || (one && d < 12) // or as a seat with nobody in it
+          || (d < 4 && p.cc === 'JP' && !fixed(p) && !fixed(o)) // the old town at the centre of the city it became
+          || (one && d < 40 && o.a1 === p.a1 && heard(o.name) === heard(p.name)); // or put in the wrong spot
+      });
+      if (same) twice.set(p.id, same.id); else kept.push(p);
+    }
+    if (kept.length < 2) continue;
+    const by = kept.map(off), first = kept[by.indexOf(Math.min(...by))];
+    for (const p of kept) {
+      const o = p === first ? kept.find((k) => k !== p) : first, d = km(p, o), sound = like(p.name, o.name);
+      if (spots.length && p !== first && !fixed(p) && ((off(first) < 5 && off(p) > 10) || (sound && off(first) < 1.5 && off(p) > 3))) { astray.add(p.id); if (p.pop && Math.abs(p.pop / o.pop - 1) < 0.03) copied.add(p.id); }
+      else if (d < 10 && !fixed(p) && !within(p.name, o.name) && !like(p.name, title) && !within(p.name, title) && like(o.name, title)) astray.add(p.id); // Colle Isarco isn't Brennero
+    }
+  }
+  return { twice, astray, copied };
+}
 /** Is the entry called what the place is, or that and something more? Esslingen, Esslingen am Neckar; not Licheng, Zengcheng, nor a quarter and its city. */
 export const sameName = (place, label) => {
   const a = heard(place), b = heard(label ?? ''); if (!a || !b || digits(a) !== digits(b)) return false;
