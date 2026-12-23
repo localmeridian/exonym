@@ -94,6 +94,8 @@ If the same fault turns up three times, fix the rule rather than the names: type
 
 **A region with another region's name.** In Thai the Eritrean region of Anseba was called Michigan, and in Gujarati Santiago was Minsk: somebody had filled in a list a row out of step. `node tools/misplaced.mjs` lists the names that don't sound like the region (15 seconds). Many are right, because they are a translation or a name of its own, so read them. The right name goes under `regions`, or null where none is recorded.
 
+**North for West.** In Sinhala, West Covina and West Fargo were called North Covina and North Fargo. `node --max-old-space-size=6144 tools/compass.mjs` learns from the data how each language says north, south, upper and so on, and lists the names that say another point than the place's own does; `--left` adds the names that leave the point out, as when West Springfield is only Springfield in Hebrew. Read them: a place may simply be called something else.
+
 **A town listed twice, under two names.** GeoNames often has an Italian commune and the village it is named after on the same spot, as Paderno del Grappa and Paderno. Name the one to drop under `twin`; its people and its name pass to the other.
 
 **A name copied to every namesake.** A Turkish name belongs to one village in Dobruja, and fourteen villages called Fântânele had it. Look for one odd name shared by places of the same name far apart; the rule is `NOT_THERE` in [`tools/choose.mjs`](tools/choose.mjs). Populations are copied in the same way: the same figure on two places of one name is usually right for only one of them.

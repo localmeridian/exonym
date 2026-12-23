@@ -177,6 +177,10 @@
       "gu": null,
       "why": "gu: This is the name of Odisha, India"
     },
+    "148141": {
+      "it": null,
+      "why": "it: the name used during the occupation"
+    },
     "148842": {
       "am": null,
       "why": "am: has an exclamation mark in it"
@@ -382,6 +386,16 @@
       "el": "Βαθύ",
       "why": "el: The town; Ιθάκης only says on which island."
     },
+    "261779": {
+      "mr": null,
+      "si": null,
+      "ta": null,
+      "why": "mr: a capital I read as an L · ta: a capital I read as an L · si: a capital I read as an L"
+    },
+    "261814": {
+      "hu": null,
+      "why": "hu: a capital I read as an L"
+    },
     "262278": {
       "sr": null,
       "why": "sr: names something else (another place, a building, a person, an event), not this town"
@@ -501,6 +515,10 @@
       "kk": null,
       "why": "kk: This is the name of Birecik, another place"
     },
+    "303827": {
+      "mr": null,
+      "why": "mr: garbled"
+    },
     "308988": {
       "en": "Karşıyaka",
       "why": "en: \"Karşıyaka district\" is a description"
@@ -517,6 +535,10 @@
       "hi": "अग्री",
       "la": null,
       "why": "hi: The other source has the right name; the one given is not this city · la: the mountain"
+    },
+    "310859": {
+      "ku": "Mereş",
+      "why": "ku: a name it no longer has"
     },
     "311665": {
       "bn": "ইগদির",
@@ -650,6 +672,18 @@
       "th": null,
       "why": "th: Not this province"
     },
+    "426700": {
+      "th": null,
+      "why": "th: garbled"
+    },
+    "428515": {
+      "th": null,
+      "why": "th: garbled"
+    },
+    "433635": {
+      "th": null,
+      "why": "th: garbled"
+    },
     "454910": {
       "fa": "تروته",
       "sl": null,
@@ -667,6 +701,12 @@
     "456954": {
       "sl": null,
       "why": "sl: Latvian's genitive, from \"municipality of\""
+    },
+    "459624": {
+      "bn": null,
+      "hi": null,
+      "te": null,
+      "why": "hi: a capital I read as an L · bn: a capital I read as an L · te: a capital I read as an L"
     },
     "459668": {
       "la": null,
@@ -777,6 +817,10 @@
     "590888": {
       "eu": null,
       "why": "eu: names something else (another place, a building, a person, an event), not this town"
+    },
+    "594739": {
+      "bn": null,
+      "why": "bn: garbled"
     },
     "595842": {
       "ur": null,
@@ -903,6 +947,13 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "675810": {
+      "kn": null,
+      "si": null,
+      "ta": null,
+      "te": null,
+      "why": "te: a capital I read as an L · kn: a capital I read as an L · ta: a capital I read as an L · si: a capital I read as an L"
+    },
     "678290": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -942,6 +993,10 @@
     "685981": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "686578": {
+      "ta": null,
+      "why": "ta: a capital I read as an L"
     },
     "686896": {
       "fa": "زولوچیف",
@@ -1091,6 +1146,12 @@
       "ca": null,
       "why": "ca: the name of another place in the same country; sounds nothing like this one"
     },
+    "741100": {
+      "de": "Ordu",
+      "fr": "Ordu",
+      "nl": "Ordu",
+      "why": "fr: the name of the municipality's district since 2012, not of the city · de: the name of the municipality's district since 2012, not of the city · nl: the name of the municipality's district since 2012, not of the city"
+    },
     "741240": {
       "el": null,
       "te": null,
@@ -1113,6 +1174,10 @@
       "nb": null,
       "sw": null,
       "why": "fr: the name of another place in the same country; sounds nothing like this one · it: the name of another place in the same country; sounds nothing like this one · ga: the name of another place in the same country; sounds nothing like this one · nb: the name of another place in the same country; sounds nothing like this one · hi: the name of another place in the same country; sounds nothing like this one · ms: the name of another place in the same country; sounds nothing like this one · sw: the name of another place in the same country; sounds nothing like this one"
+    },
+    "747712": {
+      "ta": null,
+      "why": "ta: garbled"
     },
     "749780": {
       "ps": "چناق قلعه",
@@ -1183,6 +1248,10 @@
     "787893": {
       "hy": null,
       "why": "hy: the municipality of Belgrade"
+    },
+    "790354": {
+      "nn": "Strellc i Epërm",
+      "why": "nn: leaves out the North, South, East or West that tells it from its neighbour"
     },
     "790776": {
       "he": null,
@@ -1292,6 +1361,10 @@
       "ur": "فیض آباد",
       "why": "ur: GeoNames has this; the label on Wikidata is not this city"
     },
+    "1147290": {
+      "pt": null,
+      "why": "pt: a name it no longer has"
+    },
     "1154689": {
       "zh-Hans": "苏梅岛",
       "why": "zh-Hans: The title of the Chinese article, and the same name as the traditional label; the label is a rare spelling"
@@ -1316,6 +1389,11 @@
     "1177654": {
       "th": null,
       "why": "th: This is Ahmedabad in India"
+    },
+    "1184845": {
+      "pnb": null,
+      "ps": null,
+      "why": "ps: leaves out the North, South, East or West that tells it from its neighbour · pnb: leaves out the North, South, East or West that tells it from its neighbour"
     },
     "1185056": {
       "ur": "ایبٹ آباد",
@@ -1440,6 +1518,12 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "1261181": {
+      "fa": null,
+      "gu": null,
+      "ne": null,
+      "why": "fa: leaves out the North, South, East or West that tells it from its neighbour · ne: leaves out the North, South, East or West that tells it from its neighbour · gu: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "1261647": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -1488,6 +1572,10 @@
     "1269317": {
       "en": "Jamnagar",
       "why": "en: The other source has the right name; the one given is that of Navanagar in Bagalkot, Karnataka"
+    },
+    "1269810": {
+      "te": null,
+      "why": "te: a capital I read as an L"
     },
     "1269811": {
       "bn": null,
@@ -1656,6 +1744,10 @@
       "uz": "Amir Temur",
       "why": "uz: Temur in Uzbek; Timur is GeoNames' English."
     },
+    "1514588": {
+      "ug": "ئەنجان",
+      "why": "ug: garbled"
+    },
     "1514831": {
       "fa": "شوراب",
       "why": "fa: The same without the words for what or where it is"
@@ -1794,6 +1886,10 @@
       "th": null,
       "why": "th: This is the name of Ko Samet, Thailand, another place"
     },
+    "1630281": {
+      "ms": null,
+      "why": "ms: the name of the place next to it"
+    },
     "1633375": {
       "ar": null,
       "why": "ar: This is the name of Padang, a different place nearby"
@@ -1817,6 +1913,10 @@
     "1649378": {
       "chr": null,
       "why": "Regional check 2026-12-21, chr: not a form of Bekasi."
+    },
+    "1649539": {
+      "ta": null,
+      "why": "ta: garbled"
     },
     "1650815": {
       "ru": null,
@@ -2233,7 +2333,8 @@
     },
     "1816670": {
       "szl": "Bejdżing",
-      "why": "Regional check 2026-12-21, szl: the title is the article on pinyin."
+      "tt": "Пекин",
+      "why": "Regional check 2026-12-21, szl: the title is the article on pinyin. · tt: a name it no longer has"
     },
     "1817848": {
       "fa": "تونگلیانگ",
@@ -2316,8 +2417,19 @@
       "why": "ja: 常総 is the city made in 2006 when 水海道 joined 石下; this place is 水海道"
     },
     "1861835": {
+      "ar": null,
       "bn": null,
-      "why": "bn: This is the name of Brisbane"
+      "he": null,
+      "si": null,
+      "why": "bn: This is the name of Brisbane · he: a capital I read as an L · ar: a capital I read as an L · si: a capital I read as an L"
+    },
+    "1861838": {
+      "si": null,
+      "why": "si: a capital I read as an L"
+    },
+    "1861864": {
+      "si": null,
+      "why": "si: a capital I read as an L"
     },
     "1865694": {
       "ne": null,
@@ -2326,6 +2438,12 @@
     "1881568": {
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
+    },
+    "1881952": {
+      "mr": null,
+      "pt": null,
+      "tl": null,
+      "why": "pt: leaves out the North, South, East or West that tells it from its neighbour · mr: leaves out the North, South, East or West that tells it from its neighbour · tl: leaves out the North, South, East or West that tells it from its neighbour"
     },
     "1882155": {
       "zh-Hans": "义顺",
@@ -2490,6 +2608,10 @@
       "eo": null,
       "why": "eo: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "2166143": {
+      "ru": null,
+      "why": "ru: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "2168459": {
       "ru": null,
       "why": "ru: This is the name of Picton, another place"
@@ -2522,6 +2644,10 @@
       "ky": null,
       "why": "ky: This is the name of Eastern"
     },
+    "2212775": {
+      "zh-Hant": "塞卜哈",
+      "why": "zh-Hant: the Arabic name of Libya's Sabha, not of Sabah in Malaysia"
+    },
     "2216645": {
       "th": null,
       "why": "th: names something else (another place, a building, a person, an event), not this town"
@@ -2541,6 +2667,10 @@
     "2224827": {
       "hi": "नगाउंडेरे",
       "why": "hi: The other source has the right name; the one given is that of Gondia in India"
+    },
+    "2236568": {
+      "th": null,
+      "why": "th: garbled"
     },
     "2236967": {
       "ja": null,
@@ -2880,6 +3010,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "2516480": {
+      "ar": null,
+      "why": "ar: a capital I read as an L"
+    },
     "2516709": {
       "fa": null,
       "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
@@ -3040,6 +3174,10 @@
       "fa": null,
       "why": "fa: A list slipped by a row: the name was another town's, and this one's is not recorded"
     },
+    "2519780": {
+      "fa": null,
+      "why": "fa: a capital I read as an L"
+    },
     "2520144": {
       "fa": "کارسر",
       "why": "fa: A list slipped by a row: this name stood at Cullera"
@@ -3171,6 +3309,10 @@
       "eo": null,
       "why": "eo: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "2633914": {
+      "ar": null,
+      "why": "ar: the name of the place next to it"
+    },
     "2634014": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
@@ -3212,6 +3354,14 @@
     "2636824": {
       "tr": null,
       "why": "tr: the civil parish"
+    },
+    "2637265": {
+      "sl": null,
+      "why": "sl: the name of the place next to it"
+    },
+    "2637476": {
+      "ca": null,
+      "why": "ca: leaves out the North, South, East or West that tells it from its neighbour"
     },
     "2637546": {
       "ta": null,
@@ -3343,6 +3493,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "2649784": {
+      "lt": null,
+      "why": "lt: the name of the place next to it"
+    },
     "2650218": {
       "he": null,
       "why": "he: names something else (another place, a building, a person, an event), not this town"
@@ -3355,6 +3509,14 @@
       "ko": null,
       "lt": null,
       "why": "lt: names something else (another place, a building, a person, an event), not this town · ko: names something else (another place, a building, a person, an event), not this town"
+    },
+    "2650297": {
+      "ar": null,
+      "why": "ar: the name of the place next to it"
+    },
+    "2650435": {
+      "gu": null,
+      "why": "gu: says another point of the compass than the place"
     },
     "2650776": {
       "zh-Hans": "邓巴",
@@ -3406,6 +3568,12 @@
     "2655775": {
       "sr": "Бексли",
       "why": "sr: The same without the words for what or where it is"
+    },
+    "2656039": {
+      "bn": null,
+      "fa": null,
+      "lt": null,
+      "why": "lt: the name of the place next to it · fa: the name of the place next to it · bn: the name of the place next to it"
     },
     "2656206": {
       "bn": null,
@@ -4592,6 +4760,10 @@
       "la": null,
       "why": "la: Not Serravalle's name"
     },
+    "3166704": {
+      "he": null,
+      "why": "he: the name of the place next to it"
+    },
     "3167152": {
       "be": null,
       "why": "be: the name of another place in the same country; sounds nothing like this one"
@@ -4749,6 +4921,11 @@
       "ar": "لوينا",
       "why": "ar: The other source has the right name; the one given is missing its first letter"
     },
+    "3348305": {
+      "fr": null,
+      "ms": null,
+      "why": "fr: another town's name · ms: another town's name"
+    },
     "3349435": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -4768,6 +4945,19 @@
     "3371860": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3374166": {
+      "es": null,
+      "why": "es: a name it no longer has"
+    },
+    "3374211": {
+      "es": null,
+      "why": "es: a name it no longer has"
+    },
+    "3374275": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh-Hans: another town's name · zh-Hant: another town's name"
     },
     "3374315": {
       "ha": null,
@@ -4936,6 +5126,10 @@
       "lt": null,
       "why": "lt: This is the name of São Paulo, the city around it"
     },
+    "3461080": {
+      "vi": null,
+      "why": "vi: another town's name"
+    },
     "3461388": {
       "mg": null,
       "why": "mg: This is the name of Reserva, a different place nearby"
@@ -5029,6 +5223,10 @@
     "3514660": {
       "he": null,
       "why": "he: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "3514783": {
+      "si": null,
+      "why": "si: another town's name"
     },
     "3515355": {
       "es": null,
@@ -5732,6 +5930,10 @@
       "fa": null,
       "why": "fa: Not this place's name, and none is recorded"
     },
+    "4266783": {
+      "zh-Hant": "西科勒奇科納",
+      "why": "zh-Hant: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "4273837": {
       "bn": null,
       "why": "bn: This is Isahaya in Japan"
@@ -5872,6 +6074,10 @@
       "fa": "آرورا",
       "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
     },
+    "4464564": {
+      "nb": null,
+      "why": "nb: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "4465285": {
       "ce": null,
       "tt": null,
@@ -5890,6 +6096,16 @@
     "4480497": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4489048": {
+      "ce": null,
+      "tt": null,
+      "uk": null,
+      "why": "uk: the name of the place next to it · tt: the name of the place next to it · ce: the name of the place next to it"
+    },
+    "4492661": {
+      "fa": null,
+      "why": "fa: leaves out the North, South, East or West that tells it from its neighbour"
     },
     "4492687": {
       "fa": "ساوت ولدون",
@@ -5956,6 +6172,11 @@
       "ar": null,
       "why": "ar: This is the name of Myrtle Beach, a different place nearby"
     },
+    "4589446": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh-Hans: leaves out the North, South, East or West that tells it from its neighbour · zh-Hant: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "4599937": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -5975,6 +6196,11 @@
     "4676316": {
       "eo": null,
       "why": "eo: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "4693325": {
+      "zh-Hans": "西乔治",
+      "zh-Hant": "西喬治",
+      "why": "zh-Hans: leaves out the North, South, East or West that tells it from its neighbour · zh-Hant: leaves out the North, South, East or West that tells it from its neighbour"
     },
     "4696189": {
       "he": null,
@@ -6087,7 +6313,14 @@
     },
     "4862034": {
       "kn": null,
-      "why": "kn: The name of Iowa around it, not of the town"
+      "ky": null,
+      "why": "kn: The name of Iowa around it, not of the town · ky: a capital I read as an L"
+    },
+    "4862069": {
+      "kk": null,
+      "ky": null,
+      "ru": null,
+      "why": "ru: a capital I read as an L · kk: a capital I read as an L · ky: a capital I read as an L"
     },
     "4863906": {
       "vi": "Lake City",
@@ -6168,6 +6401,10 @@
       "zh-Hans": "牛顿森特",
       "why": "zh-Hans: Newton, the city it is in"
     },
+    "4955089": {
+      "he": null,
+      "why": "he: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "4955786": {
       "el": null,
       "why": "el: This is the name of Massachusetts"
@@ -6183,6 +6420,11 @@
     "4987154": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4997191": {
+      "kk": null,
+      "ky": null,
+      "why": "kk: a capital I read as an L · ky: a capital I read as an L"
     },
     "5003384": {
       "cy": null,
@@ -6229,9 +6471,18 @@
       "zh-Hant": "曼凱托",
       "why": "zh-Hans: The state or county is in front of it · zh-Hant: The state or county is in front of it"
     },
+    "5062458": {
+      "si": null,
+      "why": "si: says another point of the compass than the place"
+    },
     "5077237": {
       "fa": "سینت پال",
       "why": "fa: So spelt for other places of this name; the name in use was another place's"
+    },
+    "5089478": {
+      "nl": null,
+      "pt": null,
+      "why": "pt: the name of the place next to it · nl: the name of the place next to it"
     },
     "5095325": {
       "fa": "اونول",
@@ -6337,6 +6588,14 @@
       "ur": "کرسچین برگ",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
     },
+    "5164653": {
+      "hy": null,
+      "why": "hy: says another point of the compass than the place"
+    },
+    "5164706": {
+      "zh-Hant": "北坎頓",
+      "why": "zh-Hant: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "5178027": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
@@ -6377,9 +6636,17 @@
       "zh-Hans": "米德尔敦",
       "why": "zh-Hans: the state, Rhode Island"
     },
+    "5241330": {
+      "nb": null,
+      "why": "nb: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "5246835": {
       "el": null,
       "why": "el: Typed on the wrong keyboard"
+    },
+    "5257499": {
+      "ar": null,
+      "why": "ar: a capital I read as an L"
     },
     "5263580": {
       "zh-Hans": null,
@@ -6462,9 +6729,17 @@
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
     },
+    "5388601": {
+      "ta": null,
+      "why": "ta: garbled"
+    },
     "5391811": {
       "lrc": null,
       "why": "Regional check 2026-12-21, lrc: Sunnyvale."
+    },
+    "5407933": {
+      "si": null,
+      "why": "si: says another point of the compass than the place"
     },
     "5428534": {
       "cs": null,
@@ -6660,6 +6935,11 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "6152244": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh-Hans: the name of the place next to it · zh-Hant: the name of the place next to it"
+    },
     "6160603": {
       "zh-Hant": "斯威夫特卡倫特",
       "why": "zh-Hant: the province, Saskatchewan"
@@ -6667,6 +6947,10 @@
     "6167865": {
       "lrc": null,
       "why": "Regional check 2026-12-21, lrc: the CN Tower."
+    },
+    "6172355": {
+      "fr": null,
+      "why": "fr: leaves out the North, South, East or West that tells it from its neighbour"
     },
     "6204696": {
       "sr": null,
@@ -6815,6 +7099,10 @@
       "ig": null,
       "why": "ig: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
+    "7258652": {
+      "fa": null,
+      "why": "fa: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "7258752": {
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
@@ -6830,6 +7118,10 @@
     "7260219": {
       "nb": null,
       "why": "nb: a description"
+    },
+    "7261421": {
+      "sr": null,
+      "why": "sr: says another point of the compass than the place"
     },
     "7261437": {
       "fa": null,
@@ -6850,6 +7142,12 @@
     "7284897": {
       "hu": null,
       "why": "hu: names something else (another place, a building, a person, an event), not this town · hu: only a number, \"16th district\""
+    },
+    "7289731": {
+      "en": null,
+      "ta": null,
+      "th": null,
+      "why": "en: Geylang East, the subzone it lies in, not Eunos · ta: Geylang East, the subzone it lies in, not Eunos · th: Geylang East, the subzone it lies in, not Eunos"
     },
     "7290171": {
       "ja": null,
@@ -6977,6 +7275,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "8299699": {
+      "de": null,
+      "why": "de: leaves out the North, South, East or West that tells it from its neighbour"
+    },
     "8299847": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
@@ -7030,6 +7332,10 @@
       "pl": "Powstańców Śląskich",
       "ru": null,
       "why": "pl: The estate's name; Południe is the older, larger part of Wrocław. · ru: The name of Południe, another part of Wrocław."
+    },
+    "8441383": {
+      "es": null,
+      "why": "es: the name of the place next to it"
     },
     "8480031": {
       "pt": null,
@@ -7192,6 +7498,10 @@
       "sv": null,
       "why": "nl: The name of Chukha around it, not of the town · sv: the name of another place in the same country; sounds nothing like this one"
     },
+    "11126288": {
+      "pt": null,
+      "why": "pt: the name of the place next to it"
+    },
     "11281876": {
       "uk": null,
       "why": "uk: This is the name of Fes, its city"
@@ -7235,6 +7545,10 @@
     "12047417": {
       "ar": "ريف الفجيرة",
       "why": "ar: GeoNames; what was shown is the city of Fujairah."
+    },
+    "12096348": {
+      "pt": null,
+      "why": "pt: the name of the place next to it"
     },
     "12277245": {
       "ja": null,
@@ -11403,6 +11717,12 @@
     "AL.42": {
       "th": null
     },
+    "AM.02": {
+      "tr": "Ararat"
+    },
+    "AM.03": {
+      "tr": "Armavir"
+    },
     "AO.02": {
       "en": "Bié"
     },
@@ -11609,6 +11929,9 @@
     "BI.10": {
       "th": null
     },
+    "BI.16": {
+      "hi": null
+    },
     "BJ.18": {
       "gu": null
     },
@@ -11810,6 +12133,9 @@
     "ET.47": {
       "en": "Benishangul-Gumuz"
     },
+    "ET.49": {
+      "mr": null
+    },
     "ET.51": {
       "en": "Oromia"
     },
@@ -11818,6 +12144,9 @@
     },
     "FI.01": {
       "sr": null
+    },
+    "FI.09": {
+      "th": null
     },
     "FI.10": {
       "el": null
@@ -11834,11 +12163,17 @@
     "GA.04": {
       "en": "Ngounié"
     },
+    "GA.06": {
+      "hi": null
+    },
     "GH.01": {
       "th": null
     },
     "GH.04": {
       "ro": null
+    },
+    "GH.06": {
+      "vi": null
     },
     "GM.04": {
       "th": null
@@ -11858,6 +12193,9 @@
     "GY.16": {
       "th": null
     },
+    "HK.HSO": {
+      "fa": null
+    },
     "HN.08": {
       "nah": null
     },
@@ -11866,6 +12204,11 @@
     },
     "IQ.04": {
       "en": "Al-Qādisiyyah"
+    },
+    "IQ.13": {
+      "eu": null,
+      "tg": null,
+      "ms": null
     },
     "IQ.15": {
       "gu": null,
@@ -11880,6 +12223,9 @@
     },
     "IR.13": {
       "te": null
+    },
+    "IR.43": {
+      "ps": null
     },
     "IS.43": {
       "th": null
@@ -11932,6 +12278,9 @@
     "KP.13": {
       "en": "Ryanggang Province"
     },
+    "KP.17": {
+      "sl": null
+    },
     "KR.01": {
       "en": "Jeju Province"
     },
@@ -11968,6 +12317,15 @@
     "KZ.03": {
       "en": "Akmola"
     },
+    "KZ.05": {
+      "ckb": null,
+      "gu": null,
+      "my": null,
+      "ay": null,
+      "arz": null,
+      "sat": null,
+      "km": "អាស្តាណា"
+    },
     "KZ.06": {
       "en": "Atyrau"
     },
@@ -11975,7 +12333,8 @@
       "en": "Jambyl"
     },
     "LA.01": {
-      "en": "Attapeu"
+      "en": "Attapeu",
+      "km": null
     },
     "LA.03": {
       "en": "Houaphanh"
@@ -12050,8 +12409,16 @@
     "MD.73": {
       "en": "Edineț"
     },
+    "MD.78": {
+      "hi": null,
+      "bn": null,
+      "te": null
+    },
     "MD.81": {
       "en": "Ocnița"
+    },
+    "MD.88": {
+      "ru": null
     },
     "ME.09": {
       "en": "Kolašin"
@@ -12077,6 +12444,9 @@
     },
     "MG.22": {
       "th": null
+    },
+    "MG.24": {
+      "mr": null
     },
     "MK.01": {
       "en": "Aračinovo"
@@ -12280,6 +12650,12 @@
     "NZ.F1": {
       "th": null
     },
+    "OM.04": {
+      "en": "Ash Sharqiyah South"
+    },
+    "OM.12": {
+      "en": "Ash Sharqiyah North"
+    },
     "PF.01": {
       "en": "Windward Islands"
     },
@@ -12289,11 +12665,20 @@
     "PG.13": {
       "th": null
     },
+    "PG.16": {
+      "lt": null
+    },
     "PG.17": {
       "lt": null
     },
     "PH.01": {
       "eo": null
+    },
+    "PH.08": {
+      "cy": null
+    },
+    "PK.08": {
+      "bg": null
     },
     "PR.025": {
       "th": null
@@ -12306,6 +12691,12 @@
     },
     "QA.06": {
       "en": "Al Rayyan"
+    },
+    "RO.22": {
+      "te": null
+    },
+    "RO.23": {
+      "ta": null
     },
     "RU.01": {
       "en": "Adygea"
@@ -12407,7 +12798,9 @@
       "en": "North Darfur"
     },
     "SD.60": {
-      "en": "East Darfur"
+      "en": "East Darfur",
+      "nb": null,
+      "zza": null
     },
     "SI.M9": {
       "bn": null
@@ -12424,6 +12817,9 @@
     "SO.07": {
       "en": "Hiran"
     },
+    "SO.09": {
+      "cs": null
+    },
     "SO.13": {
       "en": "Middle Shebelle"
     },
@@ -12436,11 +12832,17 @@
     "SR.17": {
       "th": null
     },
+    "SS.01": {
+      "sw": null
+    },
     "SS.05": {
       "en": "Northern Bahr el Ghazal"
     },
     "SS.09": {
       "en": "Western Bahr el Ghazal"
+    },
+    "SV.14": {
+      "si": null
     },
     "SY.08": {
       "bg": null
@@ -12456,6 +12858,9 @@
     },
     "TH.10": {
       "gu": null
+    },
+    "TH.25": {
+      "km": null
     },
     "TL.AL": {
       "th": null
@@ -12523,8 +12928,14 @@
     "YE.28": {
       "en": "Socotra"
     },
+    "YT.97615": {
+      "ru": null
+    },
     "ZA.07": {
       "th": null
+    },
+    "ZA.11": {
+      "pnb": null
     },
     "ZW.02": {
       "cs": null
