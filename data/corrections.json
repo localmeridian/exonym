@@ -1794,6 +1794,10 @@
       "tr": null,
       "why": "tr: The name of Timișoara, not of this place"
     },
+    "680598": {
+      "hi": null,
+      "why": "hi: Two Cyrillic letters inside the Devanagari; Wikidata has since dropped the label (looked 2026-12-23)."
+    },
     "680674": {
       "fa": null,
       "why": "fa: cut short or misread, as in a whole list of Romanian towns"
@@ -2472,6 +2476,10 @@
       "he": null,
       "why": "he: the palace of Galerius there, not the village"
     },
+    "791175": {
+      "hi": null,
+      "why": "hi: Ends in an Armenian letter. A label with no article behind it."
+    },
     "791363": {
       "ta": null,
       "th": null,
@@ -2747,6 +2755,10 @@
       "bn": "মাসতুং",
       "why": "bn: without the word that says what or where it is, or the one slip mended"
     },
+    "1171123": {
+      "ko": null,
+      "why": "ko: Reads Mandi Bahaduri: the end of Bahauddin is changed. A label with no article behind it."
+    },
     "1171965": {
       "ur": "لودھراں",
       "why": "ur: dh is one letter with its own h in Urdu"
@@ -2754,6 +2766,10 @@
     "1172128": {
       "th": null,
       "why": "th: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "1174167": {
+      "bn": null,
+      "why": "bn: Reads Kanpur, the city in India: the kh of Khanpur is lost. A label with no article behind it."
     },
     "1174220": {
       "ko": null,
@@ -2860,10 +2876,6 @@
     "1219649": {
       "kn": null,
       "why": "kn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
-    },
-    "1219811": {
-      "kk": "Бабадайхан",
-      "why": "kk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
     },
     "1220253": {
       "th": null,
@@ -3107,9 +3119,30 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "1261826": {
+      "bn": "নারায়নখেদ",
+      "de": "Narayankhed",
+      "fr": "Narayankhed",
+      "gu": "નારાયણખેડ",
+      "ja": "ナラヤンケッド",
+      "kn": "ನಾರಾಯಣ್ ಖೇಡ್",
+      "ko": "나라얀케드",
+      "pt": "Narayankhed",
+      "ru": "Нараянкхед",
+      "ta": "நாராயன்க்ஹெட்",
+      "te": "నారాయణఖేడ్",
+      "ur": "نارایانخید",
+      "zh-Hans": "纳拉亚恩柯",
+      "zh-Hant": "納拉亞恩柯",
+      "why": "The names of the town that stood under the entry of the mandal around it."
+    },
     "1261837": {
       "fr": null,
       "why": "fr: the label is the power plant"
+    },
+    "1261848": {
+      "ko": null,
+      "why": "ko: Reads Narasarapret: the p of -pet misplaced and an l put in. A label with no article behind it."
     },
     "1261910": {
       "ur": null,
@@ -3220,6 +3253,10 @@
       "bn": null,
       "why": "bn: names something else (another place, a building, a person, an event), not this town"
     },
+    "1269920": {
+      "fa": null,
+      "why": "fa: A garbled Hubli-Dharwad, the twin city. A label; the Persian Wikipedia has no article under هوبلی or هوبلی-دارواد (asked 2026-12-23)."
+    },
     "1270059": {
       "gu": "હીરાકુડ",
       "why": "gu: without the word that says what or where it is, or the one slip mended"
@@ -3318,8 +3355,8 @@
     },
     "1274336": {
       "bn": "ছতরপুর",
-      "why": "bn: The label without the words metro station. hi: The name of the town, kept from the entry for its station.",
-      "hi": "छत्तरपुर"
+      "hi": "छत्तरपुर",
+      "why": "bn: The label without the words metro station. hi: The name of the town, kept from the entry for its station."
     },
     "1274987": {
       "ko": null,
@@ -3375,8 +3412,8 @@
     },
     "1278317": {
       "hi": "आसनगांव",
-      "why": "hi: The label without the words railway station. mr / hi: The name of the town, kept from the entry for its station.",
-      "mr": "आसनगाव"
+      "mr": "आसनगाव",
+      "why": "hi: The label without the words railway station. mr / hi: The name of the town, kept from the entry for its station."
     },
     "1278448": {
       "ko": null,
@@ -3423,6 +3460,10 @@
     "1279435": {
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
+    },
+    "1279945": {
+      "el": null,
+      "why": "el: Reads Jinchang, another city of the same province. A label with no article behind it."
     },
     "1280249": {
       "ja": "チャルチャン",
@@ -3672,6 +3713,14 @@
       "la": null,
       "why": "la: word for word; no Latin article"
     },
+    "1559446": {
+      "ja": "コロール",
+      "ko": "코로르",
+      "th": "คอรอร์",
+      "zh-Hans": "科罗尔",
+      "zh-Hant": "科羅爾",
+      "why": "ja: Says 'Koror State': the place is joined to the state's entry (Q189426). コロール is the label of the town's own entry, whose Japanese article is コロール (都市) (Q527748). · ko: Says 'Koror State': the place is joined to the state's entry (Q189426). 코로르 is the title of the Korean article about the town (Q527748). · zh-Hans: Says 'Koror State': the place is joined to the state's entry (Q189426). 科罗尔 is the label of the town's own entry (Q527748). · zh-Hant: Says 'Koror State': the place is joined to the state's entry (Q189426). 科羅爾 is the title of the Chinese article about the town (Q527748). · th: Says 'Koror State': the place is joined to the state's entry (Q189426). คอรอร์ is the title of the Thai article about the town (Q527748)."
+    },
     "1560038": {
       "ja": null,
       "zh-Hans": null,
@@ -3792,8 +3841,9 @@
       "why": "ne: without the word that says what or where it is, or the one slip mended"
     },
     "1607280": {
+      "ro": null,
       "uk": "Прачінбурі",
-      "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+      "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it. · ro: Names the province, not the town; Wikidata has no Romanian label or article for the town now (looked 2026-12-23)."
     },
     "1607716": {
       "fa": "فیمای",
@@ -4157,6 +4207,10 @@
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
     },
+    "1785462": {
+      "ar": null,
+      "why": "ar: Reads Chaoyang, which is another city: the z of Zaoyang written as ch. A label with no article behind it."
+    },
     "1785738": {
       "lv": null,
       "why": "lv: the name of another place in the same country; sounds nothing like this one"
@@ -4467,6 +4521,10 @@
       "mr": null,
       "why": "mr: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "1808106": {
+      "el": null,
+      "why": "el: Reads Hangjiang: the o of Hong misread. A label with no article behind it."
+    },
     "1808233": {
       "en": null,
       "why": "en: Cut short from the ancient town of Hexia."
@@ -4679,6 +4737,10 @@
     "1854807": {
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
+    },
+    "1856860": {
+      "ja": null,
+      "why": "ja: The name of a prisoner-of-war camp, not of the place."
     },
     "1856881": {
       "ja": "水海道",
@@ -5213,7 +5275,8 @@
     },
     "2290486": {
       "bn": "দালোয়া",
-      "why": "bn: The other source has the right name; the one given is that of another place"
+      "th": null,
+      "why": "bn: The other source has the right name; the one given is that of another place · th: Reads Dalia: the o misread. A label with no article behind it."
     },
     "2298453": {
       "ka": null,
@@ -5295,6 +5358,10 @@
     "2338400": {
       "he": null,
       "why": "he: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2338900": {
+      "th": null,
+      "why": "th: Reads Haifa, the city in Israel. A label with no article behind it; no Thai name of Ife is recorded."
     },
     "2341656": {
       "th": null,
@@ -5455,8 +5522,9 @@
       "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
     "2453348": {
+      "bn": null,
       "mr": null,
-      "why": "mr: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+      "why": "mr: lacks a consonant that all other names of the place have: misread, cut short, or another place · bn: Reads Mufti, the word for a jurist, not Mopti. A label with no article behind it."
     },
     "2454530": {
       "ha": null,
@@ -6382,9 +6450,15 @@
     },
     "2643741": {
       "ar": "مدينة لندن",
+      "en": "City of London",
+      "fr": "Cité de Londres",
+      "it": "Città di Londra",
+      "tl": "Lungsod ng Londres",
       "ur": "لندن شہر",
       "vi": "Thành phố Luân Đôn",
-      "why": "ar: The name given is that of London; مدينة لندن is in the other source · ur: The name given is that of London; لندن شہر is in the other source · vi: The name given is that of London; Thành phố Luân Đôn is in the other source"
+      "yue": null,
+      "zh-Hant": "倫敦金融城",
+      "why": "ar: The name given is that of London; مدينة لندن is in the other source · ur: The name given is that of London; لندن شہر is in the other source · vi: The name given is that of London; Thành phố Luân Đôn is in the other source · en: Our own rule cut 'City of' from the title, which left the name of London itself, 2 km away. Title of the English article. · fr: 'Cité de' was cut, which left the name of London itself. Title of the French article. · it: 'Città di' was cut, which left the name of London itself; Città di Londra is the name Wikidata records beside it. · tl: 'Lungsod ng' was cut, which left the name of London itself; Lungsod ng Londres is the name Wikidata records beside it. · zh-Hant: The name of London itself; 倫敦金融城 is the name Wikidata records beside it. · yue: The name of London itself; no other Cantonese name is recorded."
     },
     "2643933": {
       "ar": null,
@@ -8580,6 +8654,10 @@
       "zh-Hant": "米亞斯特科",
       "why": "zh-Hant: The name of the region or state, not of the town: Pomerania"
     },
+    "3092638": {
+      "ur": null,
+      "why": "ur: Says 'gmina' and ends in Cyrillic letters: the title of an article about the commune, made by a program."
+    },
     "3093283": {
       "fa": null,
       "why": "fa: Misspelt past recognising, and no better one is recorded"
@@ -9720,6 +9798,10 @@
     "3456290": {
       "zh-Hant": "尼洛波利斯",
       "why": "zh-Hant: The name of the region or state, not of the town: Rio de Janeiro"
+    },
+    "3456814": {
+      "he": null,
+      "why": "he: Reads Montes Carlos: two letters of Claros changed places. A label with no article behind it."
     },
     "3458449": {
       "ta": null,
@@ -11577,6 +11659,11 @@
       "si": null,
       "why": "si: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "4895484": {
+      "zh-Hans": "希伯伦",
+      "zh-Hant": "希伯倫",
+      "why": "zh-Hans: 希伯来 means Hebrew, the language; the article's title has the slip. Hebron in Palestine and the other American Hebrons are 希伯伦 here. · zh-Hant: 希伯來 means Hebrew, the language; the article's title has the slip. Hebron in Palestine and the other American Hebrons are 希伯倫 here."
+    },
     "4901390": {
       "vi": "Mason City",
       "why": "vi: Half the name: \"City\" was taken off"
@@ -11604,6 +11691,11 @@
     "4919175": {
       "ur": "کولفیکس",
       "why": "ur: So spelt for other places of this name; the name in use was another place's"
+    },
+    "4921298": {
+      "zh-Hans": "希伯伦",
+      "zh-Hant": "希伯倫",
+      "why": "zh-Hans: 希伯来 means Hebrew, the language; the article's title has the slip. Hebron in Palestine and the other American Hebrons are 希伯伦 here. · zh-Hant: 希伯來 means Hebrew, the language; the article's title has the slip. Hebron in Palestine and the other American Hebrons are 希伯倫 here."
     },
     "4922548": {
       "ar": null,
@@ -11763,6 +11855,11 @@
     "5062458": {
       "si": null,
       "why": "si: says another point of the compass than the place"
+    },
+    "5069928": {
+      "zh-Hans": "希伯伦",
+      "zh-Hant": "希伯倫",
+      "why": "zh-Hans: 希伯来 means Hebrew, the language; the article's title has the slip. Hebron in Palestine and the other American Hebrons are 希伯伦 here. · zh-Hant: 希伯來 means Hebrew, the language; the article's title has the slip. Hebron in Palestine and the other American Hebrons are 希伯倫 here."
     },
     "5072374": {
       "fa": null,
@@ -13296,6 +13393,10 @@
       "nn": null,
       "why": "nn: the name of another place in the same country; sounds nothing like this one"
     },
+    "9172583": {
+      "vi": null,
+      "why": "vi: 黃竹坑: the last character is read Khanh in Vietnamese, not Thành (which is 城). A label with no article behind it."
+    },
     "9188982": {
       "ko": null,
       "uk": null,
@@ -13676,27 +13777,6 @@
     "13732303": {
       "ur": "سینٹ کروکس",
       "why": "ur: So spelt for other places of this name; the name in use was misspelt or cut short"
-    },
-    "1261826": {
-      "fr": "Narayankhed",
-      "de": "Narayankhed",
-      "pt": "Narayankhed",
-      "ru": "Нараянкхед",
-      "ur": "نارایانخید",
-      "gu": "નારાયણખેડ",
-      "bn": "নারায়নখেদ",
-      "te": "నారాయణఖేడ్",
-      "kn": "ನಾರಾಯಣ್ ಖೇಡ್",
-      "ta": "நாராயன்க்ஹெட்",
-      "zh-Hans": "纳拉亚恩柯",
-      "zh-Hant": "納拉亞恩柯",
-      "ja": "ナラヤンケッド",
-      "ko": "나라얀케드",
-      "why": "The names of the town that stood under the entry of the mandal around it."
-    },
-    "1856860": {
-      "ja": null,
-      "why": "ja: The name of a prisoner-of-war camp, not of the place."
     }
   },
   "item": {
@@ -13739,6 +13819,8 @@
     "535885": "Q19638887",
     "538505": "Q1711565",
     "557657": "Q221858",
+    "572449": "Q2058744",
+    "580994": "Q16019942",
     "595842": "Q225581",
     "613964": "Q12871430",
     "616435": "Q2001643",
@@ -13754,6 +13836,8 @@
     "747327": "Q6748222",
     "747471": "Q1012887",
     "782560": "Q2618289",
+    "876961": "none",
+    "877130": "none",
     "932341": "none",
     "958273": "Q7594032",
     "1106880": "none",
@@ -13765,19 +13849,27 @@
     "1253512": "Q2772307",
     "1254170": "Q2554855",
     "1255716": "Q12435629",
+    "1258393": "none",
     "1259494": "Q87206525",
     "1261798": "Q12435116",
+    "1261826": "Q13001042",
     "1263865": "Q24952259",
     "1267154": "Q178948",
     "1273415": "Q3016769",
     "1273525": "Q3921198",
+    "1274336": "none",
+    "1274342": "none",
     "1274613": "none",
     "1274676": "Q5516302",
+    "1277442": "none",
+    "1278317": "none",
     "1278697": "Q3429927",
+    "1280107": "Q1364635",
     "1280797": "Q607423",
     "1280927": "Q1026112",
     "1436767": "none",
     "1493523": "none",
+    "1512351": "Q12073541",
     "1522447": "Q16664647",
     "1529126": "Q589453",
     "1529290": "Q1365213",
@@ -13794,7 +13886,10 @@
     "1584613": "Q10752747",
     "1590900": "Q10825426",
     "1623890": "Q4196221",
+    "1629749": "Q2210615",
     "1637823": "none",
+    "1642953": "none",
+    "1649592": "none",
     "1687435": "none",
     "1687442": "none",
     "1687444": "none",
@@ -13802,11 +13897,13 @@
     "1687451": "none",
     "1687486": "none",
     "1689787": "none",
+    "1698116": "none",
     "1708051": "Q195755",
     "1715812": "none",
     "1735799": "Q2181742",
     "1744763": "Q3524047",
     "1764160": "Q2330218",
+    "1784647": "Q11077296",
     "1785668": "Q290888",
     "1785866": "Q1360214",
     "1786066": "Q1199396",
@@ -13818,6 +13915,7 @@
     "1791043": "Q1152581",
     "1791215": "Q1331397",
     "1791265": "Q1201092",
+    "1791348": "none",
     "1791624": "Q1061858",
     "1793908": "Q781559",
     "1795456": "Q198058",
@@ -13833,14 +13931,19 @@
     "1799823": "Q10908190",
     "1800913": "Q1374514",
     "1801738": "Q1337585",
+    "1802771": "none",
     "1803255": "Q256594",
     "1803842": "Q1268277",
+    "1804618": "Q6795806",
+    "1804904": "none",
     "1805734": "Q338033",
     "1806977": "Q1199405",
     "1807041": "Q1199202",
     "1808361": "Q1355002",
     "1809104": "Q393454",
     "1809881": "Q1198930",
+    "1810149": "Q11077585",
+    "1810708": "Q13686508",
     "1811044": "Q1339481",
     "1812823": "Q1201114",
     "1814093": "Q855228",
@@ -13850,6 +13953,7 @@
     "1814997": "Q1072623",
     "1815020": "Q615021",
     "1815427": "Q855220",
+    "1816026": "Q14134861",
     "1816625": "Q144879",
     "1817952": "Q613672",
     "1819729": "Q8646",
@@ -13861,7 +13965,9 @@
     "1851454": "Q235135",
     "1851510": "Q232631",
     "1852841": "Q1204505",
+    "1853230": "none",
     "1855502": "Q232655",
+    "1856860": "none",
     "1861321": "Q232635",
     "1863023": "Q868991",
     "1867429": "Q196258",
@@ -13870,6 +13976,7 @@
     "1882155": "Q8053845",
     "1918568": "none",
     "1920188": "none",
+    "2001378": "Q11093280",
     "2001380": "Q1358596",
     "2033147": "Q197526",
     "2033212": "Q197366",
@@ -13878,6 +13985,7 @@
     "2035705": "Q1027430",
     "2036046": "none",
     "2036325": "Q1027319",
+    "2036633": "Q13994349",
     "2037423": "Q524160",
     "2127579": "Q1355559",
     "2128896": "Q1362344",
@@ -13894,6 +14002,7 @@
     "2325457": "Q3320817",
     "2325506": "none",
     "2351027": "Q33420690",
+    "2378792": "none",
     "2473164": "Q3129751",
     "2477528": "Q3516526",
     "2491050": "Q3217833",
@@ -13992,6 +14101,7 @@
     "2661414": "Q64920",
     "2661556": "Q68319",
     "2661577": "Q65000",
+    "2703546": "none",
     "2704620": "Q492575",
     "2735752": "Q637283",
     "2736791": "Q1024273",
@@ -14048,6 +14158,7 @@
     "2773336": "Q695232",
     "2774704": "Q665098",
     "2776778": "Q696270",
+    "2776792": "none",
     "2777629": "Q664179",
     "2778364": "Q675114",
     "2778396": "Q665627",
@@ -14291,6 +14402,7 @@
     "3038090": "Q1087149",
     "3047896": "Q207406",
     "3048986": "none",
+    "3066386": "Q94515",
     "3076973": "Q948185",
     "3089658": "Q7342",
     "3104509": "Q1767446",
@@ -14349,6 +14461,7 @@
     "3117802": "Q1646969",
     "3119027": "Q932766",
     "3119053": "Q1607619",
+    "3119204": "Q112265140",
     "3119355": "Q1443959",
     "3119509": "Q1644983",
     "3119645": "Q303629",
@@ -14536,9 +14649,12 @@
     "3205596": "Q534090",
     "3208086": "Q373111",
     "3218772": "Q46485",
+    "3358422": "Q2713629",
     "3372953": "Q1019053",
     "3395880": "Q1808271",
+    "3397188": "none",
     "3397941": "Q2021022",
+    "3399124": "none",
     "3408337": "Q1788873",
     "3411892": "Q1801070",
     "3449502": "Q962587",
@@ -14562,6 +14678,7 @@
     "3697009": "Q2639997",
     "3700802": "none",
     "3702269": "none",
+    "3705969": "none",
     "3762742": "Q49906764",
     "3825094": "none",
     "3825359": "Q20271561",
@@ -14634,12 +14751,15 @@
     "6535868": "Q504293",
     "6543871": "Q1646869",
     "6644139": "Q1226387",
+    "6824599": "none",
     "7060472": "Q1197805",
     "7060474": "Q286040",
     "7063958": "Q1201166",
     "7063959": "Q1201078",
     "7063961": "Q1339819",
     "7063962": "Q1245669",
+    "7064804": "Q11087083",
+    "7071799": "Q14256186",
     "7259396": "Q1114128",
     "7261445": "Q681505",
     "7289746": "none",
@@ -14657,6 +14777,8 @@
     "7845495": "Q10932208",
     "7850116": "none",
     "7858348": "none",
+    "7904111": "none",
+    "7905231": "Q10893913",
     "7931312": "Q1026109",
     "8052551": "none",
     "8299875": "Q13423629",
@@ -14668,6 +14790,7 @@
     "8392977": "none",
     "8441115": "Q941901",
     "8512161": "Q814744",
+    "8514601": "none",
     "8523954": "Q1333214",
     "8527335": "Q138519",
     "8527348": "Q1333392",
@@ -14675,6 +14798,7 @@
     "8563527": "none",
     "8572994": "Q236680",
     "8575381": "Q1033221",
+    "8596383": "Q10903931",
     "8643384": "Q21157181",
     "8949344": "Q528312",
     "8949479": "Q474654",
@@ -14720,51 +14844,7 @@
     "13608002": "Q662694",
     "13608003": "Q788812",
     "13631407": "Q2618523",
-    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's.",
-    "580994": "Q16019942",
-    "1261826": "Q13001042",
-    "3358422": "Q2713629",
-    "1804618": "Q6795806",
-    "1816026": "Q14134861",
-    "1810708": "Q13686508",
-    "1784647": "Q11077296",
-    "2001378": "Q11093280",
-    "1810149": "Q11077585",
-    "2036633": "Q13994349",
-    "7905231": "Q10893913",
-    "8596383": "Q10903931",
-    "1280107": "Q1364635",
-    "7071799": "Q14256186",
-    "7904111": "none",
-    "1649592": "none",
-    "1258393": "none",
-    "1274342": "none",
-    "876961": "none",
-    "877130": "none",
-    "1277442": "none",
-    "6824599": "none",
-    "3066386": "Q94515",
-    "2776792": "none",
-    "3119204": "Q112265140",
-    "572449": "Q2058744",
-    "1698116": "none",
-    "7064804": "Q11087083",
-    "1856860": "none",
-    "1853230": "none",
-    "1629749": "Q2210615",
-    "1642953": "none",
-    "1802771": "none",
-    "1791348": "none",
-    "8514601": "none",
-    "3397188": "none",
-    "3399124": "none",
-    "3705969": "none",
-    "2378792": "none",
-    "1278317": "none",
-    "1274336": "none",
-    "2703546": "none",
-    "1804904": "none",
-    "1512351": "Q12073541"
+    "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
   },
   "add": {
     "1851454": {
@@ -14925,26 +15005,31 @@
   "drop": {
     "101313": "Turaif (101312) a second time, spelt another way.",
     "166285": "Qabbāsīn (168061) a second time, spelt another way.",
+    "1271982": "Ettumanoor (10376566) a second time, spelt another way; it was joined to the next village, Athirampuzha.",
     "1465621": "Maduravoyal (9972727) a second time, spelt another way.",
     "1791748": "Wanxian, the older name of Wanzhou, which has an entry of its own; found by that name too.",
     "1815463": "A second Changzhi, 165 km from the city, with the population it had years ago; the city has an entry of its own.",
     "1850707": "Kyōtanabe (11612555) a second time, by the name it had before 1997.",
     "1859913": "A second Kashiwara, some way into Nara; the real one, with an entry of its own, is 20 km away in Osaka.",
     "3145148": "The population is that of the other Myre (3232860), on the neighbouring island; this one is a hamlet by Dverberg.",
+    "5296391": "Grand Canyon Village (5296409) a second time, under the name of the canyon.",
     "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso.",
+    "7076552": "Beining (2037201), now Beizhen, a second time: the subdistrict at its centre, with no people of its own.",
+    "7732415": "Koror (1559446) a second time, as Koror Town.",
     "11250625": "A second Arifwala, in Balochistan; the real one, with an entry of its own, is in Punjab, some 800 km away.",
+    "11497201": "An old post office in Athens, Alabama, and no town.",
     "11612482": "Tamba (13132799) a second time, spelt another way.",
     "13156739": "Minami-Alps (11205269) a second time, spelt another way.",
     "13156777": "Jaggayyapeta (1269570) a second time, spelt another way.",
-    "13631665": "Solnechnogorsk (490996) a second time, spelt another way.",
-    "5296391": "Grand Canyon Village (5296409) a second time, under the name of the canyon.",
-    "11497201": "An old post office in Athens, Alabama, and no town."
+    "13631665": "Solnechnogorsk (490996) a second time, spelt another way."
   },
   "twin": {
     "250624": 6946409,
     "510225": 510291,
     "672108": 10941906,
     "759946": 7534709,
+    "1219811": 1219812,
+    "1277684": 7626561,
     "1278026": 7279597,
     "1285693": 1303361,
     "1346486": 1216475,
@@ -15079,6 +15164,14 @@
     ]
   },
   "move": {
+    "112121": {
+      "at": [
+        38.50972,
+        46.65444
+      ],
+      "a1": "33",
+      "why": "Varzaqan, the county's town, with its population, placed 50 km to the west. Position from Wikidata Q2717308."
+    },
     "707601": {
       "at": [
         47.68278,
@@ -15155,15 +15248,7 @@
       "a1": "",
       "why": "A parish of Macau, which GeoNames files under Guangdong."
     },
-    "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions.",
-    "112121": {
-      "at": [
-        38.50972,
-        46.65444
-      ],
-      "a1": "33",
-      "why": "Varzaqan, the county's town, with its population, placed 50 km to the west. Position from Wikidata Q2717308."
-    }
+    "about": "Places GeoNames puts in the wrong spot: where they are, and in which of its regions."
   },
   "former": {
     "81584": [
@@ -17035,7 +17120,6 @@
     "about": "Places that were renamed, with what they were called before, in the local spelling or the usual Latin one. That name finds the place in every language and is shown in none. Not for names a language has of its own (Bombay in French, Lemberg in Alemannic), nor where both names are in use."
   },
   "find": {
-    "about": "What else a place is looked for by, and never shown as: islands, by the town on them.",
     "321327": [
       "Юкары-Лори"
     ],
@@ -17084,6 +17168,9 @@
     "752064": [
       "Зудай"
     ],
+    "1559446": [
+      "Koror Town"
+    ],
     "1848988": [
       "沖永良部島"
     ],
@@ -17126,6 +17213,9 @@
     "7303387": [
       "利尻島"
     ],
+    "10376566": [
+      "Ettumanur"
+    ],
     "10630007": [
       "対馬島"
     ],
@@ -17149,7 +17239,8 @@
     ],
     "11612540": [
       "みなみきゅうしゅう"
-    ]
+    ],
+    "about": "What else a place is looked for by, and never shown as: islands, by the town on them."
   },
   "pop": {
     "7987": {
@@ -17288,6 +17379,10 @@
       "is": 0,
       "why": "the population of the Zarechnyy 93 km away (464625)"
     },
+    "993800": {
+      "is": 4803262,
+      "why": "the city itself, by Wikidata, census of 2022; GeoNames has 9418183, which no count of the city gives"
+    },
     "1168394": {
       "is": 0,
       "why": "not known; the figure on Wikidata is for the Kurram district"
@@ -17403,6 +17498,10 @@
     "1650234": {
       "is": 0,
       "why": "the population of the city of Banjar (1650233), which had none"
+    },
+    "1668341": {
+      "is": 2429429,
+      "why": "the city itself, by Wikidata, April 2026; GeoNames has 7871900, which is the whole urban area around it"
     },
     "1687687": {
       "is": 0,
@@ -17876,6 +17975,10 @@
       "is": 52507,
       "why": "the town in the 2011 census; GeoNames has the whole district"
     },
+    "12501153": {
+      "is": 0,
+      "why": "The people of Kanayannur taluk, the sub-district, which no town of that name has."
+    },
     "12718630": {
       "is": 0,
       "why": "the population of the Githunguri 36 km away (197226)"
@@ -17888,11 +17991,7 @@
       "is": 6124,
       "why": "the town itself, by Wikidata, 2007; GeoNames has 84510, which is the district around it or another place"
     },
-    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known.",
-    "12501153": {
-      "is": 0,
-      "why": "The people of Kanayannur taluk, the sub-district, which no town of that name has."
-    }
+    "about": "Populations that cannot be the place's own, by GeoNames id. 0 is for not known."
   },
   "regions": {
     "about": "By GeoNames code. English names for regions that GeoNames has in a local or a mistaken spelling (Takao for Kaohsiung), and names in other languages; also for countries.",
