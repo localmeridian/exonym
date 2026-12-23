@@ -9,7 +9,7 @@ import { createWriteStream, mkdirSync, readFileSync, readdirSync, rmSync, writeF
 import { finished } from 'node:stream/promises';
 import { gzipSync } from 'node:zlib';
 import { fallback, fold, keysOf as spell, scriptOf, scriptsFor } from '../lib/text.js';
-import { asSaid, choose, formerly, half, kanaOf } from './choose.mjs';
+import { asSaid, choose, formerly, half, typedJa } from './choose.mjs';
 import { roman } from './families.mjs';
 import { LANGUAGES } from './languages.mjs';
 import { languagesOf, tidy } from './local.mjs';
@@ -213,9 +213,9 @@ const heft = (p) => Math.min(99, Math.round(Math.log10(Math.max(1, p.pop)) * 7 +
 const entries = [];
 for (const p of P) {
   p.heft = heft(p);
-  const keys = new Set([...p.shown, ...p.local.map((l) => l[0]), p.name, p.ascii, p.names.get('en')?.name, ...(p.short ?? [])].filter(Boolean).flatMap(keysOf).filter(Boolean)), home = keys.size;
+  const ja = p.names.get('ja'), typed = ja && p.cc === 'JP' ? typedJa([ja.name, ...ja.others], p.kana, p.name, p.names.get('en')?.name) : ja ? p.kana ?? [] : []; // its own name, as it is typed
+  const keys = new Set([...p.shown, ...typed, ...p.local.map((l) => l[0]), p.name, p.ascii, p.names.get('en')?.name, ...(p.short ?? [])].filter(Boolean).flatMap(keysOf).filter(Boolean)), home = keys.size;
   for (const c of p.names.values()) for (const n of [c.name, ...c.others]) if (n) for (const k of keysOf(n)) if (k) keys.add(k);
-  if (p.names.has('ja')) for (const n of p.kana ?? (p.cc === 'JP' ? [kanaOf(p.name)] : [])) if (n) keys.add(fold(n));
   if (p.heft >= 45) { // for places many people look for: names GeoNames has in no particular language (Krung Thep), and words run together
     for (const a of p.alts ?? []) if (a[0] === '') for (const k of keysOf(a[1])) if (k.length > 3) keys.add(k);
     for (const n of new Set([p.name, p.ascii, p.names.get('en')?.name])) if (n) for (const k of keysOf(n)) if (/^[a-z ]+$/.test(k)) keys.add(k.replaceAll(' ', ''));

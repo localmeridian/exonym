@@ -17035,6 +17035,7 @@
     "about": "Places that were renamed, with what they were called before, in the local spelling or the usual Latin one. That name finds the place in every language and is shown in none. Not for names a language has of its own (Bombay in French, Lemberg in Alemannic), nor where both names are in use."
   },
   "find": {
+    "about": "What else a place is looked for by, and never shown as: islands, by the town on them.",
     "321327": [
       "Юкары-Лори"
     ],
@@ -17089,11 +17090,20 @@
     "1850004": [
       "小豆島"
     ],
+    "1850692": [
+      "にしとうきょう"
+    ],
     "1851426": [
       "淡路島"
     ],
     "1855203": [
       "種子島"
+    ],
+    "1859100": [
+      "こうふ"
+    ],
+    "1860765": [
+      "かいづか"
     ],
     "1861416": [
       "石垣島"
@@ -17125,6 +17135,9 @@
     "11611620": [
       "伊豆大島"
     ],
+    "11611622": [
+      "きづがわ"
+    ],
     "11612327": [
       "壱岐島"
     ],
@@ -17134,7 +17147,9 @@
     "11612479": [
       "淡路島"
     ],
-    "about": "What else a place is looked for by, and never shown as: islands, by the town on them."
+    "11612540": [
+      "みなみきゅうしゅう"
+    ]
   },
   "pop": {
     "7987": {

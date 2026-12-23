@@ -189,15 +189,33 @@ const fits = (name, tag) => {
 const SYLLABLES = Object.fromEntries('a あ i い u う e え o お ka か ki き ku く ke け ko こ ga が gi ぎ gu ぐ ge げ go ご sa さ shi し su す se せ so そ za ざ ji じ zu ず ze ぜ zo ぞ ta た chi ち tsu つ te て to と da だ de で do ど na な ni に nu ぬ ne ね no の ha は hi ひ fu ふ he へ ho ほ ba ば bi び bu ぶ be べ bo ぼ pa ぱ pi ぴ pu ぷ pe ぺ po ぽ ma ま mi み mu む me め mo も ya や yu ゆ yo よ ra ら ri り ru る re れ ro ろ wa わ n ん m ん kya きゃ kyu きゅ kyo きょ gya ぎゃ gyu ぎゅ gyo ぎょ sha しゃ shu しゅ sho しょ ja じゃ ju じゅ jo じょ cha ちゃ chu ちゅ cho ちょ nya にゃ nyu にゅ nyo にょ hya ひゃ hyu ひゅ hyo ひょ bya びゃ byu びゅ byo びょ pya ぴゃ pyu ぴゅ pyo ぴょ mya みゃ myu みゅ myo みょ rya りゃ ryu りゅ ryo りょ'.split(' ').reduce((a, x, i, all) => (i % 2 ? a : [...a, [x, all[i + 1]]]), []));
 /** A Japanese place's reading, from its Hepburn spelling: Karuizawa → かるいざわ. Null if it isn't one. */
 export function kanaOf(latin) {
-  let s = latin.toLowerCase().normalize('NFC').replace(/ō/g, 'ou').replace(/ū/g, 'uu').replace(/[-' ]/g, ''), out = '';
+  let s = latin.toLowerCase().normalize('NFC').replace(/ō/g, 'ou').replace(/ū/g, 'uu').replace(/[-’' ]/g, (c, i, all) => (/['’]/.test(c) && all[i - 1] === 'n' ? c : '')).replace(/’/g, "'"), out = '';
   while (s) {
     const d = /^(k|s|t|p|c)(?=\1|tch|ch)/.exec(s);
     if (d && (s[0] === s[1] || s.startsWith('tch'))) { out += 'っ'; s = s.slice(1); continue; }
+    if (s.startsWith("n'")) { out += 'ん'; s = s.slice(2); continue; } // Nan'yō
     const n = [3, 2, 1].find((n) => SYLLABLES[s.slice(0, n)]);
     if (!n) return null;
     out += SYLLABLES[s.slice(0, n)]; s = s.slice(n);
   }
   return out;
+}
+
+const SAID_KIND = { 市: /し$/, 区: /く$/, 町: /(まち|ちょう)$/, 村: /(むら|そん)$/ };
+/**
+ * What people type for a Japanese town beside its name: how it is read, and both without the word for city, ward, town or
+ * village: 奈良 is recorded as ならし and typed なら, 港区 is みなと. `names` are its Japanese names, `kana` the readings recorded.
+ */
+export function typedJa(names, kana, ...latin) {
+  const kinds = [...new Set(names.map((n) => n.at(-1)).filter((c) => SAID_KIND[c]))], out = new Set();
+  for (const n of names) if (SAID_KIND[n.at(-1)] && (n.length > 2 || (n.length > 1 && n.at(-1) === '区'))) out.add(n.slice(0, -1));
+  for (const n of kana ?? []) { out.add(n); for (const k of kinds) { const bare = n.replace(SAID_KIND[k], ''); if (bare) out.add(bare); } }
+  if (!kana?.length) for (const l of new Set(latin)) { // Kochi, Kōchi: one of them may mark what is long
+    let n = l && kanaOf(l.replace(/( City|-(shi|ku|machi|cho|chō|mura|son))$/, '')); if (!n) continue;
+    if (names.some((x) => x.includes('大'))) n = n.replace(/おう/g, 'おお'); // Ōta, Higashiōsaka
+    out.add(n); if (kinds.includes('市')) out.add(n + 'し'); if (kinds.includes('区')) out.add(n + 'く');
+  }
+  return [...out];
 }
 
 /** "Biel/Bienne" is two names; "Мехико/Тлалпан" is a guidebook's city and suburb. Take the one this place goes by, or none. */

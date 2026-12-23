@@ -1,7 +1,7 @@
 // Cleaning a source's label down to the name: what goes, and what only looks as if it should.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { asSaid, choose, clean, hant, formerly, another, half } from '../tools/choose.mjs';
+import { typedJa, asSaid, choose, clean, hant, formerly, another, half } from '../tools/choose.mjs';
 
 const say = (tag, label, name = 'X', cc = 'XX', more = {}) => clean(label, tag, tag, { name, cc, labels: { en: name }, ...more });
 
@@ -315,4 +315,13 @@ test('the word for a town that its own name does not have', () => {
   assert.equal(say('ckb', 'پارێزگای ڤێرۆنا', 'Verona', 'IT'), 'ڤێرۆنا'); // "province of"
   assert.equal(say('ja', 'テーサバーンナコーン・チエンマイ', 'Chiang Mai', 'TH'), 'チエンマイ'); // the Thai for "city municipality"
   assert.equal(say('ko', '뢰도우레시', 'Rødovre', 'DK'), '뢰도우레');
+});
+
+test('a Japanese town is found by what people type, without the word for city or ward', () => {
+  assert.deepEqual(typedJa(['奈良', '奈良市'], ['ならし'], 'Nara-shi').sort(), ['なら', 'ならし', '奈良'].sort());
+  assert.deepEqual(typedJa(['港区'], undefined, 'Minato City').sort(), ['みなと', 'みなとく', '港'].sort());
+  assert.ok(typedJa(['十日町', '十日町市'], ['とおかまちし'], 'Tōkamachi').includes('とおかまち'));
+  assert.ok(typedJa(['大田区'], undefined, 'Ōta', 'Ota').includes('おおた')); assert.ok(typedJa(['東大阪', '東大阪市'], undefined, 'Higashiosaka', 'Higashiōsaka').includes('ひがしおおさか'));
+  assert.ok(typedJa(['南陽', '南陽市'], undefined, 'Nan’yō').includes('なんよう'));
+  assert.deepEqual(typedJa(['函館'], ['はこだて'], 'Hakodate'), ['はこだて']);
 });
