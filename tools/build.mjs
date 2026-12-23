@@ -45,6 +45,7 @@ function nameEverything(p) {
       if (base && c && c.name !== base && p.cc !== 'BR') p.names.set(l.tag, c); // Brazil's towns are spelt its way
       continue;
     }
+    if (p.iso && fixes.regions[p.cc]?.[l.tag] === null) continue; // a wrong name, and no better one recorded
     const land = p.iso && (fixes.regions[p.cc]?.[l.tag] ?? LAND_NAMES.get(l.tag)?.[PLAIN.has(p.cc) ? 1 : 0].of(p.cc));
     if (land) { p.names.set(l.tag, { name: land, src: 'cldr', others: [] }); continue; }
     // nothing recorded in it, as for most languages here: no need to look further
