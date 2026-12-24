@@ -17,6 +17,10 @@
       "ur": null,
       "why": "ur: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "53654": {
+      "zh-Hans": "摩加迪沙",
+      "why": "zh-Hans: the Chinese Wikipedia's table of regional forms (zh.wikipedia.org, Module:CGroup/地名) gives 摩加迪沙 for the mainland and 摩加迪休 for Taiwan; Unicode CLDR and the label for Hong Kong have 摩加迪沙. There was no label for the mainland."
+    },
     "56055": {
       "so": "Kaambooni",
       "why": "so: GeoNames' name for the town, in Somali spelling; Ras is the cape."
@@ -105,7 +109,8 @@
     },
     "92615": {
       "tr": null,
-      "why": "tr: This is the name of Ranya, another place"
+      "zh-Hans": "卡拉迪萨",
+      "why": "tr: This is the name of Ranya, another place · zh-Hans: 阿拉地扎: 阿拉地扎 reads Aladizha: the initial Q of Qaladiza is missing 卡拉迪萨 is from the plain Chinese label."
     },
     "97990": {
       "gu": null,
@@ -132,7 +137,9 @@
       "kn": null,
       "ta": null,
       "ur": null,
-      "why": "ur: Misspelt past recognising, and no better one is recorded · gu: Read letter by letter. Reads 'nyumaniyah', u as in English 'new'; Russian Нуумания and Arabic النعمانية have a plain u. · ta: The article An has become the Tamil word அந்த, 'that'; Russian Эн-Нуумания has only 'en'. · kn: Reads 'yyan namaniya'; the u of Numaniyah (Russian Нуумания) is lost and the opening is garbled."
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded · gu: Read letter by letter. Reads 'nyumaniyah', u as in English 'new'; Russian Нуумания and Arabic النعمانية have a plain u. · ta: The article An has become the Tamil word அந்த, 'that'; Russian Эн-Нуумания has only 'en'. · kn: Reads 'yyan namaniya'; the u of Numaniyah (Russian Нуумания) is lost and the opening is garbled. · zh-Hans: 安 木马尼亚: garbled: stray space, and 木 (mu) stands where nu should be Nothing recorded is this town's name. · zh-Hant: 安 木馬尼亞: garbled: stray space, and 木 (mu) stands where nu should be Nothing recorded is this town's name."
     },
     "98854": {
       "mr": null,
@@ -213,6 +220,10 @@
       "ta": null,
       "why": "ta: Reads 'kabar', with long a in the first syllable; Korean 코바르, Hindi and Malayalam have o, Russian Эль-Хубар u."
     },
+    "109353": {
+      "zh-Hans": "阿尔卡吉",
+      "why": "zh-Hans: 阿尔卡: 阿尔卡 reads A'erka: the final j of Kharj is cut 阿尔卡吉 is from the label in traditional letters and the article title, 阿爾卡吉縣."
+    },
     "109571": {
       "kn": null,
       "mr": null,
@@ -261,6 +272,10 @@
     "114593": {
       "en": "Shush",
       "why": "en: Wikidata's label, GeoNames and the title of its article."
+    },
+    "115019": {
+      "zh-Hant": "設拉子",
+      "why": "zh-Hant: The article, the plain label and GeoNames have 設拉子; 西菈子 is one label that nothing else bears out."
     },
     "115491": {
       "fa": "میانرود",
@@ -1434,7 +1449,8 @@
       "gu": null,
       "hi": null,
       "mr": null,
-      "why": "hi: Read letter by letter. Reads 'shashmen' with the final e silent; Russian Шашэмэннэ and Greek Σασεμένε sound it. · mr: Read letter by letter. Reads 'shashaman' with the final e silent; Russian Шашэмэннэ and Greek Σασεμένε sound it. · bn: Reads 'shas-hemen', splitting sh into s and h and losing the final e; Russian Шашэмэннэ. · gu: Read letter by letter. Reads 'shashaman' with the final e silent; Russian Шашэмэннэ and Greek Σασεμένε sound it."
+      "zh-Hans": "沙舍摩内",
+      "why": "hi: Read letter by letter. Reads 'shashmen' with the final e silent; Russian Шашэмэннэ and Greek Σασεμένε sound it. · mr: Read letter by letter. Reads 'shashaman' with the final e silent; Russian Шашэмэннэ and Greek Σασεμένε sound it. · bn: Reads 'shas-hemen', splitting sh into s and h and losing the final e; Russian Шашэмэннэ. · gu: Read letter by letter. Reads 'shashaman' with the final e silent; Russian Шашэмэннэ and Greek Σασεμένε sound it. · zh-Hans: 沙沙山: 沙沙山 reads Shashashan ('Shasha mountain') and loses the ending -mane 沙舍摩内 is from the plain Chinese label."
     },
     "329607": {
       "mr": null,
@@ -1442,7 +1458,8 @@
     },
     "330118": {
       "kn": null,
-      "why": "kn: Reads 'nekeme'; the t of Nekemte (Russian Нэкэмте) is missing."
+      "zh-Hans": "内格默特",
+      "why": "kn: Reads 'nekeme'; the t of Nekemte (Russian Нэкэмте) is missing. · zh-Hans: 蕾珂美: 蕾珂美 reads Leikemei: wrong first sound and -te missing 内格默特 is from the plain Chinese label."
     },
     "330186": {
       "ta": null,
@@ -1533,7 +1550,8 @@
     },
     "353229": {
       "mr": null,
-      "why": "mr: Says 'the 10th in Ramadan city'; the Arabic العاشر من رمضان means 'the tenth of Ramadan'."
+      "zh-Hans": "斋月十日城",
+      "why": "mr: Says 'the 10th in Ramadan city'; the Arabic العاشر من رمضان means 'the tenth of Ramadan'. · zh-Hans: 斋月市第十: garbled word order: reads \"Ramadan city tenth\" 斋月十日城 is from the article title and GeoNames."
     },
     "353802": {
       "he": null,
@@ -3233,8 +3251,9 @@
       "why": "bn: Reads 'lusk'; the t of the ts in Ukrainian Луцьк and Korean 루츠크 is missing. · te: Reads 'lusku'; the t of the ts in Ukrainian Луцьк and Korean 루츠크 is missing."
     },
     "702774": {
+      "zh-Hans": null,
       "zh-Hant": null,
-      "why": "zh-Hant: the name of another place in the same country; sounds nothing like this one"
+      "why": "zh-Hant: the name of another place in the same country; sounds nothing like this one · zh-Hans: 波克罗夫西克 reads Pokrovsk(e), another town; nothing else is recorded."
     },
     "702972": {
       "bn": null,
@@ -4092,7 +4111,12 @@
       "ta": null,
       "te": null,
       "th": null,
-      "why": "th: has a consonant that no other name of the place has: misread, or another place · hi: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it. · bn: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it. · gu: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it. · ta: Garbled: the f lacks its letter ப and a y is added, giving 'Kakyue'; Russian Кафуэ says 'Kafue'. · te: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it. · kn: Read letter by letter. Reads 'Kafyu', ue as in English 'few'; Russian Кафуэ and Greek Κάφουε say 'Kafue'. · si: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it."
+      "zh-Hans": "卡富埃",
+      "why": "th: has a consonant that no other name of the place has: misread, or another place · hi: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it. · bn: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it. · gu: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it. · ta: Garbled: the f lacks its letter ப and a y is added, giving 'Kakyue'; Russian Кафуэ says 'Kafue'. · te: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it. · kn: Read letter by letter. Reads 'Kafyu', ue as in English 'few'; Russian Кафуэ and Greek Κάφουε say 'Kafue'. · si: Read letter by letter. Reads 'Kafu', final e as silent; Russian Кафуэ and Greek Κάφουε sound it. · zh-Hans: 喀辅埃河: 喀辅埃河 is the Kafue River 卡富埃 is from the article title."
+    },
+    "921772": {
+      "zh-Hans": "莫罗尼",
+      "why": "zh-Hans: the Chinese Wikipedia's table of regional forms (zh.wikipedia.org, Module:CGroup/地名) gives 莫罗尼 for the mainland and 莫洛尼 for Taiwan."
     },
     "921956": {
       "fa": "بونی",
@@ -4504,7 +4528,9 @@
     },
     "1166933": {
       "kn": null,
-      "why": "kn: Reads 'Renala Khud'; the r of Khurd is missing (Ukrainian Ренала-Хурд)."
+      "zh-Hans": "雷纳拉胡德",
+      "zh-Hant": "雷納拉胡德",
+      "why": "kn: Reads 'Renala Khud'; the r of Khurd is missing (Ukrainian Ренала-Хурд). · zh-Hans: 雷纳拉 胡德: Stray space inside the name; the characters themselves fit Renala Khurd 雷纳拉胡德 is from the label, without the stray space. · zh-Hant: 雷納拉 胡德: Stray space inside the name; the characters themselves fit Renala Khurd 雷納拉胡德 is from the label, without the stray space."
     },
     "1168555": {
       "bn": null,
@@ -4565,7 +4591,8 @@
     "1174220": {
       "hi": null,
       "ko": null,
-      "why": "ko: lacks a consonant that all other names of the place have: misread, cut short, or another place · hi: Reads 'khanvan'; the final l of Russian Ханевал is changed to n."
+      "zh-Hans": "哈内瓦尔",
+      "why": "ko: lacks a consonant that all other names of the place have: misread, cut short, or another place · hi: Reads 'khanvan'; the final l of Russian Ханевал is changed to n. · zh-Hans: 至汗尼瓦尔: Stray 至 ('to') at the front of 汗尼瓦尔 哈内瓦尔 is from the plain Chinese label, 哈內瓦爾."
     },
     "1175892": {
       "ta": null,
@@ -4603,6 +4630,11 @@
     "1178231": {
       "ta": null,
       "why": "ta: Reads 'gujra'; Russian Годжра and Punjabi ਗੋਜਰਾ have o."
+    },
+    "1180281": {
+      "zh-Hans": "德拉伊斯梅尔汗",
+      "zh-Hant": "德拉伊斯梅爾汗",
+      "why": "zh-Hans: 德拉·伊斯·梅尔汗: dots split the name wrongly, as \"Dera Is Mailkhan\" 德拉伊斯梅尔汗 is from the plain Chinese label. · zh-Hant: 德拉·伊斯·梅爾汗: dots split the name wrongly, as \"Dera Is Mailkhan\" 德拉伊斯梅爾汗 is from the plain Chinese label."
     },
     "1181096": {
       "ml": null,
@@ -4676,6 +4708,10 @@
     "1199503": {
       "bn": "কাফরুল",
       "why": "bn: The label without its word for the kind of place."
+    },
+    "1203344": {
+      "zh-Hant": "福里德布爾",
+      "why": "zh-Hant: The label 福里德布林 was made by a converter that took 布尔 for \"Boolean\"; the article is 福里德布尔, here in traditional letters."
     },
     "1207144": {
       "bn": "চরামদ্দি",
@@ -4947,6 +4983,11 @@
       "sa": null,
       "th": "สาญจี",
       "why": "the labels are the stupa's; these are from the town's own entry, Q16899727 · th: without the word that says what or where it is, or the one slip mended"
+    },
+    "1257540": {
+      "zh-Hans": "森珀尔",
+      "zh-Hant": "森珀爾",
+      "why": "zh-Hans: 萨巴哈尔: 萨巴哈尔 reads Sabahar: the m of Sambhal is missing and bh is split in two 森珀尔 is from the article title. · zh-Hant: 薩巴哈爾: 薩巴哈爾 reads Sabahar: the m of Sambhal is missing and bh is split in two 森珀爾 is from the article title."
     },
     "1257804": {
       "as": null,
@@ -5321,6 +5362,11 @@
       "ko": null,
       "why": "ko: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "1270752": {
+      "zh-Hans": "古尔伯加",
+      "zh-Hant": "古爾伯加",
+      "why": "zh-Hans: 古巴尔嘎: 古巴尔嘎 reads Gubaerga: syllables of Gulbarga transposed 古尔伯加 is from the article title. · zh-Hant: 古巴爾嘎: 古巴尔嘎 reads Gubaerga: syllables of Gulbarga transposed 古爾伯加 is from the article title."
+    },
     "1270927": {
       "or": null,
       "why": "or: The Lok Sabha constituency of Gorakhpur"
@@ -5328,6 +5374,11 @@
     "1270965": {
       "mai": "गोपालगञ्ज",
       "why": "mai: The label without its word for the kind of place."
+    },
+    "1270994": {
+      "zh-Hans": "戈恩达尔",
+      "zh-Hant": "戈恩達爾",
+      "why": "zh-Hans: 甘道: 甘道 reads Gandao: does not give -dal 戈恩达尔 is from the article title. · zh-Hant: 甘道: 甘道 reads Gandao: does not give -dal 戈恩達爾 is from the article title."
     },
     "1271146": {
       "kn": null,
@@ -5820,6 +5871,10 @@
       "te": null,
       "why": "te: Reads 'pain oyolvin'; Hindi प्यिन ऊ ल्विन and Japanese ピン・ウー・ルウィン say 'pyin u lwin'."
     },
+    "1336142": {
+      "zh-Hans": "婆罗门巴里亚",
+      "why": "zh-Hans: 曼巴利亚: 曼巴利亚 reads Manbaliya: the first syllable, Brah-, is missing 婆罗门巴里亚 is from the article title."
+    },
     "1337233": {
       "te": null,
       "why": "te: Reads 'bograku', which is 'to Bogra' with a case ending; Russian Богра has no -ku."
@@ -6242,6 +6297,11 @@
       "si": null,
       "why": "si: Reads 'Ten Bai'; Russian Йенбай and Korean 옌바이 begin with y."
     },
+    "1562414": {
+      "zh-Hans": "头顿",
+      "zh-Hant": "頭頓",
+      "why": "zh-Hant: 頭 頓: stray space inside the name; it should be 頭頓, and the only recorded form (GeoNames 頭 頓市) has the same space 頭頓 is from GeoNames has 頭 頓市: the same, without the stray space and the word for city. · zh-Hans: 头顿 is from GeoNames has 頭 頓市: the same in simplified letters, without the stray space and the word for city. There was no Simplified name.."
+    },
     "1562548": {
       "kn": null,
       "mr": null,
@@ -6435,11 +6495,20 @@
       "ta": null,
       "why": "gu: Reads 'dong zoi'; the a of Russian Донгсоай and Korean 동쏘아이 is missing. · ta: Reads 'thang soi'; the a of Russian Донгсоай and Korean 동쏘아이 is missing. · kn: Read letter by letter. Reads 'dong ksay' with x as ks; Russian Донгсоай and Korean 동쏘아이 have s. · si: Read letter by letter. Reads 'dong ksoyi' with x as ks; Russian Донгсоай and Korean 동쏘아이 have s."
     },
+    "1582497": {
+      "zh-Hans": "东潮",
+      "why": "zh-Hans: 东潮市社: 市社 is the administrative term thị xã left on the name 东潮 is from the article title, 东潮市."
+    },
     "1582886": {
       "hi": null,
       "kn": null,
       "ta": null,
       "why": "hi: Reads 'Dangoi'; the h of Hoi, shown by Russian Донгхой and Korean 동허이, is missing. · kn: Reads 'Dung Hay'; Russian Донгхой and Serbian Донг Хој have o in both words. · ta: Reads 'Dang Hay'; Tamil can write English o and oy with long a, but Russian Донгхой has o. The reader left it unsure; on my own reading it is a fault, and no other name is recorded."
+    },
+    "1585281": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh-Hans: 周市: 市 is left over from 市镇 (thị trấn, township) after 镇 was cut; the name part is only 周 Nothing recorded is this town's name. · zh-Hant: 周市: 市 is left over from 市镇 (thị trấn, township) after 镇 was cut; the name part is only 周 Nothing recorded is this town's name."
     },
     "1586151": {
       "ta": null,
@@ -6731,6 +6800,10 @@
       "ar": null,
       "why": "ar: This is the name of Padang, a different place nearby"
     },
+    "1633419": {
+      "zh-Hant": "巴東",
+      "why": "zh-Hant: The article, the plain label and GeoNames have 巴東; 巴塘, one label, reads Batang."
+    },
     "1634098": {
       "ar": null,
       "why": "ar: names something else (another place, a building, a person, an event), not this town"
@@ -6781,6 +6854,11 @@
     "1640660": {
       "hi": null,
       "why": "hi: Reads 'Kaderi', with e for the stressed i; Russian Кедири and Korean 크디리 say 'Kediri'."
+    },
+    "1642588": {
+      "zh-Hans": "任抹",
+      "zh-Hant": "任抹",
+      "why": "zh-Hans: 任抹县: 县 (regency) is left on; the town is 任抹 任抹 is from the label 任抹县 is the regency; the town is the same without the word. · zh-Hant: 任抹縣: 縣 (regency) is left on; the town is 任抹 任抹 is from the label 任抹縣 is the regency; the town is the same without the word."
     },
     "1643078": {
       "mr": null,
@@ -6952,7 +7030,8 @@
     },
     "1682659": {
       "gu": null,
-      "why": "gu: Reads 'tyabas'; the first a, shown in Arabic تاياباس, is missing."
+      "zh-Hans": "塔亚巴斯",
+      "why": "gu: Reads 'tyabas'; the first a, shown in Arabic تاياباس, is missing. · zh-Hans: 泰巴巴斯: 泰巴巴斯 reads Taibabasi: 巴 stands where ya should be 塔亚巴斯 is from the plain Chinese label."
     },
     "1683877": {
       "bn": null,
@@ -7011,7 +7090,8 @@
       "hi": null,
       "mr": null,
       "te": null,
-      "why": "hi: Reads 'sorasagõ': the second o is lost and the final n is only a nasal vowel; Thai ซอร์โซโกน says 'sorsogon'. · mr: Reads 'sarsogon'; Thai ซอร์โซโกน and Arabic سورسوجون have o in the first syllable. · gu: Reads 'sarsogon'; Thai ซอร์โซโกน and Arabic سورسوجون have o in the first syllable. · te: Reads 'sarsogaan'; Thai ซอร์โซโกน and Arabic سورسوجون have o in the first syllable."
+      "zh-Hans": "索索贡",
+      "why": "hi: Reads 'sorasagõ': the second o is lost and the final n is only a nasal vowel; Thai ซอร์โซโกน says 'sorsogon'. · mr: Reads 'sarsogon'; Thai ซอร์โซโกน and Arabic سورسوجون have o in the first syllable. · gu: Reads 'sarsogon'; Thai ซอร์โซโกน and Arabic سورسوجون have o in the first syllable. · te: Reads 'sarsogaan'; Thai ซอร์โซโกน and Arabic سورسوجون have o in the first syllable. · zh-Hans: 索科贡: 索科贡 reads Suokegong: 科 is an error for the second 索 索索贡 is from the plain Chinese label, 索索贡市."
     },
     "1688749": {
       "si": null,
@@ -7042,6 +7122,10 @@
     "1690666": {
       "de": null,
       "why": "de: names something else (another place, a building, a person, an event), not this town"
+    },
+    "1691444": {
+      "zh-Hans": "罗哈斯市",
+      "why": "zh-Hans: 卡皮兹: 卡皮兹 is Capiz, the province and the city's former name, not Roxas 罗哈斯市 is from the plain Chinese label."
     },
     "1692685": {
       "kn": null,
@@ -7178,6 +7262,11 @@
     "1710286": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "1710544": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh-Hans: 阿里卡: 阿里卡 reads Alika: Arica in Chile, not Iriga Nothing recorded is this town's name. · zh-Hant: 阿里卡: 阿里卡 reads Alika: Arica in Chile, not Iriga Nothing recorded is this town's name."
     },
     "1710914": {
       "ta": null,
@@ -7328,7 +7417,9 @@
       "bn": null,
       "kn": null,
       "mr": null,
-      "why": "mr: Reads 'bevan'; the 'ya' of Georgian ბაიავანი is missing. · bn: Reads 'bayan'; the 'wa' of Georgian ბაიავანი is missing. · kn: Reads 'bevan'; the 'ya' of Georgian ბაიავანი is missing."
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "mr: Reads 'bevan'; the 'ya' of Georgian ბაიავანი is missing. · bn: Reads 'bayan'; the 'wa' of Georgian ბაიავანი is missing. · kn: Reads 'bevan'; the 'ya' of Georgian ბაიავანი is missing. · zh-Hans: 巴湾湾: 巴湾湾 reads Bawanwan: the syllable ya of Bayawan is missing and 湾 is doubled Nothing recorded is this town's name. · zh-Hant: 巴灣灣: 巴湾湾 reads Bawanwan: the syllable ya of Bayawan is missing and 湾 is doubled Nothing recorded is this town's name."
     },
     "1728930": {
       "gu": null,
@@ -7388,6 +7479,11 @@
     "1732891": {
       "ar": null,
       "why": "ar: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "1732901": {
+      "zh-Hans": "加埔",
+      "zh-Hant": "加埔",
+      "why": "zh-Hans: 加埔区: 区 (district) left on; the town is 加埔 加埔 is from the label 加埔区 without the word for district. · zh-Hant: 加埔區: 區 (district) left on; the town is 加埔 加埔 is from the label 加埔區 without the word for district."
     },
     "1732903": {
       "kn": null,
@@ -9779,9 +9875,15 @@
       "si": null,
       "why": "mr: lacks a consonant that all other names of the place have: misread, cut short, or another place · si: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "1874533": {
+      "zh-Hans": "万景台",
+      "why": "zh-Hans: 万景台区域: 区域 is the North Korean administrative word for district, left on 万景台 is from the article title."
+    },
     "1876373": {
       "te": null,
-      "why": "te: Reads 'kasomng' with a doubled, garbled nasal and plain a for ae; Serbian Кесонг says 'kesong'."
+      "zh-Hans": "开城",
+      "zh-Hant": "開城",
+      "why": "te: Reads 'kasomng' with a doubled, garbled nasal and plain a for ae; Serbian Кесонг says 'kesong'. · zh-Hans: 开城特级: 特级 is left over from 特级市 (special city) with 市 cut off; the city is 开城 开城 is from the article title, 开城市. · zh-Hant: 開城特級: 特级 is left over from 特级市 (special city) with 市 cut off; the city is 开城 開城 is from the article title, 開城市."
     },
     "1876401": {
       "bn": null,
@@ -10546,6 +10648,10 @@
       "he": null,
       "why": "he: names something else (another place, a building, a person, an event), not this town"
     },
+    "2193733": {
+      "zh-Hans": "奥克兰",
+      "why": "zh-Hans: 奥克兰都会: 奥克兰都会 is 奥克兰都会区 (metropolitan area) with its last character cut; the city is 奥克兰 奥克兰 is from the article title."
+    },
     "2194371": {
       "ky": null,
       "why": "ky: This is the name of Eastern"
@@ -10967,7 +11073,9 @@
       "hi": null,
       "mr": null,
       "si": null,
-      "why": "hi: Reads 'Ashyamen', with the 'ai' lost and 'men' for 'man'; Russian Ашаиман, Korean 아샤이만. · mr: Reads 'Ashiman'; the a after sh is missing, against Russian Ашаиман and Korean 아샤이만. · si: Reads 'Asahiyaman', with sh split into s and h; Russian Ашаиман has sh."
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "hi: Reads 'Ashyamen', with the 'ai' lost and 'men' for 'man'; Russian Ашаиман, Korean 아샤이만. · mr: Reads 'Ashiman'; the a after sh is missing, against Russian Ашаиман and Korean 아샤이만. · si: Reads 'Asahiyaman', with sh split into s and h; Russian Ашаиман has sh. · zh-Hans: 奥巴西: Reads Aobaxi: Obuasi, another Ghanaian town Nothing recorded is this town's name. · zh-Hant: 奧巴西: Reads Aobaxi: Obuasi, another Ghanaian town Nothing recorded is this town's name."
     },
     "2309332": {
       "ur": null,
@@ -11039,6 +11147,10 @@
       "si": null,
       "why": "mr: Read letter by letter. Reads 'Bandandu' with u as in 'fun'; Russian Бандунду and Korean 반둔두 have u. · kn: Read letter by letter. Reads 'Bandandu' with u as in 'fun'; Russian Бандунду and Korean 반둔두 have u. · si: Reads 'Bandunu'; the second d of Russian Бандунду is missing."
     },
+    "2318123": {
+      "zh-Hans": "耶纳戈阿",
+      "why": "zh-Hans: 耶诺亚: 耶诺亚 reads Yenuoya: the \"ga\" of Yenagoa is missing 耶纳戈阿 is from the article title."
+    },
     "2320576": {
       "gu": null,
       "kn": null,
@@ -11101,7 +11213,8 @@
       "te": null,
       "ur": null,
       "zh-Hans": null,
-      "why": "ur: Misspelt past recognising, and no better one is recorded · zh-Hans: The name of Nigeria around it, not of the town · hi: Reads 'Ijagbo Offa'; Ijagbo is an added word that is not in the name (Russian Оффа). · te: Reads 'afi'; the final a of Russian Оффа has become i."
+      "zh-Hant": null,
+      "why": "ur: Misspelt past recognising, and no better one is recorded · zh-Hans: The name of Nigeria around it, not of the town · hi: Reads 'Ijagbo Offa'; Ijagbo is an added word that is not in the name (Russian Оффа). · te: Reads 'afi'; the final a of Russian Оффа has become i. · zh-Hant: 尼日利亞: 尼日利亞 is Nigeria, the country Nothing recorded is this town's name."
     },
     "2329821": {
       "kn": null,
@@ -11140,6 +11253,11 @@
     "2337749": {
       "ig": null,
       "why": "ig: the name of another place in the same country; sounds nothing like this one"
+    },
+    "2337765": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh-Hans: 伊费-奥德耶: Reads Ife-Odeye: another name, not Ila Orangun Nothing recorded is this town's name. · zh-Hant: 伊費-奧德耶: Reads Ife-Odeye: another name, not Ila Orangun Nothing recorded is this town's name."
     },
     "2338106": {
       "gu": null,
@@ -11189,7 +11307,9 @@
       "kn": null,
       "mr": null,
       "ta": null,
-      "why": "hi: lacks a consonant that all other names of the place have: misread, cut short, or another place · kn: lacks a consonant that all other names of the place have: misread, cut short, or another place · mr: lacks a consonant that all other names of the place have: misread, cut short, or another place · ta: Reads 'ejijipa'; the gb of Ejigbo has become 'jip' and the final o an a (Urdu ایجیگبو)."
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "hi: lacks a consonant that all other names of the place have: misread, cut short, or another place · kn: lacks a consonant that all other names of the place have: misread, cut short, or another place · mr: lacks a consonant that all other names of the place have: misread, cut short, or another place · ta: Reads 'ejijipa'; the gb of Ejigbo has become 'jip' and the final o an a (Urdu ایجیگبو). · zh-Hans: 伊博: 伊博 is the Igbo people and language; the syllable ji of Ejigbo is missing Nothing recorded is this town's name. · zh-Hant: 伊博: 伊博 is the Igbo people and language; the syllable ji of Ejigbo is missing Nothing recorded is this town's name."
     },
     "2344082": {
       "ta": null,
@@ -11450,7 +11570,9 @@
       "si": null,
       "ta": null,
       "te": null,
-      "why": "mr: Reads 'Kisiodugo', with an added o before d; Russian Кисидугу. · gu: Read letter by letter. Reads 'Kisidougu', spelling out French 'ou'; Russian Кисидугу has a plain u. · ta: Read letter by letter. Reads 'Kissidovugovu', spelling out both French 'ou's; Russian Кисидугу has a plain u. · te: Read letter by letter. Reads 'Kissidaugu', with French 'ou' as au; Russian Кисидугу has a plain u. · kn: Read letter by letter. Reads 'Kissidaugau', with French 'ou' as au; Russian Кисидугу has a plain u. · si: Read letter by letter. Reads 'Kissidogou', spelling out French 'ou'; Russian Кисидугу has a plain u."
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "mr: Reads 'Kisiodugo', with an added o before d; Russian Кисидугу. · gu: Read letter by letter. Reads 'Kisidougu', spelling out French 'ou'; Russian Кисидугу has a plain u. · ta: Read letter by letter. Reads 'Kissidovugovu', spelling out both French 'ou's; Russian Кисидугу has a plain u. · te: Read letter by letter. Reads 'Kissidaugu', with French 'ou' as au; Russian Кисидугу has a plain u. · kn: Read letter by letter. Reads 'Kissidaugau', with French 'ou' as au; Russian Кисидугу has a plain u. · si: Read letter by letter. Reads 'Kissidogou', spelling out French 'ou'; Russian Кисидугу has a plain u. · zh-Hans: 博城: 博城 reads Bocheng and has no relation to Kissidougou Nothing recorded is this town's name. · zh-Hant: 博城: 博城 reads Bocheng and has no relation to Kissidougou Nothing recorded is this town's name."
     },
     "2419992": {
       "bn": null,
@@ -12499,7 +12621,9 @@
     "2595323": {
       "gu": null,
       "mr": null,
-      "why": "mr: Reads 'marki'; the 'or' of Marcory is missing, while Arabic ماركوري shows 'markori'. · gu: Reads 'markari'; the o of Marcory is missing, while Arabic ماركوري shows 'markori'."
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "mr: Reads 'marki'; the 'or' of Marcory is missing, while Arabic ماركوري shows 'markori'. · gu: Reads 'markari'; the o of Marcory is missing, while Arabic ماركوري shows 'markori'. · zh-Hans: 曼镇: Reads Man town: no relation in sound to Marcory Nothing recorded is this town's name. · zh-Hant: 曼鎮: Reads Man town: no relation in sound to Marcory Nothing recorded is this town's name."
     },
     "2595778": {
       "gu": null,
@@ -12850,7 +12974,8 @@
     },
     "2640118": {
       "zh-Hans": null,
-      "why": "zh-Hans: The name of Wales around it, not of the town"
+      "zh-Hant": null,
+      "why": "zh-Hans: The name of Wales around it, not of the town · zh-Hant: 威爾士 is Wales, the country; nothing else is recorded."
     },
     "2640192": {
       "ko": null,
@@ -13299,6 +13424,10 @@
     "2653813": {
       "fa": "کاردینگتون",
       "why": "fa: without the word that says what or where it is, or the one slip mended"
+    },
+    "2653822": {
+      "zh-Hans": "加的夫",
+      "why": "zh-Hans: 加地夫: The settled mainland form is 加的夫; 加地夫 is a nonstandard spelling of it 加的夫 is from the article title and GeoNames; the Chinese Wikipedia's table of regional forms (zh.wikipedia.org, Module:CGroup/地名) gives 加的夫 for the mainland."
     },
     "2653910": {
       "ja": null,
@@ -14472,7 +14601,8 @@
     },
     "2895992": {
       "kn": null,
-      "why": "kn: Reads 'inglostat'; the l and o are swapped (Russian Ингольштадт)."
+      "zh-Hans": "英戈尔施塔特",
+      "why": "kn: Reads 'inglostat'; the l and o are swapped (Russian Ингольштадт). · zh-Hans: 英戈尔施塔: The final 特 of -stadt is missing 英戈尔施塔特 is from the article title."
     },
     "2904741": {
       "fa": null,
@@ -15488,6 +15618,10 @@
     "3034515": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3034610": {
+      "zh-Hant": "巴蒂尼奧勒",
+      "why": "zh-Hant: 巴蒂尼奧勒商業: 商業 is left over from 商業區 (business district) with 區 cut off 巴蒂尼奧勒 is from the plain Chinese label."
     },
     "3034691": {
       "ar": "باسنز",
@@ -17525,7 +17659,8 @@
     },
     "3439101": {
       "mr": null,
-      "why": "mr: Read letter by letter. Reads 'kiudad', Spanish c before i taken as k; Russian Сьюдад and Korean 시우다드 have s."
+      "zh-Hant": "東方市",
+      "why": "mr: Read letter by letter. Reads 'kiudad', Spanish c before i taken as k; Russian Сьюдад and Korean 시우다드 have s. · zh-Hant: 東方: 東方 alone just means 'east'; the name is 東方市 and 市 was cut 東方市 is from the article title."
     },
     "3439214": {
       "gu": null,
@@ -18334,6 +18469,11 @@
       "te": null,
       "why": "te: Reads 'fransko'; the syllable 'si' of Francisco (Russian Франсиску) is missing."
     },
+    "3462996": {
+      "zh-Hans": "弗朗西斯科贝尔特朗",
+      "zh-Hant": "弗朗西斯科貝爾特朗",
+      "why": "zh-Hans: 贝尔德朗: Only the surname Beltrão; Francisco is missing 弗朗西斯科贝尔特朗 is from the article title. · zh-Hant: 貝爾德朗: Only the surname Beltrão; Francisco is missing 弗朗西斯科貝爾特朗 is from the article title."
+    },
     "3463011": {
       "hi": null,
       "why": "hi: Reads 'Franko', a different name; Russian Франка and Korean 프랑카 end in -a."
@@ -19001,6 +19141,10 @@
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
     },
+    "3526798": {
+      "zh-Hant": "伊瓜拉獨立市",
+      "why": "zh-Hant: 伊瓜拉獨立: cut from 伊瓜拉獨立市: without 市 it reads \"Iguala independence\" 伊瓜拉獨立市 is from the article title."
+    },
     "3527321": {
       "es": null,
       "why": "es: the name of another place in the same country; sounds nothing like this one"
@@ -19226,6 +19370,10 @@
     "3581984": {
       "hi": null,
       "why": "hi: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "3582672": {
+      "zh-Hans": "贝尔莫潘",
+      "why": "zh-Hans: the Chinese Wikipedia's table of regional forms (zh.wikipedia.org, Module:CGroup/地名) gives 贝尔莫潘 for the mainland and 貝爾墨邦 for Taiwan."
     },
     "3582677": {
       "bn": "বেলিজ সিটি",
@@ -19658,6 +19806,10 @@
       "th": null,
       "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
+    "3646738": {
+      "zh-Hans": "加拉加斯",
+      "why": "zh-Hans: the Chinese Wikipedia's table of regional forms (zh.wikipedia.org, Module:CGroup/地名) gives 加拉加斯 for the mainland and 卡拉卡斯 for Taiwan; Unicode CLDR has 加拉加斯 too. The label for the mainland was a copy of the title."
+    },
     "3647444": {
       "hi": null,
       "why": "hi: Reads 'kailabazon' with a changed vowel and an added nasal; Georgian კალაბოსო says 'kalaboso'."
@@ -19873,6 +20025,11 @@
       "te": null,
       "why": "mr: Reads 'ibajyu'; Russian Ибаге and Korean 이바게 say 'ibage' with hard g and final e. · gu: Read letter by letter. Reads 'ibagu-e', sounding the silent u; Russian Ибаге says 'ibage'. · ta: Read letter by letter. Reads 'ippaguye', sounding the silent u; Russian Ибаге says 'ibage'. · te: Read letter by letter. Reads 'ibagve', sounding the silent u; Russian Ибаге says 'ibage'. · kn: Reads 'ibyug'; the vowels a and e of Ibagué (Russian Ибаге) are lost."
     },
+    "3682385": {
+      "zh-Hans": "佛罗里达布兰卡",
+      "zh-Hant": "佛羅里達布蘭卡",
+      "why": "zh-Hans: 佛罗里达布达卡: 布达卡 reads Budaka: 达 is an error for 兰 in -blanca 佛罗里达布兰卡 is from the article title. · zh-Hant: 佛羅里達布達卡: 布达卡 reads Budaka: 达 is an error for 兰 in -blanca 佛羅里達布蘭卡 is from the article title."
+    },
     "3685533": {
       "kn": null,
       "ta": null,
@@ -19947,7 +20104,9 @@
     "3693345": {
       "bn": null,
       "mr": null,
-      "why": "mr: Reads 'pusallapa' with s for the hard c; Russian Пукальпа shows k. · bn: Reads 'pukallapa' with an added long a before p; Russian Пукальпа has none."
+      "zh-Hans": "普卡尔帕",
+      "zh-Hant": "普卡爾帕",
+      "why": "mr: Reads 'pusallapa' with s for the hard c; Russian Пукальпа shows k. · bn: Reads 'pukallapa' with an added long a before p; Russian Пукальпа has none. · zh-Hans: 普兰尔帕: 普兰尔帕 reads Pulan'erpa: 兰 is an error for 卡 普卡尔帕 is from the article title. · zh-Hant: 普蘭爾帕: 普兰尔帕 reads Pulan'erpa: 兰 is an error for 卡 普卡爾帕 is from the article title."
     },
     "3696183": {
       "gu": null,
@@ -20069,7 +20228,9 @@
       "si": null,
       "ta": null,
       "te": null,
-      "why": "mr: Read letter by letter. Reads 'Kroiks-des-Bukes', sounding the silent x and s; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · bn: Read letter by letter. Reads 'Kroiks-des-Bukets', sounding the silent letters; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · gu: Read letter by letter. Reads 'Kroiks-des-Bukvets', sounding the silent letters; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · ta: Reads 'Kiroys-tes-Poyuts'; the k of Bouquets is missing, against Russian Буке. · te: Read letter by letter. Reads 'Kroyiksh-des-Bokets', sounding the silent letters; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · kn: Read letter by letter. Reads 'Kroks-des-Bokets', sounding the silent letters; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · si: Garbled 'Kroiskde-sbo-kyuts' with hyphens in the wrong places; Russian Куа-де-Буке."
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "mr: Read letter by letter. Reads 'Kroiks-des-Bukes', sounding the silent x and s; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · bn: Read letter by letter. Reads 'Kroiks-des-Bukets', sounding the silent letters; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · gu: Read letter by letter. Reads 'Kroiks-des-Bukvets', sounding the silent letters; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · ta: Reads 'Kiroys-tes-Poyuts'; the k of Bouquets is missing, against Russian Буке. · te: Read letter by letter. Reads 'Kroyiksh-des-Bokets', sounding the silent letters; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · kn: Read letter by letter. Reads 'Kroks-des-Bokets', sounding the silent letters; Japanese クロワ・デ・ブーケ says 'Krowa-de-Buke'. · si: Garbled 'Kroiskde-sbo-kyuts' with hyphens in the wrong places; Russian Куа-де-Буке. · zh-Hans: 克罗伊德: 克罗伊德 is only \"Croix-de(s)\": Bouquets is missing Nothing recorded is this town's name. · zh-Hant: 克羅伊德: 克罗伊德 is only \"Croix-de(s)\": Bouquets is missing Nothing recorded is this town's name."
     },
     "3728474": {
       "gu": null,
@@ -20106,6 +20267,11 @@
     "3822429": {
       "ur": "ایکناکان",
       "why": "ur: The same without the words for what or where it is"
+    },
+    "3827409": {
+      "zh-Hans": "夸乌特莫克",
+      "zh-Hant": "夸烏特莫克",
+      "why": "zh-Hans: 考乌特莫克联邦: 考乌特莫克联邦 is 联邦区 (federal district) with 区 cut, leaving 'Cuauhtémoc Federation' 夸乌特莫克 is from the article title, 夸乌特莫克区, without the word for district. · zh-Hant: 考烏特莫克聯邦: 考烏特莫克聯邦 is 聯邦區 (federal district) with 區 cut, leaving 'Cuauhtémoc Federation' 夸烏特莫克 is from the article title, without the word for district."
     },
     "3832711": {
       "cy": null,
@@ -20554,6 +20720,11 @@
       "ta": null,
       "why": "bn: Reads 'kabu san lukas'; the final vowel of Cabo is o (Russian Кабо, Korean 카보). · gu: Read letter by letter. Reads 'kebo', with a as in English 'cable'; Russian Кабо and Korean 카보 say 'kabo'. · ta: Reads 'kobo san lukas'; the first vowel should be a (Russian Кабо)."
     },
+    "3986172": {
+      "zh-Hans": null,
+      "zh-Hant": "聖荷西得卡波",
+      "why": "zh-Hans: 卡波圣卢卡: this is Cabo San Lucas, the neighbouring town; the only correct recorded name (label zh 聖荷西得卡波) uses the Taiwan form 荷西 Nothing recorded is this town's name. · zh-Hant: 卡波聖盧卡: this is Cabo San Lucas, the neighbouring town 聖荷西得卡波 is from the plain Chinese label."
+    },
     "3988214": {
       "ta": null,
       "why": "ta: Reads 'salamaka'; the n before k in Russian Саламанка is missing."
@@ -20865,6 +21036,11 @@
     "4085659": {
       "id": null,
       "why": "id: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "4090747": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh-Hans: 桑姆 - 史立德 is Sam Snead, the golfer, not the town of Snead; nothing else is recorded. · zh-Hant: 桑姆 - 史立德 is Sam Snead, the golfer, not the town of Snead; nothing else is recorded."
     },
     "4092689": {
       "hu": null,
@@ -22228,6 +22404,11 @@
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
     },
+    "5133273": {
+      "zh-Hans": "皇后区",
+      "zh-Hant": "皇后區",
+      "why": "zh-Hans: The article is 皇后區, and so is every label: 皇后 alone is \"queen\". · zh-Hant: The article is 皇后區, and so is every label: 皇后 alone is \"queen\"."
+    },
     "5139568": {
       "ce": null,
       "tt": null,
@@ -22369,6 +22550,11 @@
     "5223358": {
       "zh-Hans": "米德尔敦",
       "why": "zh-Hans: the state, Rhode Island"
+    },
+    "5228673": {
+      "zh-Hans": "休伦",
+      "zh-Hant": "休倫",
+      "why": "zh-Hans: The article is 休伦 (南达科他州); 休伦湖 is Lake Huron. · zh-Hant: The article is 休伦 (南达科他州); 休倫湖 is Lake Huron."
     },
     "5231851": {
       "gu": null,
@@ -22578,7 +22764,8 @@
     },
     "5351515": {
       "bn": null,
-      "why": "bn: Reads 'Gardena Grove'; an a is added to Garden (Russian Гарден-Гров), and Gardena is another city."
+      "zh-Hant": "園林市",
+      "why": "bn: Reads 'Gardena Grove'; an a is added to Garden (Russian Гарден-Гров), and Gardena is another city. · zh-Hant: 園林: 園林 alone is just the word for gardens; the 市 was wrongly cut 園林市 is from the article title."
     },
     "5355828": {
       "bn": null,
@@ -22987,6 +23174,10 @@
     "5803622": {
       "fa": null,
       "why": "fa: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "5808189": {
+      "zh-Hans": "伦顿",
+      "why": "zh-Hans: 雷顿: 雷顿 reads Leidun (Layton, Leyton) and drops the first n of Renton 伦顿 is from the article title and GeoNames."
     },
     "5811696": {
       "hi": null,
@@ -23456,6 +23647,10 @@
     "6535745": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "6545349": {
+      "zh-Hant": "賽義德布爾",
+      "why": "zh-Hant: 賽伊德布林: 布林 reads Bulin, not -pur 賽義德布爾 is from the article title."
     },
     "6611854": {
       "sw": null,
@@ -24245,6 +24440,11 @@
       "th": null,
       "why": "th: has a consonant that no other name of the place has: misread, or another place"
     },
+    "9645073": {
+      "zh-Hans": "第五郡",
+      "zh-Hant": "第五郡",
+      "why": "zh-Hans: 胡志明市第五: 胡志明市第五 is 'Ho Chi Minh City Fifth' with 郡 (district) cut 第五郡 is from the article title. · zh-Hant: 胡志明市第五: 胡志明市第五 is 'Ho Chi Minh City Fifth' with 郡 (district) cut 第五郡 is from the article title."
+    },
     "9827976": {
       "bn": "পল্টন",
       "why": "bn: The label without its word for the kind of place."
@@ -24339,6 +24539,10 @@
     "10942359": {
       "si": null,
       "why": "si: Reads 'boji'; the a of Bao is missing, against Korean 바오지 and Serbian Баођи."
+    },
+    "10943053": {
+      "zh-Hans": "南沙那",
+      "why": "zh-Hans: 南沙: 南沙 reads Nansha: last syllable missing, and it is the name of Chinese places 南沙那 is from the plain Chinese label."
     },
     "10987897": {
       "ta": null,
@@ -24669,12 +24873,19 @@
       "ur": "اگیتی",
       "why": "ur: The same without the words for what or where it is"
     },
+    "12432973": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh-Hans: 撒玛利亚: 撒玛利亚 is Samaria, not Santa Maria Nothing recorded is this town's name. · zh-Hant: 撒瑪利亞: 撒玛利亚 is Samaria, not Santa Maria Nothing recorded is this town's name."
+    },
     "12432979": {
       "gu": null,
       "kn": null,
       "mr": null,
       "th": null,
-      "why": "th: has a consonant that no other name of the place has: misread, or another place · mr: Reads 'Samambiya'; the ai of Samambaia is missing. · gu: Reads 'Samambia'; the ai of Samambaia is missing. · kn: Reads 'Sambayaya'; a syllable of Samambaia is missing and another is doubled."
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "th: has a consonant that no other name of the place has: misread, or another place · mr: Reads 'Samambiya'; the ai of Samambaia is missing. · gu: Reads 'Samambia'; the ai of Samambaia is missing. · kn: Reads 'Sambayaya'; a syllable of Samambaia is missing and another is doubled. · zh-Hans: 雷坎托·达斯·阿马斯: this is Recanto das Emas, another district of Brasília Nothing recorded is this town's name. · zh-Hant: 雷坎托·達斯·阿馬斯: this is Recanto das Emas, another district of Brasília Nothing recorded is this town's name."
     },
     "12432982": {
       "kn": null,
@@ -24788,7 +24999,8 @@
       "kn": null,
       "si": null,
       "te": null,
-      "why": "hi: Reads 'Rekonto'; Recanto has a in the second syllable, not o. · te: Reads 'Rakanto'; Recanto has e in the first syllable, not a. · kn: Reads 'Rikonto'; Recanto has a in the second syllable, not o. · si: Read letter by letter. Reads 'Imas' with an English long e; Portuguese Emas begins with plain e."
+      "zh-Hans": "日参多达斯艾马斯",
+      "why": "hi: Reads 'Rekonto'; Recanto has a in the second syllable, not o. · te: Reads 'Rakanto'; Recanto has e in the first syllable, not a. · kn: Reads 'Rikonto'; Recanto has a in the second syllable, not o. · si: Read letter by letter. Reads 'Imas' with an English long e; Portuguese Emas begins with plain e. · zh-Hans: 日参多: 日参多 renders only Recanto; das Emas is cut 日参多达斯艾马斯 is from the plain Chinese label."
     },
     "13494543": {
       "ms": "Fertilizer Corporation of India Township",
@@ -24828,6 +25040,11 @@
     "13608018": {
       "kk": "Дәулетлі",
       "why": "kk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "13631407": {
+      "zh-Hans": null,
+      "zh-Hant": null,
+      "why": "zh-Hans: 阿布·沃: 阿布·沃 reads Abu Wo: truncated, nothing of al-Khasib is there Nothing recorded is this town's name. · zh-Hant: 阿布·沃: 阿布·沃 reads Abu Wo: truncated, nothing of al-Khasib is there Nothing recorded is this town's name."
     },
     "13732115": {
       "sd": "ڪبل",

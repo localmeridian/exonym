@@ -351,7 +351,9 @@ export function clean(raw, tag, code, place, loose = false) {
     if (/prefe[ck]t|префект|(^|\s)(توابع|استان)(?=\s|$)/iu.test(s)) return null; // a label for the region around it
     // 札幌市 → 札幌 and 上海市 → 上海, but 四日市 and 余市 are whole names
     if (/^(ja|zh|yue)/.test(tag)) s = s.replace(/^(.{2,}?)(特別|特别|特別自治|特别自治|广域|廣域|広域)市$/u, '$1');
-    if (/^(ja|zh|yue)/.test(tag) && /^.{2,}市$/u.test(s) && !/[一二三四五六七八九十廿]日市$/u.test(s)) s = s.slice(0, -1);
+    // nor abroad where the place is called "… City" or "… Town": 胡志明 is the man, 乔治 is George, 魁北克 the province
+    const city = /^(zh|yue)/.test(tag) && !/^(CN|TW|HK|MO|JP|KR|KP)$/.test(place.cc) && [place.name, place.labels?.en].some((n) => n && / (City|Town)$/.test(n));
+    if (/^(ja|zh|yue)/.test(tag) && !city && /^.{2,}市$/u.test(s) && !/[一二三四五六七八九十廿]日市$/u.test(s)) s = s.slice(0, -1);
     if (tag === 'ja') s = s.replace(/^テーサバーン(?:ナコーン|ムアン)[・ ]?(?=.{2})/u, ''); // the Thai for "municipality of the city", spelled out
     if (tag === 'ko' && /^(?:SE|DK|NO|MK|LV)$/.test(place.cc) && !/(?:s|sh|c|z|x)[iye]?$/i.test(place.name)) s = s.replace(/^(.{2,}?) ?시$/u, '$1');
     // Mukono Nagar: "town", where no town is called so
