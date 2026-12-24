@@ -517,7 +517,7 @@ export function choose(place, lang) {
   if (!fixed && !/\p{Lu}|\d/u.test(name) && scriptOf(name) === 'Latn') { if (fold(name) !== fold(place.name)) return null; name = place.name; }
   if (!fixed && /^(fr|it|ca|es|pt|gl|oc)$/.test(tag)) name = name.replace(/^(?!(?:al|as|el|es|la|le|les|los|os|sa|ses)\b)\p{Ll}[\p{Ll} ]*? (?:de |di |d['’]|du |da |do )(?=\p{Lu})/u, '');
   const raw = /^(zh-Hant|yue)$/.test(tag) ? wd : wdRaw; // as it came, it may be in the other letters
-  const others = [...new Set([raw, wd, called, ...alts.map((a) => a[0]), ...kana])].filter((n) => n && n !== name && !(fixed && /^(fa|ur)$/.test(tag) && apart(n, tag, place.name, 'en') > 0.45)); // nor found under the name that was another town's
+  const others = [...new Set([raw, wd, called, ...alts.map((a) => a[0]), ...kana])].filter((n) => n && n !== name && !(fixed && /^(fa|ur)$/.test(tag) && apart(n, tag, place.name, 'en') > 0.45) && !place.fix?.not?.includes(n)); // nor found under the name that was another town's: Pinrang under 平壤, Pyongyang, which sounds the same
   // what the other source would have said, for the audit
   const rival = src === 'exonym' || title ? undefined : src === 'wikidata' ? preferred ?? alts[0]?.[0] : wd ?? undefined;
   return { name, src, others, rival: rival === name ? undefined : rival, sure: !!title };

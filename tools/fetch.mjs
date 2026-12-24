@@ -190,6 +190,17 @@ const settlements = Object.keys(CALLED).flatMap((k) => table('settlements' + k))
     await wikidata(f, `SELECT ?i ?a WHERE { VALUES ?a { ${some.map((a) => `<${a}>`).join(' ')} } ?a schema:about ?i }`)();
     extra.push(f); for (const [i] of table(f)) items.add(idOf(i));
   }
+  // Regions that neither side joins to any entry, though GeoNames links each to its article: Vietnam's provinces as merged in 2025, Nepal's,
+  // Metro Manila. Asked apart, so that the questions about towns stay as they were; and not for a region that has an entry, whose names would
+  // come back newer than its neighbours'
+  const entered = new Set(table('labels-areas').map(([g]) => g.slice(1, -1)));
+  const ofAreas = [...new Set(areas.filter((id) => !joined.has(id) && !entered.has(id)).flatMap((id) => articles.get(id) ?? []))].sort();
+  if (ofAreas.length) {
+    const f = `articles-areas-${name(ofAreas)}`;
+    await wikidata(f, `SELECT ?i ?a WHERE { VALUES ?a { ${ofAreas.map((a) => `<${a}>`).join(' ')} } ?a schema:about ?i }`)();
+    extra.push(f); for (const [i] of table(f)) items.add(idOf(i));
+    say(`${ofAreas.length} addresses of articles about regions without an entry; ${table(f).length} lead to one`);
+  }
   // and the items our own corrections name
   const ours = JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8'));
   for (const q of Object.values(ours.item)) if (/^Q\d+$/.test(q)) items.add(q);
@@ -197,7 +208,7 @@ const settlements = Object.keys(CALLED).flatMap((k) => table('settlements' + k))
   await details(kin, 'kin'); // kept apart: these lend names, and have no say in which item a place is
 
   // GeoNames' links to Wikipedia go astray by name (Mer to the sea). Where is each of these, if it is anywhere?
-  const town = new Set(settlements.map((r) => idOf(r[0]))), linked = new Set(extra.filter((f) => /^articles-/.test(f)).flatMap(table).map((r) => idOf(r[0])));
+  const town = new Set(settlements.map((r) => idOf(r[0]))), linked = new Set(extra.filter((f) => /^articles-(?!areas-)/.test(f)).flatMap(table).map((r) => idOf(r[0])));
   for (const some of chunks([...linked].filter((q) => !town.has(q)).sort())) {
     const f = `where-${name(some)}`;
     await wikidata(f, `SELECT ?i ?c WHERE { VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} } OPTIONAL { ?i wdt:P625 ?c } }`)();

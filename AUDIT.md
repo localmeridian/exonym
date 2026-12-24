@@ -46,7 +46,7 @@ npm run build && npm test
 git diff data/
 ```
 
-Answers go into `data/audit/ledger.ndjson`, and changes into `data/corrections.json`, which every build obeys. Commit both.
+Answers go into `data/audit/ledger.ndjson`, and changes into `data/corrections.json`, which every build obeys. Commit both. A replaced name still finds its place, as another spelling of it would. Where it is the name of another place (Pinrang was 平壤, Pyongyang), list it under `not` beside the correction, and nothing finds the place by it.
 
 ## What counts as evidence
 

@@ -103,8 +103,8 @@ export async function load(languages, corrections, log = () => {}) {
   for (const f of files.filter((f) => /^aliases-/.test(f))) for (const [i, l] of tsv(f)) { const [text, code] = l ? literal(l) : []; if (text && national.has(code) && text.length < 60) push(aliases, qid(i), [text, code.split('-')[0]]); }
   const before = new Map(); // a city that stood where one of these does → every name for it
   for (const f of files.filter((f) => /^former-/.test(f))) for (const [i, l] of tsv(f)) { const [text] = l ? literal(l) : []; if (text && text.length < 60) push(before, qid(i), text.replace(/ ?[(（].*$/u, '')); }
-  const about = new Map(); // an article's address → the item it is about
-  for (const f of files.filter((f) => /^articles-/.test(f))) for (const [i, a] of tsv(f)) if (a) about.set(sameAddress(a), qid(i));
+  const about = new Map(), aboutArea = new Map(); // an article's address → the item it is about. A region's article is for the region alone: the village of Utrik is not Utirik Atoll
+  for (const f of files.filter((f) => /^articles-/.test(f))) for (const [i, a] of tsv(f)) if (a) (/^articles-areas-/.test(f) ? aboutArea : about).set(sameAddress(a), qid(i));
   const kana = new Map(), official = new Map();
   for (const [g, l] of tsv('kana')) if (l && all.has(bare(g))) push(kana, bare(g), bare(l.replace(/"@[a-z-]+$/, '"')));
   for (const [g, c] of tsv('official-language')) if (c && all.has(bare(g)) && !STRAY.has(`${all.get(bare(g)).cc} ${bare(c)}`)) push(official, bare(g), bare(c));
@@ -154,7 +154,10 @@ export async function load(languages, corrections, log = () => {}) {
     if (close.get(id)?.[1] && items.has(close.get(id)[0])) cand.add(close.get(id)[0]);
     const pages = new Set((p.pages ?? []).map((a) => about.get(a)).filter((q) => items.has(q) && !(stray(p, q) && ++astray))); // what GeoNames' links to Wikipedia are about
     for (const q of pages) cand.add(q);
-    if (!cand.size) continue;
+    // a region that nothing joins to an entry, or only to one never called that: the entry of the article GeoNames links it to. Never in place of
+    // an entry it has, which may hold the name in the region's own language
+    const ofArticle = p.area ? (p.pages ?? []).map((a) => aboutArea.get(a)).find((q) => items.has(q)) : undefined;
+    if (!cand.size) { if (ofArticle) { take(p, ofArticle, false); p.byArticle = true; linked++; repaired++; } continue; }
     const called = namesOf(p);
     let best = null, score = -1, passed = null, most = -1;
     // GeoNames' links also lead to the ancient city under a town: Souk Ahras to Thagaste, İznik to Nicaea. Not where another item bears the town's own name
@@ -169,7 +172,7 @@ export async function load(languages, corrections, log = () => {}) {
       if (s > score) { score = s; best = q; }
       if (plain + linkedTo > most) { most = plain + linkedTo; passed = q; } // the one GeoNames' link leads to
     }
-    if (!best) { refused++; continue; }
+    if (!best) { if (ofArticle) { take(p, ofArticle, false); p.byArticle = true; linked++; repaired++; } else refused++; continue; }
     linked++; if (!own.has(best)) repaired++;
     take(p, best, own.has(best));
     // Where the entry passed over is the municipality's, called nearly the same, it lends what the town's own hasn't got: Tapachula, for Tapachula de Córdova y Ordóñez. But not Phocaea, for Foça
@@ -272,7 +275,8 @@ export async function load(languages, corrections, log = () => {}) {
   }
   // the words that regions end with in each language (Province, provints, პროვინცია)
   const ends = {}, regionKinds = {};
-  for (const g of regions.values()) for (const l in g.labels ?? {}) { const w = g.labels[l].split(' '); if (w.length > 1) (ends[l] ??= new Map()).set(w.at(-1), (ends[l].get(w.at(-1)) ?? 0) + 1); }
+  // a region joined by its article or by hand has no say in this: many are islands, and their word for island began to be cut off towns (Mozambik Adası)
+  for (const g of regions.values()) if (!g.byArticle && !corrections.item?.[g.id]) for (const l in g.labels ?? {}) { const w = g.labels[l].split(' '); if (w.length > 1) (ends[l] ??= new Map()).set(w.at(-1), (ends[l].get(w.at(-1)) ?? 0) + 1); }
   for (const l in ends) regionKinds[l] = new Set([...ends[l]].filter(([w, n]) => n >= 12 && !/\p{Nd}/u.test(w)).map(([w]) => w));
   if (process.env.KINDS) writeFileSync(process.env.KINDS, Object.entries(regionKinds).map(([l, k]) => `${l}: ${[...k].join(' | ')}`).join('\n'));
   // what choosing names needs to know: is this officially a city (…市, …시)? what is its country in Arabic?
