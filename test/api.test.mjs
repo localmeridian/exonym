@@ -33,6 +33,11 @@ test('a place cannot be changed from outside, and says what it is', async () => 
   assert.equal(`${p}`, 'Paris, France'); assert.equal(JSON.parse(JSON.stringify(p)).label, 'Paris, France');
   assert.ok((await x.allNames(p.id)).families.length); assert.ok((await x.allNames(JSON.parse(JSON.stringify(p)))).families.length); assert.equal(await x.allNames(1), null);
 });
+test('a Chinese name that begins with its state does not have the state said twice', async () => {
+  const zh = await make('zh-Hans'), [p] = await zh.search('Águas Lindas de Goiás'), [q] = await zh.search('Colorado Springs');
+  assert.equal(p.label, '戈亚斯州阿瓜斯林达斯'); assert.equal(p.full, '巴西 戈亚斯州阿瓜斯林达斯'); assert.equal(p.region, '戈亚斯州');
+  assert.equal(q.label, '科罗拉多州 科罗拉多斯普林斯'); // the name begins with the state's, but not with the state
+});
 test('near: of places with one name, the closer first, small ones too', async () => {
   assert.equal(await first('newport', { near: [41.49, -71.31] }), 'Newport, Rhode Island, United States');
   assert.equal(await first('springfield', { near: { lat: 39.8, lon: -89.6 } }), 'Springfield, Illinois, United States');

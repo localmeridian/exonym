@@ -38,7 +38,7 @@ Exonym puts all the places on **one line** that stays close to itself on the gro
 
 ## Where names are disputed
 
-We follow what the large map services do. Countries are called what Unicode CLDR calls them. A label among Japanese gives a town in Japan its prefecture, 神奈川・横浜, and leaves off the brackets in コンゴ民主共和国(キンシャサ), which tell two countries apart that already have different names there. GeoNames' regions for Taiwan are out of date, so its towns have a country and no region. In areas under dispute, a label gives the place and its region and no country. All the local names of a place are kept and given alike. The atlas draws no borders. These choices are data (`data/corrections.json`), not code, so another site can choose otherwise.
+We follow what the large map services do. Countries are called what Unicode CLDR calls them. A label among Japanese gives a town in Japan its prefecture, 神奈川・横浜, and leaves off the brackets in コンゴ民主共和国(キンシャサ), which tell two countries apart that already have different names there. A label in Chinese does not give a state or province that the name itself begins with: 戈亚斯州阿瓜斯林达斯, Águas Lindas de Goiás, and not 戈亚斯州 before it once more. GeoNames' regions for Taiwan are out of date, so its towns have a country and no region. In areas under dispute, a label gives the place and its region and no country. All the local names of a place are kept and given alike. The atlas draws no borders. These choices are data (`data/corrections.json`), not code, so another site can choose otherwise.
 
 ## The atlas
 
