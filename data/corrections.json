@@ -2416,7 +2416,9 @@
     },
     "611717": {
       "or": null,
-      "why": "or: Reads 'Tilisi'; the b of Tbilisi (Russian Тбилиси) is missing."
+      "pt": "Tbilisi",
+      "pt-PT": "Tiblíssi",
+      "why": "or: Reads 'Tilisi'; the b of Tbilisi (Russian Тбилиси) is missing. · pt: Brazil's foreign ministry writes Tbilisi in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "612287": {
       "bn": null,
@@ -2443,6 +2445,11 @@
     "615532": {
       "bn": null,
       "why": "bn: Reads 'Batomi'; Russian Батуми and Georgian ბათუმი have u, not o."
+    },
+    "616052": {
+      "pt": "Ierevan",
+      "pt-PT": "Erevã",
+      "why": "pt: Brazil's foreign ministry writes Ierevan in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "616635": {
       "ta": null,
@@ -2489,9 +2496,10 @@
     },
     "618426": {
       "kn": null,
+      "pt": "Quixinau",
       "si": null,
       "te": null,
-      "why": "te: Read letter by letter. Reads 'chishino' with English ch; Russian Кишинёв, Korean 키시너우 and Hindi किशिनौ begin with k. · kn: Read letter by letter. Reads 'chisinav' with English ch and s; Russian Кишинёв and Hindi किशिनौ have k and sh. · si: Read letter by letter. Reads 'chisinavu' with English ch and s; Russian Кишинёв and Hindi किशिनौ have k and sh."
+      "why": "te: Read letter by letter. Reads 'chishino' with English ch; Russian Кишинёв, Korean 키시너우 and Hindi किशिनौ begin with k. · kn: Read letter by letter. Reads 'chisinav' with English ch and s; Russian Кишинёв and Hindi किशिनौ have k and sh. · si: Read letter by letter. Reads 'chisinavu' with English ch and s; Russian Кишинёв and Hindi किशिनौ have k and sh. · pt: Kept as it is: IBGE's country data names the capital Quixinau (servicodados.ibge.gov.br/api/v1/paises). The label for Brazil is only the name as written at home, and would otherwise take its place."
     },
     "618605": {
       "bn": null,
@@ -5062,6 +5070,11 @@
       "ne": null,
       "why": "fa: leaves out the North, South, East or West that tells it from its neighbour · ne: leaves out the North, South, East or West that tells it from its neighbour · gu: leaves out the North, South, East or West that tells it from its neighbour"
     },
+    "1261481": {
+      "pt": "Nova Delhi",
+      "pt-PT": "Nova Deli",
+      "why": "pt: Brazil's foreign ministry writes Nova Delhi in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
+    },
     "1261647": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
@@ -5439,6 +5452,11 @@
       "si": null,
       "why": "si: Reads 'burhapur'; the n of Burhanpur (Hindi बुरहानपुर, Russian Бурханпур) is missing."
     },
+    "1275339": {
+      "pt": "Mumbai",
+      "pt-PT": "Bombaim",
+      "why": "pt: Brazil's foreign ministry writes Mumbai in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23). Bombaim is the older Portuguese name, still the article title. · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
+    },
     "1275476": {
       "te": null,
       "why": "te: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -5750,6 +5768,11 @@
     "1295765": {
       "ur": null,
       "why": "ur: Misspelt"
+    },
+    "1298824": {
+      "pt": "Yangon",
+      "pt-PT": "Rangum",
+      "why": "pt: Brazil's foreign ministry writes Yangon in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "1298987": {
       "he": null,
@@ -6546,6 +6569,11 @@
     "1608539": {
       "uk": "Накхоннайок",
       "why": "uk: The name without the word for the kind of place (district, province, village) that the list had joined to it."
+    },
+    "1609350": {
+      "pt": "Bangkok",
+      "pt-PT": "Banguecoque",
+      "why": "pt: Brazil's foreign ministry writes Bangkok in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). Bancoque is a label with no article behind it. · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "1610780": {
       "hi": null,
@@ -10570,6 +10598,11 @@
       "ta": null,
       "why": "bn: less like the name than the other source · mr: Read letter by letter. Reads 'khams', with u as in English 'fun'; Georgian ელ-ხუმსი and Korean 훔스 have u. · gu: Read letter by letter. Reads 'khams', with u as in English 'fun'; Georgian ელ-ხუმსი and Korean 훔스 have u. · ta: Reads 'komis' with an added i; Russian Хомс and Georgian ელ-ხუმსი have no vowel between m and s."
     },
+    "2220957": {
+      "pt": "Iaundê",
+      "pt-PT": "Iaundé",
+      "why": "pt: Brazil's foreign ministry writes Iaundê in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). Iaundé, with the acute, is how Portugal writes it. · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
+    },
     "2221046": {
       "tt": null,
       "why": "tt: names something else (another place, a building, a person, an event), not this town"
@@ -10775,6 +10808,11 @@
       "si": null,
       "why": "mr: Read letter by letter. Reads 'Dolisie' with the silent final e sounded; Russian Долизи and Korean 돌리지 end in i. · gu: Read letter by letter. Reads 'Dolisie' with the silent final e sounded; Russian Долизи and Korean 돌리지 end in i. · si: Read letter by letter. Reads 'Dolisai' with ie as in English 'die'; Russian Долизи and Korean 돌리지 end in i."
     },
+    "2260535": {
+      "pt": "Brazzaville",
+      "pt-PT": "Brazavile",
+      "why": "pt: Brazil's foreign ministry writes Brazzaville in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
+    },
     "2262744": {
       "kk": null,
       "why": "kk: names something else (another place, a building, a person, an event), not this town"
@@ -10976,7 +11014,9 @@
     },
     "2314302": {
       "kn": null,
-      "why": "kn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+      "pt": "Kinshasa",
+      "pt-PT": "Quinxassa",
+      "why": "kn: lacks a consonant that all other names of the place have: misread, cut short, or another place · pt: Brazil's foreign ministry writes Kinshasa in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "2315728": {
       "bn": null,
@@ -11315,7 +11355,9 @@
     "2394819": {
       "bn": null,
       "gu": null,
-      "why": "bn: Reads 'kotono'; the final vowel is u in Russian Котону, Korean 코토누 and Marathi कोतोनू. · gu: Reads 'kotono'; the final vowel is u in Russian Котону, Korean 코토누 and Marathi कोतोनू."
+      "pt": "Cotonou",
+      "pt-PT": "Cotonu",
+      "why": "bn: Reads 'kotono'; the final vowel is u in Russian Котону, Korean 코토누 and Marathi कोतोनू. · gu: Reads 'kotono'; the final vowel is u in Russian Котону, Korean 코토누 and Marathi कोतोनू. · pt: Brazil's foreign ministry writes Cotonou in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "2394914": {
       "fa": null,
@@ -14497,7 +14539,9 @@
     },
     "2925533": {
       "as": null,
-      "why": "as: Reads 'frenkfut'; the r of 'furt' (Bengali title 'frankfurt') is missing."
+      "pt": "Frankfurt",
+      "pt-PT": "Frankfurt am Main",
+      "why": "as: Reads 'frenkfut'; the r of 'furt' (Bengali title 'frankfurt') is missing. · pt: Brazil's foreign ministry writes Frankfurt in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); \"am Main\" is the formal title, which Brazil leaves off. · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "2926107": {
       "el": null,
@@ -17114,6 +17158,10 @@
       "te": null,
       "why": "hi: Read letter by letter. Reads 'zingu' with x as z; Russian Шингу and Urdu شینگو show sh. · mr: Read letter by letter. Reads 'zingu' with x as z; Russian Шингу and Urdu شینگو show sh. · bn: Read letter by letter. Reads 'jingu' with x as z/j; Russian Шингу and Urdu شینگو show sh. · gu: Read letter by letter. Reads 'zingu' with x as z; Russian Шингу and Urdu شینگو show sh. · te: Read letter by letter. Reads 'jingyu' with x as z/j and u as 'yu'; Russian Шингу and Urdu شینگو show 'shingu'. · kn: Garbled 'ksingngu' with a doubled cluster that cannot stand; Russian Шингу says 'shingu'. · si: Read letter by letter. Reads 'ksingu' with x as ks; Russian Шингу and Urdu شینگو show sh."
     },
+    "3389225": {
+      "pt": "Santa Teresinha",
+      "why": "pt: IBGE's list of municipalities (servicodados.ibge.gov.br/api/v1/localidades/municipios) spells the town in Paraíba Santa Teresinha, with s, as GeoNames and the label for Brazil do; the article title has z."
+    },
     "3389321": {
       "ta": null,
       "why": "ta: has a consonant that no other name of the place has: misread, or another place"
@@ -17328,7 +17376,8 @@
     },
     "3413829": {
       "or": null,
-      "why": "or: Read letter by letter. Reads 'rekjabhik' with j as in English; Russian Рейкьявик and Hindi रेक्याविक have y."
+      "pt": "Reiquiavique",
+      "why": "or: Read letter by letter. Reads 'rekjabhik' with j as in English; Russian Рейкьявик and Hindi रेक्याविक have y. · pt: Kept as it is: IBGE's country data names the capital Reiquiavique (servicodados.ibge.gov.br/api/v1/paises). The label for Brazil is only the name as written at home, and would otherwise take its place."
     },
     "3423146": {
       "bg": null,
@@ -17791,6 +17840,10 @@
     "3450083": {
       "ta": null,
       "why": "ta: Reads 'santa mariya' with long first a, hard r and short ending, which is the Tamil word 'changed', not Maria."
+    },
+    "3450119": {
+      "pt": "Santa Luzia do Itanhy",
+      "why": "pt: IBGE's list of municipalities (servicodados.ibge.gov.br/api/v1/localidades/municipios) spells the town in Sergipe Santa Luzia do Itanhy, as GeoNames and the label for Brazil do; the article title has Itanhi."
     },
     "3450265": {
       "fr": null,
@@ -19183,6 +19236,11 @@
       "te": "శాంటా అణా",
       "why": "ar: The other source has the right name; the one given is \"Santa Ana municipality\" · te: without the word that says what or where it is, or the one slip mended"
     },
+    "3583361": {
+      "pt": "São Salvador",
+      "pt-PT": "San Salvador",
+      "why": "pt: Brazil's foreign ministry writes São Salvador in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
+    },
     "3583446": {
       "te": null,
       "why": "te: Reads 'shan migol'; Russian Сан-Мигель and Korean 산미겔 say 'san migel'."
@@ -19365,13 +19423,20 @@
       "or": null,
       "why": "bn: Uses য, which is j in Bengali, instead of য়, so it reads 'masaja'; Russian Масая has y. · as: Uses য, which is not the y letter in Assamese (য়), so it reads 'masaza'; Russian Масая has y. · or: Uses ଯ, which is j in Odia, instead of ୟ, so it reads 'masaja'; Russian Масая has y."
     },
+    "3617763": {
+      "pt": "Manágua",
+      "pt-PT": "Managua",
+      "why": "pt: Brazil's foreign ministry writes Manágua in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
+    },
     "3620994": {
       "ar": null,
       "why": "ar: has a consonant that no other name of the place has: misread, or another place"
     },
     "3621849": {
+      "pt": "São José",
+      "pt-PT": "San José",
       "si": null,
-      "why": "si: Read letter by letter. Reads 'san jose' with English j; Russian Сан-Хосе and Korean 산호세 have h."
+      "why": "si: Read letter by letter. Reads 'san jose' with English j; Russian Сан-Хосе and Korean 산호세 have h. · pt: Brazil's foreign ministry writes São José in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "3624524": {
       "he": null,
@@ -19791,6 +19856,11 @@
       "tr": null,
       "why": "ga: names something else (another place, a building, a person, an event), not this town · tr: nothing Machetá is called"
     },
+    "3676623": {
+      "pt": "Letícia",
+      "pt-PT": "Leticia",
+      "why": "pt: Brazil's foreign ministry writes Letícia in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23). · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
+    },
     "3676923": {
       "hy": null,
       "why": "hy: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -20167,6 +20237,11 @@
     "3859538": {
       "hi": null,
       "why": "hi: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "3860259": {
+      "pt": "Córdoba",
+      "pt-PT": "Córdova",
+      "why": "pt: Brazil's foreign ministry writes Córdoba in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23). Córdova is the form used in Portugal. · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "3861002": {
       "hi": null,
@@ -22135,6 +22210,11 @@
     "5127744": {
       "hy": null,
       "why": "hy: \"Mount\" turned into the word for a mountain"
+    },
+    "5128581": {
+      "pt": "Nova York",
+      "pt-PT": "Nova Iorque",
+      "why": "pt: Brazil's foreign ministry writes Nova York in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23). Nova Iorque, the article title, is the form used in Portugal. · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
     },
     "5129852": {
       "th": null,
@@ -25633,6 +25713,7 @@
     "3395880": "Q1808271",
     "3397188": "none",
     "3397941": "Q2021022",
+    "3398622": "Q1811106",
     "3399124": "none",
     "3408337": "Q1788873",
     "3411892": "Q1801070",
@@ -25768,6 +25849,7 @@
     "8379768": "none",
     "8392977": "none",
     "8441115": "Q941901",
+    "8469984": "Q2077824",
     "8512161": "Q814744",
     "8514601": "none",
     "8523954": "Q1333214",
@@ -26000,6 +26082,7 @@
     "11612482": "Tamba (13132799) a second time, spelt another way.",
     "13156739": "Minami-Alps (11205269) a second time, spelt another way.",
     "13156777": "Jaggayyapeta (1269570) a second time, spelt another way.",
+    "13512576": "Plano Piloto is the middle of Brasília (3469058), not a town beside it: a point on the Esplanada was answered with it and not with the capital.",
     "13631665": "Solnechnogorsk (490996) a second time, spelt another way."
   },
   "twin": {
@@ -28150,6 +28233,9 @@
     "1559446": [
       "Koror Town"
     ],
+    "1609350": [
+      "Bangcoc"
+    ],
     "1848988": [
       "沖永良部島"
     ],
@@ -28179,6 +28265,9 @@
     ],
     "1894385": [
       "伊江島"
+    ],
+    "3469058": [
+      "Plano Piloto"
     ],
     "6822157": [
       "久米島"

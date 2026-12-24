@@ -480,6 +480,13 @@ export function choose(place, lang) {
     const [mine, theirs] = ['pt-br', 'pt'].map((c) => clean(labels[c], tag, c, place)), plain = /^[ -~À-ÿ’]+$/;
     if (mine && theirs && mine !== theirs && plain.test(mine) && plain.test(theirs) && (title === mine || title === theirs) && apart(mine, 'pt', theirs, 'pt') < 0.7) title = null;
   }
+  // Chongqing in Brazil, though the article is titled Xunquim, and Ningbo, not Liampó: the encyclopedia's writers put into Portuguese
+  // many names that Brazil reads as the world writes them. The label written for Brazil wins where it is the place's own name and the title is not
+  // (asked for Brazil, which reads its own label first; not where Portuguese is the place's own language, and the title is the name at home)
+  if (title && tag === 'pt' && from[0] === 'pt-br' && labels?.['pt-br'] && !/^(BR|PT|AO|MZ|CV|GW|ST|TL|MO)$/.test(place.cc)) {
+    const mine = clean(labels['pt-br'], tag, 'pt-br', place), own = [place.name, labels.en, labels.mul, place.titles?.en].filter(Boolean).map(fold);
+    if (mine && fold(mine) !== fold(title) && own.includes(fold(mine)) && !own.includes(fold(title))) title = null;
+  }
   let alts = [];
   if (names) for (const c of gn) for (const a of names) if (a[0] === c) { const n = clean(a[1], tag, c, place); if (n && !formerly(n, tag, place) && (!ABBREVIATION.test(n) || scriptOf(n) !== 'Latn')) alts.push([n, a[2], a[3]]); }
   // Lake City for a small town that somebody knows so, not "Thành phố Lake"
