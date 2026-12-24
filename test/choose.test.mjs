@@ -85,6 +85,8 @@ test('Traditional Chinese: a name keeps its plain letters, and simplified ones a
     ['巴拉瓜里', 'zh', 'PY', '巴拉瓜里'], ['巴拉瓜裏', 'zh-hk', 'PY', '巴拉瓜里'], ['平托', 'zh-cn', 'BR', '平托'], ['尚布雷', 'zh', 'BR', '尚布雷'], ['里奥夸尔托', 'zh', 'AR', '里奧夸爾托'],
     ['弗兰肯塔尔', 'zh-hant', 'DE', '弗蘭肯塔爾'], ['卡爾萨多', 'zh-tw', 'BR', '卡爾薩多'], ['乌斯怀亚', 'zh-hant', 'AR', '烏斯懷亞'], ['冲繩移住地', 'zh', 'BO', '沖繩移住地'], ['黎巴嫩峯', 'zh-hant', 'US', '黎巴嫩峰'],
     ['松江', 'zh', 'CN', '松江'], ['布尔津', 'zh', 'CN', '布爾津'], ['裏海城', 'zh-tw', 'IR', '裏海城'], ['臺北', 'zh-tw', 'TW', '臺北'], ['台中', 'zh-tw', 'TW', '台中'], ['沙埔裏', 'zh-hk', 'HK', '沙埔裏'], ['勐海', 'zh-hant', 'CN', '勐海'], ['靈巖', 'zh-hant', 'KR', '靈巖'], ['騰衝', 'zh-hant', 'CN', '騰衝'], ['澱山湖鎮', 'zh-hant', 'CN', '澱山湖鎮'], ['道裏區', 'zh-hant', 'CN', '道里區'],
+    ['圣保', 'zh-hant', 'ES', '聖保'], ['阿杰罗拉', 'zh', 'IT', '阿傑羅拉'], ['庄他武里', 'zh-hant', 'TH', '莊他武里'], ['丰南區', 'zh-hant', 'CN', '豐南區'], ['云溪', 'zh', 'CN', '雲溪'], ['林區因宁', 'zh-hk', 'DE', '林區因寧'],
+    ['新庄', 'zh-tw', 'TW', '新庄'], ['新庄', 'zh-hant', 'JP', '新庄'], // theirs to write as they do
   ]) assert.equal(hant(from, code, cc), to);
 });
 

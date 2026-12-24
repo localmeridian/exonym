@@ -38,6 +38,22 @@ test('a Chinese name that begins with its state does not have the state said twi
   assert.equal(p.label, '戈亚斯州阿瓜斯林达斯'); assert.equal(p.full, '巴西 戈亚斯州阿瓜斯林达斯'); assert.equal(p.region, '戈亚斯州');
   assert.equal(q.label, '科罗拉多州 科罗拉多斯普林斯'); // the name begins with the state's, but not with the state
 });
+test('Taiwan is found as its own papers write it, 臺灣, and as the browser does, 台灣', async () => {
+  const zh = await make('zh-Hant'), names = async (q) => (await zh.search(q)).map((p) => p.name).join(' ');
+  assert.ok((await names('臺灣')).includes('臺北')); assert.equal(await names('臺灣'), await names('台灣'));
+  // and a label has one letter for both, not 台灣 臺北
+  const [taipei] = await zh.search('臺北'), [cn] = await (await make('zh-Hans')).search('台北');
+  assert.equal(taipei.label, '臺灣 臺北'); assert.equal(taipei.country, '臺灣'); assert.equal(cn.country, '台湾');
+});
+
+test("Taiwan's districts are places: Zhongli is not told Neili, and the middle of Taipei is still Taipei", async () => {
+  const zh = await make('zh-Hant'), en = await make('en'), at = async (x, lat, lon) => (await x.at(lat, lon)).place.name;
+  assert.equal(await at(zh, 24.957, 121.224), '中壢區'); assert.equal(await at(en, 24.957, 121.224), 'Zhongli');
+  assert.equal(await at(zh, 25.0478, 121.517), '臺北'); assert.equal(await at(zh, 25.0375, 121.5637), '信義區'); // the main station; the city hall, which is in Xinyi
+  assert.equal((await zh.search('中壢'))[0].name, '中壢區'); assert.equal((await en.search('Sanmin, Taiwan'))[0].pop > 300000, true);
+  // 東區 is four districts, and with no region shown would not say which: left to its city
+  assert.equal(await at(zh, 24.8016, 120.9717), '新竹'); assert.ok(!(await zh.search('東區')).some((p) => p.cc === 'TW' && p.name === '東區'));
+});
 test('near: of places with one name, the closer first, small ones too', async () => {
   assert.equal(await first('newport', { near: [41.49, -71.31] }), 'Newport, Rhode Island, United States');
   assert.equal(await first('springfield', { near: { lat: 39.8, lon: -89.6 } }), 'Springfield, Illinois, United States');

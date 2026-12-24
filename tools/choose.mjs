@@ -14,12 +14,16 @@ const plainly = (s, cc) => s.replace(/[裏裡](?!海)|採(?![石礦])|鹹(?![水
 // Letters printed in Taiwan and Hong Kong. One from outside them that the converter would change is a simplified one: 弗兰肯塔尔
 const BIG5 = new Set(); { const d = new TextDecoder('big5'); for (let a = 0xa1; a < 0xfa; a++) for (let b = 0x40; b < 0xff; b++) if (b < 0x7f || b > 0xa0) for (const c of d.decode(new Uint8Array([a, b]))) BIG5.add(c); }
 const simplified = (s) => [...s].some((c) => !BIG5.has(c) && traditional(c) !== c && !ONE_WAY[c]);
+// Six letters that Taiwan and Hong Kong print too, so that nothing above takes them for simplified ones, and that the converter leaves standing
+// in some names. In a name from abroad or the mainland they are the simplified letter: 圣保 is 聖保, 阿杰羅拉 is 阿傑羅拉, 丰南 is 豐南
+const LEFT = { 圣: '聖', 宁: '寧', 丰: '豐', 杰: '傑', 庄: '莊', 云: '雲' };
 /** A Chinese name in the letters of Taiwan and Hong Kong. */
 export function hant(s, code, cc) {
   const theirs = HANT.has(code?.toLowerCase()), turn = theirs ? simplified(s) : simplify(s) === s || simplified(s);
   if (cc === 'JP') return turn && !theirs ? traditional(s) : s; // 峯 and 桜 are how they are written there
   if (turn) s = traditional(s);
   if (turn || !/^(TW|HK|MO)$/.test(cc)) s = plainly(s, cc);
+  if (!/^(TW|HK|MO)$/.test(cc)) s = s.replace(/[圣宁丰杰庄云]/gu, (c) => LEFT[c]);
   return s.replace(/[峯羣啓衆査]/gu, (c) => ONE_WAY[c]);
 }
 
