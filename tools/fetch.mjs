@@ -240,6 +240,18 @@ const settlements = Object.keys(CALLED).flatMap((k) => table('settlements' + k))
   }
 }
 
+// What else the regions are called: the short names they are typed by (加州, 德州), to be found by and not shown
+{
+  const ours = JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8'));
+  const finer = Object.entries(ours.finer ?? {}).filter(([k]) => k !== 'about').flatMap(([, v]) => Object.values(v).map((r) => r.id));
+  const qs = [...col('geonames/admin1CodesASCII.txt', 3), ...finer].flatMap((g) => (/^Q\d+$/.test(ours.item[g] ?? '') ? [ours.item[g]] : [...(joined.get(g) ?? [])]));
+  for (const some of chunks([...new Set(qs)].sort(), 1500)) { // few enough at a time for Wikidata itself to answer, should QLever be out of time
+    const f = `aliases-areas-${name(some)}`;
+    await wikidata(f, `PREFIX skos: <http://www.w3.org/2004/02/skos/core#> SELECT ?i ?l WHERE { VALUES ?i { ${some.map((q) => 'wd:' + q).join(' ')} } ?i skos:altLabel ?l }`)();
+    extra.push(f);
+  }
+}
+
 // The cities that stood there before, which our corrections name (Constantinople): a few dozen, so straight from Wikidata
 {
   const old = [...new Set(Object.values(JSON.parse(readFileSync(new URL('../data/corrections.json', import.meta.url), 'utf8')).former ?? {}).flat())].sort(), file = `wikidata/former-${name(old)}.tsv.gz`;

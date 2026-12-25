@@ -9,10 +9,10 @@ import { createWriteStream, mkdirSync, readFileSync, readdirSync, rmSync, writeF
 import { finished } from 'node:stream/promises';
 import { gzipSync } from 'node:zlib';
 import { fallback, fold, keysOf as spell, scriptOf, scriptsFor } from '../lib/text.js';
-import { asSaid, choose, formerly, half, typedJa } from './choose.mjs';
+import { asSaid, choose, formerly, hans, hant, half, typedJa } from './choose.mjs';
 import { roman } from './families.mjs';
 import { LANGUAGES } from './languages.mjs';
-import { languagesOf, tidy } from './local.mjs';
+import { languagesOf, tidy, writtenThere } from './local.mjs';
 import { itsOwn, national } from './regional.mjs';
 import { pool } from './pool.mjs';
 import { load, snapshot } from './sources.mjs';
@@ -76,7 +76,13 @@ function nameLocally(p) {
     const known = own && !longer && fold(own) !== fold(gn) && ((p.links ?? 0) >= 20 || native.has(main) || fold(gn) === fold(p.names.get('en')?.name ?? '')) && !others.some((o) => o && fold(o) === fold(gn));
     // the same name, and one of them has lost its accents: México, not Mexico
     const fuller = own && fold(own) === fold(gn) && ascii(own) !== own && ascii(gn) === gn;
+    // the same letters, and the encyclopedia in the place's own language titles its article otherwise: Marne-la-Vallée, not Marne La Vallée;
+    // Straßwalchen, not Strasswalchen; 's-Gravendeel. The title itself, not a label that agrees with it. Not where only the first letter's
+    // case differs (a title always begins large: eMbalenhle, el Prat de Llobregat), nor a title that has lost the accents (Kihei for Kīhei)
+    const mine = p.names.get(main), article = mine?.sure ? mine.called ?? mine.name : null;
+    const titled = article && article !== gn && fold(article) === fold(gn) && !(article[0] !== gn[0] && article[0].toLowerCase() === gn[0].toLowerCase()) && !(ascii(article) === article && ascii(gn) !== gn);
     if (p.fix?.[main] || known || fuller || (own && p.iso)) add(own, main);
+    else if (titled) add(article, main);
     else { // GeoNames' name may be another local language's: Cape Town is English, Kaapstad Afrikaans
       const whose = own && fold(own) !== fold(gn) ? all.find((t) => t !== main && isLatin(t) && say(t) && fold(say(t)) === fold(gn)) : null;
       add(gn, whose ?? main); if (whose) add(own, main);
@@ -104,7 +110,8 @@ function overlay(p, tag) {
   const else_ = fallback(p.shown, tag);
   if (c.name === else_) return null;
   // the same letters without their accents ("Lodz") are a loss, not a translation, unless the language is known to write it so
-  if (c.src !== 'exonym' && fold(c.name) === fold(else_) && scriptOf(c.name) === 'Latn' && !p.area && !((c.src === 'wikidata' || c.src === 'title') && p.links >= 60)) return null;
+  // nor where the country itself writes its names in the language, and the language's encyclopedia has the place so: Béni Mellal in French
+  if (c.src !== 'exonym' && fold(c.name) === fold(else_) && scriptOf(c.name) === 'Latn' && !p.area && !((c.src === 'wikidata' || c.src === 'title') && p.links >= 60) && !(c.sure && !c.called && writtenThere(p.cc, countries.get(p.cc)?.langs ?? [], tag))) return null;
   return c.name;
 }
 
@@ -255,6 +262,31 @@ for (const p of P) for (const tag of p.names.keys()) {
   const s = spoken.get(tag), name = overlay(p, tag); s.n++;
   if (name) (inCore(p) ? s.big : s.small).push([p, name.replace(/\n/g, ' ')]);
 }
+// What else a region is typed by in a language and is recorded as, beside the name shown: 加州 for 加利福尼亞州, 卑詩省 for 英屬哥倫比亞省.
+// From what the choice of its name passed over, its labels for the language's other readers (Hong Kong's, beside Taiwan's), and Wikidata's
+// aliases. Not a word that is another region's name there, or a country's, or that two regions are both recorded by: it would not say
+// which. Nor the shown name with a word more or less (State of California, 廣東 for 廣東省): the search takes those off by itself
+const SAME_SCRIPT = { 'zh-Hant': ['zh-tw', 'zh-hant', 'zh-hk', 'zh-mo'], 'zh-Hans': ['zh-cn', 'zh-hans', 'zh-sg', 'zh-my'] };
+const alsoCalled = (l) => {
+  const tag = l.tag, base = (l.of ?? tag).split('-')[0], codes = SAME_SCRIPT[l.of ?? tag] ?? l.from ?? [];
+  const shown = new Map(), claims = new Map(), out = new Map(), lands = new Set([...countries.values()].map((c) => fold(c.names?.get(tag)?.name ?? '')));
+  // each in the reader's own letters, and the short ones first: they are what is typed (德州 before 得克薩斯州), and only a few are kept
+  const own = (n, cc) => ((l.of ?? tag) === 'zh-Hant' ? hant(n, 'zh', cc) : (l.of ?? tag) === 'zh-Hans' ? hans(n) : n);
+  const others = (r) => (r ? [...new Set([...codes.map((c) => r.labels?.[c]), ...(r.names?.get(tag)?.others ?? []), ...(r.aliases ?? []).filter(([, t]) => t === base).map(([n]) => n)].filter(Boolean).map((n) => own(n, r.cc)))].sort((a, b) => a.length - b.length) : []);
+  const key = (code) => code.replace('*', '');
+  R.forEach(({ r, code }) => { const n = r && overlay(r, tag); if (n) shown.set(fold(n), key(code)); });
+  R.forEach(({ r, code }) => { for (const f of new Set(others(r).map(fold))) (claims.get(f) ?? claims.set(f, new Set()).get(f)).add(key(code)); });
+  R.forEach(({ r, code }, i) => {
+    const own = fold((r && overlay(r, tag)) ?? ''), plain = own.replace(/(特別行政区|省|市|州|県|县|縣|府|都|邦)$/u, ''), seen = new Set([own]), list = [];
+    for (const n of others(r)) {
+      const f = fold(n);
+      if (!own || seen.has(f) || f.length < (/\p{Script=Han}/u.test(f) ? 2 : 4) || /[|\n,(（\d]/.test(n) || /^[A-Z]{2}-/.test(n) || f.includes(plain) || own.includes(f) || lands.has(f) || claims.get(f).size > 1 || (shown.has(f) && shown.get(f) !== key(code))) continue;
+      seen.add(f); list.push(n);
+    }
+    if (list.length) out.set(i, list.slice(0, 3));
+  });
+  return out;
+};
 for (const l of LANGUAGES) {
   const { tag } = l, dir = `lang/${tag}/`, { n } = spoken.get(tag); let { big, small } = spoken.get(tag);
   if (l.of) [big, small] = [[...big, ...small].sort((a, b) => a[0].row - b[0].row), []];
@@ -263,6 +295,7 @@ for (const l of LANGUAGES) {
   runs.forEach((r, i) => write(`${dir}names-${i}.json`, list(r)));
   const areas = R.map(({ r }, i) => [i, r && overlay(r, tag)]).filter((x) => x[1]);
   write(`${dir}core.json`, { ...(l.of ? { of: l.of } : {}), ...list(big), regions: { i: deltas(areas.map((a) => a[0])), n: areas.map((a) => a[1]).join('\n') }, names: deltas(runs.map((r) => r[0][0].row)) });
+  write(`${dir}also.json`, Object.fromEntries([...alsoCalled(l)].map(([i, list]) => [i, list.join('|')]))); // read when something is first searched for, not to show a place
   manifest.langs[tag] = n;
 }
 log('languages written');
@@ -310,9 +343,9 @@ writeFileSync(ROOT + 'data/report.json', JSON.stringify({ version: DATE, places:
 
 // For tools that look closer (the audit, the tests): the whole choice, unpacked
 if (process.argv.includes('--dump')) {
-  writeFileSync(ROOT + 'raw/areas.ndjson', [...countries.values(), ...regions].map((r) => (Array.isArray(r) ? { code: r[0], ...r[1] } : { code: r.cc, ...r })).map((r) => JSON.stringify({ code: r.code, id: r.id, name: r.name, shown: r.shown, names: Object.fromEntries([...(r.names ?? [])].map(([t, c]) => [t, c.name])) })).join('\n') + '\n');
+  writeFileSync(ROOT + 'raw/areas.ndjson', [...countries.values(), ...regions].map((r) => (Array.isArray(r) ? { code: r[0], ...r[1] } : { code: r.cc, ...r })).map((r) => JSON.stringify({ code: r.code, id: r.id, name: r.name, shown: r.shown, names: Object.fromEntries([...(r.names ?? [])].map(([t, c]) => [t, c.name])), aliases: r.aliases?.length })).join('\n') + '\n');
   const file = createWriteStream(ROOT + 'raw/chosen.ndjson');
-  for (let i = 0; i < P.length; i += 4000) file.write(P.slice(i, i + 4000).map((p) => JSON.stringify({ id: +p.id, name: p.name, cc: p.cc, a1: p.a1, lat: p.lat, lon: p.lon, pop: p.pop, type: p.type, q: p.q, odd: p.odd, links: p.links, local: p.local, shown: p.shown, names: Object.fromEntries([...p.names].map(([t, c]) => [t, [c.name, c.src, c.others, c.rival, c.sure ? 1 : 0]])) }) + '\n').join(''));
+  for (let i = 0; i < P.length; i += 4000) file.write(P.slice(i, i + 4000).map((p) => JSON.stringify({ id: +p.id, name: p.name, cc: p.cc, a1: p.a1, lat: p.lat, lon: p.lon, pop: p.pop, type: p.type, q: p.q, odd: p.odd, links: p.links, local: p.local, shown: p.shown, names: Object.fromEntries([...p.names].map(([t, c]) => [t, [c.name, c.src, c.others, c.rival, c.sure ? 1 : 0, c.label, c.called]])) }) + '\n').join(''));
   file.end(); await finished(file);
 }
 log('done');

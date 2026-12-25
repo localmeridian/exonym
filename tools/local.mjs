@@ -34,6 +34,11 @@ const ALSO = {
   'IN.12': ['hi'], 'UA.11': ['ru', 'crh'], 'GE.02': ['ab'], MA: [], GL: ['da'], FO: ['da'], PY: ['gn'],
 };
 
+// Languages a country's signs and offices write its names in that GeoNames does not list for it: Algeria's Latin spellings are French
+const WRITTEN = { DZ: ['fr'] };
+/** Whether a country writes its own names in this language too: one GeoNames lists for it (a long list is a census, not its road signs), or one above. */
+export const writtenThere = (cc, countryLangs, tag) => [...(countryLangs.length <= 8 ? countryLangs : []), ...(WRITTEN[cc] ?? [])].some((l) => tidy(l) === tag);
+
 const FIX = { no: 'nb', zh: 'zh-Hans', cmn: 'zh-Hans', 'zh-tw': 'zh-Hant', 'zh-hk': 'zh-Hant', 'zh-cn': 'zh-Hans', 'fa-af': 'fa', prs: 'fa', fil: 'tl', 'ca-valencia': 'ca', 'de-ch': 'de', ber: 'kab' };
 export const tidy = (l) => FIX[l.toLowerCase()] ?? (l.startsWith('zh-') ? l : l.split('-')[0]);
 

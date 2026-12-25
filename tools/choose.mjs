@@ -17,6 +17,8 @@ const simplified = (s) => [...s].some((c) => !BIG5.has(c) && traditional(c) !== 
 // Six letters that Taiwan and Hong Kong print too, so that nothing above takes them for simplified ones, and that the converter leaves standing
 // in some names. In a name from abroad or the mainland they are the simplified letter: 圣保 is 聖保, 阿杰羅拉 is 阿傑羅拉, 丰南 is 豐南
 const LEFT = { 圣: '聖', 宁: '寧', 丰: '豐', 杰: '傑', 庄: '莊', 云: '雲' };
+/** A Chinese name in the mainland's letters. */
+export const hans = (s) => simplify(s);
 /** A Chinese name in the letters of Taiwan and Hong Kong. */
 export function hant(s, code, cc) {
   const theirs = HANT.has(code?.toLowerCase()), turn = theirs ? simplified(s) : simplify(s) === s || simplified(s);
@@ -45,7 +47,7 @@ const TYPE_WORDS = {
 };
 
 // Another language's word for a town, copied along with its name: "Obec Petrovice" is only Czech
-const COPIED = /^(Obec|Město|Městys|Občina|Gmina|Município|Freguesia|Kecamatan) ((de|do|da|di|del) )?(?=\p{Lu})|(?<=\p{L}) (Township|Municipality|CDP)$/u;
+const COPIED = /^(Obec|Město|Městys|Občina|Gmina|Município|Freguesia|Kecamatan) ((de|do|da|di|del) )?(?=\p{Lu})|(?<=\p{L}) ((Charter )?Township|Municipality|CDP)$/u; // a charter township is a kind of township: Clinton, not Clinton Charter
 // Greek articles tell villages apart by their prefecture: Πάχη Αττικής
 const PREFECTURE = / (Αττικής|Θεσσαλονίκης|Μαγνησίας|Πρέβεζας|Κοζάνης|Εύβοιας|Βοιωτίας|Θεσπρωτίας|Κέρκυρας|Χαλκιδικής|Σερρών|Πέλλας|Ημαθίας|Πιερίας|Κιλκίς|Δράμας|Καβάλας|Ξάνθης|Ροδόπης|Έβρου|Φλώρινας|Καστοριάς|Γρεβενών|Ιωαννίνων|Άρτας|Λάρισας|Τρικάλων|Καρδίτσας|Φθιώτιδας|Φωκίδας|Ευρυτανίας|Αιτωλοακαρνανίας|Αχαΐας|Ηλείας|Κορινθίας|Αργολίδας|Αρκαδίας|Λακωνίας|Μεσσηνίας|Ηρακλείου|Χανίων|Ρεθύμνης|Ρεθύμνου|Λασιθίου|Λέσβου|Χίου|Σάμου|Κυκλάδων|Δωδεκανήσου|Ζακύνθου|Κεφαλληνίας|Λευκάδας|Αιτωλίας|Ρόδου|Κρήτης)$/u;
 
@@ -510,7 +512,10 @@ export function choose(place, lang) {
   if (fixed === null) return null; // looked into, and no name was found
   if (fixed) [name, src] = [fixed, 'exonym'];
   else if (tag === 'en' && place.code) [name, src] = [place.name, 'geonames']; // regions: Crimea and Tibet, not their official titles
-  else if (title) [name, src] = wd && fold(wd) === fold(title) ? [title.includes('\u200c') || tag === 'ja' || (wdWorn && !titleWorn) ? title : wd, 'wikidata'] /* サンディエゴ, not サン・ディエゴ: how to divide a name is settled in the encyclopedia */ : [title, 'title'];
+  // (and in French, the accents, hyphens and capitals: Hyderabad where the label is still Hyderâbâd, Ksar El Kébir, Île Tsing Yi. A French
+  // reader reported 32 such names, and the title was the right one in each. Other languages' titles are not all written by hand. Not where
+  // the label begins small: that is a word for what the place is, "district spécial de Liuzhi", and is taken off below)
+  else if (title) [name, src] = wd && fold(wd) === fold(title) ? [title.includes('\u200c') || tag === 'ja' || (tag === 'fr' && !/^\p{Ll}/u.test(wd)) || (wdWorn && !titleWorn) ? title : wd, 'wikidata'] /* サンディエゴ, not サン・ディエゴ: how to divide a name is settled in the encyclopedia */ : [title, 'title'];
   else if (wd && (place.links >= 10 || same || !preferred)) [name, src] = [wd, 'wikidata'];
   else if (preferred) [name, src] = [preferred, 'geonames'];
   else { const a = alts.find((x) => !x[2]) ?? alts[0]; if (a) [name, src] = [a[0], 'geonames']; }
@@ -520,9 +525,11 @@ export function choose(place, lang) {
   // names are written with a capital in every language here with Latin letters: "trueno" is a word, "districte de Búzi" says what it is
   if (!fixed && !/\p{Lu}|\d/u.test(name) && scriptOf(name) === 'Latn') { if (fold(name) !== fold(place.name)) return null; name = place.name; }
   if (!fixed && /^(fr|it|ca|es|pt|gl|oc)$/.test(tag)) name = name.replace(/^(?!(?:al|as|el|es|la|le|les|los|os|sa|ses)\b)\p{Ll}[\p{Ll} ]*? (?:de |di |d['’]|du |da |do )(?=\p{Lu})/u, '');
+  // a French name begins large, whatever the label does: Île Tsing Yi, District Centre-Ouest, Al-Jubayl; not eMbalenhle, written so on purpose
+  if (!fixed && tag === 'fr' && !place.area && /^\p{Ll}(?!\p{Lu})/u.test(name)) name = name[0].toLocaleUpperCase('fr') + name.slice(1); // a region after its town stays as it was: Nouméa, province Sud
   const raw = /^(zh-Hant|yue)$/.test(tag) ? wd : wdRaw; // as it came, it may be in the other letters
   const others = [...new Set([raw, wd, called, ...alts.map((a) => a[0]), ...kana])].filter((n) => n && n !== name && !(fixed && /^(fa|ur)$/.test(tag) && apart(n, tag, place.name, 'en') > 0.45) && !place.fix?.not?.includes(n)); // nor found under the name that was another town's: Pinrang under 平壤, Pyongyang, which sounds the same
   // what the other source would have said, for the audit
   const rival = src === 'exonym' || title ? undefined : src === 'wikidata' ? preferred ?? alts[0]?.[0] : wd ?? undefined;
-  return { name, src, others, rival: rival === name ? undefined : rival, sure: !!title };
+  return { name, src, others, rival: rival === name ? undefined : rival, sure: !!title, label: wd && wd !== name ? wd : undefined, called: called && called !== name ? called : undefined };
 }

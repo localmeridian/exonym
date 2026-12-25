@@ -78,8 +78,9 @@
       "why": "fa: without the word that says what or where it is, or the one slip mended"
     },
     "78428": {
+      "fr": "Amran",
       "ko": "암란",
-      "why": "ko: without the word that says what or where it is, or the one slip mended"
+      "why": "ko: without the word that says what or where it is, or the one slip mended · fr: The title of its French article and the French label of its entry, in the build's snapshot. It was not shown, having the letters of the scholar's spelling GeoNames gives."
     },
     "78909": {
       "fa": "المراوعة",
@@ -213,8 +214,9 @@
       "why": "mr: Reads 'najren'; the last vowel is long a (Arabic نجران, Russian Наджран, Hindi नजरान)."
     },
     "106281": {
+      "fr": "Haïl",
       "hi": "हैल",
-      "why": "hi: The other source has the right name; the one given is \"Hail City\""
+      "why": "hi: The other source has the right name; the one given is \"Hail City\" · fr: The title of its French article and the French label of its entry, in the build's snapshot. It was not shown, having the letters of the English spelling."
     },
     "107304": {
       "kn": null,
@@ -1231,6 +1233,10 @@
       "ta": "மனாமா",
       "why": "ta: without the word that says what or where it is, or the one slip mended"
     },
+    "292878": {
+      "fr": "Fujaïrah",
+      "why": "fr: The title of its French article and the French label of its entry, in the build's snapshot. It was not shown, having the letters of the English spelling."
+    },
     "293057": {
       "da": null,
       "why": "da: This is the name of Nakskov, Denmark, another place"
@@ -1655,6 +1661,10 @@
       "ta": null,
       "te": null,
       "why": "bn: Read letter by letter. Reads 'kuyenā', q as 'ku'; Russian Кена and Korean 케나 say 'kena'. · ta: Reads 'kiyen'; the final a of Russian Кена is missing and a glide is added. · te: Reads 'kānā', with ā for e; Russian Кена and Korean 케나 say 'kena'. · kn: Read letter by letter. Reads 'kyūnā', q as the English letter name; Russian Кена and Korean 케나 say 'kena'. · si: Read letter by letter. Reads 'kuenā', q as 'ku'; Russian Кена and Korean 케나 say 'kena'."
+    },
+    "353219": {
+      "fr": "Ville du 6 Octobre",
+      "why": "fr: GeoNames has it so in French. The title of its French article is 6 octobre with (ville) after it; alone, with a country after it, that reads as a date."
     },
     "353229": {
       "mr": null,
@@ -2188,8 +2198,9 @@
       "why": "ka: has a consonant that no other name of the place has: misread, or another place"
     },
     "517836": {
+      "fr": "Novotroïtsk",
       "la": null,
-      "why": "la: word for word; no Latin article"
+      "why": "la: word for word; no Latin article · fr: The title of its French article and the French label of its entry, in the build's snapshot. It was not shown, having the letters of the English spelling."
     },
     "518255": {
       "te": null,
@@ -4601,6 +4612,10 @@
       "mr": null,
       "why": "mr: Read letter by letter. Reads 'nakela'; Russian Накала, Japanese ナカラ and Korean 나칼라 have a in the middle syllable. · gu: Read letter by letter. Reads 'nakela'; Russian Накала, Japanese ナカラ and Korean 나칼라 have a in the middle syllable."
     },
+    "1037390": {
+      "fr": "Île de Mozambique",
+      "why": "fr: The title of its French article, in the build's snapshot. The label begins small, île de Mozambique, and the build took île de for a word for what the place is and left Mozambique, which is the country."
+    },
     "1039536": {
       "bn": "ম্যাসিসে",
       "si": null,
@@ -4654,6 +4669,10 @@
       "si": null,
       "te": null,
       "why": "hi: Reads 'entisirabe', with an added i as in 'anti'; Russian Анцирабе says 'antsirabe'. · bn: Reads 'antsarabi'; the i after ts and the final e of Russian Анцирабе are changed. · gu: Read letter by letter. Reads 'antsayrabe', with i as in English 'eye'; Russian Анцирабе has i. · te: Reads 'entisirabe', with an added i as in 'anti'; Russian Анцирабе says 'antsirabe'. · si: Reads 'antsrabe'; the i of Russian Анцирабе is missing."
+    },
+    "1090253": {
+      "fr": "Tsoundzou 2",
+      "why": "fr: Its name at home, in French; its neighbour is Tsoundzou 1. Tsoundzou Deux is one of GeoNames' French names for it."
     },
     "1105777": {
       "pa": null,
@@ -5771,6 +5790,10 @@
     "1272181": {
       "si": null,
       "why": "si: Read letter by letter. Reads 'darg' with u as in English 'fur'; Hindi दुर्ग and Russian Дург have u."
+    },
+    "1272552": {
+      "fr": "Dimapur",
+      "why": "fr: The title of its French article and the French label of its entry, in the build's snapshot. It was not shown, having the letters of GeoNames' spelling with a long mark that nobody writes."
     },
     "1272648": {
       "kn": null,
@@ -6931,10 +6954,11 @@
     },
     "1580240": {
       "bn": null,
+      "fr": "Hué",
       "kn": null,
       "mr": null,
       "si": null,
-      "why": "si: has a consonant that no other name of the place has: misread, or another place · mr: has a consonant that no other name of the place has: misread, or another place · bn: Reads 'hu'; the e of Russian Хюэ, Korean 후에 and Hindi हुए is missing. · kn: Reads 'hu', the Kannada word for flower; the e of Korean 후에 and Serbian Хуе is missing."
+      "why": "si: has a consonant that no other name of the place has: misread, or another place · mr: has a consonant that no other name of the place has: misread, or another place · bn: Reads 'hu'; the e of Russian Хюэ, Korean 후에 and Hindi हुए is missing. · kn: Reads 'hu', the Kannada word for flower; the e of Korean 후에 and Serbian Хуе is missing. · fr: GeoNames has Hué as its French name. Huế—Ville, taken as the title of its French article, is the title of an article on the city as a unit of government and no name for it."
     },
     "1580541": {
       "pt": "Hoi An",
@@ -7114,6 +7138,14 @@
       "bn": null,
       "why": "bn: Ends in বুড়ি 'buṛi' (old woman) with flapped ṛ; Thai นนทบุรี and Russian Нонтхабури have plain r."
     },
+    "1608232": {
+      "fr": "Nong Khai",
+      "why": "fr: The title of its French article, read in the build's snapshot; the label has it in one word."
+    },
+    "1608269": {
+      "fr": "Nong Bua Lamphu",
+      "why": "fr: The title of its French article, read in the build's snapshot; the label has Nongboualamphou."
+    },
     "1608462": {
       "zh-Hans": "南颂",
       "why": "zh-Hans: 南马: 南马 reads Nan Ma; Nam Som is 南颂 南颂 is a name recorded for the place (Traditional shown 南頌 converted; label zh=南颂县 without 县). Two readers judged it so independently."
@@ -7149,6 +7181,10 @@
       "pt": "Bangkok",
       "pt-PT": "Banguecoque",
       "why": "pt: Brazil's foreign ministry writes Bangkok in its list of consular posts (gov.br/mre, Repartições Consulares do Brasil, read 2026-12-23); IBGE's country data gives the same for the capital (servicodados.ibge.gov.br/api/v1/paises). Bancoque is a label with no article behind it. · pt-PT: Kept as it was for Portugal: the correction made for Brazil would otherwise carry over, and nothing was checked for Portugal."
+    },
+    "1609776": {
+      "fr": "Khon Kaen",
+      "why": "fr: The title of its French article, read in the build's snapshot; the label has Khonkèn."
     },
     "1610661": {
       "zh-Hans": "会梅",
@@ -7353,6 +7389,10 @@
       "si": null,
       "why": "si: Reads 'Pelembang'; Russian Палембанг and Hindi पालेमबांग have a in the first syllable."
     },
+    "1633118": {
+      "fr": "Palangka Raya",
+      "why": "fr: The title of its French article, read in the build's snapshot; the label has it in one word. Palangka Raya is also its name at home."
+    },
     "1633375": {
       "ar": null,
       "why": "ar: This is the name of Padang, a different place nearby"
@@ -7555,6 +7595,10 @@
     "1653316": {
       "ta": null,
       "why": "ta: Reads 'savnaket'; the vowel after v is missing, against Russian Саваннакхет and Greek Σαβανναχέτ."
+    },
+    "1655107": {
+      "fr": "Muang Sing",
+      "why": "fr: The title of its French article, read in the build's snapshot; the label has Sing alone, which is half the name."
     },
     "1668399": {
       "si": null,
@@ -11338,6 +11382,10 @@
       "ur": "میلی",
       "why": "ur: The same without the words for what or where it is"
     },
+    "2138285": {
+      "fr": "Tadine",
+      "why": "fr: The label of its Wikidata entry (Q1870420, read 2026-12-24) is Tadine. Tadin is GeoNames' spelling."
+    },
     "2143350": {
       "zh-Hans": "温顿",
       "why": "zh-Hans: sounds nothing like it"
@@ -11415,6 +11463,10 @@
     "2177806": {
       "es": null,
       "why": "es: names something else (another place, a building, a person, an event), not this town"
+    },
+    "2179670": {
+      "fr": "Whanganui",
+      "why": "fr: The French label of its Wikidata entry (Q1015672, read 2026-12-24), the title of its English article, and its name at home. The French article is still titled Wanganui."
     },
     "2183526": {
       "ja": null,
@@ -14829,6 +14881,10 @@
       "ln": null,
       "why": "ln: A description"
     },
+    "2660532": {
+      "fr": "Le Grand-Saconnex",
+      "why": "fr: The title of its French article, in the build's snapshot; the label is without the article. French is the town's own language."
+    },
     "2660594": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -16056,6 +16112,10 @@
       "hu": null,
       "why": "hu: the name of another place in the same country; sounds nothing like this one"
     },
+    "2960155": {
+      "fr": "Remerschen",
+      "why": "fr: The French label of its Wikidata entry (Q1441935) and the title of its French article, read 2026-12-24. Rëmerschen is Luxembourgish."
+    },
     "2960275": {
       "uk": null,
       "why": "uk: This is the name of Luxembourg"
@@ -17012,6 +17072,10 @@
       "zh-Hant": null,
       "why": "zh-Hans: 莱塞斯卡尔: truncated: the final -des (德) of Escaldes is missing, compare GeoNames 萊塞斯卡爾德 Nothing recorded is this place's name. Two readers judged it so independently. · zh-Hant: 萊塞斯卡爾: truncated: the final -des (德) of Escaldes is missing, compare GeoNames 萊塞斯卡爾德 Nothing recorded is this place's name. Two readers judged it so independently."
     },
+    "3040132": {
+      "fr": "La Massana",
+      "why": "fr: The title of its French article and the French label of its entry, in the build's snapshot."
+    },
     "3041563": {
       "lt": null,
       "pl": "Andorra la Vella",
@@ -17183,6 +17247,10 @@
     "3073254": {
       "he": null,
       "why": "he: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "3073803": {
+      "fr": "Karlovy Vary",
+      "why": "fr: The title of its French article, read in the build's snapshot; the label has Carlsbad, the old German name in an English spelling."
     },
     "3075643": {
       "zh-Hans": null,
@@ -21346,6 +21414,10 @@
       "ta": null,
       "why": "bn: lacks a consonant that all other names of the place have: misread, cut short, or another place · mr: Read letter by letter. Reads 'portoviejo' with English j; Russian Портовьехо and Korean 포르토비에호 show h/kh. · gu: Read letter by letter. Reads 'portoviejo' with English j; Russian Портовьехо and Korean 포르토비에호 show h/kh. · ta: Reads 'portuveju', with changed vowels and English j; Russian Портовьехо says 'portovyekho'."
     },
+    "3653581": {
+      "fr": "Palestina",
+      "why": "fr: Its name at home, and the title of its English, Spanish and German articles (read 2026-12-24). There is no French article; the French label, Palestine, is a translation."
+    },
     "3654533": {
       "bn": null,
       "kn": null,
@@ -21595,6 +21667,10 @@
     "3691674": {
       "bn": null,
       "why": "bn: Reads 'solana', a different name; Russian Сульяна shows 'u'."
+    },
+    "3692462": {
+      "fr": null,
+      "why": "fr: The French label of its Wikidata entry (Q1245683, read 2026-12-24) is \"San Juan. Porto Rico\", which is another city and not a name. The entry is San Juan in Spanish and English; no French name is recorded."
     },
     "3693345": {
       "bn": null,
@@ -22708,6 +22784,10 @@
     "4152564": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "4156091": {
+      "fr": "Fontainebleau",
+      "why": "fr: The title of its English article is Fontainebleau, Florida (read 2026-12-24), and that is its name here at home. The French article and label have Fountainbleau."
     },
     "4156404": {
       "hi": null,
@@ -25113,6 +25193,10 @@
       "te": null,
       "why": "mr: Read letter by letter. Reads 'Saguena-e'; the silent u is sounded and the ending spelled out (Serbian Сагне, Russian Сагеней). · bn: Read letter by letter. Reads 'Saguyenai'; the ue and ay are spelled out, while Serbian Сагне and Russian Сагеней do not. · gu: Read letter by letter. Reads 'Seguene'; the ue is spelled out as two vowels, while Serbian Сагне and Russian Сагеней do not. · ta: Read letter by letter. Reads 'Saguyene'; the ue is spelled out as two vowels, while Serbian Сагне and Russian Сагеней do not. · te: Read letter by letter. Reads 'Segvenay'; the silent u is sounded as v, while Serbian Сагне and Russian Сагеней have none. · kn: Reads 'Sagjene'; a j is added that Serbian Сагне and Russian Сагеней do not have. · si: Read letter by letter. Reads 'Saguene'; the ue is spelled out as two vowels, while Serbian Сагне and Russian Сагеней do not."
     },
+    "6137631": {
+      "fr": "Saint-Côme–Linière",
+      "why": "fr: The French label of its Wikidata entry (Q3462038), in the build's snapshot: two names joined by a dash, as Québec joins the names of merged towns. GeoNames has a hyphen."
+    },
     "6137633": {
       "ja": null,
       "why": "ja: has a consonant that no other name of the place has: misread, or another place"
@@ -25228,6 +25312,14 @@
     "6269202": {
       "ar": null,
       "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "6295524": {
+      "de": "Wülflingen",
+      "why": "de: GeoNames' name with the number of the city district taken off: Wülflingen is a quarter of Winterthur."
+    },
+    "6295531": {
+      "de": "Seen",
+      "why": "de: GeoNames' name with the number of the city district taken off: Seen is a quarter of Winterthur."
     },
     "6295587": {
       "gu": null,
@@ -25739,10 +25831,18 @@
       "zh-Hant": "馬賽第五區",
       "why": "zh-Hans: 马赛第五: Truncated: 'Marseille fifth' without 区 (arrondissement), which the name needs. 马赛第五区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第五: Truncated: 'Marseille fifth' without 區 (arrondissement), which the name needs. 馬賽第五區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
     },
+    "7284887": {
+      "fr": "6e arrondissement de Marseille",
+      "why": "fr: The French label of its Wikidata entry (Q245537, read 2026-12-24), and how the other arrondissements of Marseille are named here. Marseille 6eme is GeoNames' name, without its accent."
+    },
     "7284889": {
       "zh-Hans": "马赛第八区",
       "zh-Hant": "馬賽第八區",
       "why": "zh-Hans: 马赛第八: truncated: 'Marseille eighth' needs 区 (arrondissement) 马赛第八区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第八: truncated: 'Marseille eighth' needs 區 (arrondissement) 馬賽第八區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+    },
+    "7284890": {
+      "fr": "10e arrondissement de Marseille",
+      "why": "fr: The Wikidata label of its entry (Q163932) in French, and how the other arrondissements of Marseille are named here. Marseille 10eme is GeoNames' name, without its accent."
     },
     "7284891": {
       "zh-Hans": "马赛第九区",
@@ -25944,6 +26044,10 @@
     "8020297": {
       "sv": null,
       "why": "sv: the name of another place in the same country; sounds nothing like this one"
+    },
+    "8030223": {
+      "fr": "Musina",
+      "why": "fr: Its name at home and in GeoNames, and the title of its English article (read 2026-12-24). The French article is still titled Messina (ville), the name the town had before. Not put under renamed: Musina is too like Messina for the build to tell them apart, and it took Musina out of every language."
     },
     "8051091": {
       "zh-Hant": "費馬恩",
@@ -26237,6 +26341,10 @@
       "ru": "Плака",
       "why": "ru: The name of the region or state, not of the town: the island of Milos"
     },
+    "8740846": {
+      "fr": "Saint-Romuald",
+      "why": "fr: The French label of its Wikidata entry (Q3463298) and the title of its French article, both read 2026-12-24. GeoNames has it without the hyphen."
+    },
     "8858183": {
       "ce": null,
       "why": "ce: not a name: a sentence, a heading or a broken label"
@@ -26454,6 +26562,10 @@
       "si": null,
       "why": "hi: Reads 'lianyangang'; the u of yun became a, against Russian Ляньюньган and Korean 롄윈강. · mr: Reads 'lianyangang'; the u of yun became a, against Russian Ляньюньган and Korean 롄윈강. · si: Reads 'liyanyuvangang'; yun became yuan, against Russian Ляньюньган and Korean 롄윈강."
     },
+    "10861676": {
+      "fr": "Anse Vata",
+      "why": "fr: GeoNames has both in French; Anse Vata is the name, and l'Anse Vata the name with its article, written small."
+    },
     "10929715": {
       "ur": null,
       "why": "ur: Another place's name, and no better one is recorded"
@@ -26493,6 +26605,10 @@
       "nl": null,
       "sv": null,
       "why": "nl: The name of Chukha around it, not of the town · sv: the name of another place in the same country; sounds nothing like this one"
+    },
+    "11101616": {
+      "fr": "Ndiarème Limamoulaye",
+      "why": "fr: The French label of its Wikidata entry (Q30744802) and the title of its French article, read 2026-12-24. French is the town's language of record."
     },
     "11101805": {
       "bn": null,
@@ -27068,6 +27184,11 @@
       "zh-Hant": null,
       "why": "zh-Hans: 阿布·沃: 阿布·沃 reads Abu Wo: truncated, nothing of al-Khasib is there Nothing recorded is this town's name. · zh-Hant: 阿布·沃: 阿布·沃 reads Abu Wo: truncated, nothing of al-Khasib is there Nothing recorded is this town's name."
     },
+    "13680022": {
+      "fr": "Phú Thượng",
+      "vi": "Phú Thượng",
+      "why": "fr: The title of its French article is Quartier de Phú Thượng (read 2026-12-24); the French label of the entry (Q10806100) is Putra-jaya, a city in Malaysia. · vi: The Vietnamese label of its Wikidata entry (Q10806100) and the title of its Vietnamese article, read 2026-12-24. GeoNames has the last letter without its mark."
+    },
     "13732115": {
       "sd": "ڪبل",
       "why": "sd: without the word that says what or where it is, or the one slip mended"
@@ -27571,6 +27692,7 @@
     "2127579": "Q1355559",
     "2128896": "Q1362344",
     "2129933": "Q928820",
+    "2141722": "Q9707",
     "2219356": "Q3976467",
     "2238832": "Q10355488",
     "2262432": "Q1542827",
@@ -27585,6 +27707,7 @@
     "2351027": "Q33420690",
     "2378792": "none",
     "2422464": "Q3733",
+    "2458747": "Q3028853",
     "2473164": "Q3129751",
     "2477528": "Q3516526",
     "2491050": "Q3217833",
@@ -27674,6 +27797,7 @@
     "2658806": "Q66798",
     "2658826": "Q66071",
     "2659076": "Q67507",
+    "2659731": "Q65757",
     "2660032": "Q66300",
     "2660123": "Q69441",
     "2660400": "Q65231",
@@ -28364,6 +28488,7 @@
     "7261445": "Q681505",
     "7267902": "Q642481",
     "7267903": "Q849441",
+    "7284887": "Q245537",
     "7289746": "none",
     "7303512": "Q703587",
     "7353795": "Q1201619",
@@ -31993,11 +32118,18 @@
     "3145148": "The population is that of the other Myre (3232860), on the neighbouring island; this one is a hamlet by Dverberg.",
     "5296391": "Grand Canyon Village (5296409) a second time, under the name of the canyon.",
     "5490359": "A second 'Santa Teresa, New Mexico', placed north of Abiquiú where there is none; the real one is by El Paso.",
+    "6295520": "Stadt Winterthur (Kreis 1), the middle of Winterthur (2657970), which has an entry of its own.",
     "7076552": "Beining (2037201), now Beizhen, a second time: the subdistrict at its centre, with no people of its own.",
     "7732415": "Koror (1559446) a second time, as Koror Town.",
     "11250625": "A second Arifwala, in Balochistan; the real one, with an entry of its own, is in Punjab, some 800 km away.",
     "11497201": "An old post office in Athens, Alabama, and no town.",
+    "11610338": "A church, not a town: Eglise Catholique, Centrale GIKO.",
     "11612482": "Tamba (13132799) a second time, spelt another way.",
+    "12306362": "Quinze-Vingts, an administrative quarter of Paris inside the 12e arrondissement, which has an entry of its own. Nobody is told they are in \"Quinze-Vingts, France\".",
+    "12808674": "Croulebarbe, an administrative quarter of Paris inside the 13e arrondissement, which has an entry of its own. Nobody is told they are in \"Croulebarbe, France\".",
+    "12808675": "Gare, an administrative quarter of Paris inside the 13e arrondissement, which has an entry of its own. Nobody is told they are in \"Gare, France\".",
+    "12808676": "Maison Blanche, an administrative quarter of Paris inside the 13e arrondissement, which has an entry of its own. Nobody is told they are in \"Maison Blanche, France\".",
+    "12808677": "Salpêtrière, an administrative quarter of Paris inside the 13e arrondissement, which has an entry of its own. Nobody is told they are in \"Salpêtrière, France\".",
     "13156739": "Minami-Alps (11205269) a second time, spelt another way.",
     "13156777": "Jaggayyapeta (1269570) a second time, spelt another way.",
     "13512576": "Plano Piloto is the middle of Brasília (3469058), not a town beside it: a point on the Esplanada was answered with it and not with the capital.",
@@ -33866,6 +33998,16 @@
     "859981": [
       "Чапаєвка"
     ],
+    "941966": [
+      "Warm Baths",
+      "Warmbaths"
+    ],
+    "964315": [
+      "Potgietersrus"
+    ],
+    "972206": [
+      "Naboomspruit"
+    ],
     "1049629": [
       "Malvérnia"
     ],
@@ -34007,6 +34149,10 @@
     ],
     "2027276": [
       "Mysovsk"
+    ],
+    "2029656": [
+      "Öndörkhaan",
+      "Undurkhaan"
     ],
     "2498305": [
       "El Goléa"
@@ -34275,8 +34421,32 @@
     "1894385": [
       "伊江島"
     ],
+    "3019256": [
+      "Évry-Courcouronnes"
+    ],
+    "3025466": [
+      "Cherbourg-en-Cotentin"
+    ],
     "3469058": [
       "Plano Piloto"
+    ],
+    "3578851": [
+      "Saint-Martin"
+    ],
+    "4033077": [
+      "Bora-Bora"
+    ],
+    "4033205": [
+      "Raiatea"
+    ],
+    "4033936": [
+      "Tahiti"
+    ],
+    "4034496": [
+      "Huahine"
+    ],
+    "4034741": [
+      "Moorea"
     ],
     "6822157": [
       "久米島"
@@ -34745,6 +34915,10 @@
       "is": 0,
       "why": "the population of a former city, now part of Hitachi-Naka (6822096)"
     },
+    "2231320": {
+      "is": 235996,
+      "why": "the city itself, by Wikidata, 2005; GeoNames has 34957, which is a part of it or another place"
+    },
     "2241372": {
       "is": 0,
       "why": "the population of the Dondo 120 km away (2241371)"
@@ -34828,6 +35002,18 @@
     "2866110": {
       "is": 0,
       "why": "51109 is a postcode in Cologne, for another Neubrück"
+    },
+    "2978771": {
+      "is": 0,
+      "why": "a hamlet in Saône-et-Loire with no commune of its own; the figure is of the size of Saint-Leu in Réunion (935225)"
+    },
+    "2980080": {
+      "is": 0,
+      "why": "a hamlet in Allier with no commune of its own; the figure is of the size of Saint-François in Guadeloupe (3578441)"
+    },
+    "3012073": {
+      "is": 1099,
+      "why": "the village itself, by Wikidata, 2018; GeoNames has 7328, which is the commune it was joined to or another place"
     },
     "3069062": {
       "is": 0,
@@ -34952,6 +35138,10 @@
     "6049429": {
       "is": 25888,
       "why": "the town itself, by Wikidata, 2016; GeoNames has 132603, which is the district around it or another place"
+    },
+    "6110611": {
+      "is": 0,
+      "why": "a spot by a covered bridge at Sainte-Jeanne-d'Arc; the figure is of the size of the town of Pont-Rouge 240 km away (8379100)"
     },
     "6138671": {
       "is": 0,

@@ -87,6 +87,25 @@ test('a town with two names has them one by one', async () => {
   const local = async (id) => (await x.allNames(await x.byId(id))).local.map((l) => l[0]);
   assert.deepEqual((await local(6535868)).slice(0, 2), ['Scena', 'Schenna']); assert.deepEqual((await local(6534786)).slice(0, 2), ['Renon', 'Ritten']); assert.deepEqual((await local(3114980)).slice(0, 2), ['Orduña', 'Urduña']);
 });
+test("French as France, Québec and the Maghreb write it: the encyclopedia's title settles accents, hyphens and capitals", async () => {
+  const fr = await open({ base: DATA, lang: 'fr', fetch: disk().get }), name = async (id, y = fr) => (await y.byId(id)).name;
+  // a country that writes its names in French too is shown them so, though the letters are those of the English spelling
+  for (const [id, want] of [[2529013, 'Témara'], [2555745, 'Béni Mellal'], [2496049, 'Ghardaïa'], [2482572, 'Saïda'], [2469473, 'Médenine'], [2544001, 'Ksar El Kébir'], [2233410, 'Buéa']]) assert.equal(await name(id), want);
+  // and English readers are not: nor French ones for a town in India, where a long list of languages is a census
+  assert.equal(await name(2529013, x), 'Temara'); assert.equal(await name(1270583), 'Gwalior');
+  // the title's spelling where the label has the same letters: no circumflexes of an older fashion, the capital, the hyphen
+  for (const [id, want] of [[1176734, 'Hyderabad'], [1138336, 'Kandahar'], [258576, 'Larissa'], [1818483, 'Île Tsing Yi'], [109435, 'Al-Jubayl'], [4034821, 'Mata-Utu'], [3020216, '10e arrondissement de Paris']]) assert.equal(await name(id), want);
+  // a label that begins small is a word for what the place is, and comes off as before: not "District spécial de Liuzhi"
+  assert.ok(!/istrict/.test((await fr.search('Liuzhi'))[0].name)); assert.equal(await name(4989133), 'Clinton');
+  // at home the article's title beats GeoNames' spelling of the same letters, for every reader
+  for (const [id, want] of [[12278193, 'Marne-la-Vallée'], [2967304, 'Wœrth'], [2747375, "'s-Gravendeel"], [3103402, 'Bielsko-Biała']]) assert.equal(await name(id, x), want);
+  // looked into one by one: a broken title, a label that is another city, a town linked to a covered bridge's neighbour or to its district
+  for (const [id, want] of [[1580240, 'Hué'], [3692462, 'San Juan'], [2458747, 'Dioïla'], [7284887, '6e arrondissement de Marseille'], [964315, 'Mokopane'], [3073803, 'Karlovy Vary']]) assert.equal(await name(id), want);
+  // an island finds its town, a merged commune the town it was; and nobody in Paris is told they are in "Gare, France"
+  assert.equal((await fr.search('tahiti'))[0].name, 'Papeete'); assert.equal((await fr.search('bora-bora'))[0].name, 'Vaitape'); assert.equal((await fr.search('évry-courcouronnes'))[0].name, 'Évry');
+  assert.equal(await fr.byId(12808675), null); assert.match((await fr.at(48.8275, 2.3655)).place.name, /^(13e arrondissement de Paris|Paris)$/);
+});
+
 test('a town renamed lately is under its new name in every language, and its old one finds it', async () => {
   for (const [id, lang, old] of [[5880054, 'tr', 'Barrow'], [1516438, 'he', 'זיריאנובסק'], [1538311, 'nl', 'Chkalovsk'], [162158, 'it', 'Baharly']]) assert.notEqual((await x.byId(id, { lang })).name, old, `${id} ${lang}`);
   assert.equal((await x.byId(1790587, { lang: 'fr' })).name, 'Xiangyang'); assert.ok(Object.keys(await x.allNames(await x.byId(1790587))).length && (await x.allNames(await x.byId(1790587))).families.flat().length > 10);

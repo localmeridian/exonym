@@ -46,6 +46,18 @@ test('Taiwan is found as its own papers write it, 臺灣, and as the browser doe
   assert.equal(taipei.label, '臺灣 臺北'); assert.equal(taipei.country, '臺灣'); assert.equal(cn.country, '台湾');
 });
 
+test('a region is found by what else it is recorded as, and still shown by its name: 加州, 卑詩省, Bayern', async () => {
+  const zh = await make('zh-Hant'), cn = await make('zh-Hans'), en = await make('en'), first = async (x, q) => (await x.search(q))[0];
+  assert.equal((await first(zh, '加州 洛杉磯')).label, '加利福尼亞州 洛杉磯'); assert.equal((await first(zh, '加州')).label, '加利福尼亞州 洛杉磯');
+  assert.equal((await first(zh, '卑詩省 溫哥華')).label, '英屬哥倫比亞省 溫哥華'); assert.equal((await first(zh, '安省 多倫多')).label, '安大略省 多倫多'); assert.equal((await first(zh, '德州 休士頓')).label, '德克薩斯州 休士頓');
+  // 德州 is a city of five million in Shandong before it is Texas
+  assert.equal((await first(cn, '德州')).label, '中国 德州'); assert.equal((await first(cn, '德州 休斯敦')).label, '得克萨斯州 休斯敦'); assert.equal((await first(cn, '山东 德州')).label, '中国 德州');
+  assert.equal((await first(en, 'Munich, Bayern')).full, 'Munich, Bavaria, Germany'); assert.equal((await first(en, 'Florence, Toscana')).full, 'Florence, Tuscany, Italy');
+  // an older data set has no such file, and the search goes on without it
+  const old = await open({ base: DATA, lang: 'zh-Hant', fetch: async (u) => (String(u).includes('also.json') ? new Response('', { status: 404 }) : disk().get(u)) });
+  assert.equal((await old.search('加利福尼亞州 洛杉磯'))[0].label, '加利福尼亞州 洛杉磯'); assert.equal((await old.search('加州 洛杉磯')).length, 0);
+});
+
 test("Taiwan's districts are places, told by their city or county in Traditional Chinese: Zhongli is not told Neili, and the middle of Taipei is still Taipei", async () => {
   const zh = await make('zh-Hant'), en = await make('en'), ja = await make('ja'), at = async (x, lat, lon) => (await x.at(lat, lon)).place;
   assert.equal((await at(zh, 24.957, 121.224)).label, '桃園市 中壢區'); assert.equal((await at(zh, 24.957, 121.224)).full, '臺灣 桃園市 中壢區');
