@@ -42,10 +42,16 @@ export async function load(languages, corrections, log = () => {}) {
   const countries = new Map(), regions = new Map(), places = new Map(), all = new Map();
   for (const f of rows('countryInfo.txt')) if (!['CS', 'AN'].includes(f[0])) countries.set(f[0], { id: f[16], cc: f[0], iso: f[2], name: f[4], langs: (f[15] || '').split(',').filter(Boolean), area: true, pop: +f[7] });
   for (const f of rows('admin1CodesASCII.txt')) regions.set(f[0], { id: f[3], code: f[0], cc: f[0].slice(0, 2), name: f[1].replace(/ǝ/g, 'ə') /* Gəncə, not with the look-alike of another alphabet */, ascii: f[2], area: true, fix: corrections.regions?.[f[0]] });
+  // Where GeoNames' regions are out of date, the division below them stands in: Taiwan's 22 cities and counties, not its four old provinces
+  const finer = corrections.finer ?? {};
+  for (const cc in finer) if (cc !== 'about') {
+    for (const code of [...regions.keys()]) if (code.startsWith(cc + '.')) regions.delete(code);
+    for (const [k, r] of Object.entries(finer[cc])) regions.set(`${cc}.${k}`, { id: r.id, code: `${cc}.${k}`, cc, name: r.name, ascii: r.name, area: true, fix: corrections.regions?.[`${cc}.${k}`] });
+  }
   for (const f of rows('cities500.txt')) {
     const add = corrections.add?.[f[0]]; if (add) add.pop ??= +f[14] || 0;
     if (NOT_TOWNS.has(f[7]) || add || corrections.drop[f[0]] || /duplicate|https?:/i.test(f[1])) continue; // GeoNames' editors leave notes in names
-    places.set(f[0], { id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '',  lat: +f[4], lon: +f[5], type: f[7], cc: f[8], a1: f[10], pop: +f[14] || 0, tz: f[17], fix: corrections.names[f[0]], was: corrections.renamed?.[f[0]] });
+    places.set(f[0], { id: f[0], name: f[1], ascii: f[2], also: +f[14] >= 15000 ? f[3] : '',  lat: +f[4], lon: +f[5], type: f[7] === 'PPLA2' && finer[f[8]]?.[f[11]] ? 'PPLA' /* the seat of what is the region here */ : f[7], cc: f[8], a1: finer[f[8]]?.[f[11]] ? f[11] : f[10], pop: +f[14] || 0, tz: f[17], fix: corrections.names[f[0]], was: corrections.renamed?.[f[0]] });
     const move = corrections.move?.[f[0]]; if (move) Object.assign(places.get(f[0]), { lat: move.at[0], lon: move.at[1], a1: move.a1, ...(move.cc && { cc: move.cc }) });
   }
   for (const [id, p] of Object.entries(corrections.add ?? {})) if (Array.isArray(p.at)) places.set(id, { id, name: p.name, ascii: fold(p.name), also: '', lat: p.at[0], lon: p.at[1], type: 'PPLA2', cc: p.cc, a1: p.a1, pop: p.pop ?? 0, tz: p.tz, fix: corrections.names[id] });

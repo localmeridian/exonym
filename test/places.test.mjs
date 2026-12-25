@@ -62,8 +62,8 @@ test('labels among Japanese', async () => {
   assert.equal((await ja(1848354)).full, '日本・神奈川・横浜'); assert.equal((await ja(1848354)).region, '神奈川県'); assert.match((await ja(2314302)).country, /キンシャサ/);
   assert.equal((await (await x.byId(1848354)).in('en')).label, 'Yokohama, Japan');
 });
-test("Taiwan's towns have no region, and a former city gives way to the one it is part of", async () => {
-  assert.equal((await x.byId(12908892)).region, ''); assert.equal((await x.byId(1668341)).full, 'Taipei, Taiwan');
+test("Taiwan's towns are in their city or county, not GeoNames' old provinces, and a former city gives way to the one it is part of", async () => {
+  assert.equal((await x.byId(12908892)).region, 'New Taipei City'); assert.equal((await x.byId(1668341)).full, 'Taipei, Taiwan'); assert.equal((await x.byId(1678008)).full, 'Jincheng, Kinmen County, Taiwan');
   assert.deepEqual((await x.at(35.112, 136.207, { lang: 'ja' })).place.id, 11611947); assert.equal(await x.byId(10346478), null); assert.ok((await x.byId(1859100)).pop > 100000);
 });
 test("Tokyo's 23 wards, all of them", async () => {
