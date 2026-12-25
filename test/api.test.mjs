@@ -46,14 +46,16 @@ test('Taiwan is found as its own papers write it, 臺灣, and as the browser doe
   assert.equal(taipei.label, '臺灣 臺北'); assert.equal(taipei.country, '臺灣'); assert.equal(cn.country, '台湾');
 });
 
-test("Taiwan's districts are places, told by their city or county in Chinese: Zhongli is not told Neili, and the middle of Taipei is still Taipei", async () => {
+test("Taiwan's districts are places, told by their city or county in Traditional Chinese: Zhongli is not told Neili, and the middle of Taipei is still Taipei", async () => {
   const zh = await make('zh-Hant'), en = await make('en'), ja = await make('ja'), at = async (x, lat, lon) => (await x.at(lat, lon)).place;
   assert.equal((await at(zh, 24.957, 121.224)).label, '桃園市 中壢區'); assert.equal((await at(zh, 24.957, 121.224)).full, '臺灣 桃園市 中壢區');
   assert.equal((await at(en, 24.957, 121.224)).label, 'Zhongli, Taiwan'); assert.equal((await at(en, 24.957, 121.224)).full, 'Zhongli, Taoyuan, Taiwan'); assert.equal((await at(ja, 24.957, 121.224)).label, '台湾・中壢区');
   // the main station; the city hall, which is in Xinyi. 臺北 is 臺北市 itself, and 花蓮 the seat of 花蓮縣: told by the country
   assert.equal((await at(zh, 25.0478, 121.517)).label, '臺灣 臺北'); assert.equal((await at(zh, 25.0478, 121.517)).full, '臺灣 臺北'); assert.equal((await at(ja, 25.0478, 121.517)).full, '台湾・台北');
   assert.equal((await at(zh, 25.0375, 121.5637)).label, '臺北市 信義區'); assert.equal((await at(zh, 23.99, 121.60)).label, '臺灣 花蓮'); assert.equal((await at(zh, 23.99, 121.60)).full, '臺灣 花蓮縣 花蓮');
-  assert.equal((await at(await make('zh-Hans'), 24.432, 118.317)).label, '金门县 金城镇');
+  // readers of Simplified Chinese, of Cantonese and in Hong Kong are given the country, as for any place abroad; the full form has the county for all
+  for (const [lang, label, full] of [['zh-Hans', '台湾 金城镇', '台湾 金门县 金城镇'], ['zh-CN', '台湾 金城镇', '台湾 金门县 金城镇'], ['zh-HK', '臺灣 金城鎮', '臺灣 金門縣 金城鎮'], ['zh-TW', '金門縣 金城鎮', '臺灣 金門縣 金城鎮']]) { const p = await at(await make(lang), 24.432, 118.317); assert.equal(p.label, label, lang); assert.equal(p.full, full, lang); }
+  assert.equal((await (await make('zh-Hans')).search('金门'))[0].label, '台湾 金城镇');
   const first = async (x, q) => (await x.search(q))[0]?.label, all = async (x, q) => (await x.search(q, { limit: 8 })).map((p) => p.label);
   for (const q of ['中壢', '桃園 中壢', '桃園市中壢區', '臺灣 中壢']) assert.equal(await first(zh, q), '桃園市 中壢區', q);
   // a county or an island group by itself, with or without the word for what it is
