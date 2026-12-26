@@ -1,7 +1,7 @@
 // Cleaning a source's label down to the name: what goes, and what only looks as if it should.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { typedJa, asSaid, choose, clean, hant, formerly, another, half } from '../tools/choose.mjs';
+import { typedJa, asSaid, choose, clean, hant, formerly, another, half, printed } from '../tools/choose.mjs';
 
 const say = (tag, label, name = 'X', cc = 'XX', more = {}) => clean(label, tag, tag, { name, cc, labels: { en: name }, ...more });
 
@@ -31,7 +31,7 @@ test('a word without a capital is not a name', () => {
   const at = (tag, label, name) => choose({ name, cc: 'FR', links: 40, labels: { [tag]: label }, alts: [] }, { tag, from: [tag], gn: [tag] })?.name ?? null;
   assert.equal(at('es', 'trueno', 'Tonnerre'), null); assert.equal(at('lb', 'love', 'Cartagena'), null);
   assert.equal(at('it', 'momax', 'Momax'), 'Momax'); assert.equal(at('ca', 'districte de Búzi', 'Búzi'), 'Búzi'); assert.equal(at('it', 'Dipartimento di Tengréla', 'Tengréla'), 'Tengréla');
-  assert.equal(at('es', 'el Puerto de Santa María', 'El Puerto de Santa María'), 'el Puerto de Santa María'); assert.equal(at('nb', '5. arrondissement', 'Paris 05'), '5. arrondissement');
+  assert.equal(at('es', 'el Puerto de Santa María', 'El Puerto de Santa María'), 'El Puerto de Santa María'); assert.equal(at('ca', 'el Prat de Llobregat', 'El Prat de Llobregat'), 'el Prat de Llobregat'); // Catalan writes its article small, Spanish does not assert.equal(at('nb', '5. arrondissement', 'Paris 05'), '5. arrondissement');
 });
 test('what is not a name is left out', () => {
   for (const [tag, label] of [['uz', 'Andoza:Morogoro tumanlari'], ['ko', '초안:멘타갑'], ['gd', 'BR-RS'], ['br', 'village in Břeclav District of Czech Republic'], ['es', 'provincia en Indonesia']]) assert.equal(say(tag, label), null, label);
@@ -326,4 +326,12 @@ test('a Japanese town is found by what people type, without the word for city or
   assert.ok(typedJa(['大田区'], undefined, 'Ōta', 'Ota').includes('おおた')); assert.ok(typedJa(['東大阪', '東大阪市'], undefined, 'Higashiosaka', 'Higashiōsaka').includes('ひがしおおさか'));
   assert.ok(typedJa(['南陽', '南陽市'], undefined, 'Nan’yō').includes('なんよう'));
   assert.deepEqual(typedJa(['函館'], ['はこだて'], 'Hakodate'), ['はこだて']);
+});
+
+test('Arabic as a map prints it', () => {
+  assert.equal(printed('قـشتالة وليون', 'ar'), 'قشتالة وليون'); assert.equal(printed('البيّض', 'ar', 'DZ'), 'البيض'); assert.equal(printed('قره\u200c شهر', 'ar'), 'قره شهر');
+  assert.equal(printed('(محافظة البحر الأحمر', 'ar'), 'محافظة البحر الأحمر'); assert.equal(printed('ولاية تونس)', 'ar'), 'ولاية تونس'); assert.equal(printed('اقليم مارا', 'ar'), 'إقليم مارا');
+  assert.equal(printed('ام الارانب', 'ar', 'LY'), 'أم الارانب'); assert.equal(printed('ابو الخصيب', 'ar', 'IQ'), 'أبو الخصيب'); assert.equal(printed('ام ماين', 'ar', 'DE'), 'ام ماين'); // only where Arabic is spoken
+  assert.equal(printed('عمّان', 'ar', 'JO'), 'عمّان'); assert.equal(printed('عُمان', 'ar', 'OM'), 'عُمان'); // told apart by their marks
+  assert.equal(printed('تهران\u200cپارس', 'fa'), 'تهران\u200cپارس'); // Persian needs its joiner
 });

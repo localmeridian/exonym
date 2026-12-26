@@ -53,6 +53,13 @@ test('a region is found by what else it is recorded as, and still shown by its n
   // 德州 is a city of five million in Shandong before it is Texas
   assert.equal((await first(cn, '德州')).label, '中国 德州'); assert.equal((await first(cn, '德州 休斯敦')).label, '得克萨斯州 休斯敦'); assert.equal((await first(cn, '山东 德州')).label, '中国 德州');
   assert.equal((await first(en, 'Munich, Bayern')).full, 'Munich, Bavaria, Germany'); assert.equal((await first(en, 'Florence, Toscana')).full, 'Florence, Tuscany, Italy');
+  // at home too, where the name shown is the region's own: China's five autonomous regions by the name everybody uses
+  for (const [x, list] of [[cn, ['新疆 乌鲁木齐', '西藏 拉萨', '内蒙古 呼和浩特', '广西 南宁', '宁夏 银川']], [zh, ['新疆 烏魯木齊', '西藏 拉薩', '內蒙古 呼和浩特', '廣西 南寧', '寧夏 銀川']], [await make('ja'), ['新疆 ウルムチ', 'チベット ラサ', '内モンゴル フフホト', '広西 南寧', '寧夏 銀川']]])
+    for (const q of list) assert.equal((await first(x, q))?.name, q.split(' ')[1], q);
+  assert.equal((await first(cn, '新疆 乌鲁木齐')).full, '中国 新疆维吾尔自治区 乌鲁木齐');
+  // typed in the other Chinese letters: a reader of Traditional who types 云林, a reader of Simplified who types 雲林
+  assert.equal((await first(zh, '云林')).region ?? (await first(zh, '云林')).label, (await first(zh, '雲林')).region ?? (await first(zh, '雲林')).label); assert.equal((await first(zh, '桃园 中坜')).label, '桃園市 中壢區');
+  assert.equal((await first(cn, '廣西 南寧')).label, '中国 南宁'); assert.equal((await first(cn, '烏魯木齊')).label, '中国 乌鲁木齐'); assert.equal((await zh.search('qqqq云')).length, 0);
   // an older data set has no such file, and the search goes on without it
   const old = await open({ base: DATA, lang: 'zh-Hant', fetch: async (u) => (String(u).includes('also.json') ? new Response('', { status: 404 }) : disk().get(u)) });
   assert.equal((await old.search('加利福尼亞州 洛杉磯'))[0].label, '加利福尼亞州 洛杉磯'); assert.equal((await old.search('加州 洛杉磯')).length, 0);

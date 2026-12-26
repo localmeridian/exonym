@@ -19,6 +19,14 @@ const simplified = (s) => [...s].some((c) => !BIG5.has(c) && traditional(c) !== 
 const LEFT = { 圣: '聖', 宁: '寧', 丰: '豐', 杰: '傑', 庄: '莊', 云: '雲' };
 /** A Chinese name in the mainland's letters. */
 export const hans = (s) => simplify(s);
+// The Đ of Vietnamese and Serbian is often typed as Iceland's Ð, which looks the same and is another letter: Ðiện Biên Phủ, Ðenovići
+// Arabic as a map prints it: without the doubling mark, the line that stretches a word (قـشتالة), marks nobody sees, or half a bracket
+// and, where Arabic is spoken, with the hamza of three words that begin many names and are often typed bare: أم, أبو, أولاد
+const ARAB = /^(DZ|BH|KM|DJ|EG|IQ|JO|KW|LB|LY|MR|MA|OM|PS|QA|SA|SO|SD|SY|TN|AE|YE|EH|IL|TD)$/;
+// (Amman keeps its mark, and Oman its own: without them they are one word, عمان)
+export const printed = (s, tag, cc) => (tag === 'ar' && !/^(عمّان|عُمان)$/u.test(s) ? (ARAB.test(cc) ? s.replace(/(?<![^ ])(ام|ابو|ابي|اولاد) (?=\p{L})/gu, (_, w) => ({ ام: 'أم', ابو: 'أبو', ابي: 'أبي', اولاد: 'أولاد' }[w] + ' ')) : s).replace(/[\u0640\u064b-\u0652\u200c-\u200f]/g, '').replace(/^[(（]([^)）]*)$|^([^(（]*)[)）]$/u, '$1$2').replace(/^[اأ]قليم /u, 'إقليم ').replace(/^(ابرشية|أبريشة) /u, 'أبرشية ').replace(/^محافطة /u, 'محافظة ').trim() : s);
+const hamzas = (s) => (s.match(/(?<![^ ])[أإآ]|[ؤئء]/gu) ?? []).length;
+export const dyet = (s, tag, cc) => (/^(is|fo)$/.test(tag) || /^(IS|FO)$/.test(cc) ? s : s.replace(/Ð/g, 'Đ').replace(/ð/g, 'đ'));
 /** A Chinese name in the letters of Taiwan and Hong Kong. */
 export function hant(s, code, cc) {
   const theirs = HANT.has(code?.toLowerCase()), turn = theirs ? simplified(s) : simplify(s) === s || simplified(s);
@@ -41,7 +49,7 @@ const TYPE_WORDS = {
   uk: [[/ (район|міськрада|громада|сільрада)$/, null]], ru: [[/ (район|сельсовет|муниципалитет)$/, null]], be: [[/ (раён|сельсавет)$/, null]],
   vi: [[/^(Thành phố|Thị xã|Thị trấn|Huyện|Xã) /i, '']], id: [[/^(Kota|Kotamadya|Munisipalitas|Distrik) /, ''], [/^Kabupaten /, null]], ms: [[/^Bandar Raya /, ''], [/^(Daerah|Majlis|Kabupaten) /, null]], tl: [[/^(Lungsod|Lalawigan|Distrito) ng /i, '']],
   tr: [[/ (Belediyesi|ilçesi)$/i, null]], th: [[/^ประเทศ/, ''], [/^(เทศมณฑล|เทศบาลนคร|เทศบาลเมือง|เทศบาลตำบล|อำเภอ|ตำบล)/, '']], hi: [[/ (जिला|ज़िला|जिल्हा|नगर निगम|काउंटी|नगरपालिका)$/, ''], [/ गाँव$/, '']],
-  he: [[/^עיריית /, '']], fa: [[/^(شهرستان|بخش|دهستان|شهرداری) /, null], [/^(شهر|شهرک) /, '']], ar: [[/^(بلدية|محافظة|قضاء|ناحية|مركز|مقاطعة|ولاية) /, null], [/^(قرية|ريف|بلدة|حي|بلد|عزلة|ضاحية|لواء|دائرة|آتول) /, '']], el: [[/^Δήμος /, null]], ka: [[/ს (მუნიციპალიტეტი|რაიონი)$/, null]],
+  he: [[/^עיריית /, '']], fa: [[/^(شهرستان|بخش|دهستان|شهرداری) /, null], [/^(شهر|شهرک) /, '']], ar: [[/^(بلدية|محافظة|قضاء|ناحية|مركز|مقاطعة|ولاية) /, null], [/^(قرية|ريف|بلدة|حي|عزلة|ضاحية|لواء|دائرة|آتول) /, '']], el: [[/^Δήμος /, null]], ka: [[/ს (მუნიციპალიტეტი|რაიონი)$/, null]],
   sw: [[/^(Tarafa|Wilaya|Mkoa|Mji) (ya|wa|la) /i, '']], cy: [[/^(Ardal|Bwrdeistref|Sir|Bwrdeisdref) /, '']], jv: [[/^Kutha /, '']], mg: [[/^Kota /, '']], tg: [[/^(Вилояти|Шаҳри|Ноҳияи) /, '']], sq: [[/^(Komuna|Bashkia) /, '']], ur: [[/ (کاؤنٹی|ضلع|میونسپلٹی|تحصیل)$/, '']],
   ko: [[/ (시|군|구)$/, '']], mn: [[/ (сум|аймаг|дүүрэг)$/, '']], ug: [[/ (يېزىسى|بازىرى|ناھىيىسى|ناھىيەسى)$/, '']], eu: [[/ (barrutia|konderria|udalerria)$/i, '']], hu: [[/ (járás|község|megye)$/, '']], uz: [[/ tumani$/, '']], ba: [[/ ауылы$/, '']], ta: [[/ (நகராட்சி|மாவட்டம்)$/, '']], bn: [[/ (পৌরসভা|জেলা|উপজেলা)$/, '']], ne: [[/ (नगरपालिका|जिल्ला|गाउँपालिका)$/, '']], gu: [[/ (મ્યુનિસિપાલિટી|જિલ્લો)$/, '']], te: [[/ (మున్సిపాలిటీ|మండలం|జిల్లా)$/, '']], mr: [[/ (म्युन्सिपाल्टी|जिल्हा)$/, '']], kn: [[/ (ಪುರಸಭೆ|ಜಿಲ್ಲೆ)$/, '']], hy: [[/ (շրջան|համայնք)$/, null]], kk: [[/ (Тауншип|ауданы)$/, '']], ky: [[/ (Тауншип|району)$/, '']], fo: [[/ kommuna$/, null]], qu: [[/ (kitilli|distritu)$/, '']], ay: [[/ jisk'a t'aqa suyu$/, '']], nn: [[/ kommune$/, null], [/ i \p{Lu}[\p{L} ]+$/u, '']], oc: [[/^Comuna de /, '']], eo: [[/ (AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)$/, '']],
 };
@@ -184,7 +192,8 @@ function unkind(s, tag, place) {
 const OWN_WORD = /\b(city|town|village|district|ward|county|province|department|region|new|bandar|pekan|daerah|distrikt|distrito|provincia|departamento|partido)\b/i;
 // 木中县, プラプラデーン郡, 투득군: a town abroad under the name of its district. In China, Japan and Taiwan it is how the name is said
 // 地区 goes whole, and so does 特区, unless its 特 is the t of the name (奥孔加特区, Ocongate)
-const EAST = /^(.{2,}?)(?:地区|地區|(?:经济|經濟)?特[区區]|教区|教區|郡区|镇区|鎮區|行政区|行政區|自治区|自治區|自治市|市鎮|市镇|街道|(?<![新老])[县縣区區镇鎮郡県])$/u, KOREAN = /^(.{2,}?)[군현구]$/u;
+// and after a number the word stays, or the name stops short: 巴黎第十区, 巴黎十二区
+const EAST = /^(.{2,}?)(?:地区|地區|(?:经济|經濟)?特[区區]|教区|教區|郡区|镇区|鎮區|行政区|行政區|自治区|自治區|自治市|市鎮|市镇|街道|(?<![新老\d]|第[一二三四五六七八九十百]+|[^一二三四五六七八九十百][一二三四五六七八九十百]{2,3})[县縣区區镇鎮郡県])$/u, KOREAN = /^(.{2,}?)[군현구]$/u;
 
 const SCRIPT = {};
 const fits = (name, tag) => {
@@ -324,6 +333,7 @@ export function clean(raw, tag, code, place, loose = false) {
   if (place.cc === 'IN' && !/ alias /i.test(place.name)) raw = raw.replace(/^(.{2,}?) alias .+$/iu, '$1');
   raw = raw.replace(/#.*$/u, '').replace(/[*+\\…`]+$/u, '').replace(/^["“«](.*)["”»]$/u, '$1');
   if (/^(ar|fa|ur)$/.test(tag)) raw = raw.replace(/[\u064b-\u0650\u0652]/g, ''); // vowel marks, which other names go without
+  raw = printed(raw, tag, place.cc);
   raw = typed(persian(raw, tag), tag);
   if (raw.includes('√') || (scriptsFor(tag)[0] === 'Latn' && /\p{Script=Latin}/u.test(raw) && /\p{Script=Cyrillic}/u.test(raw.replace(/\s*[(（].*$/u, '')))) return null;
   if (NEVER[tag]?.test(raw.replace(/\s*[(（].*$/u, ''))) return null;
@@ -345,7 +355,7 @@ export function clean(raw, tag, code, place, loose = false) {
   // Kansas City is not "Kansas": there "Kota Kansas" and Tagalog's "Lungsod ng Kansas" are the whole name
   const cityToo = / City$/.test(place.name) && place.cc !== 'PH' && ENGLISH.test(place.cc);
   if (cityToo && (/^(id|jv)$/.test(tag) ? /^(Kota|Kutha) / : tag === 'vi' ? /^Thành phố /i : tag === 'ms' ? /^Bandar(aya| Raya) / : /^$/).test(s)) return s;
-  for (const [re, to] of TYPE_WORDS[tag] ?? []) if (re.test(s) && !(cityToo && tag === 'tl') && !(tag === 'id' && /^Kota/.test(place.name)) && !(tag === 'fa' && to === '' && CITY_WORD.test(plainOf(place.name)))) { if (to === null && !(loose && re.source[0] === '^')) return null; if (s.replace(re, to) === place.landLabels?.[tag]) break; s = s.replace(re, to ?? ''); if (to === null && /^\p{Ll}/u.test(s)) return null; s = s[0].toUpperCase() + s.slice(1); break; }
+  for (const [re, to] of TYPE_WORDS[tag] ?? []) if (re.test(s) && !(tag === 'ar' && to === '' && (place.area ? /^ريف /u.test(s) : /^(Karia|Kariat|Qaryat|Rif|Reef|Hay|Hayy) /.test(place.labels?.en ?? ''))) && !(cityToo && tag === 'tl') && !(tag === 'id' && /^Kota/.test(place.name)) && !(tag === 'fa' && to === '' && CITY_WORD.test(plainOf(place.name)))) { if (to === null && !(loose && re.source[0] === '^')) return null; if (s.replace(re, to) === place.landLabels?.[tag]) break; s = s.replace(re, to ?? ''); if (to === null && /^\p{Ll}/u.test(s)) return null; s = s[0].toUpperCase() + s.slice(1); break; }
   if (!place.area) {
     if (tag === 'km') s = s.replace(/^(ទី)?ក្រុង(?!ទេព)\s*(?=.{3})/u, '').replace(/\s+រដ្ឋ.*$/u, ''); // Krung Thep is a name
     if (tag === 'my') s = s.replace(/(?<=.{3})\s*မြို့(နယ်)?$/u, '');
@@ -373,7 +383,7 @@ export function clean(raw, tag, code, place, loose = false) {
     // "city" is kept where it tells a city from its country (Kuwait City, Mexico City), or is part of the name (Carson City)
     if (tag === 'th' && place.cc !== 'TH') s = s.replace(/^เขต(?=.{2})/u, '');
     const m = CITY[tag]?.exec(s) ?? (/^(ciudad|cidade|condado)| town$/i.test(place.name) ? null : KIND[tag]?.exec(s)), own = m && place.landLabels?.[code ?? tag];
-    if (m && place.name !== 'City of London' && !(/^(ur|pnb|sd|ps|gu|ne|hi|bn|te|pa|mr|kn|si|ta)$/.test(tag) && CITY_WORD.test(plainOf(place.name))) && !(tag === 'kn' && /nag[ao]r/i.test(plainOf(place.name))) && !/ City$/.test((place.cc === 'CN' ? null : place.labels?.en) ?? place.name) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
+    if (m && place.name !== 'City of London' && !(/^(ur|pnb|sd|ps|gu|ne|hi|bn|te|pa|mr|kn|si|ta)$/.test(tag) && CITY_WORD.test(plainOf(place.name))) && !(tag === 'kn' && /nag[ao]r/i.test(plainOf(place.name))) && !/ City$/.test((place.cc === 'CN' ? null : place.labels?.en) ?? place.name) && !(tag === 'ar' && ARAB.test(place.cc) && [place.name, place.labels?.en].every((n) => n && /^Mad[iī]nat? | (Town|City)$/.test(n)) /* مدينة حمد, Hamad Town: حمد is a man */) && !(own && own.includes(m[1].replace(/و$/, '')))) s = m[1];
   }
   if (!place.area && /^(zh|yue|ja)/.test(tag) && !/^(CN|TW|HK|MO|JP|KR|KP)$/.test(place.cc) && !(s = notTheTown(s, tag, place))) return null;
   if (!place.area && !OWN_WORD.test(place.name)) {
@@ -478,6 +488,8 @@ export function choose(place, lang) {
   // one that had a word for the district taken off it (Kabupatèn Sidaarja, Canar Province) gives way to one that is the name as it stands
   const worn = (raw) => { const plain = raw?.replace(/\s*[(,،].*$/u, ''); return !!plain && !place.area && unkind(plain, tag, place) !== plain; }, wdWorn = worn(wdRaw), titleWorn = worn(titleRaw);
   if (tag === 'jv' && title && wd && titleWorn && !wdWorn) title = null; // only there: elsewhere the label may have a word of the kind we do not know
+  // سن for Sun City: the article is titled "Sun (Arizona)", and the label has the whole name
+  if (tag === 'ar' && title && wd && !place.area && / City$/.test(place.name) && / سيتي$/u.test(wd) && !/سيتي|مدينة/u.test(title)) title = null;
   // but in Persian and Urdu "Boyne City" where the label is only "Boyne", if every word of it is the place's own
   const fuller = title && wd && /^(fa|ur)$/.test(tag) && words(title).length <= words(place.name).length && title.replace(/[\s-]/g, '') !== wd.replace(/[\s-]/g, '') && allItsOwn(title, tag, place);
   if (title && wd && title.split(/[\s-]+/).length > wd.split(/[\s-]+/).length && !fuller && !(/ (City|Town|Village)$/.test(place.name) && fold(title) === fold(place.name))) title = null;
@@ -515,18 +527,22 @@ export function choose(place, lang) {
   // (and in French, the accents, hyphens and capitals: Hyderabad where the label is still Hyderâbâd, Ksar El Kébir, Île Tsing Yi. A French
   // reader reported 32 such names, and the title was the right one in each. Other languages' titles are not all written by hand. Not where
   // the label begins small: that is a word for what the place is, "district spécial de Liuzhi", and is taken off below)
-  else if (title) [name, src] = wd && fold(wd) === fold(title) ? [title.includes('\u200c') || tag === 'ja' || (tag === 'fr' && !/^\p{Ll}/u.test(wd)) || (wdWorn && !titleWorn) ? title : wd, 'wikidata'] /* サンディエゴ, not サン・ディエゴ: how to divide a name is settled in the encyclopedia */ : [title, 'title'];
+  else if (title) [name, src] = wd && fold(wd) === fold(title) ? [title.includes('\u200c') || tag === 'ja' || (tag === 'ar' && hamzas(title) >= hamzas(wd) && title.replace(/\p{L}/gu, '') === wd.replace(/\p{L}/gu, '')) /* أم كدادة, where the label is ام كدادة: written by hand, the title has the hamza; but مولاي إدريس, where only the label has */ || (tag === 'fr' && !/^\p{Ll}/u.test(wd)) || (wdWorn && !titleWorn) ? title : wd, 'wikidata'] /* サンディエゴ, not サン・ディエゴ: how to divide a name is settled in the encyclopedia */ : [title, 'title'];
   else if (wd && (place.links >= 10 || same || !preferred)) [name, src] = [wd, 'wikidata'];
   else if (preferred) [name, src] = [preferred, 'geonames'];
   else { const a = alts.find((x) => !x[2]) ?? alts[0]; if (a) [name, src] = [a[0], 'geonames']; }
   // nothing better than "Municipality of Solna": then what it is the municipality of, if that is this town
   if (!name && labels && !place.area && !place.iso) for (const c of from) { const n = labels[c] && !place.lent?.has(c) && clean(labels[c], tag, c, place, true); if (n && !formerly(n, tag, place) && apart(n, tag, place.name, 'en') < 0.45) { [name, src] = [n, 'wikidata']; break; } }
+  // a region that would go without: its label less the word for what it is, which is not a town's name and is a region's. ولاية كابل is Kabul's province, محافظة بيروت Beirut's
+  // (and where GeoNames has the same name without its hamza: الإسكندرية, not الاسكندرية)
+  if (labels && place.area && !place.iso && tag === 'ar' && !fixed && (!name || src === 'geonames')) for (const c of from) { const n = labels[c] && clean(labels[c], tag, c, place, true); if (n && !formerly(n, tag, place) && (!name || fold(n) === fold(name))) { [name, src] = [n, 'wikidata']; break; } }
   if (!name) return null;
   // names are written with a capital in every language here with Latin letters: "trueno" is a word, "districte de Búzi" says what it is
   if (!fixed && !/\p{Lu}|\d/u.test(name) && scriptOf(name) === 'Latn') { if (fold(name) !== fold(place.name)) return null; name = place.name; }
   if (!fixed && /^(fr|it|ca|es|pt|gl|oc)$/.test(tag)) name = name.replace(/^(?!(?:al|as|el|es|la|le|les|los|os|sa|ses)\b)\p{Ll}[\p{Ll} ]*? (?:de |di |d['’]|du |da |do )(?=\p{Lu})/u, '');
-  // a French name begins large, whatever the label does: Île Tsing Yi, District Centre-Ouest, Al-Jubayl; not eMbalenhle, written so on purpose
-  if (!fixed && tag === 'fr' && !place.area && /^\p{Ll}(?!\p{Lu})/u.test(name)) name = name[0].toLocaleUpperCase('fr') + name.slice(1); // a region after its town stays as it was: Nouméa, province Sud
+  // a French or Spanish name begins large, whatever the label does (Distrito 6 de Marsella): Île Tsing Yi, District Centre-Ouest, Al-Jubayl; not eMbalenhle, written so on purpose
+  if (!fixed && (tag === 'fr' || tag === 'es') && !place.area && /^\p{Ll}(?!\p{Lu})/u.test(name)) name = name[0].toLocaleUpperCase(tag) + name.slice(1); // a region after its town stays as it was: Nouméa, province Sud
+  if (!fixed) name = dyet(name, tag, place.cc);
   const raw = /^(zh-Hant|yue)$/.test(tag) ? wd : wdRaw; // as it came, it may be in the other letters
   const others = [...new Set([raw, wd, called, ...alts.map((a) => a[0]), ...kana])].filter((n) => n && n !== name && !(fixed && /^(fa|ur)$/.test(tag) && apart(n, tag, place.name, 'en') > 0.45) && !place.fix?.not?.includes(n)); // nor found under the name that was another town's: Pinrang under 平壤, Pyongyang, which sounds the same
   // what the other source would have said, for the audit

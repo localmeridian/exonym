@@ -17,6 +17,10 @@
       "ur": null,
       "why": "ur: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "51228": {
+      "ar": "توج وجالي",
+      "why": "ar: The label is منطقة توج وجالي الخاصة, the special zone of Tog Wajaale; without the words for the zone it is the town's name."
+    },
     "53654": {
       "zh-Hans": "摩加迪沙",
       "why": "zh-Hans: the Chinese Wikipedia's table of regional forms (zh.wikipedia.org, Module:CGroup/地名) gives 摩加迪沙 for the mainland and 摩加迪休 for Taiwan; Unicode CLDR and the label for Hong Kong have 摩加迪沙. There was no label for the mainland."
@@ -65,8 +69,9 @@
       "why": "kn: Reads 'Ibbi' with an added final i; Russian Ибб and Arabic إب end in b."
     },
     "77504": {
+      "ar": "الزهرة",
       "fa": null,
-      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded · ar: ه for ة at the end; GeoNames records الزهرة."
     },
     "77662": {
       "fa": null,
@@ -1194,6 +1199,14 @@
       "ta": null,
       "why": "ta: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "287939": {
+      "ar": "هيما",
+      "why": "ar: Wikidata Q1013135's Arabic label is ولاية هيما and its other name هيما, as the Arabic article is titled; GeoNames' spelling adds a hamza."
+    },
+    "288967": {
+      "ar": "السيب",
+      "why": "ar: السيب الجديدة (New Seeb) is a quarter; the entry is the town of 470,000. Wikidata Q1012961's label is ولاية السيب and its other name السيب."
+    },
     "289317": {
       "az": "Buraymi",
       "hu": null,
@@ -1842,6 +1855,10 @@
     "399518": {
       "fa": "المجارده",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "400747": {
+      "ar": "أبو موسى",
+      "why": "ar: The label is the Persian spelling in Arabic letters; the Arabic article is titled أبو موسى (مدينة). Spelling only."
     },
     "401202": {
       "tg": "Посоргод",
@@ -3751,8 +3768,8 @@
       "why": "kn: Reads 'zhonguldka'; the a of -dak (Russian Зонгулдак) is missing, leaving an unsayable cluster."
     },
     "737071": {
-      "ar": null,
-      "why": "ar: A translation, \"olive cape\", not a name in use"
+      "ar": "زيتون بورنو",
+      "why": "ar: A translation, \"olive cape\", not a name in use · ar: The title of the Arabic article. The label, رأس الزيتون, translates the name."
     },
     "737573": {
       "ru": null,
@@ -6242,6 +6259,10 @@
       "te": null,
       "why": "te: Reads 'pain oyolvin'; Hindi प्यिन ऊ ल्विन and Japanese ピン・ウー・ルウィン say 'pyin u lwin'."
     },
+    "1336135": {
+      "ar": "خولنا",
+      "why": "ar: The title reads the Kh letter by letter (k-h). Wikidata Q243325's Arabic label is خولنا."
+    },
     "1336142": {
       "zh-Hans": "婆罗门巴里亚",
       "why": "zh-Hans: 曼巴利亚: 曼巴利亚 reads Manbaliya: the first syllable, Brah-, is missing 婆罗门巴里亚 is from the article title."
@@ -7113,6 +7134,10 @@
       "te": null,
       "why": "mr: Reads 'smuth prakan', like English 'smooth'; Russian Самутпракан and Korean 사뭇쁘라깐 begin with 'samut'. · bn: Reads 'samot parkan'; Russian Самутпракан says 'samut prakan', with 'pra' and u. · te: Reads 'Samuel prakan'; Russian Самутпракан begins with 'samut'. · kn: Read letter by letter. Reads 'samat prakan'; the u is read as in English 'fun', while Russian Самутпракан has u."
     },
+    "1606685": {
+      "es": "Samko",
+      "why": "es: The Spanish label is the article's title, Amphoe de Samko, cut short after its first word; without its kind words the title is Samko, as in English and French."
+    },
     "1607000": {
       "km": null,
       "why": "km: Two names of another province"
@@ -7186,6 +7211,10 @@
       "fr": "Khon Kaen",
       "why": "fr: The title of its French article, read in the build's snapshot; the label has Khonkèn."
     },
+    "1610445": {
+      "es": "Kamphaeng Saen",
+      "why": "es: The Spanish label is the article's title, Amphoe de Kamphaeng Saen, cut short after its first word; without its kind words the title is Kamphaeng Saen, as in English and French."
+    },
     "1610661": {
       "zh-Hans": "会梅",
       "zh-Hant": "會梅",
@@ -7235,6 +7264,10 @@
       "zh-Hant": "班瓜",
       "why": "zh-Hans: 班瓜县: Administrative word 县 (district) left on; the name is 班瓜 班瓜 is the recorded name 班瓜县, which is the district's or the commune's: the place is the same without the word. Two readers judged it so independently. · zh-Hant: 班瓜縣: Administrative word 县 (district) left on; the name is 班瓜 班瓜 is the recorded name 班瓜縣, which is the district's or the commune's: the place is the same without the word. Two readers judged it so independently."
     },
+    "1619276": {
+      "es": "Bang Rakam",
+      "why": "es: The Spanish label is the article's title, Amphoe de Bang Rakam, cut short after its first word; without its kind words the title is Bang Rakam, as in English, French and Portuguese."
+    },
     "1621035": {
       "mr": null,
       "why": "mr: has a consonant that no other name of the place has: misread, or another place"
@@ -7283,10 +7316,11 @@
       "why": "kn: Read letter by letter. Ends 'Lampang', u read as in English 'fun'; Russian Лампунг and Korean 람풍 have u. · si: Read letter by letter. Ends 'Lampang', u read as in English 'fun'; Russian Лампунг and Korean 람풍 have u."
     },
     "1625084": {
+      "ar": "تانغيرانغ",
       "kn": null,
       "si": null,
       "te": null,
-      "why": "kn: lacks a consonant that all other names of the place have: misread, cut short, or another place · te: Read letter by letter. Reads 'Tanjerang', with g as English j; Russian Тангеранг has hard g. · si: Read letter by letter. Reads 'Tanjaran', with g as English j; Russian Тангеранг has hard g."
+      "why": "kn: lacks a consonant that all other names of the place have: misread, cut short, or another place · te: Read letter by letter. Reads 'Tanjerang', with g as English j; Russian Тангеранг has hard g. · si: Read letter by letter. Reads 'Tanjaran', with g as English j; Russian Тангеранг has hard g. · ar: Wikidata's other Arabic name, and how the city next to it is written here: تانغيرانغ الجنوبية."
     },
     "1625708": {
       "mr": "ताबानान",
@@ -7398,11 +7432,12 @@
       "why": "ar: This is the name of Padang, a different place nearby"
     },
     "1633419": {
+      "ar": "بادانغ",
       "not": [
         "巴塘"
       ],
       "zh-Hant": "巴東",
-      "why": "zh-Hant: The article, the plain label and GeoNames have 巴東; 巴塘, one label, reads Batang."
+      "why": "zh-Hant: The article, the plain label and GeoNames have 巴東; 巴塘, one label, reads Batang. · ar: The title has lost the ng. Wikidata's other Arabic name is بادانغ."
     },
     "1634098": {
       "ar": null,
@@ -11528,6 +11563,10 @@
       "zh-Hant": "塞卜哈",
       "why": "zh-Hant: the Arabic name of Libya's Sabha, not of Sabah in Malaysia · th: has a consonant that no other name of the place has: misread, or another place"
     },
+    "2214827": {
+      "ar": "مزدة",
+      "why": "ar: شعبية is the word for the former district of which it was the seat; the town is مزدة, Wikidata's other Arabic name."
+    },
     "2214846": {
       "mr": null,
       "why": "mr: Reads 'mistret' with an added t and no final a; Greek Μισράτα says 'misrata'."
@@ -11842,6 +11881,10 @@
     "2280761": {
       "zh-Hant": "蒂亞薩萊",
       "why": "zh-Hant: 蒂亞薩萊省: The administrative word 省 is wrongly left on the town's name 蒂亞薩萊 is a name recorded for the place (label zh). Two readers judged it so independently."
+    },
+    "2282436": {
+      "zh-Hans": "高原",
+      "why": "zh-Hans: Wikidata Q960327 (read 2026-12-25): its zh label is 高原; the zh-hans label 苏布雷 is the name of Soubré, another town of Côte d'Ivoire. There is no Chinese article."
     },
     "2284647": {
       "bn": "ম্যান",
@@ -12205,6 +12248,10 @@
     "2347209": {
       "th": null,
       "why": "th: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "2347283": {
+      "ar": "مدينة بنين",
+      "why": "ar: بنين alone is the country next door. Wikidata Q320704 has مدينة بنين as its other Arabic name, and the Arabic article is titled بنين (مدينة)."
     },
     "2348773": {
       "kn": null,
@@ -13379,6 +13426,10 @@
       "ta": null,
       "why": "ta: Read letter by letter. Reads 'tankier' with hard g; Russian Танжер, Hindi टैंजियर and English have a j or zh sound."
     },
+    "2532412": {
+      "ar": "سوق السبت أولاد النمة",
+      "why": "ar: The label is the name cut short; the Arabic article is titled سوق السبت أولاد النمة, as the English and French names."
+    },
     "2532945": {
       "gu": null,
       "si": null,
@@ -13489,9 +13540,10 @@
       "why": "mr: Read letter by letter. Reads 'berechid' with English ch; Russian Беррешид and Arabic برشيد have sh. · bn: Read letter by letter. Reads 'berekid' with ch as k; Russian Беррешид and Arabic برشيد have sh. · gu: Read letter by letter. Reads 'berechid' with English ch; Russian Беррешид and Arabic برشيد have sh. · ta: Read letter by letter. Reads 'berrechid' with English ch; Russian Беррешид and Arabic برشيد have sh. · te: Read letter by letter. Reads 'berekid' with ch as k; Russian Беррешид and Arabic برشيد have sh. · kn: Read letter by letter. Reads 'barrechid' with English ch; Russian Беррешид and Arabic برشيد have sh. · si: Read letter by letter. Reads 'berichid' with English ch; Russian Беррешид and Arabic برشيد have sh."
     },
     "2558633": {
+      "ar": "أكنول",
       "en": null,
       "fr": null,
-      "why": "en: Ajdir is another place · fr: Ajdir is another place"
+      "why": "en: Ajdir is another place · fr: Ajdir is another place · ar: اجدير is another town of the province (Ajdir). Wikidata's native-language name for this item is أكنول, as the English Aknoul."
     },
     "2562247": {
       "ta": null,
@@ -20981,9 +21033,10 @@
       "why": "gu: This is the name of Guatemala City · hi: Reads 'Parto Bariyos'; the 'ue' of Puerto (Russian Пуэрто) is lost."
     },
     "3592519": {
+      "ar": null,
       "bn": null,
       "si": null,
-      "why": "bn: This is the Bengali name of Mexico, not Mixco (Russian Миско, Korean 믹스코). · si: Reads 'Mikso'; the k before the final o (Russian Миско, Korean 믹스코) is missing."
+      "why": "bn: This is the Bengali name of Mexico, not Mixco (Russian Миско, Korean 믹스코). · si: Reads 'Mikso'; the k before the final o (Russian Миско, Korean 믹스코) is missing. · ar: مكسيكو is Mexico: the label spells Mixco as if it were. No other Arabic name is recorded, and a reader typing مكسيكو was given this suburb of Guatemala City first."
     },
     "3595069": {
       "bn": null,
@@ -26001,6 +26054,10 @@
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "7732554": {
+      "zh-Hans": "阿贾梅",
+      "why": "zh-Hans: Wikidata Q357695 (read 2026-12-25): its zh label is 阿贾梅; the zh-hans label 迪沃 is the name of Divo, another city of Côte d'Ivoire."
+    },
     "7733099": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -26926,6 +26983,10 @@
       "bn": "গুলশান",
       "why": "bn: The label without its word for the kind of place."
     },
+    "11979655": {
+      "ar": "يانوح-جت",
+      "why": "ar: The council is two villages, and جت is one of them; the Arabic article is titled يانوح-جت."
+    },
     "11995100": {
       "gu": null,
       "mr": null,
@@ -27695,9 +27756,14 @@
     "2141722": "Q9707",
     "2219356": "Q3976467",
     "2238832": "Q10355488",
+    "2251510": "Q244347",
     "2262432": "Q1542827",
     "2266938": "Q2994910",
     "2277197": "none",
+    "2280250": "Q493643",
+    "2282335": "Q1491106",
+    "2282436": "Q960327",
+    "2290623": "Q1105423",
     "2292937": "Q2845324",
     "2294308": "Q7857921",
     "2304848": "Q20986430",
@@ -27884,6 +27950,7 @@
     "2782287": "Q694546",
     "2782564": "Q474607",
     "2782832": "Q676971",
+    "2783474": "Q242393",
     "2787315": "Q152748",
     "2791284": "Q737077",
     "2792474": "Q667862",
@@ -28382,6 +28449,7 @@
     "3530049": "Q762749",
     "3571815": "Q858513",
     "3573891": "Q39178",
+    "3578347": "Q996237",
     "3641099": "Q746387",
     "3669138": "Q1441754",
     "3671248": "none",
@@ -28425,9 +28493,16 @@
     "5373492": "Q3736036",
     "5793348": "Q1515877",
     "5881436": "Q1247537",
+    "5921225": "Q952269",
+    "6050175": "Q1629121",
+    "6138603": "Q139437",
+    "6173767": "Q518076",
     "6317136": "Q175057",
     "6324668": "Q719174",
     "6324699": "Q444400",
+    "6325478": "Q1659468",
+    "6325485": "Q1660491",
+    "6325488": "Q14875569",
     "6534220": "Q34330",
     "6534392": "Q17306",
     "6534396": "Q17347",
@@ -28470,12 +28545,16 @@
     "6535624": "Q117454",
     "6535868": "Q504293",
     "6543871": "Q1646869",
+    "6545041": "Q1474128",
+    "6616911": "Q20892",
+    "6621036": "Q2090352",
     "6644139": "Q1226387",
     "6690605": "Q3769",
     "6724654": "Q249996",
     "6724655": "Q249872",
     "6824599": "none",
     "6940571": "Q32130189",
+    "6942644": "Q2995979",
     "7060472": "Q1197805",
     "7060474": "Q286040",
     "7063958": "Q1201166",
@@ -28491,6 +28570,7 @@
     "7284887": "Q245537",
     "7289746": "none",
     "7303512": "Q703587",
+    "7303786": "Q2593109",
     "7353795": "Q1201619",
     "7475133": "Q212713",
     "7481843": "none",
@@ -28504,6 +28584,7 @@
     "7626373": "Q48545",
     "7658307": "Q1356848",
     "7688412": "none",
+    "7732554": "Q357695",
     "7796287": "Q271151",
     "7845495": "Q10932208",
     "7850116": "none",
@@ -28518,6 +28599,7 @@
     "8315944": "none",
     "8334010": "Q1199719",
     "8335333": "Q298273",
+    "8356549": "Q1470529",
     "8356558": "Q698046",
     "8379768": "none",
     "8392977": "none",
@@ -28554,6 +28636,7 @@
     "10987897": "Q213464",
     "11071717": "Q214056",
     "11153151": "Q19830972",
+    "11205191": "Q2869932",
     "11281874": "Q19951300",
     "11353096": "Q712871",
     "11496391": "Q20669651",
@@ -28626,6 +28709,7 @@
     "12451089": "Q4120190",
     "12495725": "Q2884439",
     "12501153": "Q6360857",
+    "12626165": "Q2042095",
     "12718663": "Q895029",
     "13118272": "Q4854416",
     "13308246": "Q10811310",
@@ -31487,6 +31571,207 @@
       "a1": "40",
       "tz": "Asia/Tokyo"
     },
+    "2251510": {
+      "name": "Gorée",
+      "at": [
+        14.66694,
+        -17.39833
+      ],
+      "cc": "SN",
+      "a1": "01",
+      "tz": "Africa/Dakar",
+      "pop": 1680
+    },
+    "2280250": {
+      "name": "Treichville",
+      "at": [
+        5.3,
+        -4
+      ],
+      "cc": "CI",
+      "a1": "93",
+      "tz": "Africa/Abidjan",
+      "pop": 106552
+    },
+    "2282335": {
+      "name": "Port-Bouët",
+      "at": [
+        5.26667,
+        -3.9
+      ],
+      "cc": "CI",
+      "a1": "93",
+      "tz": "Africa/Abidjan",
+      "pop": 618795
+    },
+    "2282436": {
+      "name": "Le Plateau",
+      "at": [
+        5.32549,
+        -4.02014
+      ],
+      "cc": "CI",
+      "a1": "93",
+      "tz": "Africa/Abidjan",
+      "pop": 7186
+    },
+    "2290623": {
+      "name": "Cocody",
+      "at": [
+        5.35,
+        -3.96667
+      ],
+      "cc": "CI",
+      "a1": "93",
+      "tz": "Africa/Abidjan",
+      "pop": 692583
+    },
+    "2783474": {
+      "name": "Woluwe-Saint-Pierre",
+      "at": [
+        50.83694,
+        4.4275
+      ],
+      "cc": "BE",
+      "a1": "BRU",
+      "tz": "Europe/Brussels",
+      "pop": 42119
+    },
+    "3578347": {
+      "name": "Terre-de-Haut",
+      "at": [
+        15.86694,
+        -61.58222
+      ],
+      "cc": "GP",
+      "a1": "GP",
+      "tz": "America/Guadeloupe",
+      "pop": 1474
+    },
+    "5921225": {
+      "name": "Chicoutimi",
+      "at": [
+        48.41963,
+        -71.06369
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto"
+    },
+    "6050175": {
+      "name": "LaSalle",
+      "at": [
+        45.4286,
+        -73.6634
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto",
+      "pop": 74276
+    },
+    "6138603": {
+      "name": "Saint-Lambert",
+      "at": [
+        45.5,
+        -73.5167
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto",
+      "pop": 23270
+    },
+    "6173767": {
+      "name": "Verdun",
+      "at": [
+        45.46005,
+        -73.57058
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto"
+    },
+    "6325478": {
+      "name": "Beauport",
+      "at": [
+        46.85884,
+        -71.19201
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto"
+    },
+    "6325485": {
+      "name": "Charlesbourg",
+      "at": [
+        46.899,
+        -71.305
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto"
+    },
+    "6325488": {
+      "name": "Sainte-Foy",
+      "at": [
+        46.78139,
+        -71.29217
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto"
+    },
+    "6545041": {
+      "name": "Lachine",
+      "at": [
+        45.43306,
+        -73.68083
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto",
+      "pop": 0
+    },
+    "6616911": {
+      "name": "Le Mont-Saint-Michel",
+      "at": [
+        48.63583,
+        -1.51028
+      ],
+      "cc": "FR",
+      "a1": "28",
+      "tz": "Europe/Paris",
+      "pop": 22
+    },
+    "6621036": {
+      "name": "La Baie",
+      "at": [
+        48.33982,
+        -70.88928
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto"
+    },
+    "6942644": {
+      "name": "Hull",
+      "at": [
+        45.42761,
+        -75.71056
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto"
+    },
+    "7303786": {
+      "name": "Jonquière",
+      "at": [
+        48.41648,
+        -71.24884
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto"
+    },
     "7475133": {
       "name": "Bunkyō",
       "at": [
@@ -31497,6 +31782,17 @@
       "a1": "40",
       "tz": "Asia/Tokyo",
       "pop": 235981
+    },
+    "7732554": {
+      "name": "Adjamé",
+      "at": [
+        5.35,
+        -4.03333
+      ],
+      "cc": "CI",
+      "a1": "93",
+      "tz": "Africa/Abidjan",
+      "pop": 340892
     },
     "7796287": {
       "name": "Xinyi",
@@ -31519,6 +31815,17 @@
       "a1": "CYI",
       "tz": "Asia/Taipei",
       "pop": 116549
+    },
+    "8356549": {
+      "name": "Yopougon",
+      "at": [
+        5.33472,
+        -4.07
+      ],
+      "cc": "CI",
+      "a1": "93",
+      "tz": "Africa/Abidjan",
+      "pop": 1571065
     },
     "8356558": {
       "name": "North District",
@@ -31570,6 +31877,17 @@
       "cc": "JP",
       "a1": "40",
       "tz": "Asia/Tokyo"
+    },
+    "11205191": {
+      "name": "Attécoubé",
+      "at": [
+        5.33333,
+        -4.03333
+      ],
+      "cc": "CI",
+      "a1": "93",
+      "tz": "Africa/Abidjan",
+      "pop": 313135
     },
     "11353096": {
       "name": "Zhongzheng",
@@ -32104,7 +32422,17 @@
       "a1": "40",
       "tz": "Asia/Tokyo"
     },
-    "about": "Towns GeoNames has only as a quarter of another or as an area. Tokyo's 23 wards are municipalities of their own; eight were here, and these fifteen were not. At their ward offices, by Wikidata; people for three from there too, 2021. Taiwan's townships and districts are municipalities too, and GeoNames has most of them only as areas: 301 of 368 were not here, with 17 million people, so that someone in Zhongli was told Neili. They are here under the id of GeoNames' own area of that name, at the position and with the people Wikidata records (2026-12-24), each joined to its entry under `item` and placed in its city or county (see `finer`)."
+    "12626165": {
+      "name": "Outremont",
+      "at": [
+        45.51564,
+        -73.60865
+      ],
+      "cc": "CA",
+      "a1": "10",
+      "tz": "America/Toronto"
+    },
+    "about": "Towns GeoNames has only as a quarter of another or as an area. Tokyo's 23 wards are municipalities of their own; eight were here, and these fifteen were not. At their ward offices, by Wikidata; people for three from there too, 2021. Taiwan's townships and districts are municipalities too, and GeoNames has most of them only as areas: 301 of 368 were not here, with 17 million people, so that someone in Zhongli was told Neili. They are here under the id of GeoNames' own area of that name, at the position and with the people Wikidata records (2026-12-24), each joined to its entry under `item` and placed in its city or county (see `finer`). Abidjan is thirteen communes, each with its mayor: six were here and these seven were not, among them Yopougon with a million and a half people; position and people (census of 2021) by Wikidata. Québec joined towns to their neighbours in 2002, and GeoNames has them since as quarters: Chicoutimi, Jonquière and La Baie in Saguenay; Beauport, Charlesbourg and Sainte-Foy in Québec; Hull in Gatineau; Outremont, Verdun, LaSalle and Lachine in Montréal. People there still say where they live by these names. They are here at the position and with the people GeoNames gives its quarter (Sainte-Foy's figure is that of its borough), or Wikidata where GeoNames lists none; nobody records how many live in Lachine. Saint-Lambert, Woluwe-Saint-Pierre, Gorée, Terre-de-Haut and Le Mont-Saint-Michel are municipalities GeoNames does not list among its towns, the last with 22 people (2026-12-25)."
   },
   "drop": {
     "101313": "Turaif (101312) a second time, spelt another way.",
@@ -32367,6 +32695,10 @@
     }
   },
   "move": {
+    "106102": {
+      "a1": "19",
+      "why": "Haql, filed under Al Jawf: it is in Tabuk Province, by Wikidata Q2759519's \"located in\". An Arabic reader reported it."
+    },
     "112121": {
       "at": [
         38.50972,
@@ -32374,6 +32706,46 @@
       ],
       "a1": "33",
       "why": "Varzaqan, the county's town, with its population, placed 50 km to the west. Position from Wikidata Q2717308."
+    },
+    "250462": {
+      "a1": "21",
+      "why": "Al Quweira, filed under Ma’an: it is in Aqaba Governorate, by Wikidata Q12191565's \"located in\". An Arabic reader reported it."
+    },
+    "292239": {
+      "a1": "06",
+      "why": "Dibba Al-Hisn, filed under Fujairah: it is in the Emirate of Sharjah, by Wikidata Q6742405's \"located in\". An Arabic reader reported it."
+    },
+    "350211": {
+      "a1": "20",
+      "why": "Ras El Bar, filed under Dakahlia: it is in Damietta Governorate, by Wikidata Q7294653's \"located in\". An Arabic reader reported it."
+    },
+    "353223": {
+      "a1": "09",
+      "why": "Sadat City, filed under Beheira: it is in Monufia Governorate, by Wikidata Q4166063's \"located in\". An Arabic reader reported it."
+    },
+    "354076": {
+      "a1": "12",
+      "why": "Kafr Shukr, filed under Monufia: it is in Qalyubia Governorate, by Wikidata Q5607284's \"located in\". An Arabic reader reported it."
+    },
+    "355392": {
+      "a1": "20",
+      "why": "Ezbet El Borg, filed under Dakahlia: it is in Damietta Governorate, by Wikidata Q1010823's \"located in\". An Arabic reader reported it."
+    },
+    "355449": {
+      "a1": "28",
+      "why": "Esna, filed under Qena: it is in Luxor Governorate, by Wikidata Q626031's \"located in\". An Arabic reader reported it."
+    },
+    "360464": {
+      "a1": "18",
+      "why": "al-Wasta, filed under Faiyum: it is in Beni Suef Governorate, by Wikidata Q4105094's \"located in\". An Arabic reader reported it."
+    },
+    "360577": {
+      "a1": "07",
+      "why": "Kassassin, filed under Sharqia: it is in Ismailia Governorate, by Wikidata Q5601921's \"located in\". An Arabic reader reported it."
+    },
+    "379535": {
+      "a1": "62",
+      "why": "Al-Fulah, filed under South Kordofan: it is in West Kordofan, by Wikidata Q290849's \"located in\". An Arabic reader reported it."
     },
     "707601": {
       "at": [
@@ -32399,6 +32771,34 @@
       "a1": "40",
       "why": "Shinagawa ward, Tokyo, with its population, placed in Ehime. Position from Wikidata Q233495."
     },
+    "2469230": {
+      "a1": "27",
+      "why": "Mégrine, filed under Tunis: it is in Ben Arous Governorate, by Wikidata Q3142546's \"located in\". An Arabic reader reported it."
+    },
+    "2473499": {
+      "a1": "27",
+      "why": "Mohamedia, filed under Tunis: it is in Ben Arous Governorate, by Wikidata Q3099965's \"located in\". An Arabic reader reported it."
+    },
+    "2529656": {
+      "a1": "01",
+      "why": "Teroual, filed under Rabat-Salé-Kénitra: it is in Tangier-Tetouan-Al Hoceima, by Wikidata Q27512880's \"located in\". An Arabic reader reported it."
+    },
+    "2534515": {
+      "a1": "10",
+      "why": "Sidi Ifni, filed under Souss-Massa: it is in Guelmim-Oued Noun, by Wikidata Q632361's \"located in\". An Arabic reader reported it."
+    },
+    "2542227": {
+      "a1": "08",
+      "why": "Midelt, filed under Beni Mellal-Khenifra: it is in Drâa-Tafilalet, by Wikidata Q2501809's \"located in\". An Arabic reader reported it."
+    },
+    "2545346": {
+      "a1": "08",
+      "why": "Itzer, filed under Beni Mellal-Khenifra: it is in Drâa-Tafilalet, by Wikidata Q3156016's \"located in\". An Arabic reader reported it."
+    },
+    "2548489": {
+      "a1": "02",
+      "why": "Guercif, filed under Fes-Meknes: it is in Oriental, by Wikidata Q2330467's \"located in\". An Arabic reader reported it."
+    },
     "8299875": {
       "at": [
         22.3,
@@ -32407,6 +32807,14 @@
       "a1": "84",
       "why": "Karnaphuli upazila, with its population, placed near Rangamati. Position from Wikidata Q13423629."
     },
+    "9073431": {
+      "a1": "28",
+      "why": "El-Tarif, filed under New Valley: it is in Luxor Governorate, by Wikidata Q286169's \"located in\". An Arabic reader reported it."
+    },
+    "9224945": {
+      "a1": "03",
+      "why": "El Ghaire, filed under Tagant: it is in Assaba, by Wikidata Q3049870's \"located in\". An Arabic reader reported it."
+    },
     "11209896": {
       "at": [
         35.67281,
@@ -32414,6 +32822,10 @@
       ],
       "a1": "40",
       "why": "Kōtō ward, Tokyo, with its population, placed near Kumamoto. Position from Wikidata Q215175."
+    },
+    "13286467": {
+      "a1": "16",
+      "why": "Suwaylih, filed under Balqa: it is in Amman Governorate, by Wikidata Q1388385's \"located in\". An Arabic reader reported it."
     },
     "13527308": {
       "at": [
@@ -34421,6 +34833,13 @@
     "1894385": [
       "伊江島"
     ],
+    "2137690": [
+      "Lifou"
+    ],
+    "2137773": [
+      "Île des Pins",
+      "L'Île-des-Pins"
+    ],
     "3019256": [
       "Évry-Courcouronnes"
     ],
@@ -34430,8 +34849,18 @@
     "3469058": [
       "Plano Piloto"
     ],
+    "3578347": [
+      "Les Saintes",
+      "Îles des Saintes"
+    ],
     "3578851": [
       "Saint-Martin"
+    ],
+    "3579232": [
+      "La Désirade"
+    ],
+    "3579250": [
+      "Marie-Galante"
     ],
     "4033077": [
       "Bora-Bora"
@@ -35746,7 +36175,8 @@
       "gu": null
     },
     "CN.13": {
-      "pnb": null
+      "pnb": null,
+      "ar": "شينجيانغ"
     },
     "CN.18": {
       "ug": null
@@ -36277,7 +36707,8 @@
       "gu": null,
       "km": "អាស្តាណា",
       "my": null,
-      "sat": null
+      "sat": null,
+      "ar": "آستانا"
     },
     "KZ.06": {
       "en": "Atyrau"
@@ -37577,6 +38008,54 @@
     },
     "GM.01": {
       "zh-Hant": "班竹"
+    },
+    "EG.19": {
+      "ar": "بورسعيد"
+    },
+    "IQ.11": {
+      "ar": "أربيل"
+    },
+    "YE.26": {
+      "ar": "أمانة العاصمة"
+    },
+    "IR.41": {
+      "ar": "خراسان الجنوبية"
+    },
+    "RU.23": {
+      "ar": "كالينينغراد"
+    },
+    "RU.57": {
+      "ar": "بينزا"
+    },
+    "LV.16": {
+      "ar": "ليبايا"
+    },
+    "TW.TXG": {
+      "ar": "تاي تشونغ"
+    },
+    "KZ.02": {
+      "ar": "ألماتي"
+    },
+    "OM.01": {
+      "ar": "الداخلية"
+    },
+    "OM.03": {
+      "ar": "الوسطى"
+    },
+    "OM.09": {
+      "ar": "الظاهرة"
+    },
+    "QA.08": {
+      "ar": "الشمال"
+    },
+    "QA.13": {
+      "ar": "الضعاين"
+    },
+    "QA.14": {
+      "ar": "الشيحانية"
+    },
+    "JO.16": {
+      "ar": "العاصمة"
     }
   }
 }

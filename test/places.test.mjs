@@ -106,6 +106,28 @@ test("French as France, Québec and the Maghreb write it: the encyclopedia's tit
   assert.equal(await fr.byId(12808675), null); assert.match((await fr.at(48.8275, 2.3655)).place.name, /^(13e arrondissement de Paris|Paris)$/);
 });
 
+test("a town joined to a bigger one is still a place: Abidjan's communes, Québec's towns of before 2002", async () => {
+  for (const [q, id] of [['yopougon', 8356549], ['cocody', 2290623], ['attécoubé', 11205191], ['chicoutimi', 5921225], ['jonquière', 7303786], ['outremont', 12626165], ['lachine', 6545041], ['saint-lambert', 6138603],
+    ['woluwe-saint-pierre', 2783474], ['mont saint michel', 6616911], ['gorée', 2251510], ['marie-galante', 3579250], ['les saintes', 3578347], ['la désirade', 3579232], ['lifou', 2137690], ['île des pins', 2137773]])
+    assert.equal((await x.search(q, { lang: 'fr' }))[0]?.id, id, q);
+  assert.equal((await x.byId(8356549, { lang: 'fr' })).full, 'Yopougon, Abidjan, Côte d’Ivoire'); assert.equal((await x.byId(5921225)).label, 'Chicoutimi, Quebec'); assert.ok((await x.byId(8356549)).pop > 1500000);
+  assert.equal((await x.byId(7732554, { lang: 'zh-Hans' })).name, '阿贾梅'); assert.equal((await x.byId(2783474, { lang: 'nl' })).name, 'Sint-Pieters-Woluwe');
+  // the city is still found first by its own name, and named at its own middle
+  assert.equal((await x.search('hull'))[0].id, 2645425); assert.equal((await x.search('abidjan'))[0].id, 2293538); assert.equal((await x.search('saguenay'))[0].id, 6137270);
+  assert.equal((await x.at(5.35444, -4.00167)).place.id, 2293538); assert.equal((await x.at(46.8139, -71.208)).place.id, 6325494); assert.equal((await x.at(5.3347, -4.07)).place.id, 8356549);
+});
+test('a name is not cut short after a number, begins large in Spanish, and has the Đ of its own alphabet', async () => {
+  assert.equal((await x.byId(3020216, { lang: 'zh-Hans' })).name, '巴黎第十区'); assert.equal((await x.byId(7284887, { lang: 'zh-Hant' })).name, '馬賽第六區'); assert.equal((await x.byId(7284887, { lang: 'es' })).name, 'Distrito 6 de Marsella');
+  assert.equal((await x.byId(1583477, { lang: 'fr' })).name, '\u0110iện Biên Phủ'); assert.equal((await x.byId(1619276, { lang: 'es' })).name, 'Bang Rakam');
+});
+test('Arabic: a region by its name without its kind, the name as a map prints it, and the word that is part of it', async () => {
+  const ar = async (id) => { const p = await x.byId(id, { lang: 'ar' }); return [p.name, p.full]; };
+  assert.deepEqual(await ar(361291), ['الغردقة', 'الغردقة، البحر الأحمر، مصر']); assert.deepEqual(await ar(1139715), ['جلال آباد', 'جلال آباد، ننكرهار، أفغانستان']); // were half a bracket, and Persian
+  assert.deepEqual(await ar(250441), ['عمّان', 'عمّان، العاصمة، الأردن']); assert.equal((await x.search('دوما', { lang: 'ar' }))[0].full, 'دوما، ريف دمشق، سوريا');
+  assert.deepEqual(await ar(355449), ['إسنا', 'إسنا، الأقصر، مصر']); assert.equal((await x.byId(2542227, { lang: 'fr' })).full, 'Midelt, Drâa-Tafilalet, Maroc'); // filed under Qena, and Béni Mellal-Khénifra
+  for (const [id, name] of [[290247, 'مدينة حمد'], [291580, 'مدينة زايد'], [64460, 'بلد وين'], [2544821, 'قرية با محمد'], [360923, 'الخارجة'], [2498543, 'البيض'], [364933, 'أم كدادة'], [2541805, 'مولاي إدريس زرهون'], [5316201, 'سان سيتي'], [2347283, 'مدينة بنين'], [3592519, 'Mixco']]) assert.equal((await x.byId(id, { lang: 'ar' })).name, name, String(id));
+  assert.equal((await x.search('٦ أكتوبر', { lang: 'ar' }))[0].id, 353219); assert.equal((await x.search('مكسيكو', { lang: 'ar' }))[0].id, 3530597);
+});
 test('a town renamed lately is under its new name in every language, and its old one finds it', async () => {
   for (const [id, lang, old] of [[5880054, 'tr', 'Barrow'], [1516438, 'he', 'זיריאנובסק'], [1538311, 'nl', 'Chkalovsk'], [162158, 'it', 'Baharly']]) assert.notEqual((await x.byId(id, { lang })).name, old, `${id} ${lang}`);
   assert.equal((await x.byId(1790587, { lang: 'fr' })).name, 'Xiangyang'); assert.ok(Object.keys(await x.allNames(await x.byId(1790587))).length && (await x.allNames(await x.byId(1790587))).families.flat().length > 10);

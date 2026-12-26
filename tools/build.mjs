@@ -9,7 +9,7 @@ import { createWriteStream, mkdirSync, readFileSync, readdirSync, rmSync, writeF
 import { finished } from 'node:stream/promises';
 import { gzipSync } from 'node:zlib';
 import { fallback, fold, keysOf as spell, scriptOf, scriptsFor } from '../lib/text.js';
-import { asSaid, choose, formerly, hans, hant, half, typedJa } from './choose.mjs';
+import { asSaid, choose, formerly, hans, dyet, hant, half, printed, typedJa } from './choose.mjs';
 import { roman } from './families.mjs';
 import { LANGUAGES } from './languages.mjs';
 import { languagesOf, tidy, writtenThere } from './local.mjs';
@@ -65,7 +65,7 @@ function nameLocally(p) {
   for (const [name, code] of p.native ?? []) { const t = tidy(code); if (known.has(t) && !native.has(t) && name.length < 60 && !formerly(name, t, p)) native.set(t, asSaid(name, t, p).replace(/་$/, '')); }
   const say = (t) => p.names.get(t)?.name ?? (p.iso && t === 'sr-Latn' ? new Intl.DisplayNames(t, { type: 'region' }).of(p.cc) : undefined) ?? (byTag.has(t) && scriptOf(native.get(t) ?? '') !== scriptsFor(t)[0] ? undefined : native.get(t));
   const local = [];
-  const add = (name, tag) => { if (name && !local.some(([n]) => n === name || (scriptOf(n) === scriptOf(name) && fold(n) === fold(name)))) local.push([name, tag]); };
+  const add = (name, tag) => { if (name) name = printed(dyet(name, tag, p.cc), tag, p.cc); if (name && !local.some(([n]) => n === name || (scriptOf(n) === scriptOf(name) && fold(n) === fold(name)))) local.push([name, tag]); };
   let latin;
   if (isLatin(main)) {
     // GeoNames' own name is the local spelling, except for famous cities, which it gives in English
@@ -274,13 +274,19 @@ const alsoCalled = (l) => {
   const own = (n, cc) => ((l.of ?? tag) === 'zh-Hant' ? hant(n, 'zh', cc) : (l.of ?? tag) === 'zh-Hans' ? hans(n) : n);
   const others = (r) => (r ? [...new Set([...codes.map((c) => r.labels?.[c]), ...(r.names?.get(tag)?.others ?? []), ...(r.aliases ?? []).filter(([, t]) => t === base).map(([n]) => n)].filter(Boolean).map((n) => own(n, r.cc)))].sort((a, b) => a.length - b.length) : []);
   const key = (code) => code.replace('*', '');
-  R.forEach(({ r, code }) => { const n = r && overlay(r, tag); if (n) shown.set(fold(n), key(code)); });
+  // what the reader is shown: the language's own name, or the one it falls back on, which at home is the same (新疆维吾尔自治区 to a reader of Chinese)
+  const said = (r) => (r ? overlay(r, tag) ?? (r.names.get(tag) ? fallback(r.shown, tag) : null) : null);
+  R.forEach(({ r, code }) => { const n = said(r); if (n) shown.set(fold(n), key(code)); });
   R.forEach(({ r, code }) => { for (const f of new Set(others(r).map(fold))) (claims.get(f) ?? claims.set(f, new Set()).get(f)).add(key(code)); });
   R.forEach(({ r, code }, i) => {
-    const own = fold((r && overlay(r, tag)) ?? ''), plain = own.replace(/(特別行政区|省|市|州|県|县|縣|府|都|邦)$/u, ''), seen = new Set([own]), list = [];
-    for (const n of others(r)) {
+    const home = !(r && overlay(r, tag)); // shown by its own name there: only the short name it begins with, not every byname its own language has (帝都, the Lone Star State)
+    const own = fold(said(r) ?? ''), plain = own.replace(/(特別行政区|省|市|州|県|县|縣|府|都|邦)$/u, ''), latin = /\p{Script=Latin}/u.test(own), seen = new Set([own]), list = [];
+    // the name it begins with is what people type, and comes first: 新疆 for 新疆维吾尔自治区, 内モンゴル for 内モンゴル自治区. (Without the last word alone, 广东 for 广东省, the library finds it anyway)
+    const head = (f) => f !== plain && own.startsWith(f) && /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(f); // where words are spaced the library drops the last one itself, and a first word alone is often just "Northern"
+    for (const n of others(r).map((n) => [n, head(fold(n)) ? 0 : 1]).sort((a, b) => a[1] - b[1]).map(([n]) => n)) {
       const f = fold(n);
-      if (!own || seen.has(f) || f.length < (/\p{Script=Han}/u.test(f) ? 2 : 4) || /[|\n,(（\d]/.test(n) || /^[A-Z]{2}-/.test(n) || f.includes(plain) || own.includes(f) || lands.has(f) || claims.get(f).size > 1 || (shown.has(f) && shown.get(f) !== key(code))) continue;
+      // a name in Latin letters is no help beside one that has none: Xīnjiāng among the Chinese names
+      if (!own || (home && !head(f)) || seen.has(f) || f.length < (/\p{Script=Han}/u.test(f) ? 2 : 4) || /[|\n,(（\d]/.test(n) || /^[A-Z]{2}-/.test(n) || f.includes(plain) || (own.includes(f) && !head(f)) || (!latin && !/[^\p{Script=Latin}\p{M}\p{P}\p{Z}]/u.test(n)) || lands.has(f) || claims.get(f).size > 1 || (shown.has(f) && shown.get(f) !== key(code))) continue;
       seen.add(f); list.push(n);
     }
     if (list.length) out.set(i, list.slice(0, 3));
