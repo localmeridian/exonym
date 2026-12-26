@@ -25554,6 +25554,12 @@
       "zh-Hant": null,
       "why": "zh-Hans: 努埃沃尔塔: Garbled: reads Nu'aiwo'erta, with the Valla- of Vallarta missing Nothing recorded is this place's name. Two readers judged it so independently. · zh-Hant: 努埃沃爾塔: Garbled: reads Nu'aiwo'erta, with the Valla- of Vallarta missing Nothing recorded is this place's name. Two readers judged it so independently."
     },
+    "6616911": {
+      "ja": "モン・サン＝ミシェル",
+      "zh-Hans": "圣米歇尔山",
+      "zh-Hant": "聖米歇爾山",
+      "why": "zh-Hans: 勒蒙-圣米歇尔 spells out the commune's French name, Le Mont-Saint-Michel. The place a reader means is the mount, Wikidata Q20883, whose Simplified label is 圣米歇尔山; a Chinese reader reported that it could not be found. · zh-Hant: As in Simplified: the mount, Wikidata Q20883, is 聖米歇爾山 in its Traditional label and as the Chinese article is titled. · ja: The commune's article is titled with the French article, ル. The mount, Wikidata Q20883, is モン・サン＝ミシェル, the title of its Japanese article and the name it is known by."
+    },
     "6620345": {
       "kn": null,
       "why": "kn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -34840,6 +34846,9 @@
       "Île des Pins",
       "L'Île-des-Pins"
     ],
+    "2251510": [
+      "Gorea"
+    ],
     "3019256": [
       "Évry-Courcouronnes"
     ],
@@ -34876,6 +34885,18 @@
     ],
     "4034741": [
       "Moorea"
+    ],
+    "6616911": [
+      "勒蒙-圣米歇尔",
+      "勒蒙-聖米歇爾",
+      "ル・モン＝サン＝ミシェル",
+      "モン＝サン＝ミシェル",
+      "モン・サン・ミッシェル",
+      "モンサンミッシェル",
+      "モンサンミシェル",
+      "モン・サン・ミシェル",
+      "Mount Saint-Michel",
+      "Mont Saint-Michel"
     ],
     "6822157": [
       "久米島"
@@ -34922,6 +34943,15 @@
       "みなみきゅうしゅう"
     ],
     "about": "What else a place is looked for by, and never shown as: islands, by the town on them."
+  },
+  "notCalled": {
+    "about": "By GeoNames code. A name a region is recorded by that is another region's: it would lead a search to the wrong one.",
+    "CN.09": [
+      "هونان"
+    ],
+    "why": {
+      "CN.09": "هونان is Hunan (Wikidata Q45761 has مقاطعة هونان among its Arabic names), and Wikidata lists it for Henan, Q43684, whose own label is خنان. An Arabic reader typing هونان was given Zhengzhou and Luoyang."
+    }
   },
   "pop": {
     "7987": {

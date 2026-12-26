@@ -223,12 +223,12 @@ for (const p of P) {
   const ja = p.names.get('ja'), typed = ja && p.cc === 'JP' ? typedJa([ja.name, ...ja.others], p.kana, p.name, p.names.get('en')?.name) : ja ? p.kana ?? [] : []; // its own name, as it is typed
   const keys = new Set([...p.shown, ...typed, ...p.local.map((l) => l[0]), p.name, p.ascii, p.names.get('en')?.name, ...(p.short ?? [])].filter(Boolean).flatMap(keysOf).filter(Boolean)), home = keys.size;
   for (const c of p.names.values()) for (const n of [c.name, ...c.others]) if (n) for (const k of keysOf(n)) if (k) keys.add(k);
-  if (p.heft >= 45) { // for places many people look for: names GeoNames has in no particular language (Krung Thep), and words run together
-    for (const a of p.alts ?? []) if (a[0] === '') for (const k of keysOf(a[1])) if (k.length > 3) keys.add(k);
-    for (const n of new Set([p.name, p.ascii, p.names.get('en')?.name])) if (n) for (const k of keysOf(n)) if (/^[a-z ]+$/.test(k)) keys.add(k.replaceAll(' ', ''));
-  }
+  if (p.heft >= 45) for (const n of new Set([p.name, p.ascii, p.names.get('en')?.name])) if (n) for (const k of keysOf(n)) if (/^[a-z ]+$/.test(k)) keys.add(k.replaceAll(' ', '')); // for places many people look for: words run together
   const thai = p.names.get('th')?.name.replace(/^(พระ)?นคร(ศรี)?(?=.{4})/u, ''); if (thai) keys.add(fold(thai)); // Ayutthaya, without its titles
   const now = keys.size;
+  // and names GeoNames has in no particular language (Krung Thep). They count as names no longer used: nobody says whose they are, and
+  // "Le Plateau" on La Plata, Maryland came before the Plateau of Abidjan, which is called so
+  if (p.heft >= 45) for (const a of p.alts ?? []) if (a[0] === '') for (const k of keysOf(a[1])) if (k.length > 3) keys.add(k);
   for (const [code, n] of p.old ?? []) if (code !== '' || inCore(p)) for (const k of keysOf(n)) if (k.length > 2) keys.add(k);
   for (const n of p.once ?? []) for (const k of keysOf(n)) if (k.length > 1) keys.add(k); // what the city that stood here was called: Constantinople
   const noted = new Map(); // alias → the languages it is noted in; in more than one, it is no slip of somebody's (漢城)
@@ -270,14 +270,17 @@ const SAME_SCRIPT = { 'zh-Hant': ['zh-tw', 'zh-hant', 'zh-hk', 'zh-mo'], 'zh-Han
 const alsoCalled = (l) => {
   const tag = l.tag, base = (l.of ?? tag).split('-')[0], codes = SAME_SCRIPT[l.of ?? tag] ?? l.from ?? [];
   const shown = new Map(), claims = new Map(), out = new Map(), lands = new Set([...countries.values()].map((c) => fold(c.names?.get(tag)?.name ?? '')));
+  // (not what corrections say it is not called: that is another region's name)
   // each in the reader's own letters, and the short ones first: they are what is typed (德州 before 得克薩斯州), and only a few are kept
   const own = (n, cc) => ((l.of ?? tag) === 'zh-Hant' ? hant(n, 'zh', cc) : (l.of ?? tag) === 'zh-Hans' ? hans(n) : n);
-  const others = (r) => (r ? [...new Set([...codes.map((c) => r.labels?.[c]), ...(r.names?.get(tag)?.others ?? []), ...(r.aliases ?? []).filter(([, t]) => t === base).map(([n]) => n)].filter(Boolean).map((n) => own(n, r.cc)))].sort((a, b) => a.length - b.length) : []);
+  const others = (r) => (r ? [...new Set([...codes.map((c) => r.labels?.[c]), ...(r.names?.get(tag)?.others ?? []), ...(r.aliases ?? []).filter(([, t]) => t === base).map(([n]) => n)].filter((n) => n && !fixes.notCalled?.[r.code]?.includes(n)).map((n) => own(n, r.cc)))].sort((a, b) => a.length - b.length) : []);
   const key = (code) => code.replace('*', '');
+  // in Arabic the kind of region comes first, and is not always typed: هونان for what is recorded as مقاطعة هونان. Kept beside it, not in its place
+  const KIND = /^(محافظة|مقاطعة|ولاية|إقليم|منطقة) (?=.{3})/u, bare = (r) => (base === 'ar' ? others(r).filter((n) => KIND.test(n)).map((n) => n.replace(KIND, '')) : []);
   // what the reader is shown: the language's own name, or the one it falls back on, which at home is the same (新疆维吾尔自治区 to a reader of Chinese)
   const said = (r) => (r ? overlay(r, tag) ?? (r.names.get(tag) ? fallback(r.shown, tag) : null) : null);
   R.forEach(({ r, code }) => { const n = said(r); if (n) shown.set(fold(n), key(code)); });
-  R.forEach(({ r, code }) => { for (const f of new Set(others(r).map(fold))) (claims.get(f) ?? claims.set(f, new Set()).get(f)).add(key(code)); });
+  R.forEach(({ r, code }) => { for (const f of new Set([...others(r), ...bare(r)].map(fold))) (claims.get(f) ?? claims.set(f, new Set()).get(f)).add(key(code)); });
   R.forEach(({ r, code }, i) => {
     const home = !(r && overlay(r, tag)); // shown by its own name there: only the short name it begins with, not every byname its own language has (帝都, the Lone Star State)
     const own = fold(said(r) ?? ''), plain = own.replace(/(特別行政区|省|市|州|県|县|縣|府|都|邦)$/u, ''), latin = /\p{Script=Latin}/u.test(own), seen = new Set([own]), list = [];
@@ -289,7 +292,13 @@ const alsoCalled = (l) => {
       if (!own || (home && !head(f)) || seen.has(f) || f.length < (/\p{Script=Han}/u.test(f) ? 2 : 4) || /[|\n,(（\d]/.test(n) || /^[A-Z]{2}-/.test(n) || f.includes(plain) || (own.includes(f) && !head(f)) || (!latin && !/[^\p{Script=Latin}\p{M}\p{P}\p{Z}]/u.test(n)) || lands.has(f) || claims.get(f).size > 1 || (shown.has(f) && shown.get(f) !== key(code))) continue;
       seen.add(f); list.push(n);
     }
-    if (list.length) out.set(i, list.slice(0, 3));
+    // at home in Chinese, the name in the other half's characters too: 金门县 to a reader of 金門縣, who may type it so. (Where nothing else
+    // is found the library asks the other half's names; this is for when something is: 金门 is also how a town in Illinois begins)
+    const kin = r && own && /^(CN|TW|HK|MO)$/.test(r.cc) ? ((l.of ?? tag) === 'zh-Hant' ? hans(said(r)) : (l.of ?? tag) === 'zh-Hans' ? hant(said(r), 'zh', r.cc) : null) : null;
+    if (kin && fold(kin) !== own && !seen.has(fold(kin)) && !(shown.has(fold(kin)) && shown.get(fold(kin)) !== key(code))) list.unshift(kin);
+    const kept = list.slice(0, kin ? 4 : 3), less = fold((said(r) ?? '').replace(KIND, ''));
+    for (const n of bare(r)) { const f = fold(n); if (own && !home && !seen.has(f) && f.length > 3 && !/[|\n,(（\d]/.test(n) && !f.includes(less) && !less.includes(f) && !lands.has(f) && claims.get(f).size === 1 && !(shown.has(f) && shown.get(f) !== key(code)) && kept.length < 5) { seen.add(f); kept.push(n); } }
+    if (kept.length) out.set(i, kept);
   });
   return out;
 };

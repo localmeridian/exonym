@@ -112,6 +112,12 @@ test("a town joined to a bigger one is still a place: Abidjan's communes, Québe
     assert.equal((await x.search(q, { lang: 'fr' }))[0]?.id, id, q);
   assert.equal((await x.byId(8356549, { lang: 'fr' })).full, 'Yopougon, Abidjan, Côte d’Ivoire'); assert.equal((await x.byId(5921225)).label, 'Chicoutimi, Quebec'); assert.ok((await x.byId(8356549)).pop > 1500000);
   assert.equal((await x.byId(7732554, { lang: 'zh-Hans' })).name, '阿贾梅'); assert.equal((await x.byId(2783474, { lang: 'nl' })).name, 'Sint-Pieters-Woluwe');
+  // called so, it comes before a town somebody once noted by that name (La Plata, Maryland); Gorée by its Spanish name alone
+  assert.equal((await x.search('le plateau', { lang: 'fr' }))[0].id, 2282436); assert.equal((await x.search('gorea', { lang: 'es' }))[0].id, 2251510); assert.equal((await x.search('krung thep'))[0].id, 1609350);
+  // Hunan by the name the Arabic press writes, recorded with its kind in front; it was recorded for Henan too, and led there
+  assert.equal((await x.search('هونان', { lang: 'ar' }))[0].id, 1815577); assert.equal((await x.search('خنان', { lang: 'ar' }))[0].id, 1784658);
+  // the mount, not the commune's name spelt out: what a reader calls it shows, and every way it is written finds it
+  for (const [lang, name, typed] of [['zh-Hans', '圣米歇尔山', ['圣米歇尔山', '勒蒙-圣米歇尔']], ['zh-Hant', '聖米歇爾山', ['聖米歇爾山']], ['ja', 'モン・サン＝ミシェル', ['モンサンミッシェル', 'モン＝サン＝ミシェル', 'モン・サン・ミシェル']]]) { assert.equal((await x.byId(6616911, { lang })).name, name); for (const q of typed) assert.equal((await x.search(q, { lang }))[0]?.id, 6616911, q); }
   // the city is still found first by its own name, and named at its own middle
   assert.equal((await x.search('hull'))[0].id, 2645425); assert.equal((await x.search('abidjan'))[0].id, 2293538); assert.equal((await x.search('saguenay'))[0].id, 6137270);
   assert.equal((await x.at(5.35444, -4.00167)).place.id, 2293538); assert.equal((await x.at(46.8139, -71.208)).place.id, 6325494); assert.equal((await x.at(5.3347, -4.07)).place.id, 8356549);
