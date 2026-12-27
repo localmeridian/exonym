@@ -60,6 +60,8 @@ One of the first kind is enough, or two independent ones of the others. For a mi
 
 **Do not make names up.** Spelling a name out in another script by rule gives something that looks right and that nobody writes. If no one can be shown to use it, the answer is `unsure`, or `remove` if what we have is wrong. An AI's memory of a name is a lead, not evidence.
 
+**The press, in Arabic.** The Arabic Wikipedia titles many cities by a name of another age: أسبالطو for Split, عنتاب for Gaziantep, كاندية for Heraklion. Where the Arabic press writes another name today, that one is shown, but only with a page to cite: open the page, find the name on it, and give its address and the day you read it as the evidence. A dead link, or a page that spells it another way, is no evidence. The older name still finds the place. This holds for Arabic; ask before doing the same in another language.
+
 **Names, not claims.** Where a place's name is itself disputed, record what speakers of that language usually write today. An audit doesn't change which places are shown without a country; open an issue for that.
 
 ## When a mistake is not one of a kind

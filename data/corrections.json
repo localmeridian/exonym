@@ -1093,8 +1093,9 @@
       "why": "el: The town; Ιθάκης only says on which island."
     },
     "261745": {
+      "ar": "هيراكليون",
       "mr": null,
-      "why": "mr: Reads 'Heraklayam', without the ending 'ion'; Serbian Ираклион, Bengali হেরাক্লিওন."
+      "why": "mr: Reads 'Heraklayam', without the ending 'ion'; Serbian Ираклион, Bengali হেরাক্লিওন. · ar: كاندية is Candia, the name in Venetian and Ottoman times. Al Jazeera writes هيراكليون (https://www.aljazeera.net/politics/2021/9/27/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D9%8A%D8%B6%D8%B1%D8%A8-%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D9%83%D8%B1%D9%8A%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%86%D8%A7%D9%86-%D9%88%D9%8A%D8%AE%D9%84%D9%81, read 2026-12-26)."
     },
     "261779": {
       "mr": null,
@@ -1328,13 +1329,14 @@
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "298299": {
+      "ar": "أوشاك",
       "gu": null,
       "kn": null,
       "mr": null,
       "si": null,
       "ta": null,
       "te": null,
-      "why": "mr: Reads 'yuzhyak'; Russian Ушак and Korean 우샤크 say 'ushak'. · gu: Reads 'yuzhyak'; Russian Ушак and Korean 우샤크 say 'ushak'. · ta: Read letter by letter. Reads 'yusak'; English 'yu' and plain s, while Russian Ушак says 'ushak'. · te: Reads 'ujak'; Russian Ушак and Korean 우샤크 have sh, not j. · kn: Read letter by letter. Reads 'usak'; Turkish ş is sh, as Russian Ушак and Korean 우샤크 show. · si: Read letter by letter. Reads 'usak'; Turkish ş is sh, as Russian Ушак and Korean 우샤크 show."
+      "why": "mr: Reads 'yuzhyak'; Russian Ушак and Korean 우샤크 say 'ushak'. · gu: Reads 'yuzhyak'; Russian Ушак and Korean 우샤크 say 'ushak'. · ta: Read letter by letter. Reads 'yusak'; English 'yu' and plain s, while Russian Ушак says 'ushak'. · te: Reads 'ujak'; Russian Ушак and Korean 우샤크 have sh, not j. · kn: Read letter by letter. Reads 'usak'; Turkish ş is sh, as Russian Ушак and Korean 우샤크 show. · si: Read letter by letter. Reads 'usak'; Turkish ş is sh, as Russian Ушак and Korean 우샤크 show. · ar: عشاق is the Ottoman spelling, and reads as the word for lovers. Al Jazeera writes أوشاك (https://www.aljazeera.net/ebusiness/2025/1/17/gold-production-turkey-potential, read 2026-12-26). Wikidata records it too, as an other name."
     },
     "298333": {
       "gu": null,
@@ -1428,6 +1430,7 @@
       "why": "hi: The other source has the right name; the one given is not this city · la: the mountain · mr: Reads 'arg'; Russian Агры has g before r and a final vowel."
     },
     "310859": {
+      "ar": "كهرمان مرعش",
       "gu": null,
       "kn": null,
       "ku": "Mereş",
@@ -1435,7 +1438,7 @@
       "si": null,
       "ta": null,
       "te": null,
-      "why": "ku: a name it no longer has · mr: Read letter by letter. Ends in 's'; Turkish ş is sh, as Russian Кахраманмараш and Korean 카흐라만마라시 show. · gu: Read letter by letter. Ends in 's'; Turkish ş is sh, as Russian Кахраманмараш and Korean 카흐라만마라시 show. · ta: Read letter by letter. Ends in 's'; Turkish ş is sh, as Russian Кахраманмараш and Korean 카흐라만마라시 show. · te: Read letter by letter. Reads 'kharamanmaras'; ş is read as s and the h is merged into kh, against Russian Кахраманмараш. · kn: Reads 'kachchhramammaras'; a chchh stands where Russian Кахраманмараш has h, and ş is read as s. · si: Read letter by letter. Ends in 's'; Turkish ş is sh, as Russian Кахраманмараш and Korean 카흐라만마라시 show."
+      "why": "ku: a name it no longer has · mr: Read letter by letter. Ends in 's'; Turkish ş is sh, as Russian Кахраманмараш and Korean 카흐라만마라시 show. · gu: Read letter by letter. Ends in 's'; Turkish ş is sh, as Russian Кахраманмараш and Korean 카흐라만마라시 show. · ta: Read letter by letter. Ends in 's'; Turkish ş is sh, as Russian Кахраманмараш and Korean 카흐라만마라시 show. · te: Read letter by letter. Reads 'kharamanmaras'; ş is read as s and the h is merged into kh, against Russian Кахраманмараш. · kn: Reads 'kachchhramammaras'; a chchh stands where Russian Кахраманмараш has h, and ş is read as s. · si: Read letter by letter. Ends in 's'; Turkish ş is sh, as Russian Кахраманмараш and Korean 카흐라만마라시 show. · ar: مرعش is the name before 1973. Al Jazeera writes كهرمان مرعش (https://www.ajnet.me/encyclopedia/2023/2/8/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D9%83%D9%87%D8%B1%D9%85%D8%A7%D9%86-%D9%85%D8%B1%D8%B9%D8%B4, read 2026-12-26)."
     },
     "311665": {
       "bn": "ইগদির",
@@ -1462,9 +1465,10 @@
       "why": "ja: has a consonant that no other name of the place has: misread, or another place"
     },
     "314830": {
+      "ar": "غازي عنتاب",
       "si": null,
       "te": null,
-      "why": "te: Read letter by letter. Reads 'gejiyan tep', with a as in English 'gaze' and a split word; Russian Газиантеп and Korean 가지안테프 have 'gazi'. · si: Reads 'gasintep'; the a after i in Gaziantep (Russian Газиантеп, Korean 가지안테프) is missing."
+      "why": "te: Read letter by letter. Reads 'gejiyan tep', with a as in English 'gaze' and a split word; Russian Газиантеп and Korean 가지안테프 have 'gazi'. · si: Reads 'gasintep'; the a after i in Gaziantep (Russian Газиантеп, Korean 가지안테프) is missing. · ar: عنتاب is the town's name before 1921, and the title of its Arabic Wikipedia article. Al Jazeera writes غازي عنتاب (https://www.ajnet.me/encyclopedia/2023/2/8/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D9%83%D9%87%D8%B1%D9%85%D8%A7%D9%86-%D9%85%D8%B1%D8%B9%D8%B4, read 2026-12-26)."
     },
     "315202": {
       "gu": null,
@@ -1490,9 +1494,10 @@
       "why": "mr: Read letter by letter. Reads 'erzhinkan'; Turkish c is j, as Russian Эрзинджан and Korean 에르진잔 show. · bn: Reads 'erjigjan'; a g stands where Russian Эрзинджан has n. · gu: Read letter by letter. Reads 'erzhinken'; Turkish c is j, as Russian Эрзинджан and Korean 에르진잔 show. · ta: Read letter by letter. Reads 'yersingan'; Turkish c is j, as Russian Эрзинджан and Korean 에르진잔 show. · te: Read letter by letter. Reads 'erjinchan'; Turkish c is j, not ch, as Russian Эрзинджан and Korean 에르진잔 show. · kn: Read letter by letter. Reads 'erjinkan'; Turkish c is j, as Russian Эрзинджан and Korean 에르진잔 show. · si: Read letter by letter. Reads 'ersinkan'; Turkish c is j, as Russian Эрзинджан and Korean 에르진잔 show."
     },
     "315808": {
+      "ar": "إلازيغ",
       "bn": null,
       "mr": null,
-      "why": "mr: Reads 'alajhig'; the initial E and the long a of Elazığ (Russian Элязыг, Korean 엘라지즈) are changed. · bn: Reads 'elaj'; the whole last syllable of Elazığ (Russian Элязыг) is missing."
+      "why": "mr: Reads 'alajhig'; the initial E and the long a of Elazığ (Russian Элязыг, Korean 엘라지즈) are changed. · bn: Reads 'elaj'; the whole last syllable of Elazığ (Russian Элязыг) is missing. · ar: معمورة العزيز is the Ottoman name. Al Jazeera writes إلازيغ (https://www.ajnet.me/encyclopedia/2023/2/8/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D9%83%D9%87%D8%B1%D9%85%D8%A7%D9%86-%D9%85%D8%B1%D8%B9%D8%B4, read 2026-12-26)."
     },
     "315985": {
       "zh-Hans": "埃德雷米特",
@@ -1541,10 +1546,18 @@
       "te": null,
       "why": "te: Reads 'balikijiyar'; Russian Балыкесир and Korean 발리케시르 say 'balikesir'."
     },
+    "323777": {
+      "ar": "أنطاليا",
+      "why": "ar: أنطالية is the older spelling; the region is already أنطاليا here. Al Jazeera writes أنطاليا (https://www.aljazeera.net/encyclopedia/2014/12/25/%D8%A3%D9%86%D8%B7%D8%A7%D9%84%D9%8A%D8%A7, read 2026-12-26). Wikidata records it too, as an other name."
+    },
     "323828": {
       "zh-Hans": "阿纳穆尔",
       "zh-Hant": "阿納穆爾",
       "why": "zh-Hans: Names something else: the ancient town of Anemurium; GeoNames has the right one · zh-Hant: Names something else: the ancient town of Anemurium; GeoNames has the right one · zh-Hant: Names something else: the ancient town of Anemurium; GeoNames has the right one"
+    },
+    "324190": {
+      "ar": "ألانيا",
+      "why": "ar: علانية is the Ottoman name. Al Jazeera writes ألانيا (https://www.aljazeera.net/travel/2025/12/15/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%AD%D9%84%D8%A7%D9%84-5-%D8%B9%D9%88%D8%A7%D9%85%D9%84-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1, read 2026-12-26). Wikidata records it too, as an other name."
     },
     "324496": {
       "mr": null,
@@ -1561,8 +1574,9 @@
       "why": "ta: Reads 'apiyankarayisar'; the h of -hisar (Russian Афьонкарахисар, Korean 히사르) is replaced by y."
     },
     "325330": {
+      "ar": "أديامان",
       "mr": null,
-      "why": "mr: Read letter by letter. Ends in 'mæn' as in English 'man'; Russian Адыяман, Korean 아드야만 and Bengali আদিয়ামান have open a."
+      "why": "mr: Read letter by letter. Ends in 'mæn' as in English 'man'; Russian Адыяман, Korean 아드야만 and Bengali আদিয়ামান have open a. · ar: حصن منصور is the Ottoman name. Al Jazeera writes أديامان (https://www.aljazeera.net/news/2023/3/4/%D8%B9%D8%A7%D8%AC%D9%84-%D9%85%D8%B9%D9%87%D8%AF-%D8%A7%D9%84%D8%B2%D9%84%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A-%D9%87%D8%B2%D8%A9-%D8%A7%D8%B1%D8%AA%D8%AF%D8%A7%D8%AF%D9%8A%D8%A9, read 2026-12-26). Wikidata records it too, as an other name."
     },
     "328689": {
       "bn": null,
@@ -5052,6 +5066,10 @@
       "zh-Hant": "福里德布爾",
       "why": "zh-Hant: The label 福里德布林 was made by a converter that took 布尔 for \"Boolean\"; the article is 福里德布尔, here in traditional letters."
     },
+    "1205733": {
+      "ar": "شيتاغونغ",
+      "why": "ar: جاتجام follows the Bengali Chattogram and is the Arabic Wikipedia title. UN News writes شيتاغونغ (https://news.un.org/ar/story/2022/06/1103952, read 2026-12-26). Wikidata records it too, as an other name."
+    },
     "1207144": {
       "bn": "চরামদ্দি",
       "why": "bn: The label without its word for the kind of place."
@@ -8446,8 +8464,9 @@
       "why": "te: Reads 'jenjayang'; Zhan has become 'jen' and jiang 'jayang', against Korean 잔장 and Serbian Џанђанг."
     },
     "1785018": {
+      "ar": "تشانغتشو",
       "hi": null,
-      "why": "hi: Machine artefact ज़्ह for zh, twice; Serbian Џангџоу and Thai จางโจว have a j sound."
+      "why": "hi: Machine artefact ज़्ह for zh, twice; Serbian Џангџоу and Thai จางโจว have a j sound. · ar: زهانغزهو reads the pinyin zh letter by letter. Xinhua writes تشانغتشو (https://arabic.news.cn/20260419/a670a12218494b86805cabcc873f4353/c.html, read 2026-12-26)."
     },
     "1785036": {
       "si": null,
@@ -8755,8 +8774,9 @@
       "why": "gu: Read letter by letter. Reads 'zhianing' with Pinyin x as z/jh; Russian Сяньнин and Korean 셴닝 have s/sh. · kn: Read letter by letter. Reads 'ksianning' with Pinyin x as ks; Russian Сяньнин has s. · si: Read letter by letter. Reads 'ksianning' with Pinyin x as ks; Russian Сяньнин has s."
     },
     "1790437": {
+      "ar": "تشوهاي",
       "te": null,
-      "why": "te: Reads 'syuhai'; zh became sy, against Serbian Џухај and Korean 주하이."
+      "why": "te: Reads 'syuhai'; zh became sy, against Serbian Џухај and Korean 주하이. · ar: زوهاي reads the pinyin zh as z. Xinhua writes تشوهاي (http://arabic.news.cn/20261210/1403a9ea40924e17bf3065c28f721063/c.html, read 2026-12-26)."
     },
     "1790442": {
       "ar": null,
@@ -8844,6 +8864,10 @@
       "kn": null,
       "te": null,
       "why": "ar: The name given is Yan'an's or Yinan's, not Weinan's · bn: Reads 'oinan'; the e of Wei is missing, against Korean 웨이난 and Russian Вэйнань. · te: Reads 'veyunan', with a u that is not in the name; Korean 웨이난 and Russian Вэйнань have 'wei'. · kn: Read letter by letter. Reads 'veenan', ei as in English 'receive'; Korean 웨이난 and Russian Вэйнань have ei."
+    },
+    "1791681": {
+      "ar": "ويفانغ",
+      "why": "ar: يفانغ has lost the w of Weifang. Xinhua writes ويفانغ (https://arabic.news.cn/20241016/74f81cc588e74b07a460882974929b5c/c.html, read 2026-12-26)."
     },
     "1791733": {
       "de": null,
@@ -8985,6 +9009,7 @@
       "why": "mr: Read letter by letter. Reads 'shanvi' with wei as vi; Russian Шаньвэй and Korean 산웨이 have ei. · gu: Read letter by letter. Reads 'shanvi' with wei as vi; Russian Шаньвэй and Korean 산웨이 have ei."
     },
     "1796134": {
+      "ar": "شانغتشيو",
       "gu": null,
       "hi": null,
       "kn": null,
@@ -8992,7 +9017,7 @@
       "si": null,
       "ta": null,
       "te": null,
-      "why": "hi: Read letter by letter. Reads 'shangki' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch and u. · mr: Read letter by letter. Reads 'shangki' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch and u. · gu: Read letter by letter. Reads 'shangki' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch and u. · ta: Read letter by letter. Reads 'shangkiyu' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch. · te: Read letter by letter. Reads 'shangkiyu' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch. · kn: Read letter by letter. Reads 'shangkiyu' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch. · si: Read letter by letter. Reads 'shangkiyu' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch."
+      "why": "hi: Read letter by letter. Reads 'shangki' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch and u. · mr: Read letter by letter. Reads 'shangki' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch and u. · gu: Read letter by letter. Reads 'shangki' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch and u. · ta: Read letter by letter. Reads 'shangkiyu' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch. · te: Read letter by letter. Reads 'shangkiyu' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch. · kn: Read letter by letter. Reads 'shangkiyu' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch. · si: Read letter by letter. Reads 'shangkiyu' with Pinyin q as k; Russian Шанцю and Korean 상추 have ts/ch. · ar: شانغكيو reads the pinyin q as k. Xinhua writes شانغتشيو (http://arabic.news.cn/2016-04/26/c_135313788.htm, read 2026-12-26)."
     },
     "1796493": {
       "bn": null,
@@ -9085,13 +9110,14 @@
       "why": "kn: Read letter by letter. Reads 'kvingdavo' with Pinyin q as kv; Serbian Ћингдао and Korean 칭다오 have ch."
     },
     "1797945": {
+      "ar": "تشينغيوان",
       "gu": null,
       "hi": null,
       "kn": null,
       "si": null,
       "ta": null,
       "te": null,
-      "why": "hi: Read letter by letter. Reads 'kingyuan' with Pinyin q as k; Russian Цинъюань and Korean 칭위안 have ts/ch. · gu: Read letter by letter. Reads 'kingyuan' with Pinyin q as k; Russian Цинъюань and Korean 칭위안 have ts/ch. · ta: Read letter by letter. Reads 'kvingyuvan' with Pinyin q as kv; Russian Цинъюань and Korean 칭위안 have ts/ch. · te: Read letter by letter. Reads 'king yuan' with Pinyin q as k; Russian Цинъюань and Korean 칭위안 have ts/ch. · kn: Read letter by letter. Reads 'kvingyuvan' with Pinyin q as kv; Russian Цинъюань and Korean 칭위안 have ts/ch. · si: Read letter by letter. Reads 'kuingyuan' with Pinyin q as ku; Russian Цинъюань and Korean 칭위안 have ts/ch."
+      "why": "hi: Read letter by letter. Reads 'kingyuan' with Pinyin q as k; Russian Цинъюань and Korean 칭위안 have ts/ch. · gu: Read letter by letter. Reads 'kingyuan' with Pinyin q as k; Russian Цинъюань and Korean 칭위안 have ts/ch. · ta: Read letter by letter. Reads 'kvingyuvan' with Pinyin q as kv; Russian Цинъюань and Korean 칭위안 have ts/ch. · te: Read letter by letter. Reads 'king yuan' with Pinyin q as k; Russian Цинъюань and Korean 칭위안 have ts/ch. · kn: Read letter by letter. Reads 'kvingyuvan' with Pinyin q as kv; Russian Цинъюань and Korean 칭위안 have ts/ch. · si: Read letter by letter. Reads 'kuingyuan' with Pinyin q as ku; Russian Цинъюань and Korean 칭위안 have ts/ch. · ar: كينغوان reads the pinyin q as k. People's Daily writes تشينغيوان (http://arabic.people.com.cn/n3/2018/0704/c31657-9477705.html, read 2026-12-26)."
     },
     "1798131": {
       "bn": null,
@@ -9583,8 +9609,9 @@
       "why": "hi: Machine artefact ज़्ह spells zh as z plus h; Korean 푸저우 has a single j sound."
     },
     "1810821": {
+      "ar": "فوتشو",
       "gu": null,
-      "why": "gu: Reads 'fayujho' with an added y sound; Serbian Фуџоу and Korean 푸저우 say 'fu-'."
+      "why": "gu: Reads 'fayujho' with an added y sound; Serbian Фуџоу and Korean 푸저우 say 'fu-'. · ar: فوزهو reads the pinyin zh letter by letter. CGTN writes فوتشو (https://arabic.cgtn.com/news/2024-05-04/1786617393868574722/index.html, read 2026-12-26)."
     },
     "1810846": {
       "hi": "फुयांग",
@@ -10994,12 +11021,13 @@
       "why": "hi: A program's slip: it reads as the Hindi for 'is a poem'. · gu: Read letter by letter. Reads 'kitehe' with Pinyin q as k; Serbian Ћитајхе and Korean 치타이허 have ch. · ta: Read letter by letter. Reads 'kitayhi' with Pinyin q as k; Serbian Ћитајхе and Korean 치타이허 have ch. · te: Read letter by letter. Reads 'kitahe' with Pinyin q as k; Serbian Ћитајхе and Korean 치타이허 have ch. · kn: Read letter by letter. Reads 'kitaihe' with Pinyin q as k; Serbian Ћитајхе and Korean 치타이허 have ch. · si: Read letter by letter. Reads 'kuitaihe' with Pinyin q as ku; Serbian Ћитајхе and Korean 치타이허 have ch."
     },
     "2035265": {
+      "ar": "تشيتشيهار",
       "gu": null,
       "kn": null,
       "si": null,
       "ta": null,
       "te": null,
-      "why": "gu: Read letter by letter. Pinyin q read as k; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch. · ta: Read letter by letter. Pinyin q read as k; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch. · te: Read letter by letter. Pinyin q read as k; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch. · kn: Read letter by letter. Pinyin q read as k/kh; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch. · si: Read letter by letter. Pinyin q read as k; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch."
+      "why": "gu: Read letter by letter. Pinyin q read as k; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch. · ta: Read letter by letter. Pinyin q read as k; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch. · te: Read letter by letter. Pinyin q read as k; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch. · kn: Read letter by letter. Pinyin q read as k/kh; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch. · si: Read letter by letter. Pinyin q read as k; Serbian Ћићихар, Korean 치치하얼 and Thai ฉีฉีฮาร์ have ch. · ar: كيكيهار reads the pinyin q as k. Xinhua writes تشيتشيهار (http://arabic.news.cn/20260924/22195a6f083c43bbbad3772eb8928cea/c.html, read 2026-12-26)."
     },
     "2035399": {
       "kn": null,
@@ -15641,8 +15669,9 @@
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
     "2797656": {
+      "ar": "غانت",
       "ta": null,
-      "why": "ta: Reads 'jihent', with g and h spelled out; Russian Гент says 'gent' with hard g."
+      "why": "ta: Reads 'jihent', with g and h spelled out; Russian Гент says 'gent' with hard g. · ar: خنت follows the Dutch sound and is written by the Arabic Wikipedia alone. Al Jazeera writes غانت (https://www.aljazeera.net/lifestyle/2019/6/30/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A8%D8%B1%D9%88%D9%83%D8%B3%D9%84-%D8%BA%D8%A7%D9%86%D8%AA-%D8%A8%D8%B1%D9%88%D8%AC-%D8%A8%D9%84%D8%AC%D9%8A%D9%83%D8%A7, read 2026-12-26)."
     },
     "2797770": {
       "fa": null,
@@ -15653,13 +15682,14 @@
       "why": "lt: a dictionary word: the English or local word of the name was translated, and the town is not called that"
     },
     "2800481": {
+      "ar": "شارلروا",
       "bn": null,
       "gu": null,
       "kn": null,
       "mr": null,
       "si": null,
       "ta": null,
-      "why": "mr: Read letter by letter. Reads 'charleroi' with English ch and oi; Russian Шарлеруа says 'sharlerua'. · bn: Read letter by letter. Reads 'charleroi' with English ch and oi; Russian Шарлеруа says 'sharlerua'. · gu: Read letter by letter. Reads 'charloroi' with English ch and oi; Russian Шарлеруа says 'sharlerua'. · ta: Read letter by letter. Reads the ending as 'roy'; Russian Шарлеруа and Korean 샤를루아 say 'rua'. · kn: Read letter by letter. Reads 'charleroy' with English ch and oi; Russian Шарлеруа says 'sharlerua'. · si: Read letter by letter. Reads 'chaleroyi' with English ch and oi; Russian Шарлеруа says 'sharlerua'."
+      "why": "mr: Read letter by letter. Reads 'charleroi' with English ch and oi; Russian Шарлеруа says 'sharlerua'. · bn: Read letter by letter. Reads 'charleroi' with English ch and oi; Russian Шарлеруа says 'sharlerua'. · gu: Read letter by letter. Reads 'charloroi' with English ch and oi; Russian Шарлеруа says 'sharlerua'. · ta: Read letter by letter. Reads the ending as 'roy'; Russian Шарлеруа and Korean 샤를루아 say 'rua'. · kn: Read letter by letter. Reads 'charleroy' with English ch and oi; Russian Шарлеруа says 'sharlerua'. · si: Read letter by letter. Reads 'chaleroyi' with English ch and oi; Russian Шарлеруа says 'sharlerua'. · ar: شرلروة is the Arabic Wikipedia title, in the spelling of al-Andalus. CNN Arabic writes شارلروا (https://arabic.cnn.com/world/2016/01/13/brussels-terrorism-apartments-paris-attackers, read 2026-12-26)."
     },
     "2800866": {
       "tr": "Brüksel",
@@ -17959,13 +17989,14 @@
       "why": "zh-Hans: 阿斯图里亚斯: 阿斯图里亚斯 is Asturias, the region La Felguera lies in 拉费尔格拉 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 阿斯圖里亞斯: 阿斯圖里亞斯 is Asturias, the region La Felguera lies in 拉費爾格拉 is a name recorded for the place (label zh (converted to Traditional)). Two readers judged it so independently."
     },
     "3119841": {
+      "ar": "لا كورونيا",
       "gu": null,
       "hi": null,
       "kn": null,
       "mr": null,
       "ta": null,
       "te": null,
-      "why": "hi: Read letter by letter. Reads 'e karunya', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'. · mr: Read letter by letter. Reads 'e korunā', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'. · gu: Read letter by letter. Reads 'e korunā', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'. · ta: Reads 'ā karunā', the personal name Karuna; Greek Α Κορούνια has o and ny. · te: Read letter by letter. Reads 'e korunā', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'. · kn: Read letter by letter. Reads 'e korunā', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'."
+      "why": "hi: Read letter by letter. Reads 'e karunya', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'. · mr: Read letter by letter. Reads 'e korunā', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'. · gu: Read letter by letter. Reads 'e korunā', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'. · ta: Reads 'ā karunā', the personal name Karuna; Greek Α Κορούνια has o and ny. · te: Read letter by letter. Reads 'e korunā', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'. · kn: Read letter by letter. Reads 'e korunā', A as the English letter name; Greek Α Κορούνια and Bengali আ কোরুনিয়া show 'a'. · ar: قرجيطة is the name in al-Andalus. Wikidata records لا كورونيا as its other Arabic name, and Al Jazeera writes the city's football club ديبورتيفو لاكورونيا (https://www.aljazeera.net/sport/2026/12/21/%D9%85%D8%A8%D8%A7%D8%A8%D9%8A-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9-%D9%83%D8%B1%D8%A9-%D8%B0%D9%87%D8%A8%D9%8A%D8%A9, read 2026-12-26)."
     },
     "3120417": {
       "ur": null,
@@ -18528,6 +18559,10 @@
     "3189917": {
       "bn": null,
       "why": "bn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "3190261": {
+      "ar": "سبليت",
+      "why": "ar: أسبالطو is the medieval Arabic name, from Spalato. CNN Arabic writes سبليت (https://arabic.cnn.com/travel/article/2022/09/29/croatia-dalmatian-coast, read 2026-12-26). Wikidata records it too, as an other name."
     },
     "3190391": {
       "ur": null,
@@ -25780,6 +25815,10 @@
       "ur": "باشاک شہر",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "6986104": {
+      "ar": "تشونغشان",
+      "why": "ar: زونغشان reads the pinyin zh as z. People's Daily writes تشونغشان (https://arabic.people.com.cn/n3/2021/0427/c31659-9844235.html, read 2026-12-26)."
+    },
     "7019967": {
       "ja": null,
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
@@ -27038,13 +27077,14 @@
       "why": "ja: the name of another place or an earlier one; shares nothing with the name in use"
     },
     "12359313": {
+      "ar": "تشينغيانغ",
       "gu": null,
       "hi": null,
       "kn": null,
       "si": null,
       "ta": null,
       "te": null,
-      "why": "hi: Read letter by letter. Reads 'kingyong' with Pinyin q as k; Russian Цинъян and Korean 칭양 have ts/ch. · gu: Read letter by letter. Reads 'kingyang' with Pinyin q as k; Russian Цинъян and Korean 칭양 have ts/ch. · ta: Read letter by letter. Reads 'kvingyang' with Pinyin q as kv; Russian Цинъян and Korean 칭양 have ts/ch. · te: Read letter by letter. Reads 'king yang' with Pinyin q as k; Russian Цинъян and Korean 칭양 have ts/ch. · kn: Read letter by letter. Reads 'kvingyang' with Pinyin q as kv; Russian Цинъян and Korean 칭양 have ts/ch. · si: Read letter by letter. Reads 'kuingyan' with Pinyin q as ku; Russian Цинъян and Korean 칭양 have ts/ch."
+      "why": "hi: Read letter by letter. Reads 'kingyong' with Pinyin q as k; Russian Цинъян and Korean 칭양 have ts/ch. · gu: Read letter by letter. Reads 'kingyang' with Pinyin q as k; Russian Цинъян and Korean 칭양 have ts/ch. · ta: Read letter by letter. Reads 'kvingyang' with Pinyin q as kv; Russian Цинъян and Korean 칭양 have ts/ch. · te: Read letter by letter. Reads 'king yang' with Pinyin q as k; Russian Цинъян and Korean 칭양 have ts/ch. · kn: Read letter by letter. Reads 'kvingyang' with Pinyin q as kv; Russian Цинъян and Korean 칭양 have ts/ch. · si: Read letter by letter. Reads 'kuingyan' with Pinyin q as ku; Russian Цинъян and Korean 칭양 have ts/ch. · ar: كينغيانغ reads the pinyin q as k. Xinhua writes تشينغيانغ (http://arabic.news.cn/2019-11/18/c_138563229.htm, read 2026-12-26)."
     },
     "12359321": {
       "pt": "Ilha de Lagos",
@@ -34849,11 +34889,17 @@
     "2251510": [
       "Gorea"
     ],
+    "2797656": [
+      "غنت"
+    ],
     "3019256": [
       "Évry-Courcouronnes"
     ],
     "3025466": [
       "Cherbourg-en-Cotentin"
+    ],
+    "3119841": [
+      "لاكورونيا"
     ],
     "3469058": [
       "Plano Piloto"
@@ -37819,7 +37865,9 @@
       "bn": null
     },
     "TR.83": {
-      "kn": null
+      "kn": null,
+      "ar": "غازي عنتاب",
+      "why": "ar: Al Jazeera writes غازي عنتاب (https://www.ajnet.me/encyclopedia/2023/2/8/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D9%83%D9%87%D8%B1%D9%85%D8%A7%D9%86-%D9%85%D8%B1%D8%B9%D8%B4, read 2026-12-26); غازي عين تاب is the Arabic Wikipedia's spelling."
     },
     "TR.88": {
       "hi": "इग्दीर"
@@ -38086,6 +38134,46 @@
     },
     "JO.16": {
       "ar": "العاصمة"
+    },
+    "TR.31": {
+      "ar": "هاتاي",
+      "why": "ar: خطاي is written by nobody else; GeoNames has هاتاي, and Al Jazeera writes it (https://www.ajnet.me/encyclopedia/2023/2/8/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D9%83%D9%87%D8%B1%D9%85%D8%A7%D9%86-%D9%85%D8%B1%D8%B9%D8%B4, read 2026-12-26)."
+    },
+    "TR.46": {
+      "ar": "كهرمان مرعش",
+      "why": "ar: Al Jazeera writes كهرمان مرعش for the province and its city (https://www.ajnet.me/encyclopedia/2023/2/8/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D9%83%D9%87%D8%B1%D9%85%D8%A7%D9%86-%D9%85%D8%B1%D8%B9%D8%B4, read 2026-12-26); قهرمان مرعش is the Arabic Wikipedia's spelling."
+    },
+    "TR.23": {
+      "ar": "إلازيغ",
+      "why": "ar: معمورة العزيز is the Ottoman name; Al Jazeera writes ولاية إلازيغ (https://www.ajnet.me/encyclopedia/2023/2/8/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D9%83%D9%87%D8%B1%D9%85%D8%A7%D9%86-%D9%85%D8%B1%D8%B9%D8%B4, read 2026-12-26)."
+    },
+    "TR.64": {
+      "ar": "أوشاك",
+      "why": "ar: عشاق is the Ottoman spelling; Al Jazeera writes ولاية أوشاك (https://www.aljazeera.net/ebusiness/2025/1/17/gold-production-turkey-potential, read 2026-12-26), and Wikidata records أوشاك as an other name."
+    },
+    "TR.02": {
+      "ar": "أديامان",
+      "why": "ar: As its city: Al Jazeera writes أديامان (https://www.aljazeera.net/news/2023/3/4/%D8%B9%D8%A7%D8%AC%D9%84-%D9%85%D8%B9%D9%87%D8%AF-%D8%A7%D9%84%D8%B2%D9%84%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A-%D9%87%D8%B2%D8%A9-%D8%A7%D8%B1%D8%AA%D8%AF%D8%A7%D8%AF%D9%8A%D8%A9, read 2026-12-26)."
+    },
+    "HR.15": {
+      "ar": "سبليت-دالماسيا",
+      "why": "ar: Wikidata records مقاطعة سبليت-دالماسيا as an other name; أسبالطو is the medieval name of Split, which CNN Arabic writes سبليت (https://arabic.cnn.com/travel/article/2022/09/29/croatia-dalmatian-coast, read 2026-12-26)."
+    },
+    "GR.ESYE43": {
+      "ar": "كريت",
+      "why": "ar: إقريطش is the medieval Arabic name; Al Jazeera writes جزيرة كريت (https://www.aljazeera.net/politics/2021/9/27/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D9%8A%D8%B6%D8%B1%D8%A8-%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D9%83%D8%B1%D9%8A%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%86%D8%A7%D9%86-%D9%88%D9%8A%D8%AE%D9%84%D9%81, read 2026-12-26)."
+    },
+    "CN.11": {
+      "ar": "هونان",
+      "why": "ar: Wikidata records مقاطعة هونان as an other name, and Xinhua writes مقاطعة هونان (https://arabic.news.cn/20240827/cd0b60a5b728441d88162caf3d7e25df/c.html, read 2026-12-26); خونان is the Arabic Wikipedia's spelling."
+    },
+    "FR.53": {
+      "ar": "بريتاني",
+      "why": "ar: برطانية is the name in al-Andalus and reads as Britain; Wikidata records بريتاني as an other name, and Al Jazeera writes it (https://www.aljazeera.net/video/2021/2/27/%D8%A8%D8%B1%D8%A7%D8%B1%D9%8A-%D8%A8%D8%B1%D9%8A%D8%AA%D8%A7%D9%86%D9%8A, read 2026-12-26)."
+    },
+    "BD.84": {
+      "ar": "شيتاغونغ",
+      "why": "ar: As its city: UN News writes شيتاغونغ (https://news.un.org/ar/story/2022/06/1103952, read 2026-12-26), and Wikidata records it as an other name; جاتجام is the Arabic Wikipedia title."
     }
   }
 }

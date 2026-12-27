@@ -114,6 +114,10 @@ test("a town joined to a bigger one is still a place: Abidjan's communes, Québe
   assert.equal((await x.byId(7732554, { lang: 'zh-Hans' })).name, '阿贾梅'); assert.equal((await x.byId(2783474, { lang: 'nl' })).name, 'Sint-Pieters-Woluwe');
   // called so, it comes before a town somebody once noted by that name (La Plata, Maryland); Gorée by its Spanish name alone
   assert.equal((await x.search('le plateau', { lang: 'fr' }))[0].id, 2282436); assert.equal((await x.search('gorea', { lang: 'es' }))[0].id, 2251510); assert.equal((await x.search('krung thep'))[0].id, 1609350);
+  // Arabic as its press writes it, where a page is cited, and not the encyclopedia's older title: Split, not Spalato; and the older name still finds it
+  for (const [id, name, region, old] of [[3190261, 'سبليت', 'سبليت-دالماسيا', 'أسبالطو'], [314830, 'غازي عنتاب', 'غازي عنتاب', 'عنتاب'], [310859, 'كهرمان مرعش', 'كهرمان مرعش', 'مرعش'], [261745, 'هيراكليون', 'كريت', 'كاندية'], [1790437, 'تشوهاي', null, null], [1815577, 'تشانغشا', 'هونان', null]]) {
+    const p = await x.byId(id, { lang: 'ar' }); assert.equal(p.name, name); if (region) assert.equal(p.region, region); assert.equal((await x.search(name, { lang: 'ar' }))[0]?.id, id, name); if (old) assert.ok((await x.search(old, { lang: 'ar' })).some((q) => q.id === id), old);
+  }
   // Hunan by the name the Arabic press writes, recorded with its kind in front; it was recorded for Henan too, and led there
   assert.equal((await x.search('هونان', { lang: 'ar' }))[0].id, 1815577); assert.equal((await x.search('خنان', { lang: 'ar' }))[0].id, 1784658);
   // the mount, not the commune's name spelt out: what a reader calls it shows, and every way it is written finds it
