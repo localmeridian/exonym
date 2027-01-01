@@ -145,3 +145,9 @@ test('a town renamed lately is under its new name in every language, and its old
   const local = async (id) => (await x.allNames(await x.byId(id))).local.map((l) => l[0]);
   assert.deepEqual((await local(2658826)).slice(0, 2), ['St. Antoni', 'Saint-Antoine']); assert.equal((await local(1514027))[0], 'Amir Temur');
 });
+test('German: a name given under the occupation of 1939–1945 is not shown, and still finds the town', async () => {
+  for (const [id, name, old] of [[7576751, 'Brzyskorzystewko', ['Erlhof']], [3088033, 'Pruszcz', ['Prüst', 'Prust']], [3086027, 'Siemianice', ['Schemmingen']]]) {
+    assert.equal((await x.byId(id, { lang: 'de' })).name, name); for (const q of old) assert.ok((await x.search(q, { lang: 'de' })).some((h) => h.id === id), q);
+  }
+  assert.equal((await x.byId(3099434, { lang: 'de' })).name, 'Danzig'); assert.equal((await x.search('Litzmannstadt', { lang: 'de' }))[0].name, 'Łódź'); // a German name in use stays, and Łódź was never shown by that one
+});
