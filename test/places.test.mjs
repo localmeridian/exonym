@@ -35,7 +35,7 @@ test('a name shown is what the rule says: the reader’s, else a local one they 
   for (const lang of ['ru', 'hi', 'ko', 'vi', 'el', 'fa']) { const l = await x._lang(lang); for (const p of (await x.cities({ lang })).filter((_, i) => i % 7 === 0)) assert.equal(p.name, l.names.get(p._d.row) ?? fallback(p.names, lang)); }
 });
 test('no name is empty, padded or broken', async () => {
-  for (const lang of x.languages) for (const p of (await x.cities({ lang })).filter((_, i) => i % 3 === 0)) { const n = p.name; assert.ok(n && n === n.trim() && n === n.normalize('NFC') && !/[\n|\uFFFD]|^Q\d+$|\s,|[(（]/u.test(n), `${p.id} ${lang}: ${JSON.stringify(n)}`); }
+  for (const lang of x.languages) for (const p of (await x.cities({ lang })).filter((_, i) => i % 3 === 0)) { const n = p.name; assert.ok(n && n === n.trim() && n === n.normalize('NFC') && !/[\n|\uFFFD]|^Q\d+$|\s,/u.test(n) && (!/[(（]/u.test(n) || (/^(DE|AT|CH)$/.test(p.cc) && /^[^()]+ \(\p{L}[^()]*\)$/u.test(n)) || /^\d+\. Arrondissement \((Paris|Marseille|Lyon)\)$/.test(n)) /* Halle (Saale): an official addition, whole; and the city of an arrondissement, as the German article is titled */, `${p.id} ${lang}: ${JSON.stringify(n)}`); }
 });
 
 test('a point that came with a name takes the place of that name', async () => {
@@ -150,4 +150,24 @@ test('German: a name given under the occupation of 1939–1945 is not shown, and
     assert.equal((await x.byId(id, { lang: 'de' })).name, name); for (const q of old) assert.ok((await x.search(q, { lang: 'de' })).some((h) => h.id === id), q);
   }
   assert.equal((await x.byId(3099434, { lang: 'de' })).name, 'Danzig'); assert.equal((await x.search('Litzmannstadt', { lang: 'de' }))[0].name, 'Łódź'); // a German name in use stays, and Łódź was never shown by that one
+});
+test('German: an official addition tells Halle from Halle, and a typed name still finds them', async () => {
+  const de = async (id) => (await x.byId(id, { lang: 'de' })).label;
+  assert.equal(await de(2911522), 'Halle (Saale), Deutschland'); assert.equal(await de(2911520), 'Halle (Westf.), Deutschland'); assert.equal(await de(2925535), 'Frankfurt (Oder), Deutschland');
+  assert.equal(await de(2925533), 'Frankfurt am Main, Deutschland'); assert.equal(await de(2881885), 'Lahr/Schwarzwald, Deutschland'); assert.notEqual(await de(2857918), await de(2857919)); // the two Oelsnitz
+  assert.equal((await x.byId(2925535, { lang: 'en' })).name, 'Frankfurt (Oder)'); assert.equal((await x.byId(2925533, { lang: 'en' })).name, 'Frankfurt');
+  assert.equal((await x.byId(2911522)).local, 'Halle (Saale)'); assert.equal((await x.byId(2881885)).local, 'Lahr/Schwarzwald');
+  assert.equal((await x.search('halle', { lang: 'de' }))[0].id, 2911522); assert.equal((await x.search('frankfurt', { lang: 'de' }))[0].id, 2925533); assert.equal((await x.search('frankfurt oder', { lang: 'de' }))[0].id, 2925535);
+  for (const q of ['lahr', 'Lahr/Schwarzwald', 'lahr schwarzwald']) assert.equal((await x.search(q, { lang: 'de' }))[0].id, 2881885, q);
+  assert.equal((await x.byId(2657896, { lang: 'de' })).name, 'Zürich'); assert.equal((await x.byId(2661513, { lang: 'de' })).name, 'Biel/Bienne'); // an article's own addition is not one: Baden, not Baden (Niederösterreich)
+  assert.equal((await x.byId(2782067, { lang: 'de' })).name, 'Baden');
+});
+test('German: the city of an arrondissement, the article over a forgotten exonym, and no name a program or a vandal made', async () => {
+  const de = async (id) => (await x.byId(id, { lang: 'de' })).name;
+  assert.equal(await de(2970479), '15. Arrondissement (Paris)'); assert.equal(await de(7284894), '13. Arrondissement (Marseille)');
+  for (const [id, name, old] of [[665010, 'Târgu Jiu', 'Tergoschwyl'], [672023, 'Ocna Sibiului', null], [2747351, '’s-Hertogenbosch', 'Herzogenbusch'], [3083440, 'Tarnowskie Góry', 'Tarnowitz'], [7284571, 'Lutherstadt Eisleben', 'Eisleben']]) { assert.equal(await de(id), name); if (old) assert.ok((await x.search(old, { lang: 'de' })).some((h) => h.id === id), old); }
+  assert.equal((await x.search('Salzburg', { lang: 'de' }))[0].id, 2766824);
+  for (const [id, name] of [[2752441, 'Kootwijkerbroek'], [897454, 'Sinda'], [3435963, 'Brandsen'], [2638976, 'Ruislip'], [1568212, 'Sa Đéc'], [3865436, 'Arrecifes']]) assert.equal(await de(id), name);
+  assert.equal(await de(667268), 'Hermannstadt'); assert.equal(await de(3081368), 'Breslau'); assert.equal(await de(703448), 'Kiew'); // names in use stay
+  assert.equal((await x.byId(2764177)).local, 'Straßham'); assert.equal((await x.byId(2658822)).local, 'St. Gallen');
 });

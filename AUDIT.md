@@ -62,6 +62,8 @@ One of the first kind is enough, or two independent ones of the others. For a mi
 
 **The press, in Arabic.** The Arabic Wikipedia titles many cities by a name of another age: أسبالطو for Split, عنتاب for Gaziantep, كاندية for Heraklion. Where the Arabic press writes another name today, that one is shown, but only with a page to cite: open the page, find the name on it, and give its address and the day you read it as the evidence. A dead link, or a page that spells it another way, is no evidence. The older name still finds the place. This holds for Arabic; ask before doing the same in another language.
 
+**An official addition, in German.** What stands in brackets after a name is as a rule an encyclopedia's way of telling its pages apart, and is taken off. In Germany, Austria and Switzerland it is often part of the name: Halle (Saale) and Halle (Westf.), Frankfurt (Oder), Lahr/Schwarzwald, Biel/Bienne. It is kept where the German label and the title of the German article both have it, letter for letter, and then in every language that writes the name as German does. Where only the article has it (Langenfeld (Rheinland), but also Baden (Niederösterreich), which is nobody's name for Baden), it is not: an official list would settle each, and such lists are for measuring, not for copying.
+
 **Names, not claims.** Where a place's name is itself disputed, record what speakers of that language usually write today. An audit doesn't change which places are shown without a country; open an issue for that.
 
 ## When a mistake is not one of a kind

@@ -9,7 +9,7 @@ import { createWriteStream, mkdirSync, readFileSync, readdirSync, rmSync, writeF
 import { finished } from 'node:stream/promises';
 import { gzipSync } from 'node:zlib';
 import { fallback, fold, keysOf as spell, scriptOf, scriptsFor } from '../lib/text.js';
-import { asSaid, choose, formerly, hans, dyet, hant, half, printed, typedJa } from './choose.mjs';
+import { asSaid, choose, formerly, hans, dyet, hant, half, printed, typedJa, wholeOf } from './choose.mjs';
 import { roman } from './families.mjs';
 import { LANGUAGES } from './languages.mjs';
 import { languagesOf, tidy, writtenThere } from './local.mjs';
@@ -75,13 +75,16 @@ function nameLocally(p) {
     const longer = own && fold(own).startsWith(fold(gn) + ' '); // Höfn, not Höfn í Hornafirði
     const known = own && !longer && fold(own) !== fold(gn) && ((p.links ?? 0) >= 20 || native.has(main) || fold(gn) === fold(p.names.get('en')?.name ?? '')) && !others.some((o) => o && fold(o) === fold(gn));
     // the same name, and one of them has lost its accents: México, not Mexico
-    const fuller = own && fold(own) === fold(gn) && ascii(own) !== own && ascii(gn) === gn;
+    // (and Straßham, not Strassham, in Austria and Germany, which write the ß that GeoNames spells out; Switzerland does not)
+    const fuller = own && fold(own) === fold(gn) && ((ascii(own) !== own && ascii(gn) === gn) || (/^(AT|DE)$/.test(p.cc) && main === 'de' && own.includes('ß') && own.replace(/ß/g, 'ss') === gn));
+    // Lahr/Schwarzwald, Halle (Westf.): the official name with its addition, where GeoNames has the bare one
+    const official = main === 'de' && own && own === wholeOf(p);
     // the same letters, and the encyclopedia in the place's own language titles its article otherwise: Marne-la-Vallée, not Marne La Vallée;
     // Straßwalchen, not Strasswalchen; 's-Gravendeel. The title itself, not a label that agrees with it. Not where only the first letter's
     // case differs (a title always begins large: eMbalenhle, el Prat de Llobregat), nor a title that has lost the accents (Kihei for Kīhei)
     const mine = p.names.get(main), article = mine?.sure ? mine.called ?? mine.name : null;
     const titled = article && article !== gn && fold(article) === fold(gn) && !(article[0] !== gn[0] && article[0].toLowerCase() === gn[0].toLowerCase()) && !(ascii(article) === article && ascii(gn) !== gn);
-    if (p.fix?.[main] || known || fuller || (own && p.iso)) add(own, main);
+    if (p.fix?.[main] || known || fuller || official || (own && p.iso)) add(own, main);
     else if (titled) add(article, main);
     else { // GeoNames' name may be another local language's: Cape Town is English, Kaapstad Afrikaans
       const whose = own && fold(own) !== fold(gn) ? all.find((t) => t !== main && isLatin(t) && say(t) && fold(say(t)) === fold(gn)) : null;

@@ -313,8 +313,22 @@ function regionally(s, tag, code, place) {
   return m || (s === place.labels?.en && !NEEDS_KIND.test(s) && word !== SAME_WORD[tag]) ? null : s;
 }
 
+// Halle (Saale), Lahr/Schwarzwald, Biel/Bienne: in Germany, Austria and Switzerland an addition in brackets or after a stroke is often part of
+// the official name, and tells Halle from Halle and Frankfurt from Frankfurt. It is taken for that where the German label and the title of
+// the German article both have it, letter for letter. An article alone may add it only to tell its pages apart: Baden (Niederösterreich)
+export function wholeOf(place) {
+  if (place.whole !== undefined) return place.whole;
+  const l = place.labels?.de?.normalize('NFC');
+  return (place.whole = !place.code && !place.area && /^(DE|AT|CH)$/.test(place.cc) && l && l === place.titles?.de?.normalize('NFC') && /\S \(\p{L}[^()]*\)$|\S\/\p{L}[^/]*$/u.test(l) ? l : null);
+}
+let inWhole = false;
 export function clean(raw, tag, code, place, loose = false) {
   if (NOT_A_NAME.test(raw)) return null;
+  // kept whole in any language that writes it as German does, if the name without the addition would have stood as it is
+  if (!inWhole && wholeOf(place) && raw.normalize('NFC') === place.whole) {
+    const bare = place.whole.replace(/ \([^()]*\)$|\/[^/]*$/u, ''); inWhole = true;
+    try { if (clean(bare, tag, code, place, loose) === bare) return place.whole; } finally { inWhole = false; }
+  }
   if (place.code && (raw = regionally(raw, tag, code, place)) === null) return null;
   if (scriptsFor(tag)[0] === 'Latn' && fold(raw) === fold(place.name) && /^\p{Ll}{4,} /u.test(raw)) return place.name; // "villa di Serio" is not a villa
   raw = raw.replace(/_/g, ' ').replace(/\s*(?:\||:(?!\p{L}{1,2} )).*$/u, ''); // but S:t Michel, Paris 10:e

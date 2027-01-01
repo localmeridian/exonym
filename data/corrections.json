@@ -1039,6 +1039,10 @@
       "ar": "عنجرة",
       "why": "ar: The name given is that of ‘Ajlūn; عنجرة is in the other source"
     },
+    "250462": {
+      "de": null,
+      "why": "de: “Kleinkastell el-Quweira” is a Roman fort there; the town is Al Quwayrah (Q12191565). German readers see the local name, “القويرة”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "251280": {
       "hu": "Zákinthosz",
       "why": "hu: the label puts the accent on the wrong letter; the article on the island has it right"
@@ -2870,8 +2874,9 @@
       "why": "tr: the name of another place in the same country; sounds nothing like this one"
     },
     "662992": {
+      "de": "Vicovu de Sus",
       "fa": null,
-      "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+      "why": "fa: cut short or misread, as in a whole list of Romanian towns · de: The German Wikipedia titles its article “Vicovu de Sus”; “Oberwikow” is an older German name that only the Wikidata label (Q276145) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Oberwikow” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "663086": {
       "fa": null,
@@ -2909,6 +2914,10 @@
       "sq": null,
       "why": "sq: names something else (another place, a building, a person, an event), not this town"
     },
+    "664437": {
+      "de": "Turnu Măgurele",
+      "why": "de: The German Wikipedia titles its article “Turnu Măgurele”; “Großnikopel” is an older German name that only the Wikidata label (Q570213) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Großnikopel” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "664910": {
       "ga": null,
       "why": "ga: This is the name of Târgu Jiu, a different place nearby"
@@ -2922,8 +2931,9 @@
       "why": "fa: cut short or misread, as in a whole list of Romanian towns"
     },
     "665003": {
+      "de": "Târgu Neamț",
       "fa": null,
-      "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+      "why": "fa: cut short or misread, as in a whole list of Romanian towns · de: The German Wikipedia titles its article “Târgu Neamț”; “Niamtz” is an older German name that only the Wikidata label (Q756593) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Niamtz” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "665004": {
       "mr": null,
@@ -2932,6 +2942,10 @@
     "665009": {
       "fa": null,
       "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+    },
+    "665010": {
+      "de": "Târgu Jiu",
+      "why": "de: The German Wikipedia titles its article “Târgu Jiu”; “Tergoschwyl” is an older German name that only the Wikidata label (Q202357) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Tergoschwyl” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "665087": {
       "te": null,
@@ -2965,13 +2979,33 @@
       "fa": null,
       "why": "fa: cut short, as in a whole list of Romanian towns"
     },
+    "666475": {
+      "de": "Șomcuta Mare",
+      "why": "de: The German Wikipedia titles its article “Șomcuta Mare”; “Großhorn” is an older German name that only the Wikidata label (Q275895) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Großhorn” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "666767": {
       "fa": "سلاتینا",
       "why": "fa: So spelt for other places of this name; the name in use was another place's"
     },
+    "666770": {
+      "de": "Slănic-Moldova",
+      "why": "de: The German Wikipedia titles its article “Slănic-Moldova”; “Moldenmarkt” is an older German name that only the Wikidata label (Q250006) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Moldenmarkt” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "666830": {
       "fa": null,
       "why": "fa: cut short, as in a whole list of Romanian towns"
+    },
+    "666973": {
+      "de": "Sânnicolau Mare",
+      "why": "de: The German Wikipedia titles its article “Sânnicolau Mare”; “Großsanktnikolaus” is an older German name that only the Wikidata label (Q837161) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Großsanktnikolaus” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "667101": {
+      "de": "Șimleu Silvaniei",
+      "why": "de: The German Wikipedia titles its article “Șimleu Silvaniei”; “Schomlenmarkt” is an older German name that only the Wikidata label (Q3846983) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Schomlenmarkt” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "667227": {
+      "de": "Sighetu Marmației",
+      "why": "de: The German Wikipedia titles its article “Sighetu Marmației”; “Marmaroschsiget” is an older German name that only the Wikidata label (Q334874) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Marmaroschsiget” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "667437": {
       "fa": null,
@@ -3044,6 +3078,10 @@
       "fa": null,
       "why": "fa: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "671603": {
+      "de": "Oțelu Roșu",
+      "why": "de: The German Wikipedia titles its article “Oțelu Roșu”; “Ferdinandsberg” is an older German name that only the Wikidata label (Q75537) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Ferdinandsberg” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "671768": {
       "bn": null,
       "gu": null,
@@ -3053,12 +3091,21 @@
       "why": "hi: Reads 'Radiya'; the opening O is missing (Russian Орадя). · mr: Read letter by letter. Reads 'Orade', the final a taken as silent; Korean 오라데아 sounds it. · bn: Read letter by letter. Reads 'Orediya', the stressed a as in English 'ray'; Korean 오라데아 has a. · gu: Read letter by letter. Reads 'Orade', the final a taken as silent; Korean 오라데아 sounds it. · kn: Read letter by letter. Reads 'Orediya', the stressed a as in English 'ray'; Korean 오라데아 has a."
     },
     "671964": {
+      "de": "Odorheiu Secuiesc",
       "fa": null,
-      "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+      "why": "fa: cut short or misread, as in a whole list of Romanian towns · de: The German Wikipedia titles its article “Odorheiu Secuiesc”; “Oderhellen” is an older German name that only the Wikidata label (Q623099) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Oderhellen” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "671974": {
       "fa": null,
       "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+    },
+    "672023": {
+      "de": "Ocna Sibiului",
+      "why": "de: The German Wikipedia titles its article “Ocna Sibiului”; “Salzburg” is an older German name that only the Wikidata label (Q186719) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Salzburg” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "672024": {
+      "de": "Ocna Mureș",
+      "why": "de: The German Wikipedia titles its article “Ocna Mureș”; “Miereschhall” is an older German name that only the Wikidata label (Q837152) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Miereschhall” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "672142": {
       "fa": null,
@@ -3084,13 +3131,23 @@
       "fa": null,
       "why": "fa: cut short, as in a whole list of Romanian towns"
     },
+    "672912": {
+      "de": "Moldova Nouă",
+      "why": "de: The German Wikipedia titles its article “Moldova Nouă”; “Neumoldowa” is an older German name that only the Wikidata label (Q829051) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Neumoldowa” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "673438": {
+      "de": "Miercurea Sibiului",
       "fa": null,
-      "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+      "why": "fa: cut short or misread, as in a whole list of Romanian towns · de: The German Wikipedia titles its article “Miercurea Sibiului”; “Reußmarkt” is an older German name that only the Wikidata label (Q197687) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Reußmarkt” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "673440": {
+      "de": "Miercurea Nirajului",
       "fa": null,
-      "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+      "why": "fa: cut short or misread, as in a whole list of Romanian towns · de: The German Wikipedia titles its article “Miercurea Nirajului”; “Sereda” is an older German name that only the Wikidata label (Q166829) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Sereda” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "673441": {
+      "de": "Miercurea Ciuc",
+      "why": "de: The German Wikipedia titles its article “Miercurea Ciuc”; “Szeklerburg” is an older German name that only the Wikidata label (Q193420) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Szeklerburg” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "674030": {
       "tr": null,
@@ -3105,8 +3162,9 @@
       "why": "fa: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
     "675585": {
+      "de": "Întorsura Buzăului",
       "fa": null,
-      "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+      "why": "fa: cut short or misread, as in a whole list of Romanian towns · de: The German Wikipedia titles its article “Întorsura Buzăului”; “Bodsau” is an older German name that only the Wikidata label (Q292769) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Bodsau” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "675590": {
       "fa": null,
@@ -3183,6 +3241,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "678817": {
+      "de": "Drobeta-Turnu Severin",
+      "why": "de: The German Wikipedia titles its article “Drobeta-Turnu Severin”; “Turm Severin” is an older German name that only the Wikidata label (Q193890) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Turm Severin” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "678978": {
       "fa": null,
       "why": "fa: cut short or misread, as in a whole list of Romanian towns"
@@ -3194,6 +3256,10 @@
     "679177": {
       "fa": null,
       "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+    },
+    "680148": {
+      "de": "Cristuru Secuiesc",
+      "why": "de: The German Wikipedia titles its article “Cristuru Secuiesc”; “Szeklerkreuz” is an older German name that only the Wikidata label (Q851056) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Szeklerkreuz” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "680332": {
       "gu": null,
@@ -3221,6 +3287,10 @@
       "fa": null,
       "why": "fa: cut short or misread, as in a whole list of Romanian towns"
     },
+    "680901": {
+      "de": "Copșa Mică",
+      "why": "de: The German Wikipedia titles its article “Copșa Mică”; “Kleinkopisch” is an older German name that only the Wikidata label (Q850962) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Kleinkopisch” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "680963": {
       "bn": null,
       "why": "bn: Reads 'Konostanta', with an added o inside the word; Russian Констанца."
@@ -3235,8 +3305,9 @@
       "why": "ta: Reads 'Kilaj-Napoko'; u became long a and the final a became o (Russian Клуж-Напока). · si: Read letter by letter. Reads 'Klaj-Napoka', u as in English 'fun'; Russian Клуж has u."
     },
     "681845": {
+      "de": "Câmpulung Moldovenesc",
       "fa": null,
-      "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+      "why": "fa: cut short or misread, as in a whole list of Romanian towns · de: The German Wikipedia titles its article “Câmpulung Moldovenesc”; “Kimpolung” is an older German name that only the Wikidata label (Q652802) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Kimpolung” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "681850": {
       "fa": null,
@@ -3245,6 +3316,10 @@
     "681862": {
       "fa": null,
       "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+    },
+    "681865": {
+      "de": "Câmpia Turzii",
+      "why": "de: The German Wikipedia titles its article “Câmpia Turzii”; “Jerischmarkt” is an older German name that only the Wikidata label (Q458422) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Jerischmarkt” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "681876": {
       "fa": null,
@@ -3353,14 +3428,23 @@
       "fa": null,
       "why": "fa: cut short, as in a whole list of Romanian towns"
     },
+    "685796": {
+      "de": "Băile Herculane",
+      "why": "de: The German Wikipedia titles its article “Băile Herculane”; “Herkulesbad” is an older German name that only the Wikidata label (Q650981) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Herkulesbad” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "685823": {
+      "de": "Baia Sprie",
       "fa": null,
-      "why": "fa: cut short or misread, as in a whole list of Romanian towns"
+      "why": "fa: cut short or misread, as in a whole list of Romanian towns · de: The German Wikipedia titles its article “Baia Sprie”; “Mittelstadt” is an older German name that only the Wikidata label (Q803706) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Mittelstadt” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "685826": {
       "gu": null,
       "si": null,
       "why": "gu: Reads 'Biya Mare'; the first a of Baia is missing (Russian Бая-Маре). · si: Reads 'Bayiya Meya'; the r of Mare is missing (Russian Бая-Маре)."
+    },
+    "685834": {
+      "de": "Baia de Arieș",
+      "why": "de: The German Wikipedia titles its article “Baia de Arieș”; “Offenburg” is an older German name that only the Wikidata label (Q775799) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Offenburg” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "685981": {
       "fa": null,
@@ -3995,6 +4079,10 @@
       "fa": null,
       "why": "fa: Another place's name, and no better one is recorded"
     },
+    "758103": {
+      "de": null,
+      "why": "de: “Stachówka” is a slip for Strachówka (Q2501348). German readers see the local name, “Strachówka”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "758276": {
       "tr": "Stary Zamość",
       "why": "tr: ran words together, or had a capital in the middle; the place's own spelling"
@@ -4348,6 +4436,10 @@
     "895057": {
       "en": "Binga",
       "why": "en: The same without words for what or where it is"
+    },
+    "897454": {
+      "de": null,
+      "why": "de: “Ort in Sambia” (“place in Zambia”) is a description, not a name (Q23043574). German readers see the local name, “Sinda”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "901344": {
       "bn": null,
@@ -6893,6 +6985,10 @@
       "th": null,
       "why": "th: This is the name of Lạng Sơn"
     },
+    "1568212": {
+      "de": null,
+      "why": "de: “Tân Khánh Đông” is the name of another place; every other language has Sa Đéc (Q10830564). German readers see the local name, “Sa Đéc”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "1568510": {
       "ja": "ラックザー",
       "km": "ក្រមួនស",
@@ -7767,6 +7863,10 @@
       "bn": null,
       "mr": null,
       "why": "mr: Reads 'tyakloban' with an added y; Russian Таклобан and Korean 타클로반 have plain 'tak'. · bn: Reads 'tekluban'; Russian Таклобан and Korean 타클로반 have a and o in the first two syllables."
+    },
+    "1685692": {
+      "de": "South Upi",
+      "why": "de: “Südupi” is half translated; the German article is titled “South Upi” (Q212784). (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "1685755": {
       "gu": null,
@@ -11593,7 +11693,8 @@
     },
     "2214827": {
       "ar": "مزدة",
-      "why": "ar: شعبية is the word for the former district of which it was the seat; the town is مزدة, Wikidata's other Arabic name."
+      "de": "Mizda",
+      "why": "ar: شعبية is the word for the former district of which it was the seat; the town is مزدة, Wikidata's other Arabic name. · de: “Munizip Mizda” is the German name of the district or municipality (label “Munizip Mizda”, title “Munizip Mizda”, Q1474013); the place is the town, “Mizda”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2214846": {
       "mr": null,
@@ -12240,6 +12341,10 @@
       "hi": null,
       "why": "hi: Reads 'heideziya'; the first vowel is a in Hadejia (Persian هادیجیا, Urdu ہادیجیا)."
     },
+    "2339811": {
+      "de": null,
+      "why": "de: “Emirat Gandu” is the emirate, misspelt; the place is the town of Gwandu (Q1337777). German readers see the local name, “Gwandu”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "2340451": {
       "hi": null,
       "mr": null,
@@ -12849,6 +12954,10 @@
       "si": null,
       "te": null,
       "why": "mr: Reads 'kinkhelā', with kh for sh and i for e; Russian Хеншела says 'khenshela'. · bn: Read letter by letter. Reads 'kenchhelā', ch as in English 'church'; Russian Хеншела and Korean 켄셸라 show sh. · gu: Read letter by letter. Reads 'khanchelā', ch as in English 'church'; Russian Хеншела and Korean 켄셸라 show sh. · te: Read letter by letter. Reads 'kēnchelā', ch as in English 'church'; Russian Хеншела and Korean 켄셸라 show sh. · kn: Read letter by letter. Reads 'khenchelā', ch as in English 'church'; Russian Хеншела and Korean 켄셸라 show sh. · si: Read letter by letter. Reads 'kenchēlā', ch as in English 'church'; Russian Хеншела and Korean 켄셸라 show sh."
+    },
+    "2491911": {
+      "de": "Khemis Miliana",
+      "why": "de: The German Wikipedia titles its article “Khemis Miliana”; the label (Q954285) has “Malliana”, which no other source has for this town. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2495662": {
       "bn": null,
@@ -14038,6 +14147,10 @@
       "kn": null,
       "why": "kn: has a consonant that no other name of the place has: misread, or another place"
     },
+    "2638976": {
+      "de": null,
+      "why": "de: “Rußlip” is Ruislip with its ss turned into ß; nobody writes it (Q2379971). German readers see the local name, “Ruislip”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "2639020": {
       "zh-Hans": "罗伊登",
       "zh-Hant": "羅伊登",
@@ -14432,6 +14545,10 @@
       "kn": null,
       "why": "kn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "2647218": {
+      "de": null,
+      "why": "de: “Headthfield” is a slip for Heathfield (Q2258479). German readers see the local name, “Heathfield”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "2647227": {
       "fa": "هینور",
       "why": "fa: The same without the words for what or where it is"
@@ -14760,6 +14877,10 @@
     "2653910": {
       "ja": null,
       "why": "ja: lacks a consonant that all other names of the place have: misread, cut short, or another place"
+    },
+    "2654087": {
+      "de": null,
+      "why": "de: “Venta Silurum” is the Roman town whose ruins stand there; the village is Caerwent (Q1010177). German readers see the local name, “Caerwent”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2654264": {
       "ta": null,
@@ -15166,6 +15287,10 @@
       "ta": null,
       "why": "ta: Reads 'vnlo'; the first vowel is missing, against Russian Венло."
     },
+    "2745674": {
+      "de": null,
+      "why": "de: “Velzen-Noord” is a slip for Velsen-Noord (Q2229853). German readers see the local name, “Velsen-Noord”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "2745912": {
       "ne": null,
       "te": null,
@@ -15185,12 +15310,17 @@
     },
     "2747351": {
       "bn": null,
+      "de": "’s-Hertogenbosch",
       "kn": null,
       "mr": null,
       "si": null,
       "ta": null,
       "te": null,
-      "why": "mr: Reads 'es-heterojebas'; the consonants are out of order and an n is missing, against Russian Хертогенбос. · bn: Read letter by letter. Reads 'es-hartjenbosk', with g as English j and sch as sk; Russian Хертогенбос. · ta: Read letter by letter. Reads 'es-hertojenbos', with g as English j; Russian Хертогенбос and Korean 스헤르토헨보스 show no j. · te: Read letter by letter. Reads 'es-hertojenbosch', with g as English j and the silent ch sounded; Russian Хертогенбос. · kn: Read letter by letter. Reads 'es-hertojenbash', with g as English j; Russian Хертогенбос and Korean 스헤르토헨보스 show no j. · si: Reads 'tojenbos'; the first syllable 'her' of Russian Хертогенбос is missing."
+      "why": "mr: Reads 'es-heterojebas'; the consonants are out of order and an n is missing, against Russian Хертогенбос. · bn: Read letter by letter. Reads 'es-hartjenbosk', with g as English j and sch as sk; Russian Хертогенбос. · ta: Read letter by letter. Reads 'es-hertojenbos', with g as English j; Russian Хертогенбос and Korean 스헤르토헨보스 show no j. · te: Read letter by letter. Reads 'es-hertojenbosch', with g as English j and the silent ch sounded; Russian Хертогенбос. · kn: Read letter by letter. Reads 'es-hertojenbash', with g as English j; Russian Хертогенбос and Korean 스헤르토헨보스 show no j. · si: Reads 'tojenbos'; the first syllable 'her' of Russian Хертогенбос is missing. · de: The German Wikipedia titles its article “’s-Hertogenbosch”; “Herzogenbusch” is an older German name that only the Wikidata label (Q2766547) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Herzogenbusch” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "2749807": {
+      "de": null,
+      "why": "de: “Noorwolde” is a slip for Noordwolde (Q2673803). German readers see the local name, “Noordwolde”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2750053": {
       "kn": null,
@@ -15234,9 +15364,17 @@
       "si": null,
       "why": "si: Read letter by letter. Reads 'livuvordn', with 'war' as the English word; Russian Леуварден and Korean 레이우아르던 show 'ar'."
     },
+    "2752441": {
+      "de": null,
+      "why": "de: “Jasmijn is knap” is vandalism in the German label (Dutch: “Jasmijn is pretty”); the village is Kootwijkerbroek (Q3030486). German readers see the local name, “Kootwijkerbroek”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "2753908": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "2754556": {
+      "de": null,
+      "why": "de: “MC Heijen” is in GeoNames alone; “MC” is no part of the village's name. German readers see the local name, “Heijen”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2755251": {
       "gu": null,
@@ -15328,6 +15466,10 @@
     "2759828": {
       "zh-Hans": "阿默龙恩",
       "why": "zh-Hans: The name of The Netherlands around it, not of the town"
+    },
+    "2759875": {
+      "de": "Alphen aan den Rijn",
+      "why": "de: The German Wikipedia titles its article “Alphen aan den Rijn”; “Alphen am Rhein” is an older German name that only the Wikidata label (Q213246) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Alphen am Rhein” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2760416": {
       "de": "Zwettl",
@@ -15437,6 +15579,10 @@
     "2773032": {
       "kk": null,
       "why": "kk: The name of one of its villages or of a neighbour, not of the town."
+    },
+    "2773549": {
+      "de": "Krems an der Donau",
+      "why": "de: The town's name is Krems an der Donau: so the German article is titled, and GeoNames names it so. The label (Q131266) has the short form “Krems”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2774295": {
       "fa": "کلوس",
@@ -16162,6 +16308,10 @@
       "gu": null,
       "why": "bn: Reads 'bronchuig'; it fits neither Brunswick nor Russian Брауншвейг. · gu: Read letter by letter. Reads 'braunchveg', with sch as English ch; Russian Брауншвейг has sh."
     },
+    "2945601": {
+      "de": "Brackel",
+      "why": "de: “Stadtbezirk Brackel” is the German name of the district or municipality (label “Stadtbezirk Brackel”, title “None”, Q2326741); the place is the town, “Brackel”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "2946447": {
       "si": null,
       "why": "si: Reads 'bona', an ordinary Sinhala word for drinking; Russian Бонн and Korean 본 end in n."
@@ -16223,6 +16373,10 @@
       "zh-Hans": "罗斯康芒",
       "zh-Hant": "羅斯康芒",
       "why": "zh-Hans: Names something else: the Battle of Madagascar; GeoNames has the right one · zh-Hant: Names something else: the Battle of Madagascar; GeoNames has the right one"
+    },
+    "2962170": {
+      "de": null,
+      "why": "de: “Kloster Old Kilcullen” is the monastery; the place is Old Kilcullen (Q14911694). German readers see the local name, “Old Kilcullen”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2963246": {
       "sv": null,
@@ -16376,6 +16530,10 @@
       "zh-Hans": "塞纳河畔维尼厄",
       "why": "zh-Hans: Said \"the river Seine at Vigneux\"; GeoNames has the right one"
     },
+    "2970479": {
+      "de": "15. Arrondissement (Paris)",
+      "why": "de: “15. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “15. Arrondissement (Paris)” (Wikidata Q191066); the label is “15. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "2970527": {
       "ky": null,
       "why": "ky: names something else (another place, a building, a person, an event), not this town"
@@ -16406,6 +16564,10 @@
       "kn": null,
       "te": null,
       "why": "te: Reads 'tulun'; the second vowel is o in Russian Тулон, Greek Τουλόν and Korean 툴롱. · kn: Read letter by letter. Reads 'taulon', ou taken as 'au'; Russian Тулон and Korean 툴롱 say 'tulon'."
+    },
+    "2973189": {
+      "de": "3. Arrondissement (Paris)",
+      "why": "de: “3. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “3. Arrondissement (Paris)” (Wikidata Q223140); the label is “3. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2973394": {
       "ur": null,
@@ -16606,6 +16768,10 @@
       "ta": null,
       "why": "ta: Reads 'ron', like the river Rhône; Russian Руан and Korean 루앙 have two vowels, 'ruan'. · kn: Read letter by letter. Reads 'rau-en' with ou as in 'out'; Russian Руан and Korean 루앙 have u. · si: Read letter by letter. Reads 'raun' with ou as in 'round'; Russian Руан and Korean 루앙 say 'ruan'."
     },
+    "2983854": {
+      "de": "12. Arrondissement (Paris)",
+      "why": "de: “12. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “12. Arrondissement (Paris)” (Wikidata Q171689); the label is “12. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "2983990": {
       "gu": null,
       "kn": null,
@@ -16617,6 +16783,10 @@
     "2984438": {
       "ja": null,
       "why": "ja: Only its first word"
+    },
+    "2986082": {
+      "de": "11. Arrondissement (Paris)",
+      "why": "de: “11. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “11. Arrondissement (Paris)” (Wikidata Q169293); the label is “11. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2986803": {
       "ce": null,
@@ -16640,6 +16810,14 @@
       "mzn": null,
       "why": "mzn: names something else (another place, a building, a person, an event), not this town"
     },
+    "2988623": {
+      "de": "5. Arrondissement (Paris)",
+      "why": "de: “5. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “5. Arrondissement (Paris)” (Wikidata Q238723); the label is “5. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "2988760": {
+      "de": "7. Arrondissement (Paris)",
+      "why": "de: “7. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “7. Arrondissement (Paris)” (Wikidata Q259463); the label is “7. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "2989140": {
       "ur": null,
       "why": "ur: not the French sound: cut short, misread or letter by letter"
@@ -16647,6 +16825,14 @@
     "2989317": {
       "ur": null,
       "why": "ur: Misspelt past recognising, and no better one is recorded"
+    },
+    "2989487": {
+      "de": "9. Arrondissement (Paris)",
+      "why": "de: “9. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “9. Arrondissement (Paris)” (Wikidata Q275118); the label is “9. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "2989781": {
+      "de": "14. Arrondissement (Paris)",
+      "why": "de: “14. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “14. Arrondissement (Paris)” (Wikidata Q187153); the label is “14. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2990344": {
       "an": null,
@@ -16666,6 +16852,10 @@
       "kn": null,
       "si": null,
       "why": "gu: Read letter by letter. Reads as the English word 'nice'; Korean 니스 and Thai นิส say 'nis'. · kn: Read letter by letter. Reads as the English word 'nice'; Korean 니스 and Thai นิส say 'nis'. · si: Read letter by letter. Reads as the English word 'nice'; Korean 니스 and Thai นิส say 'nis'."
+    },
+    "2990477": {
+      "de": "Neuwiller-lès-Saverne",
+      "why": "de: The German Wikipedia titles its article “Neuwiller-lès-Saverne”; “Neuweiler” is an older German name that only the Wikidata label (Q21417) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Neuweiler” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2990969": {
       "kn": null,
@@ -16726,6 +16916,10 @@
     "2996938": {
       "he": null,
       "why": "he: names something else (another place, a building, a person, an event), not this town"
+    },
+    "2997000": {
+      "de": "6. Arrondissement (Paris)",
+      "why": "de: “6. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “6. Arrondissement (Paris)” (Wikidata Q245546); the label is “6. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "2997620": {
       "ar": "لوس",
@@ -16855,6 +17049,10 @@
       "ur": null,
       "why": "ur: spelled letter by letter by a program"
     },
+    "3013131": {
+      "de": "4. Arrondissement (Paris)",
+      "why": "de: “4. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “4. Arrondissement (Paris)” (Wikidata Q230127); the label is “4. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3014103": {
       "ja": null,
       "why": "ja: the label is the airfield"
@@ -16874,6 +17072,10 @@
     "3015368": {
       "ha": null,
       "why": "ha: a dictionary word: the English or local word of the name was translated, and the town is not called that"
+    },
+    "3015772": {
+      "de": "13. Arrondissement (Paris)",
+      "why": "de: “13. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “13. Arrondissement (Paris)” (Wikidata Q175129); the label is “13. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3016702": {
       "arz": "جب",
@@ -16904,9 +17106,17 @@
       "zh-Hant": "奧爾日河畔埃皮奈",
       "why": "zh-Hans: Said \"the river Orge at Épinay\"; GeoNames has the right one · zh-Hant: Said \"the river Orge at Épinay\"; GeoNames has the right one"
     },
+    "3020216": {
+      "de": "10. Arrondissement (Paris)",
+      "why": "de: “10. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “10. Arrondissement (Paris)” (Wikidata Q163948); the label is “10. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3020251": {
       "fa": "امبرون",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "3020270": {
+      "de": "8. Arrondissement (Paris)",
+      "why": "de: “8. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “8. Arrondissement (Paris)” (Wikidata Q270230); the label is “8. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3020630": {
       "zh-Hant": "迪默納克",
@@ -16984,6 +17194,10 @@
       "te": null,
       "why": "gu: Read letter by letter. Reads 'ken' with ae as an English e; Russian Кан and Korean 캉 have a. · te: Read letter by letter. Reads 'ke-en' in two syllables; Russian Кан and Korean 캉 say 'kan'. · kn: Read letter by letter. Reads 'cane' with ae as an English a; Russian Кан and Korean 캉 say 'kan'. · si: Read letter by letter. Reads 'kayin'; Russian Кан and Korean 캉 say 'kan' in one syllable."
     },
+    "3029372": {
+      "de": "19. Arrondissement (Paris)",
+      "why": "de: “19. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “19. Arrondissement (Paris)” (Wikidata Q204622); the label is “19. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3029374": {
       "ur": null,
       "why": "ur: has a consonant that no other name of the place has: misread, or another place"
@@ -16999,6 +17213,10 @@
     "3030365": {
       "ko": null,
       "why": "ko: The Bren machine gun"
+    },
+    "3030864": {
+      "de": "2. Arrondissement (Paris)",
+      "why": "de: “2. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “2. Arrondissement (Paris)” (Wikidata Q209549); the label is “2. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3030965": {
       "ru": null,
@@ -17242,6 +17460,10 @@
       "ja": null,
       "why": "ja: has a consonant that no other name of the place has: misread, or another place"
     },
+    "3058496": {
+      "de": "Nová Dubnica",
+      "why": "de: The German Wikipedia titles its article “Nová Dubnica”; “Neudubnitz” is an older German name that only the Wikidata label (Q249935) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Neudubnitz” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3061186": {
       "bn": null,
       "why": "bn: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -17339,6 +17561,14 @@
       "zh-Hant": null,
       "why": "zh-Hans: 霍德斯拉夫: truncated: 霍德斯拉夫 reads Hodslav, the ending -ice is missing Nothing recorded is this place's name. Two readers judged it so independently. · zh-Hant: 霍德斯拉夫: truncated: 霍德斯拉夫 reads Hodslav, the ending -ice is missing Nothing recorded is this place's name. Two readers judged it so independently."
     },
+    "3075843": {
+      "de": "Heřmanova Huť",
+      "why": "de: The German Wikipedia titles its article “Heřmanova Huť”; “Hermannshütte” is an older German name that only the Wikidata label (Q2219830) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Hermannshütte” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "3077191": {
+      "de": "Deštné v Orlických horách",
+      "why": "de: The German Wikipedia titles its article “Deštné v Orlických horách”; “Deschney” is an older German name that only the Wikidata label (Q1207487) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Deschney” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3078545": {
       "fa": "برونتال",
       "why": "fa: The same without the words for what or where it is"
@@ -17412,6 +17642,10 @@
       "kn": null,
       "mr": null,
       "why": "mr: Reads 'Turan'; both vowels are changed from Torun (Russian Торунь). · bn: Read letter by letter. Reads 'Toran', u as in English 'fun'; Russian Торунь and Korean 토룬 have u. · gu: Read letter by letter. Reads 'Toran', u as in English 'fun'; Russian Торунь and Korean 토룬 have u. · kn: Reads 'Turan'; both vowels are changed from Torun (Russian Торунь)."
+    },
+    "3083440": {
+      "de": "Tarnowskie Góry",
+      "why": "de: The German Wikipedia titles its article “Tarnowskie Góry”; “Tarnowitz” is an older German name that only the Wikidata label (Q329833) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Tarnowitz” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3083829": {
       "bn": null,
@@ -17609,6 +17843,10 @@
     "3099654": {
       "he": null,
       "why": "he: This is the name of Bydgoszcz, a different place nearby"
+    },
+    "3100307": {
+      "de": null,
+      "why": "de: “Dobryszyce” is another village; this one is Dobroszyce (Q1813585). German readers see the local name, “Dobroszyce”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3100342": {
       "lv": null,
@@ -18624,6 +18862,10 @@
       "ja": null,
       "why": "ja: lacks a consonant that all other names of the place have: misread, cut short, or another place"
     },
+    "3201808": {
+      "de": "Dolga vas",
+      "why": "de: The German Wikipedia titles its article “Dolga vas”; “Niederdorf” is an older German name that only the Wikidata label (Q836890) has. The title was passed over because it has more words than the label, a rule meant for titles that say more than the name. The title is shown, as it is for the towns around it; “Niederdorf” still finds the place. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3201927": {
       "mr": null,
       "why": "mr: lacks a consonant that all other names of the place have: misread, cut short, or another place"
@@ -19120,6 +19362,10 @@
       "hi": null,
       "why": "en: Wikidata's label is a funeral home in another country · hi: has a consonant that no other name of the place has: misread, or another place"
     },
+    "3430287": {
+      "de": null,
+      "why": "de: “Feldbahn von Open Door” is a light railway there: the German article is about the railway, not the town (Q7096007). German readers see the local name, “Open Door”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3430697": {
       "bn": null,
       "why": "bn: Reads 'marlo' with a long a; Russian Мерло and Korean 메를로 have e."
@@ -19174,6 +19420,10 @@
       "bn": "সান জুয়ান বাউটিস্তা",
       "why": "bn: less like the name than the other source"
     },
+    "3433959": {
+      "de": null,
+      "why": "de: “Föderationen” (“federations”) is “Federación” put into German by a program; it is in GeoNames alone. German readers see the local name, “Federación”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3435103": {
       "en": "Curuzú Cuatiá",
       "hi": null,
@@ -19184,12 +19434,25 @@
       "why": "ta: Reads 'karients'; the o has become a and the last e is lost, against Russian Корриентес."
     },
     "3435234": {
+      "de": null,
       "fa": null,
-      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+      "why": "fa: Misspelt or cut short past recognising, and no better one is recorded · de: “Oberst Vidal” is “Coronel Vidal” put into German by a program; it is in GeoNames alone. German readers see the local name, “Coronel Vidal”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "3435330": {
+      "de": null,
+      "why": "de: “Kolonie Elisa” is “Colonia Elisa” put into German by a program; it is in GeoNames alone. German readers see the local name, “Colonia Elisa”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3435607": {
       "bn": null,
       "why": "bn: Reads 'kastela'; the final r of Georgian კასტელარი and Arabic كاستيلار is missing."
+    },
+    "3435690": {
+      "de": null,
+      "why": "de: “Kapitän Sarmiento” is “Capitán Sarmiento” put into German by a program; it is in GeoNames alone. German readers see the local name, “Capitán Sarmiento”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "3435704": {
+      "de": null,
+      "why": "de: “Kapelle des Herrn” (“chapel of the Lord”) is “Capilla del Señor” put into German by a program; it is in GeoNames alone. German readers see the local name, “Capilla del Señor”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3435810": {
       "hy": "Կամպանա",
@@ -19198,6 +19461,10 @@
     "3435910": {
       "chr": null,
       "why": "chr: word for word; no Cherokee article"
+    },
+    "3435963": {
+      "de": null,
+      "why": "de: “Oberst Brandsen” is “Coronel Brandsen” put into German by a program; it is in GeoNames alone. German readers see the local name, “Brandsen”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3436043": {
       "bn": null,
@@ -21801,6 +22068,10 @@
       "ta": null,
       "why": "ta: has a consonant that no other name of the place has: misread, or another place · ja: has a consonant that no other name of the place has: misread, or another place"
     },
+    "3697250": {
+      "de": "El Parco",
+      "why": "de: “Distrikt El Parco” is the German name of the district or municipality (label “Distrikt El Parco”, title “Distrikt El Parco”, Q29828788); the place is the town, “El Parco”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3698304": {
       "bn": null,
       "mr": null,
@@ -21842,6 +22113,10 @@
     "3708911": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "3711618": {
+      "de": "Dolega",
+      "why": "de: “Bezirk Dolega” is the German name of the district or municipality (label “Bezirk Dolega”, title “Bezirk Dolega”, Q2561922); the place is the town, “Dolega”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3717617": {
       "ar": null,
@@ -22027,8 +22302,9 @@
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt · ta: Reads 'riyo korto'; the 'ua' of Russian Куарто is missing. · kn: Reads 'riyo kyurto'; Russian Куарто has 'kuar'. · si: Reads 'riyo korto'; the 'ua' of Russian Куарто is missing."
     },
     "3839444": {
+      "de": "Ramallo",
       "hi": "रामाल्लो",
-      "why": "hi: The same without \"partido\"; GeoNames has the right one"
+      "why": "hi: The same without \"partido\"; GeoNames has the right one · de: “Partido Ramallo” is the German name of the district or municipality (label “Partido Ramallo”, title “Partido Ramallo”, Q2227170); the place is the town, “Ramallo”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3840082": {
       "ja": "プエルトサンフリアン",
@@ -22086,6 +22362,10 @@
       "zh-Hant": null,
       "why": "zh-Hans: This is the name of Rosario, a different place nearby · zh-Hant: This is the name of Rosario, a different place nearby"
     },
+    "3855104": {
+      "de": "General La Madrid",
+      "why": "de: “Partido General La Madrid” is the German name of the district or municipality (label “Partido General La Madrid”, title “Partido General La Madrid”, Q1009130); the place is the town, “General La Madrid”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3855115": {
       "hi": "जनरल मोस्कोनी",
       "why": "hi: Names something else: El Chorro; GeoNames has the right one"
@@ -22121,9 +22401,17 @@
       "te": null,
       "why": "te: Reads 'bahi blanka'; the final a of Bahía (Russian Баия) is missing. · kn: Reads 'bahaya blanka'; the stressed i of Bahía (Greek Μπαΐα) has become a long a."
     },
+    "3865436": {
+      "de": "Arrecifes",
+      "why": "de: “Partido Arrecifes” is the German name of the district or municipality (label “Partido Arrecifes”, title “Partido Arrecifes”, Q2706121); the place is the town, “Arrecifes”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "3866415": {
       "zh-Hant": "阿爾貝蒂",
       "why": "zh-Hant: 艾伯特: 艾伯特 is Albert; the final i of Alberti is missing 阿爾貝蒂 is a name recorded for the place (label zh). Two readers judged it so independently."
+    },
+    "3866425": {
+      "de": "Albardón",
+      "why": "de: “Departamento Albardón” is the German name of the district or municipality (label “Departamento Albardón”, title “Departamento Albardón”, Q1190205); the place is the town, “Albardón”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3866496": {
       "fa": null,
@@ -22281,6 +22569,10 @@
       "ga": null,
       "hi": null,
       "why": "hi: The name of Bolivia around it, not of the town · ga: names something else (another place, a building, a person, an event), not this town"
+    },
+    "3919886": {
+      "de": "Calchani",
+      "why": "de: “Kanton Calchani” is the German name of the district or municipality (label “Kanton Calchani”, title “None”, Q13189721); the place is the town, “Calchani”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "3925568": {
       "ur": null,
@@ -22810,6 +23102,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "4110233": {
+      "de": null,
+      "why": "de: “Farfield Bay” is a slip for Fairfield Bay (Q79643; GeoNames has copied the same). German readers see the local name, “Fairfield Bay”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "4117358": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -23191,6 +23487,10 @@
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
     },
+    "4413015": {
+      "de": null,
+      "why": "de: “Verona in Missouri” carries the words that told it from the Verona in Italy; the town is Verona (Q959082; GeoNames has copied the same). German readers see the local name, “Verona”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "4453184": {
       "fa": "آرورا",
       "why": "fa: So spelt for other places of this name; the name in use was misspelt or cut short"
@@ -23359,6 +23659,10 @@
     "4566880": {
       "bn": null,
       "why": "bn: Read letter by letter. Reads 'pons', final e treated as silent; Russian Понсе and Korean 폰세 sound it."
+    },
+    "4569541": {
+      "de": null,
+      "why": "de: “Arkadia” is the landscape in Greece; the town in South Carolina is Arcadia (Q4785109; GeoNames has copied the same). German readers see the local name, “Arcadia”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "4583114": {
       "ar": null,
@@ -23937,6 +24241,10 @@
       "cy": null,
       "why": "cy: the name of another place in the same country; sounds nothing like this one"
     },
+    "5007247": {
+      "de": null,
+      "why": "de: “Rouge River” is the river; the town is River Rouge (Q2049746; GeoNames has copied the same). German readers see the local name, “River Rouge”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "5007548": {
       "fa": null,
       "why": "fa: Misspelt or cut short past recognising, and no better one is recorded"
@@ -24339,6 +24647,10 @@
     "5218853": {
       "ur": null,
       "why": "ur: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "5220150": {
+      "de": null,
+      "why": "de: “Woxhall” is a slip for Woxall, as GeoNames and the English article have it (Q6168338). German readers see the local name, “Woxall”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "5220401": {
       "ur": "ینگس ویل",
@@ -25028,6 +25340,10 @@
       "ur": "کا پاؤ",
       "why": "ur: Recorded in Wikidata or as a title there; the name in use was misspelt or cut short"
     },
+    "5854851": {
+      "de": null,
+      "why": "de: “Wheeler Armee Flugplatz” is “Wheeler Army Airfield” put into German word for word (Q2546471). German readers see the local name, “Wheeler Army Airfield”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "5864145": {
       "fa": "هومر",
       "why": "fa: So spelt for other places of this name; the name in use was another place's"
@@ -25320,9 +25636,10 @@
       "why": "zh-Hans: 奴湖村: Administrative word 村 (village) wrongly left on; Slave Lake is a town, 奴湖. 奴湖 is the recorded name 奴湖村, which is the district's or the commune's: the place is the same without the word. Two readers judged it so independently. · zh-Hant: 奴湖村: Administrative word 村 (village) wrongly left on; Slave Lake is a town, 奴湖. 奴湖 is the recorded name 奴湖村, which is the district's or the commune's: the place is the same without the word. Two readers judged it so independently."
     },
     "6152244": {
+      "de": null,
       "zh-Hans": null,
       "zh-Hant": null,
-      "why": "zh-Hans: the name of the place next to it · zh-Hant: the name of the place next to it"
+      "why": "zh-Hans: the name of the place next to it · zh-Hant: the name of the place next to it · de: “Süd Huron” is half translated; the municipality is South Huron (Q4397). German readers see the local name, “South Huron”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "6155721": {
       "hi": null,
@@ -25408,6 +25725,10 @@
     "6269202": {
       "ar": null,
       "why": "ar: has a consonant that no other name of the place has: misread, or another place"
+    },
+    "6269531": {
+      "de": "1. Arrondissement (Paris)",
+      "why": "de: “1. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “1. Arrondissement (Paris)” (Wikidata Q161741); the label is “1. Arrondissement von Paris”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "6295524": {
       "de": "Wülflingen",
@@ -25911,74 +26232,100 @@
       "gu": null,
       "why": "gu: Reads 'changshun' with an added nasal at the end; Russian Чаншу and Korean 창수 end in plain u."
     },
+    "7284571": {
+      "de": "Lutherstadt Eisleben",
+      "why": "de: The town's name is Lutherstadt Eisleben: so the German article is titled, and GeoNames has it among its German names. The label (Q484870) has the short form “Eisleben”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "7284882": {
+      "de": "1. Arrondissement (Marseille)",
       "zh-Hans": "马赛第一区",
       "zh-Hant": "馬賽第一區",
-      "why": "zh-Hans: 马赛第一: 马赛第一 is truncated (\"Marseille first\"); the 区 is part of the name 马赛第一区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第一: 馬賽第一 is truncated (\"Marseille first\"); the 區 is part of the name 馬賽第一區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "zh-Hans: 马赛第一: 马赛第一 is truncated (\"Marseille first\"); the 区 is part of the name 马赛第一区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第一: 馬賽第一 is truncated (\"Marseille first\"); the 區 is part of the name 馬賽第一區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “1. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “1. Arrondissement (Marseille)” (Wikidata Q161732); the label is “1. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284883": {
+      "de": "2. Arrondissement (Marseille)",
       "hu": null,
       "zh-Hans": "马赛第二区",
       "zh-Hant": "馬賽第二區",
-      "why": "hu: names something else (another place, a building, a person, an event), not this town · hu: only a number, \"2nd district\" · zh-Hans: 马赛第二: truncated: 2nd arrondissement needs its 区 马赛第二区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第二: truncated: 2nd arrondissement needs its 区 馬賽第二區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "hu: names something else (another place, a building, a person, an event), not this town · hu: only a number, \"2nd district\" · zh-Hans: 马赛第二: truncated: 2nd arrondissement needs its 区 马赛第二区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第二: truncated: 2nd arrondissement needs its 区 馬賽第二區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “2. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “2. Arrondissement (Marseille)” (Wikidata Q209524); the label is “2. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284884": {
+      "de": "3. Arrondissement (Marseille)",
       "zh-Hans": "马赛第三区",
       "zh-Hant": "馬賽第三區",
-      "why": "zh-Hans: 马赛第三: truncated: 区 (arrondissement) was cut, leaving 'Marseille third' 马赛第三区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第三: truncated: 区 (arrondissement) was cut, leaving 'Marseille third' 馬賽第三區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "zh-Hans: 马赛第三: truncated: 区 (arrondissement) was cut, leaving 'Marseille third' 马赛第三区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第三: truncated: 区 (arrondissement) was cut, leaving 'Marseille third' 馬賽第三區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “3. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “3. Arrondissement (Marseille)” (Wikidata Q223135); the label is “3. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284885": {
+      "de": "4. Arrondissement (Marseille)",
       "zh-Hans": "马赛第四区",
       "zh-Hant": "馬賽第四區",
-      "why": "zh-Hans: 马赛第四: Truncated: 'Marseille Fourth' without 区 (arrondissement) 马赛第四区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第四: Truncated: 'Marseille Fourth' without 区 (arrondissement) 馬賽第四區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "zh-Hans: 马赛第四: Truncated: 'Marseille Fourth' without 区 (arrondissement) 马赛第四区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第四: Truncated: 'Marseille Fourth' without 区 (arrondissement) 馬賽第四區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “4. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “4. Arrondissement (Marseille)” (Wikidata Q230094); the label is “4. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284886": {
+      "de": "5. Arrondissement (Marseille)",
       "zh-Hans": "马赛第五区",
       "zh-Hant": "馬賽第五區",
-      "why": "zh-Hans: 马赛第五: Truncated: 'Marseille fifth' without 区 (arrondissement), which the name needs. 马赛第五区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第五: Truncated: 'Marseille fifth' without 區 (arrondissement), which the name needs. 馬賽第五區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "zh-Hans: 马赛第五: Truncated: 'Marseille fifth' without 区 (arrondissement), which the name needs. 马赛第五区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第五: Truncated: 'Marseille fifth' without 區 (arrondissement), which the name needs. 馬賽第五區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “5. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “5. Arrondissement (Marseille)” (Wikidata Q238661); the label is “5. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284887": {
+      "de": null,
       "fr": "6e arrondissement de Marseille",
-      "why": "fr: The French label of its Wikidata entry (Q245537, read 2026-12-24), and how the other arrondissements of Marseille are named here. Marseille 6eme is GeoNames' name, without its accent."
+      "why": "fr: The French label of its Wikidata entry (Q245537, read 2026-12-24), and how the other arrondissements of Marseille are named here. Marseille 6eme is GeoNames' name, without its accent. · de: “6. Arrondissement” does not say which city, and no German name that does is on record for this one (Q245537; its sister districts have an article titled with the city). German readers see the local name, “6e arrondissement de Marseille”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "7284888": {
+      "de": "7. Arrondissement (Marseille)",
+      "why": "de: “7. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “7. Arrondissement (Marseille)” (Wikidata Q259408); the label is “7. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284889": {
+      "de": "8. Arrondissement (Marseille)",
       "zh-Hans": "马赛第八区",
       "zh-Hant": "馬賽第八區",
-      "why": "zh-Hans: 马赛第八: truncated: 'Marseille eighth' needs 区 (arrondissement) 马赛第八区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第八: truncated: 'Marseille eighth' needs 區 (arrondissement) 馬賽第八區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "zh-Hans: 马赛第八: truncated: 'Marseille eighth' needs 区 (arrondissement) 马赛第八区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第八: truncated: 'Marseille eighth' needs 區 (arrondissement) 馬賽第八區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “8. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “8. Arrondissement (Marseille)” (Wikidata Q270211); the label is “8. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284890": {
+      "de": null,
       "fr": "10e arrondissement de Marseille",
-      "why": "fr: The Wikidata label of its entry (Q163932) in French, and how the other arrondissements of Marseille are named here. Marseille 10eme is GeoNames' name, without its accent."
+      "why": "fr: The Wikidata label of its entry (Q163932) in French, and how the other arrondissements of Marseille are named here. Marseille 10eme is GeoNames' name, without its accent. · de: “10. Arrondissement” does not say which city, and no German name that does is on record for this one (Q163932; its sister districts have an article titled with the city). German readers see the local name, “10e arrondissement de Marseille”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284891": {
+      "de": "9. Arrondissement (Marseille)",
       "zh-Hans": "马赛第九区",
       "zh-Hant": "馬賽第九區",
-      "why": "zh-Hans: 马赛第九: Truncated: 区 was cut, leaving 'Marseille ninth' 马赛第九区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第九: Truncated: 區 was cut, leaving 'Marseille ninth' 馬賽第九區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "zh-Hans: 马赛第九: Truncated: 区 was cut, leaving 'Marseille ninth' 马赛第九区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽第九: Truncated: 區 was cut, leaving 'Marseille ninth' 馬賽第九區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “9. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “9. Arrondissement (Marseille)” (Wikidata Q275105); the label is “9. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284892": {
+      "de": "11. Arrondissement (Marseille)",
       "hu": null,
       "zh-Hans": "马赛十一区",
       "zh-Hant": "馬賽十一區",
-      "why": "hu: names something else (another place, a building, a person, an event), not this town · hu: only a number, \"11th district\" · zh-Hans: 马赛十一: truncated: 区 is a needed part of the arrondissement's name 马赛十一区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽十一: truncated: 區 is a needed part of the arrondissement's name 馬賽十一區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "hu: names something else (another place, a building, a person, an event), not this town · hu: only a number, \"11th district\" · zh-Hans: 马赛十一: truncated: 区 is a needed part of the arrondissement's name 马赛十一区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽十一: truncated: 區 is a needed part of the arrondissement's name 馬賽十一區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “11. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “11. Arrondissement (Marseille)” (Wikidata Q169256); the label is “11. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284893": {
+      "de": "12. Arrondissement (Marseille)",
       "zh-Hans": "马赛十二区",
       "zh-Hant": "馬賽十二區",
-      "why": "zh-Hans: 马赛十二: truncated: 区 (arrondissement) was cut from 马赛十二区 马赛十二区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽十二: truncated: 区 (arrondissement) was cut from 马赛十二区 馬賽十二區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "zh-Hans: 马赛十二: truncated: 区 (arrondissement) was cut from 马赛十二区 马赛十二区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽十二: truncated: 区 (arrondissement) was cut from 马赛十二区 馬賽十二區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “12. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “12. Arrondissement (Marseille)” (Wikidata Q1269245); the label is “12. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284894": {
+      "de": "13. Arrondissement (Marseille)",
       "zh-Hans": "马赛十三区",
       "zh-Hant": "馬賽十三區",
-      "why": "zh-Hans: 马赛十三: The 区 of 马赛十三区 (13th arrondissement) was cut, leaving only \"Marseille thirteen\" 马赛十三区 is a name recorded for the place (label zh / zh-hant). Two readers judged it so independently. · zh-Hant: 馬賽十三: The 区 of 马赛十三区 (13th arrondissement) was cut, leaving only \"Marseille thirteen\" 馬賽十三區 is a name recorded for the place (label zh / zh-hant). Two readers judged it so independently."
+      "why": "zh-Hans: 马赛十三: The 区 of 马赛十三区 (13th arrondissement) was cut, leaving only \"Marseille thirteen\" 马赛十三区 is a name recorded for the place (label zh / zh-hant). Two readers judged it so independently. · zh-Hant: 馬賽十三: The 区 of 马赛十三区 (13th arrondissement) was cut, leaving only \"Marseille thirteen\" 馬賽十三區 is a name recorded for the place (label zh / zh-hant). Two readers judged it so independently. · de: “13. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “13. Arrondissement (Marseille)” (Wikidata Q175110); the label is “13. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
+    "7284895": {
+      "de": "14. Arrondissement (Marseille)",
+      "why": "de: “14. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “14. Arrondissement (Marseille)” (Wikidata Q187112); the label is “14. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284896": {
+      "de": "15. Arrondissement (Marseille)",
       "zh-Hans": "马赛十五区",
       "zh-Hant": "馬賽十五區",
-      "why": "zh-Hans: 马赛十五: truncated: 区 (arrondissement) is cut, leaving just 'Marseille fifteen' 马赛十五区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽十五: truncated: 區 (arrondissement) is cut, leaving just 'Marseille fifteen' 馬賽十五區 is a name recorded for the place (label zh-hant). Two readers judged it so independently."
+      "why": "zh-Hans: 马赛十五: truncated: 区 (arrondissement) is cut, leaving just 'Marseille fifteen' 马赛十五区 is a name recorded for the place (label zh-hans). Two readers judged it so independently. · zh-Hant: 馬賽十五: truncated: 區 (arrondissement) is cut, leaving just 'Marseille fifteen' 馬賽十五區 is a name recorded for the place (label zh-hant). Two readers judged it so independently. · de: “15. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “15. Arrondissement (Marseille)” (Wikidata Q191054); the label is “15. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7284897": {
+      "de": "16. Arrondissement (Marseille)",
       "hu": null,
-      "why": "hu: names something else (another place, a building, a person, an event), not this town · hu: only a number, \"16th district\""
+      "why": "hu: names something else (another place, a building, a person, an event), not this town · hu: only a number, \"16th district\" · de: “16. Arrondissement” does not say which city: Paris, Marseille and Lyon each have one. The German article is titled “16. Arrondissement (Marseille)” (Wikidata Q194401); the label is “16. Arrondissement”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7289731": {
       "en": null,
@@ -26019,6 +26366,10 @@
     "7306523": {
       "fa": "میجیت",
       "why": "fa: The same without the words for what or where it is"
+    },
+    "7315418": {
+      "de": null,
+      "why": "de: “Mill Creak East” is a slip for Mill Creek East (Q6016471). German readers see the local name, “Mill Creek East”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "7475133": {
       "gu": null,
@@ -26398,6 +26749,10 @@
       "zh-Hans": "毛尼玛尼",
       "why": "zh-Hans: 马恩岛: 马恩岛 is the Isle of Man, not Moanemani in Papua 毛尼玛尼 is a name recorded for the place (label zh (毛尼瑪尼鎮, without 鎮)). Two readers judged it so independently."
     },
+    "8535197": {
+      "de": "Mehestan",
+      "why": "de: “Neue Stadt Mehestan” is the German name of the district or municipality (label “Haschtgerd New Town”, title “Neue Stadt Mehestan”, Q1026053); the place is the town, “Mehestan”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "8558710": {
       "ar": "مدينة الحق",
       "why": "ar: The word for city is part of the name; label and title agree."
@@ -26752,6 +27107,10 @@
       "te": null,
       "why": "te: Reads 'Koto-ko'; the ward suffix is ku (Korean 고토구), so the last vowel is wrong."
     },
+    "11244752": {
+      "de": null,
+      "why": "de: “Sonderwirtschaftszone Goldenes Dreieck” is the special economic zone around it, not the village (Q24896442). German readers see the local name, “ເຂດເສດຖະກິດພິເສດສາມຫຼ່ຽມຄຳ”. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "11281876": {
       "uk": null,
       "why": "uk: This is the name of Fes, its city"
@@ -27080,6 +27439,10 @@
       "pt": null,
       "why": "pt: the name of the place next to it"
     },
+    "12157013": {
+      "de": "San Borja",
+      "why": "de: “Distrikt San Borja” is the German name of the district or municipality (label “Distrikt San Borja”, title “Distrikt San Borja”, Q2566267); the place is the town, “San Borja”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
+    },
     "12159964": {
       "ta": null,
       "why": "ta: Reads 'changsuya'; the ending is zuo in Russian Чунцзо and Korean 충쭤."
@@ -27167,6 +27530,10 @@
     "12949640": {
       "ur": null,
       "why": "ur: Misspelt or cut short past recognising, and no better one is recorded"
+    },
+    "13099677": {
+      "de": "El Triunfo",
+      "why": "de: “Kanton El Triunfo” is the German name of the district or municipality (label “Kanton El Triunfo”, title “Kanton El Triunfo”, Q1989937); the place is the town, “El Triunfo”: that name less the word for what it is. (Exonym's snapshot of Wikidata, Wikipedia and GeoNames of December 2026, read 2027-01-01)"
     },
     "13118137": {
       "zh-Hans": "自然保护区",
@@ -34900,6 +35267,9 @@
     ],
     "2251510": [
       "Gorea"
+    ],
+    "2654087": [
+      "Venta Silurum"
     ],
     "2797656": [
       "غنت"
