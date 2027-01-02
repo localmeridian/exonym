@@ -27743,6 +27743,7 @@
     "686254": "Q173591",
     "703883": "Q7835",
     "707601": "Q4200649",
+    "710403": "Q129677",
     "713181": "none",
     "735649": "Q3298912",
     "747327": "Q6748222",
@@ -28281,6 +28282,7 @@
     "2629833": "Q219417",
     "2638703": "Q7595373",
     "2657964": "Q67613",
+    "2658020": "Q589968",
     "2658053": "Q69967",
     "2658191": "Q64585",
     "2658519": "Q67907",
@@ -28288,6 +28290,7 @@
     "2658806": "Q66798",
     "2658826": "Q66071",
     "2659076": "Q67507",
+    "2659530": "Q675392",
     "2659731": "Q65757",
     "2660032": "Q66300",
     "2660123": "Q69441",
@@ -28389,8 +28392,11 @@
     "2805870": "Q638766",
     "2807276": "Q642807",
     "2807381": "Q28091",
+    "2808260": "Q253185",
     "2809651": "Q672088",
     "2809834": "Q564998",
+    "2810060": "Q559595",
+    "2812146": "Q82911",
     "2812584": "Q654221",
     "2812931": "Q572674",
     "2814266": "Q25135",
@@ -28405,6 +28411,7 @@
     "2821066": "Q552095",
     "2821216": "Q83271",
     "2824437": "Q309670",
+    "2825311": "Q22884",
     "2826537": "Q670529",
     "2828259": "Q646979",
     "2828443": "Q569561",
@@ -28432,6 +28439,7 @@
     "2847049": "Q557790",
     "2849170": "Q266039",
     "2851085": "Q632071",
+    "2854027": "Q504462",
     "2855069": "Q648574",
     "2855895": "Q553381",
     "2856000": "Q653365",
@@ -28494,6 +28502,7 @@
     "2890617": "Q522302",
     "2890662": "Q491396",
     "2891355": "Q569300",
+    "2891531": "Q81368",
     "2893622": "Q562985",
     "2894581": "Q656255",
     "2895552": "Q544037",
@@ -28847,8 +28856,15 @@
     "3191742": "Q6501325",
     "3198137": "Q3197449",
     "3205596": "Q534090",
+    "3207652": "Q11058",
+    "3207660": "Q253784",
     "3208086": "Q373111",
+    "3208100": "Q569668",
+    "3209432": "Q542659",
+    "3213271": "Q499873",
+    "3213273": "Q505948",
     "3218772": "Q46485",
+    "3272938": "Q569688",
     "3337532": "Q1435",
     "3358422": "Q2713629",
     "3372953": "Q1019053",
@@ -28969,8 +28985,20 @@
     "6535115": "Q244224",
     "6535624": "Q117454",
     "6535868": "Q504293",
+    "6535987": "Q252343",
     "6543871": "Q1646869",
     "6545041": "Q1474128",
+    "6547614": "Q39791",
+    "6552102": "Q508077",
+    "6552468": "Q16125",
+    "6552954": "Q559496",
+    "6552958": "Q559610",
+    "6553082": "Q254171",
+    "6553117": "Q225120",
+    "6557348": "Q503893",
+    "6557617": "Q225432",
+    "6558476": "Q137696",
+    "6559225": "Q126189",
     "6616911": "Q20892",
     "6621036": "Q2090352",
     "6644139": "Q1226387",
@@ -28993,6 +29021,7 @@
     "7267902": "Q642481",
     "7267903": "Q849441",
     "7284887": "Q245537",
+    "7286859": "Q69729",
     "7289746": "none",
     "7303512": "Q703587",
     "7303786": "Q2593109",
@@ -29005,6 +29034,7 @@
     "7539158": "Q10740952",
     "7601762": "Q999487",
     "7601979": "Q475219",
+    "7602562": "Q21008",
     "7626368": "Q48508",
     "7626373": "Q48545",
     "7658307": "Q1356848",
@@ -29014,6 +29044,7 @@
     "7845495": "Q10932208",
     "7850116": "none",
     "7858348": "none",
+    "7872012": "Q131633",
     "7904111": "none",
     "7905231": "Q10893913",
     "7931312": "Q1026109",
@@ -29057,6 +29088,7 @@
     "10375207": "Q542826",
     "10375972": "none",
     "10524136": "none",
+    "10942661": "Q1497761",
     "10968247": "Q232624",
     "10987897": "Q213464",
     "11071717": "Q214056",
@@ -29066,6 +29098,7 @@
     "11353096": "Q712871",
     "11496391": "Q20669651",
     "11496392": "Q20669647",
+    "11592652": "Q18630671",
     "11664565": "Q585528",
     "11670045": "Q12215319",
     "11695388": "Q950725",
@@ -29149,6 +29182,17 @@
     "about": "Places and regions whose own Wikidata item is missing or is a title: the plain geographical one to use instead. \"none\": the item it leads to is another place's."
   },
   "add": {
+    "710403": {
+      "name": "Chornobyl",
+      "at": [
+        51.27013,
+        30.21968
+      ],
+      "cc": "UA",
+      "a1": "13",
+      "tz": "Europe/Kyiv",
+      "pop": 1575
+    },
     "1665237": {
       "name": "Yonghe",
       "at": [
@@ -32051,6 +32095,28 @@
       "tz": "Africa/Abidjan",
       "pop": 692583
     },
+    "2658020": {
+      "name": "Wengen",
+      "at": [
+        46.60556,
+        7.92139
+      ],
+      "cc": "CH",
+      "a1": "BE",
+      "tz": "Europe/Zurich",
+      "pop": 1116
+    },
+    "2659530": {
+      "name": "Mürren",
+      "at": [
+        46.55944,
+        7.89222
+      ],
+      "cc": "CH",
+      "a1": "BE",
+      "tz": "Europe/Zurich",
+      "pop": 377
+    },
     "2783474": {
       "name": "Woluwe-Saint-Pierre",
       "at": [
@@ -32061,6 +32127,149 @@
       "a1": "BRU",
       "tz": "Europe/Brussels",
       "pop": 42119
+    },
+    "2808260": {
+      "name": "Windeck",
+      "at": [
+        50.8,
+        7.56667
+      ],
+      "cc": "DE",
+      "a1": "07",
+      "tz": "Europe/Berlin",
+      "pop": 19482
+    },
+    "2810060": {
+      "name": "Westoverledingen",
+      "at": [
+        53.15,
+        7.46667
+      ],
+      "cc": "DE",
+      "a1": "06",
+      "tz": "Europe/Berlin",
+      "pop": 21119
+    },
+    "2812146": {
+      "name": "Weinstadt",
+      "at": [
+        48.81111,
+        9.36556
+      ],
+      "cc": "DE",
+      "a1": "01",
+      "tz": "Europe/Berlin",
+      "pop": 26926
+    },
+    "2825311": {
+      "name": "Stutensee",
+      "at": [
+        49.06472,
+        8.47167
+      ],
+      "cc": "DE",
+      "a1": "01",
+      "tz": "Europe/Berlin",
+      "pop": 25422
+    },
+    "2854027": {
+      "name": "Pfinztal",
+      "at": [
+        48.98778,
+        8.54333
+      ],
+      "cc": "DE",
+      "a1": "01",
+      "tz": "Europe/Berlin",
+      "pop": 18291
+    },
+    "2891531": {
+      "name": "Kernen im Remstal",
+      "at": [
+        48.80667,
+        9.32167
+      ],
+      "cc": "DE",
+      "a1": "01",
+      "tz": "Europe/Berlin",
+      "pop": 15907
+    },
+    "3207652": {
+      "name": "Reichshof",
+      "at": [
+        50.96667,
+        7.7
+      ],
+      "cc": "DE",
+      "a1": "07",
+      "tz": "Europe/Berlin",
+      "pop": 18509
+    },
+    "3207660": {
+      "name": "Swisttal",
+      "at": [
+        50.71778,
+        6.92028
+      ],
+      "cc": "DE",
+      "a1": "07",
+      "tz": "Europe/Berlin",
+      "pop": 18662
+    },
+    "3208100": {
+      "name": "Pohlheim",
+      "at": [
+        50.525,
+        8.73333
+      ],
+      "cc": "DE",
+      "a1": "05",
+      "tz": "Europe/Berlin",
+      "pop": 17517
+    },
+    "3209432": {
+      "name": "Karlsbad",
+      "at": [
+        48.91444,
+        8.50639
+      ],
+      "cc": "DE",
+      "a1": "01",
+      "tz": "Europe/Berlin",
+      "pop": 16137
+    },
+    "3213271": {
+      "name": "Burgwedel",
+      "at": [
+        52.49997,
+        9.86669
+      ],
+      "cc": "DE",
+      "a1": "06",
+      "tz": "Europe/Berlin",
+      "pop": 20328
+    },
+    "3213273": {
+      "name": "Wedemark",
+      "at": [
+        52.53333,
+        9.71667
+      ],
+      "cc": "DE",
+      "a1": "06",
+      "tz": "Europe/Berlin",
+      "pop": 29647
+    },
+    "3272938": {
+      "name": "Rödermark",
+      "at": [
+        49.9775,
+        8.82806
+      ],
+      "cc": "DE",
+      "a1": "05",
+      "tz": "Europe/Berlin",
+      "pop": 28869
     },
     "3578347": {
       "name": "Terre-de-Haut",
@@ -32145,6 +32354,17 @@
       "a1": "10",
       "tz": "America/Toronto"
     },
+    "6535987": {
+      "name": "Appiano sulla Strada del Vino",
+      "at": [
+        46.45533,
+        11.25905
+      ],
+      "cc": "IT",
+      "a1": "17",
+      "tz": "Europe/Rome",
+      "pop": 15087
+    },
     "6545041": {
       "name": "Lachine",
       "at": [
@@ -32155,6 +32375,127 @@
       "a1": "10",
       "tz": "America/Toronto",
       "pop": 0
+    },
+    "6547614": {
+      "name": "Rüdersdorf bei Berlin",
+      "at": [
+        52.47042,
+        13.78608
+      ],
+      "cc": "DE",
+      "a1": "11",
+      "tz": "Europe/Berlin",
+      "pop": 15898
+    },
+    "6552102": {
+      "name": "Henstedt-Ulzburg",
+      "at": [
+        53.78333,
+        10
+      ],
+      "cc": "DE",
+      "a1": "10",
+      "tz": "Europe/Berlin",
+      "pop": 28345
+    },
+    "6552468": {
+      "name": "Weyhe",
+      "at": [
+        52.99361,
+        8.87333
+      ],
+      "cc": "DE",
+      "a1": "06",
+      "tz": "Europe/Berlin",
+      "pop": 31004
+    },
+    "6552954": {
+      "name": "Moormerland",
+      "at": [
+        53.31972,
+        7.42278
+      ],
+      "cc": "DE",
+      "a1": "06",
+      "tz": "Europe/Berlin",
+      "pop": 23357
+    },
+    "6552958": {
+      "name": "Rhauderfehn",
+      "at": [
+        53.16667,
+        7.55
+      ],
+      "cc": "DE",
+      "a1": "06",
+      "tz": "Europe/Berlin",
+      "pop": 18199
+    },
+    "6553082": {
+      "name": "Neunkirchen-Seelscheid",
+      "at": [
+        50.86667,
+        7.33333
+      ],
+      "cc": "DE",
+      "a1": "07",
+      "tz": "Europe/Berlin",
+      "pop": 20321
+    },
+    "6553117": {
+      "name": "Herzebrock-Clarholz",
+      "at": [
+        51.88333,
+        8.23333
+      ],
+      "cc": "DE",
+      "a1": "07",
+      "tz": "Europe/Berlin",
+      "pop": 16337
+    },
+    "6557348": {
+      "name": "Schenefeld",
+      "at": [
+        53.60278,
+        9.82333
+      ],
+      "cc": "DE",
+      "a1": "10",
+      "tz": "Europe/Berlin",
+      "pop": 19875
+    },
+    "6557617": {
+      "name": "Schloß Holte-Stukenbrock",
+      "at": [
+        51.88333,
+        8.61667
+      ],
+      "cc": "DE",
+      "a1": "07",
+      "tz": "Europe/Berlin",
+      "pop": 26297
+    },
+    "6558476": {
+      "name": "Südbrookmerland",
+      "at": [
+        53.4907,
+        7.35755
+      ],
+      "cc": "DE",
+      "a1": "06",
+      "tz": "Europe/Berlin",
+      "pop": 18373
+    },
+    "6559225": {
+      "name": "Panketal",
+      "at": [
+        52.63306,
+        13.55
+      ],
+      "cc": "DE",
+      "a1": "11",
+      "tz": "Europe/Berlin",
+      "pop": 21343
     },
     "6616911": {
       "name": "Le Mont-Saint-Michel",
@@ -32187,6 +32528,17 @@
       "a1": "10",
       "tz": "America/Toronto"
     },
+    "7286859": {
+      "name": "Rapperswil-Jona",
+      "at": [
+        47.22861,
+        8.83167
+      ],
+      "cc": "CH",
+      "a1": "SG",
+      "tz": "Europe/Zurich",
+      "pop": 26995
+    },
     "7303786": {
       "name": "Jonquière",
       "at": [
@@ -32207,6 +32559,17 @@
       "a1": "40",
       "tz": "Asia/Tokyo",
       "pop": 235981
+    },
+    "7602562": {
+      "name": "Sylt",
+      "at": [
+        54.8931,
+        8.32361
+      ],
+      "cc": "DE",
+      "a1": "10",
+      "tz": "Europe/Berlin",
+      "pop": 14106
     },
     "7732554": {
       "name": "Adjamé",
@@ -32229,6 +32592,17 @@
       "a1": "TPE",
       "tz": "Asia/Taipei",
       "pop": 200278
+    },
+    "7872012": {
+      "name": "Hallstatt",
+      "at": [
+        47.55583,
+        13.64667
+      ],
+      "cc": "AT",
+      "a1": "04",
+      "tz": "Europe/Vienna",
+      "pop": 741
     },
     "8307755": {
       "name": "East District",
@@ -32272,6 +32646,17 @@
       "cc": "JP",
       "a1": "40",
       "tz": "Asia/Tokyo"
+    },
+    "10942661": {
+      "name": "Geestland",
+      "at": [
+        53.63125,
+        8.75081
+      ],
+      "cc": "DE",
+      "a1": "06",
+      "tz": "Europe/Berlin",
+      "pop": 31182
     },
     "10968247": {
       "name": "Arakawa",
@@ -32324,6 +32709,17 @@
       "a1": "KEE",
       "tz": "Asia/Taipei",
       "pop": 51488
+    },
+    "11592652": {
+      "name": "Seiersberg-Pirka",
+      "at": [
+        47.01,
+        15.39889
+      ],
+      "cc": "AT",
+      "a1": "06",
+      "tz": "Europe/Vienna",
+      "pop": 11187
     },
     "11696305": {
       "name": "Anle",
@@ -32857,7 +33253,7 @@
       "a1": "10",
       "tz": "America/Toronto"
     },
-    "about": "Towns GeoNames has only as a quarter of another or as an area. Tokyo's 23 wards are municipalities of their own; eight were here, and these fifteen were not. At their ward offices, by Wikidata; people for three from there too, 2021. Taiwan's townships and districts are municipalities too, and GeoNames has most of them only as areas: 301 of 368 were not here, with 17 million people, so that someone in Zhongli was told Neili. They are here under the id of GeoNames' own area of that name, at the position and with the people Wikidata records (2026-12-24), each joined to its entry under `item` and placed in its city or county (see `finer`). Abidjan is thirteen communes, each with its mayor: six were here and these seven were not, among them Yopougon with a million and a half people; position and people (census of 2021) by Wikidata. Québec joined towns to their neighbours in 2002, and GeoNames has them since as quarters: Chicoutimi, Jonquière and La Baie in Saguenay; Beauport, Charlesbourg and Sainte-Foy in Québec; Hull in Gatineau; Outremont, Verdun, LaSalle and Lachine in Montréal. People there still say where they live by these names. They are here at the position and with the people GeoNames gives its quarter (Sainte-Foy's figure is that of its borough), or Wikidata where GeoNames lists none; nobody records how many live in Lachine. Saint-Lambert, Woluwe-Saint-Pierre, Gorée, Terre-de-Haut and Le Mont-Saint-Michel are municipalities GeoNames does not list among its towns, the last with 22 people (2026-12-25)."
+    "about": "Towns GeoNames has only as a quarter of another or as an area. Tokyo's 23 wards are municipalities of their own; eight were here, and these fifteen were not. At their ward offices, by Wikidata; people for three from there too, 2021. Taiwan's townships and districts are municipalities too, and GeoNames has most of them only as areas: 301 of 368 were not here, with 17 million people, so that someone in Zhongli was told Neili. They are here under the id of GeoNames' own area of that name, at the position and with the people Wikidata records (2026-12-24), each joined to its entry under `item` and placed in its city or county (see `finer`). Abidjan is thirteen communes, each with its mayor: six were here and these seven were not, among them Yopougon with a million and a half people; position and people (census of 2021) by Wikidata. Québec joined towns to their neighbours in 2002, and GeoNames has them since as quarters: Chicoutimi, Jonquière and La Baie in Saguenay; Beauport, Charlesbourg and Sainte-Foy in Québec; Hull in Gatineau; Outremont, Verdun, LaSalle and Lachine in Montréal. People there still say where they live by these names. They are here at the position and with the people GeoNames gives its quarter (Sainte-Foy's figure is that of its borough), or Wikidata where GeoNames lists none; nobody records how many live in Lachine. Saint-Lambert, Woluwe-Saint-Pierre, Gorée, Terre-de-Haut and Le Mont-Saint-Michel are municipalities GeoNames does not list among its towns, the last with 22 people (2026-12-25). A German municipality is often several villages under a name none of them bears: GeoNames lists the villages among its towns and the municipality only as an area, so Wedemark, Weyhe, Geestland and 23 more with 14,000 to 31,000 people were not to be found. They are here with GeoNames' id, position and people (end of 2025) as Wikidata has them. So are Rapperswil-Jona, Seiersberg-Pirka, Hallstatt (741 people) and Eppan (Appiano sulla Strada del Vino); Mürren and Wengen, villages above Lauterbrunnen; and Chornobyl, which GeoNames has among its towns as abandoned (2027-01-01)."
   },
   "drop": {
     "101313": "Turaif (101312) a second time, spelt another way.",
@@ -35274,6 +35670,21 @@
     "2797656": [
       "غنت"
     ],
+    "2805396": [
+      "Föhr"
+    ],
+    "2807381": [
+      "Amrum"
+    ],
+    "2862131": [
+      "Amrum"
+    ],
+    "2866826": [
+      "Amrum"
+    ],
+    "2950620": [
+      "Rügen"
+    ],
     "3019256": [
       "Évry-Courcouronnes"
     ],
@@ -35891,6 +36302,10 @@
     "2758587": {
       "is": 1486,
       "why": "the town itself, by Wikidata, 1960; GeoNames has 22285, which is the district around it or another place"
+    },
+    "2812145": {
+      "is": 0,
+      "why": "the population of Weinstadt, the town this quarter (Endersbach) is part of; nobody records the quarter's own"
     },
     "2828287": {
       "is": 0,

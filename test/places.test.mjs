@@ -171,3 +171,12 @@ test('German: the city of an arrondissement, the article over a forgotten exonym
   assert.equal(await de(667268), 'Hermannstadt'); assert.equal(await de(3081368), 'Breslau'); assert.equal(await de(703448), 'Kiew'); // names in use stay
   assert.equal((await x.byId(2764177)).local, 'Straßham'); assert.equal((await x.byId(2658822)).local, 'St. Gallen');
 });
+test('a municipality of several villages is here under its own name, and an island is found by its town', async () => {
+  const first = async (q, lang = 'de') => (await x.search(q, { lang }))[0]?.id;
+  for (const [q, id] of [['Wedemark', 3213273], ['Weyhe', 6552468], ['Geestland', 10942661], ['Weinstadt', 2812146], ['Sylt', 7602562], ['Hallstatt', 7872012], ['Rapperswil-Jona', 7286859], ['Seiersberg-Pirka', 11592652], ['Mürren', 2659530], ['Eppan', 6535987], ['Tschernobyl', 710403]]) assert.equal(await first(q), id, q);
+  assert.equal((await x.byId(3213273, { lang: 'de' })).label, 'Wedemark, Deutschland'); assert.equal((await x.byId(7872012, { lang: 'en' })).label, 'Hallstatt, Austria');
+  assert.equal((await x.byId(6535987, { lang: 'it' })).name, 'Appiano sulla Strada del Vino'); assert.equal((await x.byId(6535987, { lang: 'de' })).name, 'Eppan');
+  assert.equal((await x.byId(710403, { lang: 'en' })).name, 'Chernobyl'); assert.equal((await x.byId(710403)).local, 'Чорнобиль');
+  assert.equal(await first('Rügen'), 2950620); assert.equal(await first('Föhr'), 2805396); assert.deepEqual((await x.search('Amrum', { lang: 'de' })).map((h) => h.id).sort(), [2807381, 2862131, 2866826]);
+  assert.equal(await first('Rapperswil'), 2659099); assert.equal(await first('Karlsbad'), 3073803); // the older places keep their rank
+});
